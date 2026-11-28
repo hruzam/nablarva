@@ -29,6 +29,6 @@ line through `codex queue`, then a finite watch.
 - line: `[poke p02] read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/02.lead.point.md — checkpoint commit and push`
 - carrier: called before 2026-11-27T04:25:56Z · exit code 0 · output (first line): `Queued message 01a21b40-bba1-70f0-b9fc-a52c91e1a913 for thread 01a1ff5e-6fa1-75e1-88f9-33b8c7fe6318.`
 - watch: on `_bus/02.controller.return.md`, ends 2026-11-27T04:37:56Z
-- RETURN seen: —
-- operator had to step in: —
+- RETURN seen: 2026-11-27T04:27:11Z (the watch) · commit 547ee1c of the twelve named paths, receipt 14b9f1e, remote at 14b9f1e (the lead's own look) · the reply bell r02 reached the lead's pane afterwards · VERDICT 02: ACCEPT
+- operator had to step in: no
 

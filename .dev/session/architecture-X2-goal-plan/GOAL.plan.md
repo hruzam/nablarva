@@ -27,6 +27,10 @@ at the end are only the things that change a scope or release something.
 - **Two speeds of test.** Offline tests (parsers, guards, pass/fail logic on stored samples) run on every save and
   cost nothing — the automatic loop. Live tests start real CLI sessions in the sandbox, cost tokens, and run on demand.
 
+> from MAJKEE:
+> Tha is looking like different cwd: `/home/hruzam/unikuklatrix/nablarva.wt/<name>/` (?)
+> from MAJKEE END
+
 # The checklist, in order
 
 ## 0 · Clear the router first — words only, no work
@@ -42,6 +46,11 @@ is abandoned. What each bed's own STATUS says:
 | `ovitmugen-01-basement` | written, nothing built | **stop** — but one piece of it is needed: the list of seat addresses that the spine slice's gate requires. That piece moves into item 4 by name |
 | `nablarva-02-pipe-qualification` | three cycles closed, nine offline tests pass; its first live sitting never began; it waits since September for one approval line from you | **stop, with its live proof recorded as outstanding.** Its gate asks more than item 1 does (a native acknowledgement, a refusal while the recipient is busy or at an approval, a correlated answer). Item 1 reuses its offline fixtures by reference, with their origin kept |
 
+> from MAJKEE:
+> Most of folders, who have no letter in generation like are stale. project was sorted cleaned and partly restarted on generation with letter `X` like : `architecture-X2-goal-plan` or eventually `termbrana-M0-markdown-test`. So session in line with numbering without letters can be all `STOP`ped.
+> from MAJKEE END
+
+
 Stay open, each waiting for one word from you: `documentation-X1-organ-discovery` (GO or STOP on a finished packet)
 · `sublime-observer-X1-file-publish` (install version 1.1, walk its smoke list) · `termbrana-M0-markdown-test` (close
 the test views, send one follow-up) · `session-window-X1-surface` (item 2) · `phone-console-01-browser` — **kept
@@ -51,6 +60,17 @@ whether an interrupted recovery command already ran, then cleans up only what is
 STATUS) · `terminal-workspace-X0-approaches` (a handoff to office was prepared; the office side was not observed).
 
 Evidence of completion: every row of the router names a bed someone works on, or the word it waits for.
+
+> from MAJKEE:
+> What are actual living sessions:
+> 1. `relay-X*` : first stable claude <> codex inter session comunication line . development. (in flight)
+> 2. `terminal-workspace-X*` : shared terminal development branch (in flight).
+> 3. `session-window-X1-surface`: part of `ovitmugen` session helper window.
+> 4. `termpanum-X1-source-qualification` : intended laboratory.
+> 5. `termbrana-X1-comp`
+> 6. `termbrana-X1-composer-sourcing` : 
+> 7. `alienCode-X0-protocoles-syntax` : LLM esperanto and comunication syntax collections. More observation and experiences than development.
+> from MAJKEE END
 
 ## 1 · Relay tests — a new bed, proposed name `relay-X5-tests`
 
