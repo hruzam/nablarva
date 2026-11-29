@@ -55,6 +55,16 @@ line through `codex queue`, then a finite watch.
 - line: `[poke p05] read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/05.lead.point.md — one line to the head, then commit and push`
 - carrier: called before 2026-11-29T10:58:15Z · exit code 0 · output (first line): `Queued message 01a226f4-9fc6-7ad2-b6a5-d34e3811117f for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - watch: on `_bus/05.controller.return.md`, ends 2026-11-29T11:10:15Z
+- RETURN seen: on its reply bell r05, 2026-11-29 about 11:00 UTC · part A: the controller pasted the one line into pane %78 at 10:58:27Z after its look, once; the lead's own look afterwards shows the head working on the briefing's files · part B: commit fcce858 (five paths), receipt 114b19e, remote and local both 114b19e · VERDICT 05: ACCEPT
+- operator had to step in: no
+
+## p06 — lead → controller (pane %59) · `codex queue` · routine pointer 13 of the window
+- authority: RUNBOOK prompt-2 · Majkee 2026-11-29, raw/decision.majkee.controller-carries.2026-11-29.md
+- file first: `_bus/06.lead.point.md`, committed before the poke (c9a6099)
+- looked first (2026-11-29T11:49:57Z): footer shows thread 01a226df-5255-76d1-b851-fa2f2757fba9, input row empty, not working · Context 88% left
+- line: `[poke p06] read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/06.lead.point.md — a standing duty, one line to the head, then commit and push`
+- carrier: called before 2026-11-29T11:49:58Z · exit code 0 · output (first line): `Queued message 01a22723-f612-7bf3-9b9b-701c18537d3c for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- watch: on `_bus/06.controller.return.md`, ends 2026-11-29T12:01:58Z
 - RETURN seen: —
 - operator had to step in: —
 
