@@ -23,3 +23,21 @@ recorded_by: head (flight · claude 4983b4d5)
   head's pointers to dev-trajectory and audit2, after looking first, logged in raw/pokes.log.md.
 - Not covered: dev-cartan typing into a Claude pane, and audit2 reached by the head directly. Those go through the
   controller or a file.
+
+---
+
+> from MAJKEE, in the head's pane, 2026-11-29 about 12:07 UTC:
+```
+ok, can you give me than some to file output. Sometimes chasing what to replay in already gone TUI history is not comfortable. So especialy in cases you need mine attention or task me,...etc - you know. Please for file, best if uncommited, because I can fast search for it in git status.
+
+Accepting your poroposal as you drafted it. If you need some shared experience form predecessor, is still with us here: `$36 | 6 lead @68 | %70`
+```
+> from MAJKEE END
+
+How the head reads it:
+- Everything the head needs from Majkee goes into **`ASK.majkee.md`** in this bed, newest on top. It is never
+  committed, so it always shows in `git status`. Commit POINTs name it in their never-stage list.
+- "Accepting your proposal": he starts the first T1 himself with one command in his own shell, and watches it
+  read-only. The head's other settled points from the same message (model by label, keep the sandbox login's
+  leftovers, one tier up only if the model cannot read) stand as written in STATUS.
+- The lead (window lead, pane %70) can be asked for shared experience from the beds before this one.
