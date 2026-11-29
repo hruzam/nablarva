@@ -105,28 +105,3 @@ def sandbox_command(run_root: Path, command: list[str], binaries=None) -> list[s
         # create mountpoints without trying to write into the read-only /opt.
         args.extend(["--ro-bind", str(binary), "/home/hruzam/relaytest-bin/" + name])
     return [*args, "--chdir", str(SANDBOX_HOME / "work"), "--", *command]
-
-
-def scan_processes(run_id: str, known=()) -> dict:
-    """Find this run's environment marker and retain known pid/start identities."""
-    processes = []
-    complete = True
-    marker = ("RELAYTEST_RUN_ID=" + run_id).encode()
-    known_ids = {(p["pid"], p["start"]) for p in known}
-    for directory in Path("/proc").iterdir():
-        if not directory.name.isdigit():
-            continue
-        try:
-            if directory.stat().st_uid != os.getuid():
-                continue
-            # The command name may contain spaces and parentheses.
-            raw = (directory / "stat").read_text()
-            fields = raw[raw.rfind(")") + 2:].split()
-            pid, started = int(directory.name), int(fields[19])
-            if marker in (directory / "environ").read_bytes().split(b"\0") or (pid, started) in known_ids:
-                processes.append({"pid": pid, "start": started, "state": fields[0]})
-        except (FileNotFoundError, ProcessLookupError):
-            continue
-        except (PermissionError, OSError, ValueError, IndexError):
-            complete = False
-    return {"processes": processes, "scan_complete": complete}

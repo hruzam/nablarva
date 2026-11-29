@@ -19,8 +19,13 @@ def main():
         return watch_tests(repo)
     if args.live:
         from relaytest.live import run_t0
+        from relaytest.cap import CapReached
         import json
-        result = run_t0(runs_md=args.runs_md)
+        try:
+            result = run_t0(runs_md=args.runs_md)
+        except CapReached as error:
+            print(str(error), file=sys.stderr)
+            return 1
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0 if all(v == "pass" for v in result["facts"].values()) else 1
     return subprocess.call([sys.executable, "-m", "unittest", "discover",

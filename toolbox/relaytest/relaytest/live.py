@@ -6,7 +6,8 @@ import socket
 import time
 
 from .sandbox import (RUNS_ROOT, SANDBOX_HOME, cli_binaries, create_run,
-                      private_directory, sandbox_command, scan_processes, write_json)
+                      private_directory, sandbox_command, write_json)
+from .processes import owned_processes, remaining_processes
 from .tmux import RunTmux
 
 # The shell owns the visibility measurements. The JSON retains each ls exit
@@ -55,7 +56,7 @@ def _run_t0(runs_md, runs_root, reserve_run, append_run_row, evaluate_t0):
     reserve_run(runs_root)
     root = create_run(runs_root)
     began = time.monotonic()
-    summary = {"run_id": root.name, "run_root": str(root), "tokens": 0,
+    summary = {"test": "T0", "run_id": root.name, "run_root": str(root), "tokens": 0,
                "cli_versions": {}, "durations": {}}
     summary["tool_commit"] = subprocess.run(
         ["git", "-C", str(Path(__file__).resolve().parents[3]), "rev-parse", "HEAD"],
@@ -72,7 +73,6 @@ def _run_t0(runs_md, runs_root, reserve_run, append_run_row, evaluate_t0):
     probe.write_text(PROBE)
     probe.chmod(0o600)
     server = RunTmux(root)
-    known = []
     canary = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     canary_name = "relaytest-" + root.name
     try:
@@ -92,8 +92,7 @@ def _run_t0(runs_md, runs_root, reserve_run, append_run_row, evaluate_t0):
     finally:
         canary.close()
         summary["durations"]["probe"] = round(time.monotonic() - began, 3)
-        before = scan_processes(root.name)
-        known = before["processes"]
+        before = owned_processes(server.server_identity)
         write_json(root / "processes-before-teardown.json", before)
         cleanup_began = time.monotonic()
         try:
@@ -102,10 +101,16 @@ def _run_t0(runs_md, runs_root, reserve_run, append_run_row, evaluate_t0):
             summary["cleanup_error"] = str(error)
         deadline = time.monotonic() + 5
         while True:
-            after = scan_processes(root.name, known)
+            after = remaining_processes(before)
             if not after["processes"] or time.monotonic() >= deadline:
                 break
             time.sleep(0.1)
+        try:
+            after["socket_cleanup"] = server.remove_stale_socket()
+        except Exception as error:
+            summary["cleanup_error"] = str(error)
+            after["scan_complete"] = False
+            after["errors"].append("socket cleanup: " + str(error))
         after["socket_exists"] = os.path.lexists(server.socket)
         write_json(root / "teardown.json", after)
         summary["durations"]["teardown"] = round(time.monotonic() - cleanup_began, 3)

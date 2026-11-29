@@ -24,7 +24,8 @@ T1 and later are intentionally unavailable. Private evidence belongs under
 
 Cartan owns `run.py`, this file, `.gitignore`, `relaytest/__init__.py`,
 `relaytest/tmux.py`, `relaytest/sandbox.py`, and `relaytest/live.py`.
-Trajectory owns `tests/`, `relaytest/watch.py`, `relaytest/cap.py`,
+Cartan also owns `relaytest/processes.py` and `tests/test_teardown.py` (POINT 03).
+Trajectory owns the other `tests/` files, `relaytest/watch.py`, `relaytest/cap.py`,
 `relaytest/verdict.py`, `relaytest/reporting.py`, `relaytest/records.py`.
 There is no tmux execution or pane typing outside `relaytest/tmux.py`.
 
@@ -42,6 +43,8 @@ watch_tests(repo_root: Path, interval: float = 0.5) -> int  # watch.py
 * `visibility.json`: `{"paths": {"/home/hruzam/.codex": {"ls_exit": 2},
   "/home/hruzam/.claude": {"ls_exit": 2}, "/tmp/tmux-1000": {"ls_exit": 2}}}`.
   The JSON comes from the shell's `ls` commands; raw output is `visibility.txt`.
+  A path passes only when exit 2 is corroborated by "No such file or directory"
+  under its heading in `visibility.txt`; missing raw output is unknown.
 * `environment.json`: environment mapping captured inside the sandbox.
 * `teardown.json`: `{"socket_exists": false, "processes": [], "scan_complete": true}`
   captured on the host after killing this run's server. `processes` contains
@@ -52,3 +55,5 @@ evidence is unknown. Visible paths, a set TMUX variable, or observed leftovers
 are fail. The live summary includes `run_id`, `tool_commit`, `cli_versions`
 (mapping), `facts`, `durations` (seconds mapping), `tokens` (0), `run_root`,
 and optional `error`. Diagnostic files are outside those pass facts.
+
+The 20-run allowance resets at midnight UTC (01:00 CET / 02:00 CEST).

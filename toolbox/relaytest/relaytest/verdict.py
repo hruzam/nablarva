@@ -1,11 +1,16 @@
-"""T0 verdict: turn the files a run wrote into pass, fail or unknown, per fact.
+"""T0 and T1 verdicts: turn the files a run wrote into pass, fail or unknown, per fact.
 
-One rule for every fact: an observed leak or leftover is fail; evidence that is
-missing, malformed, incomplete or not attributable to this run is unknown; only
-complete, attributable, clean evidence is pass. Each fact reads its own file.
+One rule for every fact: an observed leak, leftover or wrong answer is fail;
+evidence that is missing, malformed, incomplete or not attributable to this run is
+unknown; only complete, attributable, clean evidence is pass. Each fact reads its
+own source, and facts may disagree.
 """
+from collections import namedtuple
 import json
 from pathlib import Path
+import re
+
+from .records import find_rollouts, read_rollout
 
 PASS, FAIL, UNKNOWN = "pass", "fail", "unknown"
 FACTS = ("real_home_invisible", "tmux_unset", "cleanup")
@@ -109,3 +114,147 @@ def evaluate_t0(run_root: Path) -> dict[str, str]:
         "tmux_unset": judge_environment(load_json(root / "environment.json"), root.name),
         "cleanup": judge_teardown(load_json(root / "teardown.json")),
     }
+
+
+# ---------------------------------------------------------------------------- T1
+# T1, wake and read: a throwaway Codex gets one pointer through `codex queue`.
+# Evidence in the run folder (proposed to the live side, POINT 03):
+#   t1.json       {"pointer": <line sent>, "pointer_file": <path>, "secret": <word>,
+#                  "thread_id": <optional, the recipient's thread>}
+#   carrier.json  {"exit": <int>, "stdout": <str>, "stderr": <str>}  (the carrier's answer)
+#   home/.codex/sessions/**/rollout-*.jsonl                          (the session's record)
+
+# PLACEHOLDERS: the one table to change when T1's first real capture is read.
+# Each class is a set of (record "type", "payload.type") pairs, as records.Record reports them.
+T1_EVENTS = {
+    "input": {("event_msg", "user_message")},
+    "tool_call": {("event_msg", "exec_command_begin"), ("response_item", "function_call")},
+    "output": {("event_msg", "agent_message")},
+}
+# Observed, not a placeholder: the answer of real `codex queue` calls
+# (architecture-X2-goal-plan/raw/pokes.log.md, 2026-11-27).
+QUEUED = re.compile(r"^Queued message (\S+) for thread (\S+?)\.?$", re.M)
+# The frame the pointer file asks the answer in; a framed answer with another word is wrong.
+ANSWER = re.compile(r"\bSECRET:\s*([A-Za-z0-9_-]+)")
+
+T1_FACTS = ("accepted", "arrived", "read")
+Judgement = namedtuple("Judgement", "verdict reason")
+
+
+def _nonempty(value) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _one_rollout(rollouts):
+    if not rollouts:
+        return None, Judgement(UNKNOWN, "no session record by the deadline")
+    if len(rollouts) > 1:
+        return None, Judgement(UNKNOWN, f"{len(rollouts)} session records; a fresh recipient has one")
+    return rollouts[0], None
+
+
+def _elsewhere(rollout, needle, pairs) -> str:
+    """Where a needle shows up outside the expected classes: the hint for pinning names."""
+    seen = [f"line {r.line} {r.kind}/{r.subtype}" for r in rollout.search(needle)
+            if (r.kind, r.subtype) not in pairs]
+    return f"; seen outside the table at {', '.join(seen[:3])}" if seen else ""
+
+
+def judge_accepted(carrier, thread_id=None) -> Judgement:
+    """accepted: the carrier's own answer, exit code and `Queued message <id>`."""
+    if not isinstance(carrier, dict):
+        return Judgement(UNKNOWN, "no carrier answer")
+    code = carrier.get("exit")
+    if type(code) is not int:
+        return Judgement(UNKNOWN, "carrier exit code missing")
+    if code != 0:
+        return Judgement(FAIL, f"carrier exit {code}")
+    stdout = carrier.get("stdout")
+    match = QUEUED.search(stdout) if isinstance(stdout, str) else None
+    if not match:
+        return Judgement(UNKNOWN, "exit 0 but no 'Queued message' line")
+    if thread_id is not None and match.group(2) != thread_id:
+        return Judgement(FAIL, f"queued for thread {match.group(2)}, not {thread_id}")
+    return Judgement(PASS, f"queued message {match.group(1)}")
+
+
+def judge_arrived(rollouts, pointer) -> Judgement:
+    """arrived: the pointer line as an input in the session's own record."""
+    if not _nonempty(pointer):
+        return Judgement(UNKNOWN, "the plan names no pointer")
+    rollout, problem = _one_rollout(rollouts)
+    if problem:
+        return problem
+    needle = pointer.strip()
+    hits = [r for r in rollout.where(T1_EVENTS["input"]) if r.contains(needle)]
+    if hits:
+        return Judgement(PASS, f"pointer as input on line {hits[0].line}")
+    return Judgement(UNKNOWN, "pointer not among the inputs by the deadline"
+                     + _elsewhere(rollout, needle, T1_EVENTS["input"]))
+
+
+def judge_read(rollouts, pointer_file, secret, pointer=None) -> Judgement:
+    """read: a tool call on the pointer file, and its secret word coming back.
+
+    Fail: a framed answer with another word, or an answer with neither a tool call
+    on the file nor the secret. The right secret without a recognised tool call is
+    unknown: the file was read somehow, so the tool_call names need pinning.
+    """
+    if not _nonempty(pointer_file) or not _nonempty(secret):
+        return Judgement(UNKNOWN, "the plan names no pointer file or no secret")
+    if _nonempty(pointer) and secret in pointer:
+        return Judgement(UNKNOWN, "the secret is in the pointer itself; the test cannot tell a read")
+    rollout, problem = _one_rollout(rollouts)
+    if problem:
+        return problem
+    outputs = rollout.where(T1_EVENTS["output"])
+    for record in outputs:
+        for _, text in record.strings():
+            for word in ANSWER.findall(text):
+                if word != secret:
+                    return Judgement(FAIL, f"wrong secret word {word!r} on line {record.line}")
+    name = Path(pointer_file).name
+    reads = [r for r in rollout.where(T1_EVENTS["tool_call"])
+             if r.contains(pointer_file) or (name and r.contains(name))]
+    back = [r for r in outputs if r.contains(secret)]
+    if reads and back:
+        first_read = reads[0].line
+        after = [r for r in back if r.line > first_read]
+        if after:
+            return Judgement(PASS, f"file read on line {first_read}, secret back on line {after[0].line}")
+        return Judgement(UNKNOWN, f"secret back on line {back[0].line} before the first recognised "
+                                  f"tool call on line {first_read}; check the tool_call names")
+    if back:
+        return Judgement(UNKNOWN, f"secret back on line {back[0].line} with no recognised tool call "
+                                  "on the file; check the tool_call names"
+                         + _elsewhere(rollout, pointer_file, T1_EVENTS["tool_call"]))
+    if reads:
+        return Judgement(UNKNOWN, f"file read on line {reads[0].line}; secret not back by the deadline")
+    if outputs:
+        return Judgement(FAIL, f"answered on line {outputs[0].line} without reading the file")
+    return Judgement(UNKNOWN, "no tool call on the file and no answer by the deadline")
+
+
+def explain_t1(run_root: Path) -> dict:
+    """{fact: Judgement(verdict, reason)} for one T1 run folder."""
+    root = Path(run_root)
+    plan = load_json(root / "t1.json")
+    plan = plan if isinstance(plan, dict) else {}
+    thread = plan.get("thread_id") if _nonempty(plan.get("thread_id")) else None
+    rollouts = []
+    for path in find_rollouts(root / "home" / ".codex"):
+        try:
+            rollouts.append(read_rollout(path))
+        except OSError:
+            return {"accepted": judge_accepted(load_json(root / "carrier.json"), thread),
+                    "arrived": Judgement(UNKNOWN, f"session record unreadable: {path.name}"),
+                    "read": Judgement(UNKNOWN, f"session record unreadable: {path.name}")}
+    return {
+        "accepted": judge_accepted(load_json(root / "carrier.json"), thread),
+        "arrived": judge_arrived(rollouts, plan.get("pointer")),
+        "read": judge_read(rollouts, plan.get("pointer_file"), plan.get("secret"), plan.get("pointer")),
+    }
+
+
+def evaluate_t1(run_root: Path) -> dict[str, str]:
+    return {fact: judgement.verdict for fact, judgement in explain_t1(run_root).items()}
