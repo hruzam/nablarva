@@ -46,6 +46,16 @@ class Row(unittest.TestCase):
     def test_sparse_summary_uses_dashes(self):
         self.assertEqual(format_row({"run_id": "r1"}), "| r1 | T0 | — | — | — | — | — | — |\n")
 
+    def test_chosen_model_is_a_note(self):
+        row = format_row({**SUMMARY, "model": "gpt-6.2-nano"})
+        self.assertIn("| model: gpt-6.2-nano · host abstract sockets visible inside: yes |", row)
+        self.assertEqual(format_row({**SUMMARY, "model": None}), ROW)
+
+    def test_reasons_stay_out_of_the_row(self):
+        # Reasons belong in summary.json; the runs.md row stays one compact line.
+        reasons = {"read": "file read on line 3 | secret back on line 4"}
+        self.assertEqual(format_row({**SUMMARY, "reasons": reasons}), ROW)
+
     def test_run_id_is_required(self):
         for bad in ({}, {"run_id": ""}, None):
             with self.assertRaises(ValueError):

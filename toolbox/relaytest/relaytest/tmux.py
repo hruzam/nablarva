@@ -6,6 +6,8 @@ import stat
 import subprocess
 import errno
 import socket as unix_socket
+import json
+import uuid
 
 from .processes import process_identity
 
@@ -29,6 +31,8 @@ class RunTmux:
         self._socket_identity = None
         self._started = False
         self.server_identity = None
+        self._screen_read = False
+        self._queued = False
         self.env = {"PATH": "/usr/bin:/bin", "HOME": str(self.run_root / "home"),
                     "LANG": "C.UTF-8", "TERM": "xterm-256color",
                     "RELAYTEST_RUN_ID": self.run_root.name}
@@ -68,7 +72,42 @@ class RunTmux:
     def capture(self) -> str:
         if self.pane is None:
             raise RuntimeError("no run-owned pane")
-        return self._call("capture-pane", "-p", "-t", self.pane).stdout
+        text = self._call("capture-pane", "-p", "-t", self.pane).stdout
+        self._screen_read = True
+        return text
+
+    def queue_pointer(self, thread_id: str, message: str):
+        """Request one native queue call from our already-running sandbox supervisor."""
+        if not self._screen_read or self._queued:
+            raise RuntimeError("read the run pane before its one queue request")
+        if str(uuid.UUID(thread_id)) != thread_id:
+            raise ValueError("thread must be a canonical UUID")
+        state = json.loads((self.run_root / "home/subject-state.json").read_text())
+        if state.get("phase") != "ready" or state.get("thread_id") != thread_id:
+            raise ValueError("thread is not this run's ready sandbox recipient")
+        path = self.run_root / "home/queue-request.json"
+        temporary = path.with_suffix(".tmp")
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w") as output:
+            json.dump({"thread_id": thread_id, "message": message}, output)
+        try:
+            os.link(temporary, path)  # publish complete JSON without replacing an existing request
+        finally:
+            temporary.unlink()
+        self._queued = True
+        self._screen_read = False
+
+    def readonly_attach_line(self) -> str:
+        """A human command for this already-created server; never execute it here."""
+        if self.pane is None or self.server_identity is None:
+            raise RuntimeError("no recorded run server to attach")
+        current = process_identity(self.server_identity["pid"])
+        if current is None or current["start"] != self.server_identity["start"]:
+            raise RuntimeError("the recorded run server is no longer present")
+        info = self.socket.lstat()
+        if ((info.st_dev, info.st_ino) != self._socket_identity or not stat.S_ISSOCK(info.st_mode)):
+            raise RuntimeError("the run socket was replaced")
+        return shlex.join(["tmux", "-S", str(self.socket), "attach", "-r"])
 
     def kill(self):
         if self._started and self.socket.exists():

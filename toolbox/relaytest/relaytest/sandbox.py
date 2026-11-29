@@ -11,6 +11,9 @@ from datetime import datetime, timezone
 
 RUNS_ROOT = Path("/home/hruzam/.local/share/nablarva/relaytest/runs")
 SANDBOX_HOME = Path("/home/hruzam/relaytest-home")
+SANDBOX_CODE = Path("/home/hruzam/relaytest-lib/relaytest")
+SANDBOX_EVIDENCE = Path("/home/hruzam/relaytest-evidence")
+SANDBOX_LOGIN = Path("/home/hruzam/.local/share/nablarva/sandbox-home")
 
 
 def private_directory(path: Path):
@@ -82,13 +85,22 @@ def cli_binaries() -> dict[str, Path]:
     return found
 
 
-def sandbox_command(run_root: Path, command: list[str], binaries=None) -> list[str]:
+def sandbox_command(run_root: Path, command: list[str], binaries=None, *, home_source: Path | None = None,
+                    workdir: Path | None = None) -> list[str]:
     root = run_root.resolve(strict=True)
+    home = root / "home" if home_source is None else Path(home_source)
+    if home != root / "home" and (home != SANDBOX_LOGIN or home.resolve() != SANDBOX_LOGIN):
+        raise ValueError("only the exact sandbox-only login home may be bound")
+    working = SANDBOX_HOME / "work" if workdir is None else Path(workdir)
+    if not working.is_relative_to(SANDBOX_HOME / "work") or ".." in working.parts:
+        raise ValueError("working folder must be under the sandbox home/work")
     args = ["/usr/bin/bwrap", "--die-with-parent", "--unshare-user", "--unshare-pid",
             "--unshare-ipc", "--unshare-uts", "--unshare-cgroup-try", "--new-session",
             "--ro-bind", "/", "/", "--proc", "/proc", "--dev", "/dev",
             "--tmpfs", "/home/hruzam", "--tmpfs", "/run/user/1000", "--tmpfs", "/tmp",
-            "--bind", str(root / "home"), str(SANDBOX_HOME), "--clearenv"]
+            "--bind", str(home), str(SANDBOX_HOME),
+            "--bind", str(root / "home"), str(SANDBOX_EVIDENCE),
+            "--ro-bind", str(Path(__file__).resolve().parent), str(SANDBOX_CODE), "--clearenv"]
     environment = {"HOME": str(SANDBOX_HOME), "CODEX_HOME": str(SANDBOX_HOME / ".codex"),
                    "CLAUDE_CONFIG_DIR": str(SANDBOX_HOME / ".claude"),
                    "XDG_CONFIG_HOME": str(SANDBOX_HOME / ".config"),
@@ -97,11 +109,15 @@ def sandbox_command(run_root: Path, command: list[str], binaries=None) -> list[s
                    "XDG_STATE_HOME": str(SANDBOX_HOME / ".local/state"),
                    "XDG_RUNTIME_DIR": str(SANDBOX_HOME / ".run"),
                    "TMPDIR": str(SANDBOX_HOME / "tmp"), "PATH": "/home/hruzam/relaytest-bin:/usr/bin:/bin",
-                   "LANG": "C.UTF-8", "TERM": "xterm-256color", "RELAYTEST_RUN_ID": root.name}
+                   "LANG": "C.UTF-8", "TERM": "xterm-256color", "RELAYTEST_RUN_ID": root.name,
+                   "RELAYTEST_CODE": str(SANDBOX_CODE), "RELAYTEST_EVIDENCE": str(SANDBOX_EVIDENCE),
+                   "PYTHONPATH": str(SANDBOX_CODE.parent)}
     for name, value in environment.items():
         args.extend(["--setenv", name, value])
     for name, binary in (binaries or {}).items():
         # This destination's parent is the blank writable tmpfs, so bwrap can
         # create mountpoints without trying to write into the read-only /opt.
         args.extend(["--ro-bind", str(binary), "/home/hruzam/relaytest-bin/" + name])
-    return [*args, "--chdir", str(SANDBOX_HOME / "work"), "--", *command]
+    scoped = ["/usr/bin/python3", str(SANDBOX_CODE / "landlock.py"), "exec",
+              str(SANDBOX_EVIDENCE / "landlock.json"), "--", *command]
+    return [*args, "--chdir", str(working), "--", *scoped]

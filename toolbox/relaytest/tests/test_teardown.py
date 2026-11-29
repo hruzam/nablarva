@@ -249,11 +249,13 @@ class LiveTeardownOrdering(unittest.TestCase):
                     patch.object(live, "cli_binaries", return_value={}), \
                     patch.object(live, "owned_processes", return_value=inventory), \
                     patch.object(live, "remaining_processes", side_effect=remaining), \
-                    patch.object(live.socket, "socket"), patch.object(live.time, "sleep"):
+                    patch.object(live.socket, "socket") as socket_factory, patch.object(live.time, "sleep"):
+                socket_factory.return_value.accept.return_value = (MagicMock(), None)
                 result = live.run_t0(runs_root=runs)
             self.assertEqual(events, ["kill", "poll", "poll", "remove"])
             self.assertEqual(result["test"], "T0")
             self.assertEqual(result["facts"]["cleanup"], "pass")
+            self.assertNotIn("error", result)
 
 
 if __name__ == "__main__":

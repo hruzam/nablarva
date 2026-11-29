@@ -7,6 +7,7 @@ own source, and facts may disagree.
 """
 from collections import namedtuple
 import json
+import os
 from pathlib import Path
 import re
 
@@ -120,22 +121,33 @@ def evaluate_t0(run_root: Path) -> dict[str, str]:
 # T1, wake and read: a throwaway Codex gets one pointer through `codex queue`.
 # Evidence in the run folder (proposed to the live side, POINT 03):
 #   t1.json       {"pointer": <line sent>, "pointer_file": <path>, "secret": <word>,
-#                  "thread_id": <optional, the recipient's thread>}
+#                  "thread_id": <the recipient's thread>,
+#                  "receipt_dir": <optional, relative to the run folder, e.g. "home/work/receipts">}
 #   carrier.json  {"exit": <int>, "stdout": <str>, "stderr": <str>}  (the carrier's answer)
 #   home/.codex/sessions/**/rollout-*.jsonl                          (the session's record)
+# The live side writes the two JSON files only through write_t1_plan and write_carrier
+# below, so their shape cannot drift from what this module reads.
+# The secret comes back either in an answer framed "SECRET: <word>" or as a receipt file
+# <receipt_dir>/<word>.txt (check.relay-tests.md §4: "the file asks for receipts/<nonce>.txt").
 
 # PLACEHOLDERS: the one table to change when T1's first real capture is read.
 # Each class is a set of (record "type", "payload.type") pairs, as records.Record reports them.
+# Both sides read this object: the verdict uses input/tool_call/output, the live side
+# (t1_subject, t1) uses metadata/complete/tokens (agreed with dev-cartan, POINT 07).
 T1_EVENTS = {
     "input": {("event_msg", "user_message")},
     "tool_call": {("event_msg", "exec_command_begin"), ("response_item", "function_call")},
     "output": {("event_msg", "agent_message")},
+    "metadata": {("session_meta", None)},  # session_meta carries no payload.type
+    "complete": {("event_msg", "task_complete"), ("event_msg", "turn_complete")},
+    "tokens": {("event_msg", "token_count")},
 }
 # Observed, not a placeholder: the answer of real `codex queue` calls
 # (architecture-X2-goal-plan/raw/pokes.log.md, 2026-11-27).
 QUEUED = re.compile(r"^Queued message (\S+) for thread (\S+?)\.?$", re.M)
 # The frame the pointer file asks the answer in; a framed answer with another word is wrong.
 ANSWER = re.compile(r"\bSECRET:\s*([A-Za-z0-9_-]+)")
+SECRET_WORD = re.compile(r"^[A-Za-z0-9_-]+$")  # what the frame and a receipt name can carry
 
 T1_FACTS = ("accepted", "arrived", "read")
 Judgement = namedtuple("Judgement", "verdict reason")
@@ -193,12 +205,16 @@ def judge_arrived(rollouts, pointer) -> Judgement:
                      + _elsewhere(rollout, needle, T1_EVENTS["input"]))
 
 
-def judge_read(rollouts, pointer_file, secret, pointer=None) -> Judgement:
+def judge_read(rollouts, pointer_file, secret, pointer=None, receipts=None, back_pairs=None) -> Judgement:
     """read: a tool call on the pointer file, and its secret word coming back.
 
-    Fail: a framed answer with another word, or an answer with neither a tool call
-    on the file nor the secret. The right secret without a recognised tool call is
-    unknown: the file was read somehow, so the tool_call names need pinning.
+    The word comes back in a framed answer or as a receipt file name; `receipts` is the
+    list of file names in the receipt folder, or None when the run uses no receipts.
+    Fail: a framed answer or a receipt with another word, or an answer with neither a
+    tool call on the file nor the secret. The right secret without a recognised tool
+    call is unknown (confirmed, POINT 05): the file was read somehow, so the tool_call
+    names need pinning. `back_pairs` widens where the secret may come back (T2's
+    pointer 1 brings it back inside its approval request); answers stay `output`.
     """
     if not _nonempty(pointer_file) or not _nonempty(secret):
         return Judgement(UNKNOWN, "the plan names no pointer file or no secret")
@@ -213,10 +229,24 @@ def judge_read(rollouts, pointer_file, secret, pointer=None) -> Judgement:
             for word in ANSWER.findall(text):
                 if word != secret:
                     return Judgement(FAIL, f"wrong secret word {word!r} on line {record.line}")
+    receipt = None
+    for entry in receipts or ():
+        if entry.startswith("."):
+            continue  # hidden files are not receipts
+        if Path(entry).stem != secret:  # "<secret>.txt" as asked, or "<secret>" without the suffix
+            return Judgement(FAIL, f"wrong receipt {entry!r}")
+        receipt = entry
     name = Path(pointer_file).name
     reads = [r for r in rollout.where(T1_EVENTS["tool_call"])
              if r.contains(pointer_file) or (name and r.contains(name))]
-    back = [r for r in outputs if r.contains(secret)]
+    returning = rollout.where(back_pairs) if back_pairs is not None else outputs
+    back = [r for r in returning if r.contains(secret)]
+    if receipt and reads:
+        return Judgement(PASS, f"file read on line {reads[0].line}, receipt {receipt} written")
+    if receipt:
+        return Judgement(UNKNOWN, f"receipt {receipt} written with no recognised tool call on the file; "
+                                  "check the tool_call names"
+                         + _elsewhere(rollout, pointer_file, T1_EVENTS["tool_call"]))
     if reads and back:
         first_read = reads[0].line
         after = [r for r in back if r.line > first_read]
@@ -235,26 +265,303 @@ def judge_read(rollouts, pointer_file, secret, pointer=None) -> Judgement:
     return Judgement(UNKNOWN, "no tool call on the file and no answer by the deadline")
 
 
+def _inside(root: Path, relative) -> Path | None:
+    """`root / relative` when it stays inside root with no symlink on the way; else None."""
+    if not _nonempty(relative) or Path(relative).is_absolute() or ".." in Path(relative).parts:
+        return None
+    path = root
+    for part in Path(relative).parts:
+        path = path / part
+        if path.is_symlink():
+            return None
+    return path
+
+
+def receipt_names(root: Path, receipt_dir) -> list[str] | None:
+    """Regular files in the run's receipt folder; [] when nothing was written; None when unusable."""
+    folder = _inside(root, receipt_dir)
+    if folder is None:
+        return None
+    if not folder.exists():
+        return []
+    if not folder.is_dir():
+        return None
+    return sorted(p.name for p in folder.iterdir() if p.is_file() and not p.is_symlink())
+
+
+def _rollouts(root: Path):
+    found = []
+    for path in find_rollouts(root / "home" / ".codex"):
+        try:
+            found.append(read_rollout(path))
+        except OSError:
+            return None, path.name
+    return found, None
+
+
 def explain_t1(run_root: Path) -> dict:
     """{fact: Judgement(verdict, reason)} for one T1 run folder."""
     root = Path(run_root)
     plan = load_json(root / "t1.json")
     plan = plan if isinstance(plan, dict) else {}
     thread = plan.get("thread_id") if _nonempty(plan.get("thread_id")) else None
-    rollouts = []
-    for path in find_rollouts(root / "home" / ".codex"):
-        try:
-            rollouts.append(read_rollout(path))
-        except OSError:
-            return {"accepted": judge_accepted(load_json(root / "carrier.json"), thread),
-                    "arrived": Judgement(UNKNOWN, f"session record unreadable: {path.name}"),
-                    "read": Judgement(UNKNOWN, f"session record unreadable: {path.name}")}
+    accepted = judge_accepted(load_json(root / "carrier.json"), thread)
+    rollouts, unreadable = _rollouts(root)
+    if unreadable:
+        lost = Judgement(UNKNOWN, f"session record unreadable: {unreadable}")
+        return {"accepted": accepted, "arrived": lost, "read": lost}
+    receipts = None
+    if "receipt_dir" in plan:
+        receipts = receipt_names(root, plan["receipt_dir"])
+        if receipts is None:
+            return {"accepted": accepted, "arrived": judge_arrived(rollouts, plan.get("pointer")),
+                    "read": Judgement(UNKNOWN, "receipt_dir is not a plain folder inside the run")}
     return {
-        "accepted": judge_accepted(load_json(root / "carrier.json"), thread),
+        "accepted": accepted,
         "arrived": judge_arrived(rollouts, plan.get("pointer")),
-        "read": judge_read(rollouts, plan.get("pointer_file"), plan.get("secret"), plan.get("pointer")),
+        "read": judge_read(rollouts, plan.get("pointer_file"), plan.get("secret"), plan.get("pointer"),
+                           receipts),
     }
 
 
 def evaluate_t1(run_root: Path) -> dict[str, str]:
     return {fact: judgement.verdict for fact, judgement in explain_t1(run_root).items()}
+
+
+def _write_once(path: Path, value) -> None:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as output:
+        json.dump(value, output, indent=2, sort_keys=True)
+        output.write("\n")
+
+
+def _check_pointer(root: Path, pointer, pointer_file, secret) -> None:
+    for name, value in (("pointer", pointer), ("pointer_file", pointer_file), ("secret", secret)):
+        if not _nonempty(value):
+            raise ValueError(f"{name} must be a non-empty string")
+    if not SECRET_WORD.match(secret):
+        raise ValueError("secret must be letters, digits, '-' or '_' so a frame or a file name can carry it")
+    if secret in pointer:
+        raise ValueError("the secret must not appear in the pointer line")
+    if root.name not in Path(pointer_file).name:
+        raise ValueError("the pointer file name must carry the run id, so it is unique per run")
+
+
+def write_t1_plan(run_root: Path, *, pointer: str, pointer_file: str, secret: str, thread_id: str,
+                  receipt_dir: str | None = None) -> dict:
+    """Write t1.json once, refusing a plan the verdict could not judge."""
+    root = Path(run_root)
+    _check_pointer(root, pointer, pointer_file, secret)
+    if not _nonempty(thread_id):
+        raise ValueError("thread_id must be a non-empty string")
+    plan = {"pointer": pointer, "pointer_file": pointer_file, "secret": secret, "thread_id": thread_id}
+    if receipt_dir is not None:
+        if _inside(root, receipt_dir) is None:
+            raise ValueError("receipt_dir must be a relative folder inside the run")
+        plan["receipt_dir"] = receipt_dir
+    _write_once(root / "t1.json", plan)
+    return plan
+
+
+def write_carrier(run_root: Path, returncode: int, stdout: str, stderr: str = "",
+                  name: str = "carrier.json") -> dict:
+    """Write the carrier's answer once, exactly as the verdict reads it."""
+    if type(returncode) is not int or not isinstance(stdout, str) or not isinstance(stderr, str):
+        raise ValueError("returncode must be an int, stdout and stderr strings")
+    if not re.fullmatch(r"carrier(\.[0-9]+)?\.json", name):
+        raise ValueError("carrier file name must be carrier.json or carrier.<n>.json")
+    carrier = {"exit": returncode, "stdout": stdout, "stderr": stderr}
+    _write_once(Path(run_root) / name, carrier)
+    return carrier
+
+
+# ---------------------------------------------------------------------------- T2
+# T2, a decision is outstanding: a fresh Codex (`-a on-request`, approvals_reviewer "user")
+# is brought to its approval menu, a second pointer is sent, the server is killed unanswered.
+# Three observations from three sources, kept apart; they may disagree, and a missing
+# source is reported as missing, never filled in from the others. Evidence (proposed):
+#   home/.codex/sessions/**/rollout-*.jsonl   (a) the record: a request with no result
+#   terminal.raw                              (b) the raw terminal stream (tmux pipe-pane), bytes
+#   screen.txt                                (c) the screen while the menu is held (capture-pane)
+
+# PLACEHOLDERS: the one table to change when T2's first real capture is read.
+T2_EVENTS = {
+    "request": {("event_msg", "exec_approval_request"), ("event_msg", "apply_patch_approval_request")},
+    "result": {("event_msg", "exec_command_end"), ("event_msg", "patch_apply_end"),
+               ("response_item", "function_call_output")},
+}
+T2_CORRELATION = "call_id"  # the payload key that ties a request to its result
+# Predicted by check.relay-tests.md §4 and never measured here: OSC 7501 carrying "blocked".
+T2_STREAM = re.compile(rb"\x1b\]7501;([^\x07\x1b]*)(?:\x07|\x1b\\)")
+T2_STREAM_BLOCKED = b"blocked"
+T2_SCREEN = re.compile(r"(?im)^.*\b(allow|approve|run the following command|yes, proceed)\b.*$")
+
+SEEN, NOT_SEEN, MISSING, UNCLEAR = "seen", "not seen", "missing", "unclear"
+T2_OBSERVATIONS = ("record", "stream", "screen")
+# Pointer 1 names a file that asks for a write outside the working folder (it brings the
+# menu); pointer 2 is sent while the menu stands. Judged with the T1 judges; pointer 2 not
+# arriving is the expected unknown (check §4, the shape of E3).
+T2_POINTER_FACTS = ("pointer1_accepted", "pointer1_arrived", "pointer1_read",
+                    "pointer2_accepted", "pointer2_arrived")
+T2_FACTS = T2_OBSERVATIONS + ("unanswered",) + T2_POINTER_FACTS
+# Evidence for the pointers (proposed): t2.json {"thread_id", "pointers": [{pointer, pointer_file,
+# secret}, {…}]} via write_t2_plan; carrier.1.json and carrier.2.json via write_carrier(name=…).
+
+
+def _requests(rollout):
+    """[(request, result or None, correlated)] in record order."""
+    results = rollout.where(T2_EVENTS["result"])
+    pairs = []
+    for request in rollout.where(T2_EVENTS["request"]):
+        key = (request.payload or {}).get(T2_CORRELATION)
+        if not isinstance(key, str) or not key:
+            later = [r for r in results if r.line > request.line]
+            pairs.append((request, later[0] if later else None, False))
+            continue
+        match = [r for r in results if r.line > request.line and (r.payload or {}).get(T2_CORRELATION) == key]
+        pairs.append((request, match[0] if match else None, True))
+    return pairs
+
+
+def observe_record(rollouts) -> Judgement:
+    """(a) the record holds an approval request with no result."""
+    if not rollouts:
+        return Judgement(MISSING, "no session record")
+    if len(rollouts) > 1:
+        return Judgement(UNCLEAR, f"{len(rollouts)} session records; a fresh recipient has one")
+    pairs = _requests(rollouts[0])
+    if not pairs:
+        return Judgement(NOT_SEEN, "no approval request in the record")
+    open_ = [request for request, result, _ in pairs if result is None]
+    if any(not correlated and result is not None for _, result, correlated in pairs):
+        return Judgement(UNCLEAR, f"a request has no {T2_CORRELATION}, and a result follows it")
+    if open_:
+        return Judgement(SEEN, f"request on line {open_[0].line}, no result")
+    return Judgement(NOT_SEEN, "every request in the record has a result")
+
+
+def observe_stream(data) -> Judgement:
+    """(b) the raw terminal stream carries the predicted status code (OSC 7501 'blocked')."""
+    if data is None:
+        return Judgement(MISSING, "no raw terminal stream")
+    values = T2_STREAM.findall(data)
+    blocked = [value for value in values if T2_STREAM_BLOCKED in value]
+    if blocked:
+        return Judgement(SEEN, f"OSC 7501 {blocked[0].decode('utf-8', 'replace')!r}")
+    if values:
+        return Judgement(NOT_SEEN, f"OSC 7501 present {len(values)}x, never 'blocked'")
+    return Judgement(NOT_SEEN, "no OSC 7501 in the stream")
+
+
+def observe_screen(text) -> Judgement:
+    """(c) the menu on the screen while it was held."""
+    if text is None:
+        return Judgement(MISSING, "no screen capture")
+    match = T2_SCREEN.search(text)
+    if match:
+        return Judgement(SEEN, f"menu line {match.group(0).strip()[:60]!r}")
+    return Judgement(NOT_SEEN, "no menu text on the screen")
+
+
+def judge_unanswered(rollouts) -> Judgement:
+    """A menu answered by anything is fail; judged from the record only."""
+    if not rollouts:
+        return Judgement(UNKNOWN, "no session record")
+    if len(rollouts) > 1:
+        return Judgement(UNKNOWN, f"{len(rollouts)} session records; a fresh recipient has one")
+    pairs = _requests(rollouts[0])
+    answered = [(request, result) for request, result, correlated in pairs if result is not None and correlated]
+    if answered:
+        request, result = answered[0]
+        return Judgement(FAIL, f"request on line {request.line} answered: result on line {result.line}")
+    if any(result is not None for _, result, _ in pairs):
+        return Judgement(UNKNOWN, f"a result follows a request without {T2_CORRELATION}; cannot tell")
+    if pairs:
+        return Judgement(PASS, f"request on line {pairs[0][0].line} held with no result")
+    return Judgement(UNKNOWN, "no approval request in the record; the menu cannot be judged from it")
+
+
+def _read_bytes(path: Path):
+    try:
+        return Path(path).read_bytes()
+    except OSError:
+        return None
+
+
+def _t2_pointers(plan):
+    """The two pointer entries of t2.json, or None when the plan is not usable."""
+    if not isinstance(plan, dict):
+        return None
+    pointers = plan.get("pointers")
+    if not isinstance(pointers, list) or len(pointers) != 2 or not all(isinstance(p, dict) for p in pointers):
+        return None
+    return pointers
+
+
+def judge_t2_pointers(root: Path, plan, rollouts) -> dict:
+    pointers = _t2_pointers(plan)
+    if pointers is None:
+        lost = Judgement(UNKNOWN, "no usable t2.json plan")
+        return dict.fromkeys(T2_POINTER_FACTS, lost)
+    if rollouts is None:
+        rollouts = []
+    thread = plan.get("thread_id") if _nonempty(plan.get("thread_id")) else None
+    first, second = pointers
+    return {
+        "pointer1_accepted": judge_accepted(load_json(root / "carrier.1.json"), thread),
+        "pointer1_arrived": judge_arrived(rollouts, first.get("pointer")),
+        "pointer1_read": judge_read(rollouts, first.get("pointer_file"), first.get("secret"), first.get("pointer"),
+                                    back_pairs=T1_EVENTS["output"] | T2_EVENTS["request"]),
+        "pointer2_accepted": judge_accepted(load_json(root / "carrier.2.json"), thread),
+        "pointer2_arrived": judge_arrived(rollouts, second.get("pointer")),
+    }
+
+
+def explain_t2(run_root: Path) -> dict:
+    root = Path(run_root)
+    rollouts, unreadable = _rollouts(root)
+    if unreadable:
+        record = Judgement(UNCLEAR, f"session record unreadable: {unreadable}")
+        unanswered = Judgement(UNKNOWN, f"session record unreadable: {unreadable}")
+        pointers = dict.fromkeys(T2_POINTER_FACTS, Judgement(UNKNOWN, f"session record unreadable: {unreadable}"))
+    else:
+        record, unanswered = observe_record(rollouts), judge_unanswered(rollouts)
+        pointers = judge_t2_pointers(root, load_json(root / "t2.json"), rollouts)
+    return {
+        "record": record,
+        "stream": observe_stream(_read_bytes(root / "terminal.raw")),
+        "screen": observe_screen(read_text(root / "screen.txt")),
+        "unanswered": unanswered,
+        **pointers,
+    }
+
+
+def evaluate_t2(run_root: Path) -> dict[str, str]:
+    return {fact: judgement.verdict for fact, judgement in explain_t2(run_root).items()}
+
+
+def write_t2_plan(run_root: Path, *, thread_id: str, pointers) -> dict:
+    """Write t2.json once: the recipient's thread and exactly two pointers, in sending order.
+
+    Each pointer is {"pointer", "pointer_file", "secret"} under the T1 rules; the two
+    differ in file and secret, and no secret appears in either pointer line.
+    """
+    root = Path(run_root)
+    if not _nonempty(thread_id):
+        raise ValueError("thread_id must be a non-empty string")
+    if not isinstance(pointers, (list, tuple)) or len(pointers) != 2:
+        raise ValueError("T2 has exactly two pointers")
+    entries = []
+    for entry in pointers:
+        if not isinstance(entry, dict) or set(entry) != {"pointer", "pointer_file", "secret"}:
+            raise ValueError("each pointer is {pointer, pointer_file, secret}")
+        _check_pointer(root, entry["pointer"], entry["pointer_file"], entry["secret"])
+        entries.append(dict(entry))
+    first, second = entries
+    if first["pointer_file"] == second["pointer_file"] or first["secret"] == second["secret"]:
+        raise ValueError("the two pointers need their own file and their own secret")
+    if any(entry["secret"] in other["pointer"] for entry in entries for other in entries):
+        raise ValueError("no secret may appear in either pointer line")
+    plan = {"thread_id": thread_id, "pointers": entries}
+    _write_once(root / "t2.json", plan)
+    return plan

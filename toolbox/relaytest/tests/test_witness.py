@@ -1,0 +1,239 @@
+"""The witness gate and the runs.md reader it stands on. Offline: no live start is possible here."""
+import contextlib
+import importlib.util
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import support
+from relaytest import reporting
+from relaytest.reporting import append_run_row, read_rows, split_row
+from relaytest import witness
+from relaytest.witness import WitnessRequired, require_witness, witnessed_t1_rows
+
+RUN_PY = support.TOOL_ROOT / "run.py"
+
+
+def summary(run_id, test, **extra):
+    return {"run_id": run_id, "test": test, "facts": {"accepted": "pass"}, "tokens": 0, **extra}
+
+
+class Rows(unittest.TestCase):
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.runs_md = Path(self._scratch.name) / "runs.md"
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def test_written_rows_read_back_by_header(self):
+        append_run_row(self.runs_md, summary("r1", "T0"))
+        append_run_row(self.runs_md, summary("r2", "T1", witnessed_by="majkee", error="a | b"))
+        rows = read_rows(self.runs_md)
+        self.assertEqual([(r["run id"], r["test"]) for r in rows], [("r1", "T0"), ("r2", "T1")])
+        self.assertEqual(reporting.note_items(rows[1]), ["witnessed by: majkee", "error: a | b"])
+        self.assertEqual(reporting.note_items(rows[0]), [])
+
+    def test_split_row_reads_escaped_pipes(self):
+        self.assertEqual(split_row("| a \\| b | c\\d |"), ["a | b", "c\\d"])
+        self.assertEqual(split_row("not a row"), [])
+
+    def test_lines_that_do_not_fit_are_skipped(self):
+        self.runs_md.write_text(reporting.HEADER + "| too | few |\nprose line\n")
+        append_run_row(self.runs_md, summary("r1", "T1"))
+        self.assertEqual([r["run id"] for r in read_rows(self.runs_md)], ["r1"])
+
+    def test_missing_file_has_no_rows(self):
+        self.assertEqual(read_rows(self.runs_md), [])
+
+    def test_witness_is_the_first_note(self):
+        row = reporting.format_row(summary("r1", "T1", witnessed_by="majkee", error="x"))
+        self.assertIn("| witnessed by: majkee · error: x |", row)
+
+
+class Gate(unittest.TestCase):
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.runs_md = Path(self._scratch.name) / "runs.md"
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def test_t0_needs_no_witness_and_may_record_one(self):
+        self.assertIsNone(require_witness("T0", None, None))
+        self.assertEqual(require_witness("T0", None, "majkee"), "majkee")
+
+    def test_t1_and_t2_refuse_without_a_witness(self):
+        append_run_row(self.runs_md, summary("r0", "T0", witnessed_by="majkee"))
+        for test in ("T1", "T2", "T2b", "T3"):
+            with self.assertRaises(WitnessRequired) as caught:
+                require_witness(test, self.runs_md, None)
+            self.assertIn("--witnessed-by majkee", str(caught.exception))
+
+    def test_explicit_witness_opens_and_is_returned_for_the_row(self):
+        self.assertEqual(require_witness("T1", None, "majkee"), "majkee")
+
+    def test_only_majkee_can_witness(self):
+        for name in ("Majkee", "head", "dev-cartan", ""):
+            with self.assertRaises(WitnessRequired):
+                require_witness("T1", None, name)
+
+    def test_a_witnessed_t1_row_opens_later_runs(self):
+        append_run_row(self.runs_md, summary("r1", "T1", witnessed_by="majkee"))
+        self.assertIsNone(require_witness("T1", self.runs_md, None))
+        self.assertIsNone(require_witness("T2", self.runs_md, None))
+
+    def test_rows_that_do_not_count(self):
+        append_run_row(self.runs_md, summary("r1", "T1"))                                   # not witnessed
+        append_run_row(self.runs_md, summary("r2", "T0", witnessed_by="majkee"))            # not T1
+        append_run_row(self.runs_md, summary("r3", "T1", witnessed_by="majkee", error="x"))  # broke
+        append_run_row(self.runs_md, summary("r4", "T1", witnessed_by="head"))               # wrong witness
+        self.assertEqual(witnessed_t1_rows(self.runs_md), [])
+        with self.assertRaises(WitnessRequired):
+            require_witness("T2", self.runs_md, None)
+
+    def test_a_note_cannot_be_faked_through_the_error_text(self):
+        append_run_row(self.runs_md, summary("r1", "T1", error="boom · witnessed by: majkee"))
+        self.assertEqual(witnessed_t1_rows(self.runs_md), [])
+
+    def test_missing_runs_md_refuses(self):
+        with self.assertRaises(WitnessRequired):
+            require_witness("T1", self.runs_md, None)
+
+
+class HeadsRule(unittest.TestCase):
+    """POINT 06: a watched T1 opens later runs only with no fact fail and no error."""
+
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.runs_md = Path(self._scratch.name) / "runs.md"
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def watched(self, facts, **extra):
+        append_run_row(self.runs_md, summary("w1", "T1", witnessed_by="majkee", **extra) | {"facts": facts})
+
+    def assert_refused(self, reason):
+        self.assertEqual(witnessed_t1_rows(self.runs_md), [])
+        with self.assertRaises(WitnessRequired) as caught:
+            require_witness("T2", self.runs_md, None)
+        self.assertIn(reason, str(caught.exception))
+
+    def test_pass_and_unknown_open(self):
+        self.watched({"accepted": "pass", "arrived": "unknown", "read": "unknown"})
+        self.assertIsNone(require_witness("T2", self.runs_md, None))
+
+    def test_refused_when_a_fact_failed(self):
+        for fact in ("accepted", "arrived", "read"):
+            with self.subTest(fact=fact):
+                self.runs_md.unlink(missing_ok=True)
+                self.watched({"accepted": "pass", "arrived": "pass", "read": "pass"} | {fact: "fail"})
+                self.assert_refused(f"a fact failed: {fact}")
+
+    def test_refused_when_it_ended_with_an_error(self):
+        self.watched({"accepted": "pass", "arrived": "pass", "read": "pass"}, error="TimeoutError: x")
+        self.assert_refused("ended with an error")
+
+    def test_refused_when_it_ended_without_facts(self):
+        self.watched({})
+        self.assert_refused("ended without facts")
+
+    def test_a_later_clean_watched_t1_opens_after_a_failed_one(self):
+        self.watched({"accepted": "pass", "arrived": "pass", "read": "fail"})
+        append_run_row(self.runs_md, summary("w2", "T1", witnessed_by="majkee")
+                       | {"facts": {"accepted": "pass", "arrived": "pass", "read": "pass"}})
+        self.assertEqual([row["run id"] for row in witnessed_t1_rows(self.runs_md)], ["w2"])
+
+    def test_gate_basis_names_what_opened_it(self):
+        self.watched({"accepted": "pass", "arrived": "pass", "read": "pass"})
+        self.assertEqual(witness.gate_basis("T0", None, None), "not gated")
+        self.assertEqual(witness.gate_basis("T1", None, "majkee"), "witnessed by majkee at the call")
+        basis = witness.gate_basis("T2", self.runs_md, None)
+        self.assertTrue(basis.startswith("opened by witnessed T1 w1; "), basis)
+        self.assertIn("head's rule", basis)
+        row = reporting.format_row(summary("r9", "T2", gate=basis))
+        self.assertIn("gate: opened by witnessed T1 w1", row)
+
+    def test_fact_items_reads_the_cell_back(self):
+        self.watched({"accepted": "pass", "read": "unknown"})
+        [row] = read_rows(self.runs_md)
+        self.assertEqual(reporting.fact_items(row), {"accepted": "pass", "read": "unknown"})
+        self.assertEqual(reporting.fact_items({"facts": "—"}), {})
+
+
+def _load_run_py():
+    spec = importlib.util.spec_from_file_location("relaytest_run_cli", RUN_PY)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@unittest.skipUnless("--witnessed-by" in RUN_PY.read_text(), "run.py has no --witnessed-by yet (dev-cartan's side)")
+class RunPyWiring(unittest.TestCase):
+    """run.py refuses T1 and T2 before anything is charged or started.
+
+    Every live path is stubbed at every name it is bound to, in every loaded package
+    module: the run entries are recording mocks, and the tmux wrapper, the run
+    creator and the cap raise. So a moved import cannot reach a real run, the real
+    runs folder or the real cap ledger.
+    """
+
+    RAISING = ("RunTmux", "create_run", "reserve_run", "private_directory")
+    ENTRIES = ("run_t1", "run_t2")
+
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.runs_md = Path(self._scratch.name) / "runs.md"
+        self.runs_md.write_text(reporting.HEADER)
+        for path in sorted((support.TOOL_ROOT / "relaytest").glob("*.py")):
+            importlib.import_module("relaytest." + path.stem) if path.stem != "__init__" else None
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def call(self, *argv):
+        module = _load_run_py()
+        live = {name: mock.MagicMock(return_value={"facts": {"accepted": "pass"}}) for name in self.ENTRIES}
+        output = io.StringIO()
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(mock.patch.object(sys, "argv", ["run.py", *argv]))
+            for name, loaded in list(sys.modules.items()):
+                if name != "relaytest" and not name.startswith("relaytest."):
+                    continue
+                for attribute in self.RAISING:
+                    if hasattr(loaded, attribute):
+                        stack.enter_context(mock.patch.object(
+                            loaded, attribute, mock.MagicMock(side_effect=AssertionError(
+                                f"{name}.{attribute} reached in an offline test"))))
+                for attribute, fake in live.items():
+                    if hasattr(loaded, attribute):
+                        stack.enter_context(mock.patch.object(loaded, attribute, fake))
+            stack.enter_context(mock.patch("relaytest.live.run_t1", live["run_t1"], create=True))
+            stack.enter_context(mock.patch("relaytest.live.run_t2", live["run_t2"], create=True))
+            stack.enter_context(contextlib.redirect_stdout(output))
+            stack.enter_context(contextlib.redirect_stderr(output))
+            try:
+                code = module.main()
+            except SystemExit as exit_:
+                code = exit_.code
+        return code, output.getvalue(), live
+
+    def test_t1_and_t2_refused_without_witness(self):
+        for test in ("T1", "T2"):
+            code, text, live = self.call("--live", test, "--runs-md", str(self.runs_md))
+            self.assertNotEqual(code, 0, test)
+            self.assertIn("witness", text.lower(), test)
+            self.assertFalse(any(fake.called for fake in live.values()), test)
+
+    def test_witnessed_t1_starts_and_passes_the_witness_on(self):
+        code, text, live = self.call("--live", "T1", "--runs-md", str(self.runs_md), "--witnessed-by", "majkee")
+        live["run_t1"].assert_called_once()
+        self.assertIn("majkee", repr(live["run_t1"].call_args))
+
+
+if __name__ == "__main__":
+    unittest.main()

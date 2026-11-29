@@ -67,6 +67,12 @@ class T1(unittest.TestCase):
     def test_full_exchange_passes_all_three(self):
         self.assertEqual(evaluate_t1(self.run_with(records=full_exchange())), ALL_PASS)
 
+    def test_reasons_are_json_ready_for_summary_json(self):
+        explained = explain_t1(self.run_with(records=full_exchange()))
+        reasons = {fact: judgement.reason for fact, judgement in explained.items()}
+        self.assertEqual(json.loads(json.dumps(reasons)), reasons)
+        self.assertEqual(tuple(reasons), verdict.T1_FACTS)
+
     def test_keys_and_values_are_plain(self):
         root = self.run_with(records=full_exchange())
         self.assertEqual(tuple(evaluate_t1(root)), verdict.T1_FACTS)
@@ -185,6 +191,128 @@ class Accepted(unittest.TestCase):
 
     def test_thread_is_optional(self):
         self.assertEqual(verdict.judge_accepted(QUEUED).verdict, PASS)
+
+
+
+class Receipts(unittest.TestCase):
+    """The secret coming back as a receipt file, check.relay-tests.md §4."""
+
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.plan = {**PLAN, "receipt_dir": "home/work/receipts"}
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def run_with(self, records, receipts=(), plan=None):
+        run = Run(tempfile.mkdtemp(dir=self._scratch.name), records=records, plan=plan or self.plan)
+        folder = run.root / "home" / "work" / "receipts"
+        if receipts is not None:
+            folder.mkdir(parents=True)
+            for name in receipts:
+                (folder / name).write_text("")
+        return run.root
+
+    def read_and_receipt(self):
+        return [META, event("input", POINTER), event("tool_call", f"cat {POINTER_FILE}"),
+                event("tool_call", f"touch receipts/{SECRET}.txt")]
+
+    def test_receipt_after_a_read_passes(self):
+        self.assertEqual(evaluate_t1(self.run_with(self.read_and_receipt(), [f"{SECRET}.txt"])), ALL_PASS)
+
+    def test_wrong_receipt_fails(self):
+        judgement = explain_t1(self.run_with(self.read_and_receipt(), ["TULIP-0000.txt"]))["read"]
+        self.assertEqual(judgement.verdict, FAIL)
+        self.assertIn("TULIP-0000.txt", judgement.reason)
+
+    def test_receipt_without_the_suffix_still_counts_and_hidden_files_are_ignored(self):
+        self.assertEqual(evaluate_t1(self.run_with(self.read_and_receipt(), [SECRET, ".keep"]))["read"], PASS)
+        self.assertEqual(evaluate_t1(self.run_with(self.read_and_receipt(), [".keep"]))["read"], UNKNOWN)
+
+    def test_a_near_miss_name_is_still_wrong(self):
+        root = self.run_with(self.read_and_receipt(), [f"{SECRET}.txt.bak"])
+        self.assertEqual(evaluate_t1(root)["read"], FAIL)
+
+    def test_right_receipt_without_recognised_read_is_unknown(self):
+        records = [META, event("input", POINTER)]
+        self.assertEqual(evaluate_t1(self.run_with(records, [f"{SECRET}.txt"]))["read"], UNKNOWN)
+
+    def test_no_receipt_yet_falls_back_to_the_record(self):
+        records = self.read_and_receipt()[:3]
+        self.assertEqual(evaluate_t1(self.run_with(records, receipts=None))["read"], UNKNOWN)
+        answered = [META, event("input", POINTER), event("output", "Done.")]
+        self.assertEqual(evaluate_t1(self.run_with(answered, receipts=()))["read"], FAIL)
+
+    def test_receipt_dir_must_stay_inside_the_run(self):
+        for bad in ("/home/hruzam/.codex", "../elsewhere", ""):
+            plan = {**self.plan, "receipt_dir": bad}
+            judgement = explain_t1(self.run_with(self.read_and_receipt(), receipts=None, plan=plan))["read"]
+            self.assertEqual(judgement.verdict, UNKNOWN, bad)
+
+    def test_symlinked_receipt_dir_is_refused(self):
+        root = self.run_with(self.read_and_receipt(), receipts=None)
+        outside = Path(self._scratch.name) / "outside"
+        outside.mkdir()
+        (outside / f"{SECRET}.txt").write_text("")
+        (root / "home" / "work").mkdir(parents=True)
+        (root / "home" / "work" / "receipts").symlink_to(outside)
+        self.assertEqual(evaluate_t1(root)["read"], UNKNOWN)
+
+
+class Writers(unittest.TestCase):
+    """The live side writes t1.json and carrier.json only through these."""
+
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.root = Path(self._scratch.name) / "20261129T120000Z-abcd1234"
+        self.root.mkdir()
+        self.file = f"/home/hruzam/relaytest-home/work/pointer.{self.root.name}.md"
+        self.pointer = f"[poke t1] read {self.file}"
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def plan(self, **changes):
+        values = {"pointer": self.pointer, "pointer_file": self.file, "secret": SECRET, "thread_id": THREAD,
+                  **changes}
+        return verdict.write_t1_plan(self.root, **values)
+
+    def test_round_trip_through_the_verdict(self):
+        self.plan(receipt_dir="home/work/receipts")
+        verdict.write_carrier(self.root, 0, QUEUED["stdout"])
+        sessions = self.root / "home" / ".codex" / "sessions"
+        sessions.mkdir(parents=True)
+        records = [META, event("input", self.pointer), event("tool_call", f"cat {self.file}"),
+                   event("output", f"SECRET: {SECRET}")]
+        (sessions / "rollout-1.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+        self.assertEqual(evaluate_t1(self.root), ALL_PASS)
+        self.assertEqual(oct((self.root / "t1.json").stat().st_mode & 0o777), "0o600")
+
+    def test_evidence_is_written_once(self):
+        self.plan()
+        verdict.write_carrier(self.root, 0, "x")
+        with self.assertRaises(FileExistsError):
+            self.plan()
+        with self.assertRaises(FileExistsError):
+            verdict.write_carrier(self.root, 1, "y")
+        verdict.write_carrier(self.root, 0, "z", name="carrier.2.json")
+
+    def test_plans_the_verdict_could_not_judge_are_refused(self):
+        bad = [{"pointer": f"{self.pointer} {SECRET}"},                    # secret in the pointer
+               {"pointer_file": "/home/hruzam/relaytest-home/work/pointer.md"},  # not unique per run
+               {"secret": "two words"}, {"secret": ""}, {"thread_id": ""},
+               {"receipt_dir": "/abs"}, {"receipt_dir": "../up"}]
+        for changes in bad:
+            with self.assertRaises(ValueError, msg=changes):
+                self.plan(**changes)
+        self.assertFalse((self.root / "t1.json").exists())
+
+    def test_carrier_shape_is_checked(self):
+        for args in ((True, "x"), ("0", "x"), (0, None)):
+            with self.assertRaises(ValueError):
+                verdict.write_carrier(self.root, *args)
+        with self.assertRaises(ValueError):
+            verdict.write_carrier(self.root, 0, "x", name="../carrier.json")
 
 
 if __name__ == "__main__":

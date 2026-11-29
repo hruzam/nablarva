@@ -13,6 +13,7 @@ One row per live run (RUNBOOK, "Reading a result"). Rows are appended by
 """
 
 EMPTY = "—"
+WITNESS_NOTE = "witnessed by: "  # the marker the witness gate reads back
 
 
 def _cell(value) -> str:
@@ -37,6 +38,12 @@ def _commit(summary) -> str:
 
 def _notes(summary) -> str:
     notes = []
+    if summary.get("witnessed_by"):
+        notes.append(WITNESS_NOTE + str(summary["witnessed_by"]))
+    if summary.get("gate"):
+        notes.append("gate: " + str(summary["gate"]))
+    if summary.get("model"):
+        notes.append("model: " + str(summary["model"]))
     if summary.get("error"):
         notes.append("error: " + str(summary["error"]))
     if summary.get("cleanup_error"):
@@ -80,3 +87,66 @@ def append_run_row(path: Path, summary: dict) -> None:
         os.write(fd, text.encode("utf-8"))
     finally:
         os.close(fd)
+
+
+def split_row(line: str) -> list[str]:
+    """Cells of one table line, with `\\|` read back as a literal pipe."""
+    body = line.strip()
+    if not (body.startswith("|") and body.endswith("|")):
+        return []
+    cells, current, escaped = [], [], False
+    for char in body[1:-1]:
+        if escaped:
+            current.append(char if char == "|" else "\\" + char)
+            escaped = False
+        elif char == "\\":
+            escaped = True
+        elif char == "|":
+            cells.append("".join(current).strip())
+            current = []
+        else:
+            current.append(char)
+    if escaped:
+        current.append("\\")
+    cells.append("".join(current).strip())
+    return cells
+
+
+def read_rows(path: Path) -> list[dict]:
+    """The runs.md table as {header: cell} dicts. Lines that do not fit the header are skipped."""
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return []
+    header, rows = None, []
+    for line in text.splitlines():
+        cells = split_row(line)
+        if not cells:
+            continue
+        if header is None:
+            if cells[0] == "run id":
+                header = cells
+            continue
+        if all(set(cell) <= set("-: ") for cell in cells):
+            continue  # the separator line
+        if len(cells) == len(header):
+            rows.append(dict(zip(header, cells)))
+    return rows
+
+
+def note_items(row: dict) -> list[str]:
+    notes = row.get("notes", "")
+    return [] if notes in ("", EMPTY) else [item.strip() for item in notes.split(" · ")]
+
+
+def fact_items(row: dict) -> dict:
+    """The facts cell back as {fact: value}; {} when the row has none."""
+    facts = row.get("facts", "")
+    if facts in ("", EMPTY):
+        return {}
+    found = {}
+    for item in facts.split(" · "):
+        key, sep, value = item.partition(": ")
+        if sep:
+            found[key.strip()] = value.strip()
+    return found
