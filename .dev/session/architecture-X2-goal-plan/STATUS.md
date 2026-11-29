@@ -1,7 +1,7 @@
 # STATUS: architecture-X2-goal-plan
 
 ```yaml
-updated: 2026-11-29 10:32 UTC
+updated: 2026-11-29 10:58 UTC
 writer: lead (flight) · claude 689d87d0-6d49-4c5c-ae33-7fe561e92ac8
 host: home · hruzam
 worktree: '/home/hruzam/unikuklatrix/nablarva · core · HEAD 320165a (Majkee''s merge of his keys) when the lead resumed on 2026-11-29. His and left alone, on disk and not in Git: raw/roster.md, raw/sandbox-drafted.2026-11-29.md, .dev/_experiences/.'
@@ -18,20 +18,28 @@ in_flight: |
     login bound as a whole folder, after T0) · F4 done (raw/k6-repairs.flight.2026-11-29.patch — checked that it
     applies, not applied) · F5 done (the plan's item 4 names the basement's map and its design file).
   - cycle 03 closed (ACCEPT): 201e1c6 and the receipt 7e09fa7 are on the remote.
-  - POINT 04: the briefing of the controller after Majkee resets it, with a first small commit (VERDICT 03, the poke
-    log). He gives the fresh session the line; its RETURN names its new thread id. Until that RETURN exists, no seat
-    has an address for the controller — `codex queue` to the old thread must not be used.
+  - cycle 04 closed (ACCEPT): the controller was reset by Majkee and briefed by POINT 04. ITS BINDING IS NEW — codex
+    thread 01a226df-5255-76d1-b851-fa2f2757fba9 (window supervisor-relay, pane %59, GPT-6.1 Terra high). The thread
+    01a1ff5e-… named in this bed's RUNBOOK and in relay-X3-tests/RUNBOOK.md no longer exists as an address. Its first
+    commit 25a2504 and receipt ce993a3 are on the remote. On disk, not committed: _bus/04.lead.verdict.md, the last
+    lines of raw/pokes.log.md, this STATUS.
+  - Majkee, 2026-11-29 (raw/decision.majkee.brief-routes.2026-11-29.md): a CACHE.<window>.md is a seat's own continuity
+    file, how the team uses them is the head's; and the lead may brief the head itself, through the controller, or
+    leave the team's briefing to the head. Taken: through the controller.
+  - POINT 05 -> controller (new thread): carry one pointer line to the head (pane %78) naming
+    relay-X3-tests/raw/brief.head.lead.2026-11-29.md, and commit six paths.
   - not the lead's: Majkee's lines M1 to M6 (M1 is done — his merge) and the CLI seat's lines C1 to C7; no seat is
     named for C yet.
-  - poke count: eleven routine pointers in the window with POINT 03, none where the operator had to step in.
+  - poke count: twelve routine pointers in the window with POINT 05 (p04 was carried by Majkee by design and is skipped), none where the operator had to step in.
 recovery_probe: >
   ls /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/raw/ — a check file that exists is done (children write once, at the end); one that is missing after its
   child has reported is lost and is asked again from a fresh child, never guessed. GOAL.plan.md missing means step 2
   of prompt-0 has not been done.
 holds:
 - No living CLI is killed, restarted or typed into; this bed starts no session.
-- L4, L12, L21, L22; CACHE files are Majkee's.
+- L4, L12, L21, L22. A CACHE.<window>.md is a seat's own continuity file (Majkee 2026-11-29); the lead writes none and stages none.
 - raw/roster.md, raw/sandbox-drafted.2026-11-29.md, .dev/_experiences/ and .dev/_backlog/ are not staged without his word.
+- '.dev/_experiences/ belongs to the seat decisionRag (window decisionRag, pane %105) - Majkee, 2026-11-29, in the lead''s pane: "property of decisionRag. Made some sources from which can give answers when asked for assistance." The lead does not read or edit it; it asks that seat.'
 - AGENTS.md and flag.md are not edited by any agent; the K6 patch and Nabla's four drafts are his to apply and commit.
 next: >
   Majkee: wake the head (window head, pane %78) with one line naming
