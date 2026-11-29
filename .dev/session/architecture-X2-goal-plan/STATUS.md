@@ -1,7 +1,7 @@
 # STATUS: architecture-X2-goal-plan
 
 ```yaml
-updated: 2026-11-29 10:30 UTC
+updated: 2026-11-29 10:32 UTC
 writer: lead (flight) · claude 689d87d0-6d49-4c5c-ae33-7fe561e92ac8
 host: home · hruzam
 worktree: '/home/hruzam/unikuklatrix/nablarva · core · HEAD 320165a (Majkee''s merge of his keys) when the lead resumed on 2026-11-29. His and left alone, on disk and not in Git: raw/roster.md, raw/sandbox-drafted.2026-11-29.md, .dev/_experiences/.'
@@ -17,7 +17,10 @@ in_flight: |
     the relay ledger's number note) · F2 and F3 done (in that launcher: T2b, the T6 grid, hcom read last; the sandbox
     login bound as a whole folder, after T0) · F4 done (raw/k6-repairs.flight.2026-11-29.patch — checked that it
     applies, not applied) · F5 done (the plan's item 4 names the basement's map and its design file).
-  - POINT 03 → controller: commit of those files and one push.
+  - cycle 03 closed (ACCEPT): 201e1c6 and the receipt 7e09fa7 are on the remote.
+  - POINT 04: the briefing of the controller after Majkee resets it, with a first small commit (VERDICT 03, the poke
+    log). He gives the fresh session the line; its RETURN names its new thread id. Until that RETURN exists, no seat
+    has an address for the controller — `codex queue` to the old thread must not be used.
   - not the lead's: Majkee's lines M1 to M6 (M1 is done — his merge) and the CLI seat's lines C1 to C7; no seat is
     named for C yet.
   - poke count: eleven routine pointers in the window with POINT 03, none where the operator had to step in.
