@@ -1,7 +1,7 @@
 # STATUS: architecture-X2-goal-plan
 
 ```yaml
-updated: 2026-11-29 10:58 UTC
+updated: 2026-11-29 11:49 UTC
 writer: lead (flight) · claude 689d87d0-6d49-4c5c-ae33-7fe561e92ac8
 host: home · hruzam
 worktree: '/home/hruzam/unikuklatrix/nablarva · core · HEAD 320165a (Majkee''s merge of his keys) when the lead resumed on 2026-11-29. His and left alone, on disk and not in Git: raw/roster.md, raw/sandbox-drafted.2026-11-29.md, .dev/_experiences/.'
@@ -26,11 +26,17 @@ in_flight: |
   - Majkee, 2026-11-29 (raw/decision.majkee.brief-routes.2026-11-29.md): a CACHE.<window>.md is a seat's own continuity
     file, how the team uses them is the head's; and the lead may brief the head itself, through the controller, or
     leave the team's briefing to the head. Taken: through the controller.
-  - POINT 05 -> controller (new thread): carry one pointer line to the head (pane %78) naming
-    relay-X3-tests/raw/brief.head.lead.2026-11-29.md, and commit six paths.
+  - cycle 05 closed (ACCEPT): the controller carried one pointer line to the head (pane %78), once, after looking; the
+    head took it up. fcce858 and the receipt 114b19e are on the remote. On disk, not committed: _bus/05.lead.verdict.md,
+    the last lines of raw/pokes.log.md, this STATUS.
+  - Majkee, 2026-11-29 (raw/decision.majkee.controller-carries.2026-11-29.md): the controller may carry a head's pointer
+    lines to Claude seats as a habit, for now; it belongs in the roster or a session's design. On his request the
+    lead wrote raw/review.helper-scripts.flight.2026-11-29.md (helper scripts, the way out for what is not built, team
+    design) and left a short form of it in session-window-X1-surface/raw/.
+  - POINT 06 -> controller: the standing duty, one pointer line to the head naming his words, a commit of six paths.
   - not the lead's: Majkee's lines M1 to M6 (M1 is done — his merge) and the CLI seat's lines C1 to C7; no seat is
     named for C yet.
-  - poke count: twelve routine pointers in the window with POINT 05 (p04 was carried by Majkee by design and is skipped), none where the operator had to step in.
+  - poke count: thirteen routine pointers in the window with POINT 06 (p04 was carried by Majkee by design and is skipped), none where the operator had to step in.
 recovery_probe: >
   ls /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/raw/ — a check file that exists is done (children write once, at the end); one that is missing after its
   child has reported is lost and is asked again from a fresh child, never guessed. GOAL.plan.md missing means step 2
@@ -42,10 +48,9 @@ holds:
 - '.dev/_experiences/ belongs to the seat decisionRag (window decisionRag, pane %105) - Majkee, 2026-11-29, in the lead''s pane: "property of decisionRag. Made some sources from which can give answers when asked for assistance." The lead does not read or edit it; it asks that seat.'
 - AGENTS.md and flag.md are not edited by any agent; the K6 patch and Nabla's four drafts are his to apply and commit.
 next: >
-  Majkee: wake the head (window head, pane %78) with one line naming
-  /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/RUNBOOK.md. Then, in his own time: M4 (the clause in
-  Nabla's Draft 1), apply the K6 patch and commit it with the flag drafts, name the seat for C1 to C7. This bed
-  closes when C1 to C7 are done or he says close: ledger row in architecture-X.ledger.md (made by C2), a process
-  record in .dev/observations/, the router row removed.
-expected: the head's first rewrite of relay-X3-tests/STATUS.md; flag.md and AGENTS.md changed by his commit.
+  Majkee, in his own time: M4 (the clause in Nabla's Draft 1), apply raw/k6-repairs.flight.2026-11-29.patch and
+  commit it with the flag drafts, name the seat for the worklist's lines C1 to C7. This bed closes when C1 to C7 are
+  done or he says close: a row in architecture-X.ledger.md (made by C2), a process record in .dev/observations/,
+  the router row removed - the lead does that on his word.
+expected: flag.md and AGENTS.md changed by his commit; a sweep file raw/sweep.five-beds.<seat>.<date>.md from the CLI seat.
 ```
