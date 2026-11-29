@@ -4,3 +4,6 @@ toolbox/termbrana/target/
 
 # tunnel handles are machine-local (cross-vendor-seat chapter) — never committed
 **/tunnel*.state.json
+
+# a seat's own continuity file (CACHE.<window name>.md) — never committed (roster 2026-11-29; head of relay-X3-tests)
+CACHE.*.md
