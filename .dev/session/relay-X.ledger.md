@@ -9,12 +9,12 @@ authority: Majkee 2026-11-19 — shared provisional protocol and future communic
 naming: relay-X{0,1,…}-<phase> for experimental coordination sessions; first session `relay-X0-carryover` opened 2026-11-21
 attach: Delivery/coordination development; stridulatrix remains the named delivery organ under L13; no new organ adopted
 absorbs: vist-X.ledger.md (VIST · line X) — merged 2026-11-21; tombstone kept at the old address
-updated: 2026-11-27 (relay X2 closed on Majkee's GO; what opens next and the intervention count carried under Open) · 2026-11-26 (entry under the reserved `relay-X3-pty`, on Majkee's direct word in relay-X2-research — the idea it is kept for and its return conditions; written 2026-11-26 23:44 UTC) · 2026-11-22 (relay X0 closed on Majkee's GO, relay X1 `relay-X1-probes` opened by him; origin bed stopped and closed by Majkee — moved to Solved; C04 custody entry added by the exec desk on his direct word; whole-folder custody entry added by the engineer) · 2026-11-21 (VIST line ledger merged in; reshaped to Open / Standing / Solved; first relay session row added; one prospective rule dropped in that step was restored after cartan's check, relay-X0-carryover cycle 06)
+updated: 2026-11-29 (`relay-X3-tests` opened on Majkee's key K1; the reserved chapters take the next free numbers) · 2026-11-27 (relay X2 closed on Majkee's GO; what opens next and the intervention count carried under Open) · 2026-11-26 (entry under the reserved `relay-X3-pty`, on Majkee's direct word in relay-X2-research — the idea it is kept for and its return conditions; written 2026-11-26 23:44 UTC) · 2026-11-22 (relay X0 closed on Majkee's GO, relay X1 `relay-X1-probes` opened by him; origin bed stopped and closed by Majkee — moved to Solved; C04 custody entry added by the exec desk on his direct word; whole-folder custody entry added by the engineer) · 2026-11-21 (VIST line ledger merged in; reshaped to Open / Standing / Solved; first relay session row added; one prospective rule dropped in that step was restored after cartan's check, relay-X0-carryover cycle 06)
 by: nablarva.cartan (2026-11-19 text) · myShell (claude, home) — merge on Majkee's direct request 2026-11-21 ·
   engineer (trajectory, claude, home) — session-open row for relay-X0-carryover, 2026-11-21; origin-bed STOP row, 2026-11-22 ·
   exec desk's Astrobley child (codex, home) — C04 custody entry, 2026-11-21, on Majkee's direct word ·
   lead of relay-X2-research (flight, claude 689d87d0, home) — the `relay-X3-pty` entry under Standing, 2026-11-26, on Majkee's direct word;
-  the session-close rows, 2026-11-27
+  the session-close rows, 2026-11-27; the session-open row for `relay-X3-tests` and the number note under Standing, 2026-11-29
 ---
 
 # relay · line X · ledger
@@ -24,17 +24,21 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
 
 ## Open
 
-- [ ] **What opens next — not opened by this ledger.** Majkee's planning assignment of 2026-11-27 to the team: one GOAL
-  plan for relay tests, the observation floor and a first consumer, a bounded hcom review, continuity and production
-  lines · [his words](relay-X2-research/raw/decision.majkee.original-intent.2026-11-27.md) ·
-  [his remarks with the GO](relay-X2-research/raw/decision.majkee.gate.2026-11-27.md) (a second development gets its own
-  worktree; how tests are treated in a session worktree; less bureaucracy) ·
-  [the architect's finding on its home](relay-X2-research/raw/consult.houston.goal-plan-home.2026-11-27.md) — a bed of its
-  own, not a relay chapter, never under the reserved `relay-X3-pty` or `relay-X4-tracker`; unchecked by a second seat ·
-  founding reference under L14: [the verdict](relay-X2-research/research-verdict.md).
+- [ ] **`relay-X3-tests` — open since 2026-11-29** (Majkee's key K1): sandbox tests that describe how a pointer
+  travels between Claude Code and Codex sessions; they qualify no carrier. Head: the seat in the window `head`.
+  [STATUS](relay-X3-tests/STATUS.md) · [launcher](relay-X3-tests/RUNBOOK.md) ·
+  [his keys](architecture-X2-goal-plan/raw/decision.majkee.goal-plan.2026-11-27.md) ·
+  [the signed plan](architecture-X2-goal-plan/GOAL.plan.md), item 1. Code: branch `relay-tests`, folder
+  `toolbox/relaytest/`. Founding reference under L14: [the verdict](relay-X2-research/research-verdict.md).
+  Its test T6 answers, here, the one small question kept under the reserved pty chapter (Standing, below); the
+  finding returns to this ledger and that chapter stays unopened.
+  How this bed came about: [his assignment](relay-X2-research/raw/decision.majkee.original-intent.2026-11-27.md) ·
+  [his remarks with the GO](relay-X2-research/raw/decision.majkee.gate.2026-11-27.md).
 - [ ] **The count of the operator's interventions** (the verdict's falsifier; threshold accepted by Majkee 2026-11-26:
   three in fifty consecutive routine pointers). Rule: [poke log of X2](relay-X2-research/raw/pokes.log.md), the quoted
-  block before p11. State at X2's closure: seven routine pointers (p11 to p17), none where he had to step in. The
+  block before p11. State at X2's closure: seven routine pointers (p11 to p17), none where he had to step in. State on 2026-11-29: ten —
+  p18 of X2 and p01, p02 of `architecture-X2-goal-plan` added, none where he had to step in; that bed's
+  [poke log](architecture-X2-goal-plan/raw/pokes.log.md) holds any later ones until `relay-X3-tests` takes the window over. The
   next bed of the line that pokes carries the field and the rule in its own log and continues the window; planned
   samples are skipped, a blank is unknown.
 - [ ] Open work carried out of relay X1 (handoff §2) — lines 8 to 19 of the X0 release menu and the U01 capture, never released;
@@ -65,6 +69,9 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
   Amended by Majkee 2026-11-23 from `relay-00-research` / `relay-01-pty` / `relay-02-tracker`, because X0 and X1 are taken on this line
   (first by myShell on his word, then renumbered to cover research, [decision](relay-X1-probes/raw/decision.majkee.l14-names.2026-11-23.md)).
   New experimental routing does not bypass that research/triangulation sequence when the work falls under it.
+  **2026-11-29, Majkee's key K1:** the tests bed opened first and took number 3 — `relay-X3-tests`. The pty and the
+  tracker chapter keep their order and take the next free X numbers when they open. Where this ledger or an older
+  file says `relay-X3-pty` or `relay-X4-tracker`, read "the reserved pty chapter" and "the reserved tracker chapter".
   The existing stridulatrix organ name is unchanged.
   - **`relay-X3-pty` stays reserved and is not closed for good** (Majkee 2026-11-26, entered by the lead of
     `relay-X2-research` on his direct word; no bed is opened by this entry). The idea it is kept for: one uniform,

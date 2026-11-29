@@ -1,7 +1,7 @@
 ---
 kind: decision file — Majkee's own words, typed by him into this file
 prepared_by: lead (flight · claude 689d87d0) · 2026-11-27 04:25 UTC · the keys and the reading list are the lead's; everything between `> from MAJKEE:` and `> from MAJKEE END` is his
-status: OPEN — waiting for his word
+status: ANSWERED 2026-11-29 — six keys, typed by Nabla (claude.ai) at his spoken word, signed by his merge into core (commit 320165a)
 asks: his countersignatures, or STOP, on /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/GOAL.plan.md — the gate of architecture-X2-goal-plan
 checked: one check by the auditor (`_bus/01.auditor.return.md`, REVISE on the first draft; all points taken, the revised plan not re-read by it) · one walk by a fresh reader (`raw/walk.fresh-reader.md`)
 ---

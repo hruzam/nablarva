@@ -1,10 +1,18 @@
 ---
 kind: GOAL plan — one fixed proposal for Majkee's countersignature. Not a progress list: once signed it does not change; progress lives in each bed's STATUS.
 by: lead (flight · claude 689d87d0) · 2026-11-27 · home
-status: FOR SIGNATURE — written 2026-11-27 04:25 UTC. The auditor's check of the first draft (REVISE, _bus/01.auditor.return.md) and the fresh reader's walk (raw/walk.fresh-reader.md) are taken in. The auditor has not read this version.
+status: SIGNED 2026-11-29 with changes — see the block under this header. The text was written for signature on 2026-11-27; the auditor checked its first draft only.
 rests_on: raw/check.beds.md · raw/check.relay-tests.md · raw/check.observation-consumer.md · raw/check.hcom.md — each one reader's work from files in this checkout; nothing was looked at on the office host and no test was run
 his_words: raw/decision.majkee.release-and-go.2026-11-27.md · ../relay-X2-research/raw/decision.majkee.original-intent.2026-11-27.md · ../relay-X2-research/raw/decision.majkee.gate.2026-11-27.md
 ---
+
+> **SIGNED 2026-11-29 — with changes.** Majkee's answers to the six keys are in
+> `raw/decision.majkee.goal-plan.2026-11-27.md`; his merge of them into `core` (commit 320165a) is the signature.
+> Where his answers and the text below differ, his answers win. The differences: the tests bed is `relay-X3-tests`,
+> not `relay-X5-tests` (renamed below) · the sandbox logs in with his own subscriptions in a sandbox-only home, no
+> API keys · two more tests, T2b and the paste-and-Enter grid · hcom is read, not installed · `composer-01-parse`
+> stays parked under a new name · `nablarva-02-pipe-qualification` leaves the repository. Who does what:
+> `raw/worklist.cleanup.nabla.2026-11-29.md`. His own notes stand in the text between his markers.
 
 # GOAL
 
@@ -72,10 +80,10 @@ Evidence of completion: every row of the router names a bed someone works on, or
 > 7. `alienCode-X0-protocoles-syntax` : LLM esperanto and comunication syntax collections. More observation and experiences than development.
 > from MAJKEE END
 
-## 1 · Relay tests — a new bed, proposed name `relay-X5-tests`
+## 1 · Relay tests — the bed `relay-X3-tests` (proposed as `relay-X5-tests`; renamed by key K1)
 
-The relay line's numbers 3 and 4 are reserved for two chapters that stay unopened (`relay-X3-pty`,
-`relay-X4-tracker`), so the next free one is 5. Proposed gate: *Majkee records GO or STOP on a witnessed packet of
+The tests open first, so they take number 3 on the relay line; the two chapters that stay unopened (pty, tracker)
+take the next free numbers when they open. Its launcher: `../relay-X3-tests/RUNBOOK.md`. Gate: *Majkee records GO or STOP on a witnessed packet of
 sandbox tests T0 to T2 — each fact reported as pass, fail or unknown — with the offline loop running; the tests
 describe, they qualify no carrier.*
 
@@ -122,7 +130,7 @@ built yet", and its gate is a comparison with a recommendation — not a build. 
   could not split the two; that does not prove it impossible for every interface.
 - **Owner:** that bed's head; this plan proposes and does not reach into another bed.
 
-## 3 · hcom — a bounded review, a task inside `relay-X5-tests`
+## 3 · hcom — a bounded review, a task inside `relay-X3-tests`
 
 hcom is an outside tool that lets CLI sessions message each other. Found so far, all read through page summaries:
 licence MIT, so code and tests may be copied if the notice is kept (dependencies not checked); tests with real
@@ -143,7 +151,9 @@ qualification (`termpanum-X1`) supplies its synthetic evidence under its own rel
 these beds needs their heads' agreement.
 
 - **Owner:** a fresh Codex head on office (yours to wake). **First action there:** freeze its existing yardstick.
-  Its gate also needs the seat-address list from the stopped `ovitmugen-01` (item 0) — built inside the slice.
+  Its gate also needs the seat-address list from the stopped `ovitmugen-01-basement` (item 0) — by name, that bed's
+  "v1 map": designed in `../ovitmugen-01-basement/raw/architecture.pipes-ui-keys.2026-09-29.md` §2, with the files
+  `beds/<bed>.json` its gate names. It is built inside the slice.
 - **Yours before it builds:** the closing word of item 0, its folder name, and your GO on the surface comparison.
 
 ## 5 · Continuity — three small repairs, from the fresh reader's walk
@@ -164,7 +174,7 @@ was found directly, four only with a detour; ten beds turned out to wait for you
 
 | Key | What it releases or changes | Recommended |
 |---|---|---|
-| **K1** | Open `relay-X5-tests` with the gate, owner and worktree of item 1 (change any of them here). Live runs: at most 20 a day until T1 has measured what a run costs, then a token budget you set. T0 to T2 may run with nobody present: yes / no | yes · yes |
+| **K1** | Open `relay-X5-tests` (signed as `relay-X3-tests`) with the gate, owner and worktree of item 1 (change any of them here). Live runs: at most 20 a day until T1 has measured what a run costs, then a token budget you set. T0 to T2 may run with nobody present: yes / no | yes · yes |
 | **K2** | After T0 passes: how the sandbox logs in — **the one key that needs your hands.** Separate API keys for both vendors, given to the sandbox only. Copying your login tokens is not offered: nobody knows whether a token refresh there would log out the living seats | API keys |
 | **K3** | Three separate lines. (a) Test code may send scripted input into panes it created itself on the run's own server, for the named cases: yes / defer. (b) Install and run pinned hcom's approval test there: yes / defer. (c) The question kept for `relay-X3-pty` — run it here once and return the finding to the ledger while that chapter stays unopened, or leave it for that chapter: here / defer. Your release covers throwaway sessions on a separate server; it does not expressly say these three, so they are asked | (a) yes · (b) yes · (c) here |
 | **K4** | The five closings and stops of item 0, with the pending work recorded as written there (strike any) | yes |

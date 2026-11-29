@@ -1,0 +1,35 @@
+# K6 — two small repairs, drafted by the lead (flight · claude 689d87d0) on 2026-11-29 for Majkee to commit or strike.
+# Source: the fresh reader's walk, .dev/session/architecture-X2-goal-plan/raw/walk.fresh-reader.md; his key K6.
+# Neither is a new lock and neither takes an L number: one sentence in AGENTS.md, one dated pointer under L14 D4
+# in the style of D5's pointer. Nabla's four drafts (L26 to L29) keep their numbers.
+# The second sentence of the flag pointer ("2026-11-29: …") records key K1's number; strike it alone if not wanted.
+# Apply from the repository root:  git apply .dev/session/architecture-X2-goal-plan/raw/k6-repairs.flight.2026-11-29.patch
+diff --git a/AGENTS.md b/AGENTS.md
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -26,6 +26,9 @@
+ 1. this file → 2. `.dev/session/flag.md` (locked + pending-gavel docket) →
+ 3. `.dev/session/pulse.md` (active-session router; each linked `STATUS.md` owns its gate's doing-state, L9′) →
+ 4. `PROJECT.yaml` (contract) → 5. substrate docs only as the task needs them (map below).
++
++A line of work keeps a ledger, `.dev/session/<line>-X.ledger.md` (relay, session-window, …): what closed, what is
++open, what is reserved. A closed bed leaves `pulse.md`; its line's ledger is where to find it.
+ 
+ Session surfaces (flag L9 + L9′): `flag.md` owns locks; `pulse.md` routes to each
+ session's sole doing-state, `STATUS.md`. The working project wrapper is
+diff --git a/.dev/session/flag.md b/.dev/session/flag.md
+--- a/.dev/session/flag.md
++++ b/.dev/session/flag.md
+@@ -104,6 +104,12 @@
+     numbers at opening, in this order. The order (research verdict gate, then PTY research
+     before the tracker draft) and the research gate are unchanged. Source:
+     `relay-X1-probes/raw/decision.majkee.l14-names.2026-11-23.md`.
++    · 2026-11-27 pointer: the research gate is answered — REFUSE, accepted by majkee's GO
++    (`relay-X2-research/research-verdict.md`, Erratum 1 included; his word:
++    `relay-X2-research/raw/decision.majkee.gate.2026-11-27.md`). What closed and what is open: `relay-X.ledger.md`.
++    2026-11-29: `relay-X3-tests` opened first (key K1,
++    `architecture-X2-goal-plan/raw/decision.majkee.goal-plan.2026-11-27.md`); the pty and the tracker chapter take
++    the next free X numbers at opening, in this order.
+   · D5 Phone = thin lens: sessions live on the workstation; attaching advisory; detaching
+     never closes a bed. Design drafted by majkee in `stridularium-00-design` + thin wrapper
+     `.dev/session/AGENTS.stridularium-design.md` (beside AGENTS.PROJECT-DESIGN.md).
