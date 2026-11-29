@@ -11,10 +11,11 @@ participant_1: [head (flight), {brand: claude, model: Opus 5.5, effort: xhigh}, 
 participant_2: [dev-cartan, {brand: codex, model: GPT-6.1-Sol, effort: xhigh}, host: home, role: "main coder, second in command, second pair of eyes for the head; window dev-cartan, pane %102, thread 01a22527-30a3-7ec2-a189-2dc14bb808d7; works in the worktree", instrument: relay]
 participant_3: [dev-trajectory, {brand: claude, model: Opus 5.5, effort: xhigh}, host: home, role: "second coder, beside dev-cartan or on its own task from the head; window dev-trajectory, pane %107, session 2eefdd53…; works in the worktree"]
 participant_4: [audit2, {brand: claude, model: Fable 5.2, effort: medium}, host: home, role: "checks the packet blind, after a larger piece of work — not every step; window audit2, pane %103"]
-participant_5: [controller, {brand: codex, model: GPT-6.1-Sol, effort: medium}, host: home, role: "git on a POINT (named paths, plain push); continuity helper; window supervisor-relay, pane %59, thread 01a1ff5e-6fa1-75e1-88f9-33b8c7fe6318 — Majkee has said he will reset it; brief it again after that", instrument: relay]
+participant_5: [controller, {brand: codex, model: GPT-6.1 Terra, effort: high}, host: home, role: "git on a POINT (named paths, plain push); continuity helper; window supervisor-relay, pane %59, thread 01a226df-5255-76d1-b851-fa2f2757fba9 — reset by Majkee on 2026-11-29 and briefed for this bed too (../architecture-X2-goal-plan/_bus/04.lead.point.md)", instrument: relay]
 participant_6: [exec desk, {brand: codex, model: GPT-6.1-Sol, effort: high}, host: home, role: "walks Majkee through a decision in plain language when one cannot be avoided; window exec, pane %68", instrument: relay]
 participant_7: [majkee, {brand: human}, host: home, role: "GO or STOP on the packet; watches the first T1; every release; the hand that carries a pointer when no door exists"]
 status_owner: head (flight)
+corrected: "2026-11-29, by the author, before the head entered — the controller's new thread after its reset; the line on CACHE files, after Majkee's word that they are a seat's own continuity files. Nothing else."
 schema_note: "runbook/GUIDE.md and status/GUIDE.md as read on 2026-11-26/27; authored through the /runbook posture by the lead of architecture-X2-goal-plan (flight · claude 689d87d0, window lead), who does not stay in this bed"
 wake: "Majkee wakes the head with one line that names this file. The old auditor (window auditor, pane %66) is not in this bed: it is low on context; ask it only as an adviser. decisionRag (pane %105) joins when Majkee says so."
 roster: "Majkee's own, on disk and not yet in Git: /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/raw/roster.md. Where it and this file differ, his roster wins."
@@ -102,7 +103,8 @@ use it — Majkee reads this in his second language.
 - Pointers between living seats are logged in `raw/pokes.log.md` with the field "operator had to step in" — the
   count Majkee accepted (three in fifty returns the question to him); its state is in the relay ledger's open list. Test runs are
   planned samples and never enter it.
-- `CACHE.md` and `CACHE.*.md` are Majkee's: never opened, excluded from every search. `.majkee/` and `.hlm/` are
+- `CACHE.<window name>.md` is a seat's own continuity file for a long session; how the team uses them is the head's
+  to settle with the roster (Majkee, 2026-11-29). Git does not ignore them here today. `.majkee/` and `.hlm/` are
   never read or listed (lock L22). Nothing private goes into Git.
 - Not known yet, to be recorded when first seen: which first-run screens a fresh home shows (Nabla's suggestion:
   answer them in configuration before start, so typing is left for what configuration cannot answer) · whether a

@@ -46,5 +46,15 @@ line through `codex queue`, then a finite watch.
 - why: Majkee clears and resets the controller himself (his word, 2026-11-29) and gives the fresh session its first line; the old thread id is gone, so `codex queue` has no address until the new one is known
 - file first: `_bus/04.lead.point.md` — the briefing and a first small commit
 - line for him to give: `read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/04.lead.point.md — your briefing and first task`
+- RETURN seen: on its reply bell r04 in the lead's pane, 2026-11-29 about 10:46 UTC · commit 25a2504 of the two named paths, receipt ce993a3, remote and local both ce993a3 (the lead's own look) · new binding: thread 01a226df-5255-76d1-b851-fa2f2757fba9 · VERDICT 04: ACCEPT
+
+## p05 — lead → controller (pane %59, new thread) · `codex queue` · routine pointer 12 of the window
+- authority: RUNBOOK prompt-2 · Majkee 2026-11-29, raw/decision.majkee.brief-routes.2026-11-29.md
+- file first: `_bus/05.lead.point.md`, committed before the poke (ff567b2)
+- looked first (2026-11-29T10:58:14Z): footer shows thread 01a226df-5255-76d1-b851-fa2f2757fba9, input row empty, not working · Context 92% left
+- line: `[poke p05] read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/05.lead.point.md — one line to the head, then commit and push`
+- carrier: called before 2026-11-29T10:58:15Z · exit code 0 · output (first line): `Queued message 01a226f4-9fc6-7ad2-b6a5-d34e3811117f for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- watch: on `_bus/05.controller.return.md`, ends 2026-11-29T11:10:15Z
 - RETURN seen: —
+- operator had to step in: —
 
