@@ -1,0 +1,9 @@
+
+/home/hruzam/.codex
+ls: cannot access '/home/hruzam/.codex': No such file or directory
+
+/home/hruzam/.claude
+ls: cannot access '/home/hruzam/.claude': No such file or directory
+
+/tmp/tmux-1000
+ls: cannot access '/tmp/tmux-1000': No such file or directory
