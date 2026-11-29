@@ -32,3 +32,19 @@ line through `codex queue`, then a finite watch.
 - RETURN seen: 2026-11-27T04:27:11Z (the watch) · commit 547ee1c of the twelve named paths, receipt 14b9f1e, remote at 14b9f1e (the lead's own look) · the reply bell r02 reached the lead's pane afterwards · VERDICT 02: ACCEPT
 - operator had to step in: no
 
+## p03 — lead → controller (pane %59) · `codex queue` · routine pointer 11 of the window
+- authority: RUNBOOK prompt-2
+- file first: `_bus/03.lead.point.md`, committed before the poke (0d16582)
+- looked first (2026-11-29T10:30:37Z): footer shows thread 01a1ff5e-6fa1-75e1-88f9-33b8c7fe6318, input row empty, not working · Context 77% left
+- line: `[poke p03] read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/03.lead.point.md — commit four paths and push`
+- carrier: called before 2026-11-29T10:30:38Z · exit code 0 · output (first line): `Queued message 01a226db-560e-7b42-9ecc-74ced94e2e30 for thread 01a1ff5e-6fa1-75e1-88f9-33b8c7fe6318.`
+- watch: on `_bus/03.controller.return.md`, ends 2026-11-29T10:42:38Z
+- RETURN seen: before 2026-11-29T10:31:49Z (the lead's own look; file written 10:31:29Z) · commit 201e1c6 of the four named paths, receipt 7e09fa7, remote and local both 7e09fa7 · the controller held its reply bell back because the lead's input row held Majkee's draft · VERDICT 03: ACCEPT
+- operator had to step in: no
+
+## p04 — lead → controller (pane %59) · carried by Majkee by design — NOT a routine pointer, skipped in the count
+- why: Majkee clears and resets the controller himself (his word, 2026-11-29) and gives the fresh session its first line; the old thread id is gone, so `codex queue` has no address until the new one is known
+- file first: `_bus/04.lead.point.md` — the briefing and a first small commit
+- line for him to give: `read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/04.lead.point.md — your briefing and first task`
+- RETURN seen: —
+
