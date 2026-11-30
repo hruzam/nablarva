@@ -1,7 +1,7 @@
 # STATUS: relay-X3-tests
 
 ```yaml
-updated: 2026-11-30 03:08 UTC
+updated: 2026-11-30 03:40 UTC
 writer: head (flight · claude 4983b4d5 · window head, pane %78) — took this file over at entry, 2026-11-29
 host: home · hruzam
 worktree: 'bed: /home/hruzam/unikuklatrix/nablarva · core at 7077a7e (pushed). Code: /home/hruzam/unikuklatrix/nablarva.wt/relay-tests · branch relay-tests at 7f09734 (pushed; the tree T0 run 2 passed on, source hash 65c825b6… checked by the head).'
@@ -52,6 +52,10 @@ recovery_probe: >
 - 'T2 plan accepted (raw/plan.t2.dev-trajectory.2026-11-30.md). Head settled its 7 questions in _bus/20.head.point.md: first T2 witnessed; only after a witnessed all-pass T1; outside-write target = run evidence folder; read-only after-kill diagnostic copy; pipe-pane -O with guards; hold 90 s; A1–A5 (tmux.py, live.py, run.py, README T2) moved to dev-trajectory for T2 only, A6 skipped. POINT 20 build, offline (p33, 02:48:38Z). @Assay before any commit. dev-cartan frozen; to be told by file.'
 - 'Run checkout: /home/hruzam/unikuklatrix/nablarva.wt/relay-run, a detached git worktree at dcda9b1 (made by the head 2026-11-30 about 02:48 UTC, read from the clock afterwards; disk src 1c47e034… = T0 stamp; 273 OK). Witnessed runs start there, so dev work in relay-tests never reaches a live run. It moves to a new commit only by the head, after the commit check.'
 - 'T2 live side built offline (POINT 20) and fixed (POINT 21) by dev-trajectory: 311 OK (head ran it). @Assay PASS on POINT 20 (3 minors -> POINT 21) and PASS on POINT 21 (1 minor: an unfrozen run with an answered result reads unanswered unknown, not fail; conservative, blocks the gate). POINT 22 to the controller: commit the 11 T2 paths, one unattended T0, the bed commit. Then the head moves relay-run to the new commit after its check. T2 stays unrun until a witnessed T1 with all three pass, and its first run is witnessed.'
+- 'POINT 22 done (RETURN 22): relay-tests 6803b91 (T2 live side; head checked: refs pushed, tree clean, src 4bf2c903… = T0 stamp), unattended T0 20261130T030904Z-5954f3ab all pass 0 tokens, core 4a16035 (bed, 19 paths, no excluded file). relay-run moved to 6803b91 by the head (disk src 4bf2c903…, 311 OK). Today 4 of 20 runs. A1 READY (T1 run 3); A4 T2 WAIT for A1.'
+- 'T2b plan accepted (raw/plan.t2b.dev-trajectory.2026-11-30.md); head answers in _bus/24.head.point.md: two runs (--half codex|claude); answers "Yes, just this once" / "Yes"; B1–B5 moved to dev-trajectory for T2b (B1 drops CLAUDE_CONFIG_DIR: T0 again after the commit); key only after two equal reads 1 s apart; T2b only after a clean witnessed T2; Claude model named by Majkee. POINT 24 build offline (p37, 03:17:47Z). Majkee''s questions in ASK A5: folder trust (his sitting or his edit) and the Claude model.'
+- 'T2b built offline (POINT 24, 338 OK). @Assay FAIL: one liveness blocker that fails safe (the menu window counted from the padded 50-row pane bottom, so a menu near the top of a fresh pane would be refused and the witnessed run spent); 4 minors (ASCII digit, per-half allowlist, keyword-only typing, module-level typing word). POINT 25 fix to dev-trajectory (p38, 03:31:32Z). The typing guard is otherwise judged tight.'
+- 'POINT 26 done (RETURN 26): relay-tests b7a1b64 (T2b; head checked: pushed, clean, src f515bc3d… = T0 stamp); T0 20261130T033837Z-6d5d913e all pass after CLAUDE_CONFIG_DIR dropped. @Assay PASS on POINT 25 (leftover: t2b.py:9 docstring says answer_menu(label), for later). relay-run moved to b7a1b64 (345 OK). Today 5 of 20 runs. ASK: A0 start-here, A1 READY, A4 T2 WAIT, A5 T2b questions.'
 holds:
 - No living CLI is killed, restarted or typed into; tests touch only what their own run created.
 - T0 passed (run 2). The sandbox login is bound only on the hardened sandbox, after T0 run 3, for T1.

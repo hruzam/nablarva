@@ -320,3 +320,50 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p35] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/22.head.point.md ; ack: write _bus/22.controller.return.md`
 - carrier: 2026-11-30T03:08:45Z · exit 0 · `Queued message 01a22a6d-27f4-7a43-9caa-ac6e63bd1794 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - operator had to step in: no
+
+## p36 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer (T2b plan only)
+- file first: `_bus/23.head.point.md`
+- looked first (2026-11-30T03:11:45Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle, ctx 57% left
+- line: `[poke p36] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/23.head.point.md ; ack: append a POINT 23 plan block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` at 2026-11-30T03:11:53Z, 1 s, read back (rows 57–59, caret x=66 y=58), one `Enter` at 2026-11-30T03:12:01Z
+- arrived: 2026-11-30T03:12:07Z. Footer: `⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt · ← 3 agents`
+- operator had to step in: no
+
+## p37 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer (T2b build, offline)
+- file first: `_bus/24.head.point.md`
+- looked first (2026-11-30T03:17:32Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle, ctx 53% left
+- line: `[poke p37] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/24.head.point.md ; ack: append a POINT 24 block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` at 2026-11-30T03:17:40Z, 1 s, read back (rows 57–59, caret x=61 y=58), one `Enter` at 2026-11-30T03:17:47Z
+- arrived: 2026-11-30T03:17:53Z. Footer: `⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt · ← 3 agents`
+- operator had to step in: no
+
+## p38 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer (Assay FAIL on T2b: fix)
+- file first: `_bus/25.head.point.md`
+- looked first (2026-11-30T03:31:16Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle, ctx 47% left
+- line: `[poke p38] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/25.head.point.md ; ack: append a POINT 25 block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` at 2026-11-30T03:31:22Z, 1 s, read back (rows 56–58 hold the whole line, caret x=61 y=57; the box grew upward by a row), one `Enter` at 2026-11-30T03:31:32Z
+- arrived: 2026-11-30T03:31:38Z. Footer: `⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt · ← 3 agents`
+- operator had to step in: no
+
+## p39 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer (two README lines)
+- file first: `_bus/25.head.point.md`, Addendum 1
+- looked first (2026-11-30T03:36:07Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle
+- line: `[poke p39] from head -> read Addendum 1 at the end of /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/25.head.point.md ; ack: append a POINT 25 Addendum 1 line`
+- carrier: `send-keys -l` at 2026-11-30T03:36:14Z, 1 s, read back (rows 57–59, caret x=35 y=58), one `Enter` at 2026-11-30T03:36:22Z
+- arrived: 2026-11-30T03:36:28Z. Footer: `⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt · ← 3 agents`
+- operator had to step in: no
+
+## p40 — head → controller (pane %59) · `codex queue` · task pointer (T2b commit, unattended T0)
+- file first: `_bus/26.head.point.md`
+- looked first (2026-11-30T03:38:03Z, look.sh): supervisor-relay, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p40] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/26.head.point.md ; ack: write _bus/26.controller.return.md`
+- carrier: 2026-11-30T03:38:15Z · exit 0 · `Queued message 01a22a88-2792-7f82-9da0-9f8356061a48 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
+
+## p41 — head → controller (pane %59) · `codex queue` · task pointer (bed commit)
+- file first: `_bus/27.head.point.md`
+- looked first (2026-11-30T03:40:23Z, look.sh): supervisor-relay, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p41] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/27.head.point.md ; ack: write _bus/27.controller.return.md`
+- carrier: sent at about 2026-11-30T03:40:37Z; its answer is in the next line of this log, written after the call
+- carrier answer: 2026-11-30T03:40:37Z · exit 0 · `Queued message 01a22a8a-51c7-7b51-9990-d802dd47d3ca for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
