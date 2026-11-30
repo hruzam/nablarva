@@ -1,8 +1,8 @@
 """One T1 supervisor inside one bubblewrap and one inherited Landlock domain.
 
 Only this process starts the fresh interactive CLI and its native queue child.
-It never types into the terminal. Selectors in verdict.T1_EVENTS are placeholders to be
-pinned from the first witnessed capture; an unrecognised startup stays unknown.
+It never types into the terminal. Selectors in verdict.T1_EVENTS are pinned from
+the Codex 0.172.0 T1 run 2 record; an unrecognised startup stays unknown.
 """
 import argparse
 import json

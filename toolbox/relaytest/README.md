@@ -75,8 +75,8 @@ The older `abstract_unix_sockets_visible` key means listing only.
 
 The first T1 needs `--witnessed-by majkee` while he watches, plus `--runs-md`
 pointing at the bed's ledger with a passed T0 row. Later T1/T2 calls may use an
-existing witnessed T1 row that has facts, no failed fact and no `error:` note
-(the head's stricter POINT 06 rule; pass and unknown both count).
+existing witnessed T1 row with accepted, arrived and read all **pass**, and no
+`error:` note (the head's stricter POINT 16 rule; unknown does not open the gate).
 Both the CLI and direct T1 API check the witness
 before charging a run. Nothing in the offline suite starts a real recipient.
 `relaytest/witness.py` returns the gate basis, recorded in `summary["gate"]`
@@ -115,9 +115,10 @@ files are never copied. Changed pane captures are indexed in
 typing. The observation deadline is 180 seconds after the queue answer.
 
 All six event classes live in the single `verdict.T1_EVENTS` table, imported
-directly by the supervisor and token reader. The selectors are explicitly unpinned.
-Unrecognised startup/completion or token shapes remain unknown;
-they must be checked against the first real witnessed capture. Cleanup remains
+directly by the supervisor and token reader. The selectors are pinned from the
+Codex 0.172.0 record of T1 run 2 (2026-11-30), with legacy compatibility documented
+in the table. Future unrecognised startup/completion or token shapes remain unknown
+until checked against their own capture. Cleanup remains
 separate from accepted/arrived/read, and unknown token usage is reported as such.
 Keep every work folder and Codex record in the sandbox-only login home. Delete
 nothing there; cleanup policy is Majkee's decision at the gate (POINT 07).

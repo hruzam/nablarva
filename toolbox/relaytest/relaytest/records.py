@@ -33,8 +33,23 @@ class Record:
         return value if isinstance(value, str) else None
 
     @property
+    def role(self):
+        value = (self.payload or {}).get("role")
+        return value if isinstance(value, str) else None
+
+    @property
+    def label(self) -> str:
+        """`type/payload.type`, plus `/role` when the payload has one (for reasons and hints)."""
+        return f"{self.kind}/{self.subtype}" + (f"/{self.role}" if self.role else "")
+
+    @property
     def timestamp(self):
         return self.data.get("timestamp")
+
+    def matches(self, selector) -> bool:
+        """A selector is (type, payload.type) or (type, payload.type, payload.role)."""
+        kind, subtype, *role = selector
+        return (self.kind, self.subtype) == (kind, subtype) and (not role or self.role == role[0])
 
     def strings(self):
         return walk_strings(self.data)
@@ -62,13 +77,18 @@ class Rollout:
         """How often each (type, payload.type) pair occurs, as found."""
         return Counter((record.kind, record.subtype) for record in self.records)
 
-    def where(self, pairs) -> list:
-        """Records whose (type, payload.type) is in `pairs`."""
-        wanted = set(pairs)
-        return [record for record in self.records if (record.kind, record.subtype) in wanted]
+    def where(self, selectors) -> list:
+        """Records matching any selector: (type, payload.type), or with a third item, payload.role."""
+        wanted = tuple(selectors)
+        return [record for record in self.records if any(record.matches(s) for s in wanted)]
 
     def search(self, needle: str) -> list:
         return [record for record in self.records if record.contains(needle)]
+
+    @property
+    def whole(self) -> bool:
+        """Every line parsed and the last one ended: nothing in the file is hidden from the reader."""
+        return not self.malformed and not self.unterminated_tail
 
 
 def walk_strings(value, path=()):

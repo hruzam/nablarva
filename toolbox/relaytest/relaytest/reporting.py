@@ -139,6 +139,14 @@ def note_items(row: dict) -> list[str]:
     return [] if notes in ("", EMPTY) else [item.strip() for item in notes.split(" · ")]
 
 
+def fact_names(row: dict) -> list[str]:
+    """Every fact name in the facts cell, in order and with repeats (fact_items keeps the last)."""
+    facts = row.get("facts", "")
+    if facts in ("", EMPTY):
+        return []
+    return [key.strip() for key, sep, _ in (item.partition(": ") for item in facts.split(" · ")) if sep]
+
+
 def fact_items(row: dict) -> dict:
     """The facts cell back as {fact: value}; {} when the row has none."""
     facts = row.get("facts", "")

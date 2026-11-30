@@ -15,10 +15,17 @@ from relaytest import witness
 from relaytest.witness import WitnessRequired, require_witness, witnessed_t1_rows
 
 RUN_PY = support.TOOL_ROOT / "run.py"
+RUN_2_ROW = ("| 20261130T020601Z-6376d498 | T1 | d661303000f9 · src f86f105416b3 | codex: codex-cli 0.172.0"
+             " | accepted: pass · arrived: unknown · read: unknown"
+             " | witness_wait: 76.872 · startup: 83.022 · after_queue: 180.414 · teardown: 0.108 · total: 263.743"
+             " | 71477 | witnessed by: majkee · gate: witnessed by majkee at the call · model: gpt-6-luna |\n")
+
+
+ALL_PASS = {"accepted": "pass", "arrived": "pass", "read": "pass"}
 
 
 def summary(run_id, test, **extra):
-    return {"run_id": run_id, "test": test, "facts": {"accepted": "pass"}, "tokens": 0, **extra}
+    return {"run_id": run_id, "test": test, "facts": dict(ALL_PASS), "tokens": 0, **extra}
 
 
 class Rows(unittest.TestCase):
@@ -105,7 +112,7 @@ class Gate(unittest.TestCase):
 
 
 class HeadsRule(unittest.TestCase):
-    """POINT 06: a watched T1 opens later runs only with no fact fail and no error."""
+    """POINT 16: a watched T1 opens later runs only when all three facts pass and there is no error."""
 
     def setUp(self):
         self._scratch = tempfile.TemporaryDirectory()
@@ -123,9 +130,28 @@ class HeadsRule(unittest.TestCase):
             require_witness("T2", self.runs_md, None)
         self.assertIn(reason, str(caught.exception))
 
-    def test_pass_and_unknown_open(self):
-        self.watched({"accepted": "pass", "arrived": "unknown", "read": "unknown"})
+    def test_all_three_pass_opens(self):
+        self.watched(ALL_PASS)
         self.assertIsNone(require_witness("T2", self.runs_md, None))
+
+    def test_an_unknown_does_not_open(self):
+        for fact in ("accepted", "arrived", "read"):
+            with self.subTest(fact=fact):
+                self.runs_md.unlink(missing_ok=True)
+                self.watched(ALL_PASS | {fact: "unknown"})
+                self.assert_refused(f"not all pass: {fact} unknown")
+
+    def test_a_missing_fact_does_not_open(self):
+        self.watched({"accepted": "pass", "arrived": "pass"})
+        self.assert_refused("facts missing: read")
+
+    def test_t1_run_2_row_does_not_open(self):
+        # The row exactly as runs.md holds it (2026-11-30). Its read failed in fact: the turn
+        # completed with no secret back (POINT 16). Under POINT 06's rule this row opened the gate.
+        self.runs_md.write_text(reporting.HEADER + RUN_2_ROW)
+        [row] = read_rows(self.runs_md)
+        self.assertEqual(witness.refusal(row), "not all pass: arrived unknown, read unknown")
+        self.assert_refused("20261130T020601Z-6376d498: not all pass: arrived unknown, read unknown")
 
     def test_refused_when_a_fact_failed(self):
         for fact in ("accepted", "arrived", "read"):
@@ -144,8 +170,7 @@ class HeadsRule(unittest.TestCase):
 
     def test_a_later_clean_watched_t1_opens_after_a_failed_one(self):
         self.watched({"accepted": "pass", "arrived": "pass", "read": "fail"})
-        append_run_row(self.runs_md, summary("w2", "T1", witnessed_by="majkee")
-                       | {"facts": {"accepted": "pass", "arrived": "pass", "read": "pass"}})
+        append_run_row(self.runs_md, summary("w2", "T1", witnessed_by="majkee"))
         self.assertEqual([row["run id"] for row in witnessed_t1_rows(self.runs_md)], ["w2"])
 
     def test_gate_basis_names_what_opened_it(self):
@@ -163,6 +188,67 @@ class HeadsRule(unittest.TestCase):
         [row] = read_rows(self.runs_md)
         self.assertEqual(reporting.fact_items(row), {"accepted": "pass", "read": "unknown"})
         self.assertEqual(reporting.fact_items({"facts": "—"}), {})
+
+
+WATCHED_NOTES = "witnessed by: majkee · gate: witnessed by majkee at the call · model: gpt-6-luna"
+
+
+def hand_row(facts, notes=WATCHED_NOTES):
+    """A runs.md row typed by hand: format_row would never write these shapes."""
+    return f"| h1 | T1 | d661303000f9 | codex: codex-cli 0.172.0 | {facts} | total: 1 | 0 | {notes} |\n"
+
+
+class HandEditedRows(unittest.TestCase):
+    """POINT 18 (@Assay's findings): a hand-edited row must not open the gate."""
+
+    CLEAN = "accepted: pass · arrived: pass · read: pass"
+
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.runs_md = Path(self._scratch.name) / "runs.md"
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def refusal_of(self, line):
+        self.runs_md.write_text(reporting.HEADER + line)
+        [row] = read_rows(self.runs_md)
+        return witness.refusal(row)
+
+    def assert_refused(self, line, reason):
+        self.assertEqual(self.refusal_of(line), reason)
+        self.assertEqual(witnessed_t1_rows(self.runs_md), [])
+        with self.assertRaises(WitnessRequired) as caught:
+            require_witness("T2", self.runs_md, None)
+        self.assertIn(reason, str(caught.exception))
+
+    def test_the_clean_hand_row_opens(self):
+        # The control: the shapes below differ from this one in a single place each.
+        self.assertIsNone(self.refusal_of(hand_row(self.CLEAN)))
+
+    def test_a_fact_named_twice_is_refused(self):
+        self.assert_refused(hand_row("accepted: fail · accepted: pass · arrived: pass · read: pass"),
+                            "fact named twice: accepted")
+        self.assert_refused(hand_row("accepted: pass · arrived: pass · read: unknown · read: pass"),
+                            "fact named twice: read")
+
+    def test_error_anywhere_in_any_case_is_refused(self):
+        for note in ("Error: x", "cleanup error: x", "ERROR", "error: TimeoutError: x"):
+            with self.subTest(note=note):
+                self.assert_refused(hand_row(self.CLEAN, f"{WATCHED_NOTES} · {note}"),
+                                    f"ended with an error (note {note!r})")
+
+    def test_no_gate_note_can_close_the_gate(self):
+        # Every gate basis is written into a row's notes; none may carry the error word.
+        self.runs_md.write_text(reporting.HEADER + hand_row(self.CLEAN))
+        for basis in (witness.gate_basis("T0", None, None), witness.gate_basis("T1", None, "majkee"),
+                      witness.gate_basis("T2", self.runs_md, None)):
+            self.assertNotIn(witness.ERROR_WORD, basis.lower(), basis)
+
+    def test_fact_names_keeps_repeats_in_order(self):
+        row = {"facts": "accepted: fail · accepted: pass · read: pass"}
+        self.assertEqual(reporting.fact_names(row), ["accepted", "accepted", "read"])
+        self.assertEqual(reporting.fact_names({"facts": "—"}), [])
 
 
 def _load_run_py():

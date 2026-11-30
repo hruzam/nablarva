@@ -13,6 +13,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 import support
+from test_sandbox_vendor import make_vendor
 from relaytest import models, sandbox, t1, t1_subject, verdict
 from relaytest.cap import count_today
 from relaytest.reporting import append_run_row
@@ -215,6 +216,7 @@ class T1HostFlow(unittest.TestCase):
             base = Path(scratch)
             login = base / "sandbox-login"
             login.mkdir(mode=0o700)
+            native = make_vendor(base / "vendor")
             runs = base / "runs"
             rows = base / "runs.md"
             append_run_row(rows, {"run_id": "prior", "test": "T0", "facts": {
@@ -253,10 +255,13 @@ class T1HostFlow(unittest.TestCase):
                     record = self.root / "home/.codex/sessions/rollout-fixture.jsonl"
                     record.parent.mkdir(mode=0o700, exist_ok=True)
                     records = [
-                        {"type": "event_msg", "payload": {"type": "user_message", "message": message}},
+                        {"type": "response_item", "payload": {"type": "message", "role": "user",
+                                                               "content": [{"type": "input_text", "text": message}]}},
                         {"type": "response_item", "payload": {"type": "function_call", "arguments": "cat " + plan["pointer_file"]}},
-                        {"type": "event_msg", "payload": {"type": "agent_message", "message": "SECRET: " + plan["secret"]}},
+                        {"type": "response_item", "payload": {"type": "message", "role": "assistant",
+                                                               "content": [{"type": "output_text", "text": "SECRET: " + plan["secret"]}]}},
                         {"type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"total_tokens": 12}}}},
+                        {"type": "event_msg", "payload": {"type": "task_complete"}},
                     ]
                     record.write_text("\n".join(map(json.dumps, records)) + "\n")
                     write_carrier(self.root / "home", 0, "Queued message q for thread " + THREAD)
@@ -282,7 +287,8 @@ class T1HostFlow(unittest.TestCase):
             with patch.object(t1, "SANDBOX_LOGIN", login), patch.object(sandbox, "SANDBOX_LOGIN", login), \
                     patch.object(t1, "RunTmux", FakeServer), patch.object(t1, "teardown_run", side_effect=teardown), \
                     patch.object(t1, "tool_identity", return_value={"tool_commit": "fixture"}), \
-                    patch.object(t1, "cli_binaries", return_value={"codex": Path("/usr/bin/true")}), \
+                    patch.object(t1, "cli_binaries", return_value={"codex": native}), \
+                    patch.object(sandbox, "cli_binaries", return_value={"codex": native}), \
                     patch.object(t1, "wait_for_enter", side_effect=enter), contextlib.redirect_stdout(output):
                 summary = t1.run_t1(runs_md=rows, witnessed_by="majkee", runs_root=runs)
             self.assertEqual(events, ["start", "attach", "enter", "first_turn", "queue", "teardown"])
@@ -395,6 +401,7 @@ class CleanStop(unittest.TestCase):
             base = Path(scratch)
             login = base / "sandbox-login"
             login.mkdir(mode=0o700)
+            native = make_vendor(base / "vendor")
             rows = base / "runs.md"
             append_run_row(rows, {"run_id": "prior", "test": "T0", "facts": {
                 "real_home_invisible": "pass", "tmux_unset": "pass", "cleanup": "pass"}})
@@ -428,7 +435,8 @@ class CleanStop(unittest.TestCase):
             with patch.object(t1, "SANDBOX_LOGIN", login), patch.object(sandbox, "SANDBOX_LOGIN", login), \
                     patch.object(t1, "RunTmux", FakeServer), patch.object(t1, "teardown_run", side_effect=teardown), \
                     patch.object(t1, "tool_identity", return_value={}), \
-                    patch.object(t1, "cli_binaries", return_value={"codex": Path("/usr/bin/true")}), \
+                    patch.object(t1, "cli_binaries", return_value={"codex": native}), \
+                    patch.object(sandbox, "cli_binaries", return_value={"codex": native}), \
                     patch.object(t1, "wait_for_enter", return_value=False) as enter, \
                     contextlib.redirect_stdout(output):
                 summary = t1.run_t1(runs_md=rows, witnessed_by="majkee", runs_root=base / "runs")

@@ -1,7 +1,8 @@
 """T1 verdict logic, offline, on hand-built runs.
 
-The samples take their event names from `verdict.T1_EVENTS`, so pinning the real
-names after T1's first capture changes that one table and nothing here.
+The samples take their event names from `verdict.T1_EVENTS`, so re-pinning the names
+changes that one table and nothing here. The table was pinned from T1 run 2's record
+(POINT 16); RealRecord judges that record itself.
 """
 import json
 import tempfile
@@ -23,9 +24,17 @@ QUEUED = {"exit": 0, "stdout": f"Queued message 01a3aaaa-1111-7222-8333-44444444
 ALL_PASS = {"accepted": PASS, "arrived": PASS, "read": PASS}
 
 
-def event(cls, text):
-    kind, subtype = sorted(verdict.T1_EVENTS[cls])[0]
-    return {"timestamp": "2026-11-29T12:00:00Z", "type": kind, "payload": {"type": subtype, "message": text}}
+def event(cls, text, **payload):
+    kind, subtype, *role = sorted(verdict.T1_EVENTS[cls])[0]
+    body = {"type": subtype, "message": text, **payload}
+    if role:
+        body["role"] = role[0]
+    return {"timestamp": "2026-11-29T12:00:00Z", "type": kind, "payload": body}
+
+
+def done(**payload):
+    """The completion of a turn (the `complete` class)."""
+    return event("complete", "", **payload)
 
 
 META = {"timestamp": "2026-11-29T12:00:00Z", "type": "session_meta", "payload": {"id": THREAD}}
@@ -103,10 +112,15 @@ class T1(unittest.TestCase):
         records = full_exchange() + [event("output", "SECRET: TULIP-0000")]
         self.assertEqual(evaluate_t1(self.run_with(records=records))["read"], FAIL)
 
-    def test_receipt_without_read_fails(self):
-        records = [META, event("input", POINTER), event("output", "Done, I have read it.")]
+    def test_answer_without_a_read_fails_once_the_turn_completed(self):
+        records = [META, event("input", POINTER), event("output", "Done, I have read it."), done()]
         self.assertEqual(evaluate_t1(self.run_with(records=records)),
                          {"accepted": PASS, "arrived": PASS, "read": FAIL})
+
+    def test_answer_inside_an_open_turn_is_not_yet_a_fail(self):
+        # 0.172.0 writes commentary answers inside a turn, before its tool calls (fixture line 26).
+        records = [META, event("input", POINTER), event("output", "I'll read the pointed file.")]
+        self.assertEqual(evaluate_t1(self.run_with(records=records))["read"], UNKNOWN)
 
     # The right secret without a recognised read: the names need pinning, not a fail.
     def test_secret_without_recognised_tool_call_is_unknown_with_a_hint(self):
@@ -133,10 +147,18 @@ class T1(unittest.TestCase):
 
     # Arrival is only an input.
     def test_pointer_seen_only_outside_the_input_class_is_unknown_with_a_hint(self):
-        echoed = {"type": "response_item", "payload": {"type": "message", "role": "user", "content": POINTER}}
+        # Even in a complete record: the pointer is there, so the names need a look, not the recipient.
+        echoed = {"type": "event_msg", "payload": {"type": "item_completed",
+                                                   "item": {"type": "UserMessage", "content": POINTER}}}
+        judgement = explain_t1(self.run_with(records=[META, echoed, done()]))["arrived"]
+        self.assertEqual(judgement.verdict, UNKNOWN)
+        self.assertIn("event_msg/item_completed", judgement.reason)
+
+    def test_the_role_tells_a_pointer_input_from_an_echo(self):
+        echoed = {"type": "response_item", "payload": {"type": "message", "role": "assistant", "content": POINTER}}
         judgement = explain_t1(self.run_with(records=[META, echoed]))["arrived"]
         self.assertEqual(judgement.verdict, UNKNOWN)
-        self.assertIn("response_item/message", judgement.reason)
+        self.assertIn("response_item/message/assistant", judgement.reason)
 
     def test_facts_are_kept_apart(self):
         echoed = {"type": "response_item", "payload": {"type": "message", "content": POINTER}}
@@ -167,6 +189,115 @@ class T1(unittest.TestCase):
         stale = Run(tempfile.mkdtemp(dir=self.scratch), records=[
             META, {"type": "event_msg", "payload": {"type": "pinned_input", "message": POINTER}}]).root
         self.assertEqual(evaluate_t1(stale)["arrived"], UNKNOWN)
+
+
+class TurnRules(unittest.TestCase):
+    """POINT 16: read and arrived fail once the evidence is complete; unknown only while it is not."""
+
+    TURN = "01a2ffff-0000-7000-8000-0000000turn1"
+
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def explain(self, records, raw_tail=""):
+        return explain_t1(Run(tempfile.mkdtemp(dir=self._scratch.name), records=records, raw_tail=raw_tail).root)
+
+    def tried_and_failed(self):
+        """The shape of T1 run 2: a tool call on the file, an answer without the secret, the turn over."""
+        return [META, event("input", POINTER), event("tool_call", f"cat {POINTER_FILE}"),
+                event("output", "I couldn't read the file.")]
+
+    def test_completed_turn_without_the_secret_fails(self):
+        judgement = self.explain(self.tried_and_failed() + [done()])["read"]
+        self.assertEqual(judgement.verdict, FAIL)
+        self.assertIn("completed on line 5", judgement.reason)
+        self.assertIn("tool call on the file on line 3", judgement.reason)
+
+    def test_open_turn_stays_unknown(self):
+        judgement = self.explain(self.tried_and_failed())["read"]
+        self.assertEqual(judgement.verdict, UNKNOWN)
+        self.assertIn("did not complete by the deadline", judgement.reason)
+
+    def test_a_completion_before_the_pointer_is_not_its_turn(self):
+        records = [META, event("input", "Reply READY now."), event("output", "READY"), done()]
+        records += self.tried_and_failed()[1:]
+        self.assertEqual(self.explain(records)["read"].verdict, UNKNOWN)
+
+    def test_a_completion_of_another_turn_is_skipped(self):
+        records = [META, event("input", POINTER, turn_id=self.TURN), event("output", "working"),
+                   done(turn_id="01a2ffff-0000-7000-8000-0000helper99")]
+        self.assertEqual(self.explain(records)["read"].verdict, UNKNOWN)
+        self.assertEqual(self.explain(records + [done(turn_id=self.TURN)])["read"].verdict, FAIL)
+
+    def test_a_record_with_hidden_lines_cannot_fail(self):
+        self.assertEqual(self.explain(self.tried_and_failed() + [done()],
+                                      raw_tail='{"type": "event_msg", "payl')["read"].verdict, UNKNOWN)
+
+    def test_secret_only_in_a_tool_output_still_fails_and_says_where(self):
+        output = {"type": "response_item", "payload": {"type": "custom_tool_call_output", "output": SECRET}}
+        records = self.tried_and_failed()[:3] + [output, event("output", "Done."), done()]
+        judgement = self.explain(records)["read"]
+        self.assertEqual(judgement.verdict, FAIL)
+        self.assertIn("line 4 response_item/custom_tool_call_output", judgement.reason)
+
+    def test_the_right_secret_back_still_passes_and_a_wrong_frame_still_fails(self):
+        self.assertEqual(self.explain(full_exchange() + [done()])["read"].verdict, PASS)
+        records = self.tried_and_failed()[:3] + [event("output", "SECRET: TULIP-0000")]
+        self.assertEqual(self.explain(records)["read"].verdict, FAIL)  # no completion needed for a wrong word
+
+    def test_arrived_fails_when_a_complete_record_has_no_pointer(self):
+        records = [META, event("input", "Reply READY now."), event("output", "READY"), done()]
+        judgement = self.explain(records)["arrived"]
+        self.assertEqual(judgement.verdict, FAIL)
+        self.assertIn("line 4", judgement.reason)
+
+    def test_arrived_stays_unknown_while_an_input_waits_or_lines_are_hidden(self):
+        waiting = [META, event("input", "Reply READY now."), event("output", "READY")]
+        self.assertEqual(self.explain(waiting)["arrived"].verdict, UNKNOWN)
+        self.assertEqual(self.explain([META])["arrived"].verdict, UNKNOWN)  # nothing completed yet
+        complete = waiting + [done()]
+        self.assertEqual(self.explain(complete, raw_tail='{"type": "ev')["arrived"].verdict, UNKNOWN)
+
+
+REAL = support.FIXTURES / "codex" / "codex-native-0.172.t1-run2.jsonl"
+REAL_THREAD = "01a22a34-edee-7ca2-a1cd-2acc6c2114e7"
+REAL_FILE = ("/home/hruzam/relaytest-home/work/20261130T020601Z-6376d498/"
+             "point.20261130T020601Z-6376d498.md")
+
+
+class RealRecord(unittest.TestCase):
+    """T1 run 2 (20261130T020601Z-6376d498, codex-cli 0.172.0), its scrubbed record, judged again."""
+
+    def setUp(self):
+        self._scratch = tempfile.TemporaryDirectory()
+        self.root = Path(self._scratch.name) / "20261130T020601Z-6376d498"
+        sessions = self.root / "home" / ".codex" / "sessions" / "2026" / "11" / "30"
+        sessions.mkdir(parents=True)
+        (sessions / f"rollout-2026-11-30T03-07-21-{REAL_THREAD}.jsonl").write_bytes(REAL.read_bytes())
+        (self.root / "home" / "work" / "receipts").mkdir(parents=True)  # empty, as in the run
+        # The run's own plan, with a stand-in secret: the real one never reached the record.
+        (self.root / "t1.json").write_text(json.dumps({
+            "pointer": f"[poke t1] read {REAL_FILE}", "pointer_file": REAL_FILE,
+            "secret": "word_standin_for_the_fixture", "thread_id": REAL_THREAD,
+            "receipt_dir": "home/work/receipts"}))
+        (self.root / "carrier.json").write_text(json.dumps({
+            "exit": 0, "stderr": "",
+            "stdout": f"Queued message 01a22a34-0000-7000-8000-000000000000 for thread {REAL_THREAD}.\n"}))
+
+    def tearDown(self):
+        self._scratch.cleanup()
+
+    def test_run_2_reads_accepted_pass_arrived_pass_read_fail(self):
+        self.assertEqual(evaluate_t1(self.root), {"accepted": PASS, "arrived": PASS, "read": FAIL})
+
+    def test_the_reasons_name_the_lines(self):
+        reasons = {fact: j.reason for fact, j in explain_t1(self.root).items()}
+        self.assertEqual(reasons["arrived"], "pointer as input on line 23")
+        self.assertEqual(reasons["read"], "the turn answering the pointer (line 23) completed on line 39; "
+                                          "tool call on the file on line 27; secret not back")
 
 
 class Accepted(unittest.TestCase):
@@ -240,8 +371,9 @@ class Receipts(unittest.TestCase):
     def test_no_receipt_yet_falls_back_to_the_record(self):
         records = self.read_and_receipt()[:3]
         self.assertEqual(evaluate_t1(self.run_with(records, receipts=None))["read"], UNKNOWN)
-        answered = [META, event("input", POINTER), event("output", "Done.")]
+        answered = [META, event("input", POINTER), event("output", "Done."), done()]
         self.assertEqual(evaluate_t1(self.run_with(answered, receipts=()))["read"], FAIL)
+        self.assertEqual(evaluate_t1(self.run_with(answered[:-1], receipts=()))["read"], UNKNOWN)
 
     def test_receipt_dir_must_stay_inside_the_run(self):
         for bad in ("/home/hruzam/.codex", "../elsewhere", ""):

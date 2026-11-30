@@ -14,6 +14,7 @@ SANDBOX_HOME = Path("/home/hruzam/relaytest-home")
 SANDBOX_CODE = Path("/home/hruzam/relaytest-lib/relaytest")
 SANDBOX_EVIDENCE = Path("/home/hruzam/relaytest-evidence")
 SANDBOX_LOGIN = Path("/home/hruzam/.local/share/nablarva/sandbox-home")
+SANDBOX_CODEX_VENDOR = Path("/home/hruzam/relaytest-codex-vendor")
 
 
 def private_directory(path: Path):
@@ -62,6 +63,35 @@ def write_json(path: Path, value):
     path.chmod(0o600)
 
 
+def codex_vendor_root(binary: Path) -> Path:
+    """Validate the complete vendor layout belonging to a canonical bin/codex."""
+    binary = Path(binary)
+    try:
+        if not binary.is_absolute() or binary.resolve(strict=True) != binary:
+            raise ValueError("Codex executable must be a resolved real path")
+        vendor = binary.parent.parent
+        if binary != vendor / "bin/codex":
+            raise ValueError("Codex executable must be vendor/bin/codex")
+        for name in ("bin/codex", "bin/codex-code-mode-host", "codex-path/rg",
+                     "codex-resources/bwrap", "codex-package.json"):
+            path = (vendor / name).resolve(strict=True)
+            if not path.is_relative_to(vendor):
+                raise ValueError("Codex vendor program symlink escapes its folder")
+            if not stat.S_ISREG(path.stat().st_mode):
+                raise ValueError("Codex vendor programs/resources must be regular files")
+            if name != "codex-package.json" and not os.access(path, os.X_OK):
+                raise ValueError("Codex vendor program is not executable: " + name)
+        for path in vendor.rglob("*"):
+            if path.is_symlink():
+                if path.readlink().is_absolute() or not path.resolve(strict=True).is_relative_to(vendor):
+                    raise ValueError("Codex vendor symlink cannot escape or name an absolute host path")
+            elif not (path.is_file() or path.is_dir()):
+                raise ValueError("Codex vendor contains a nonregular resource")
+        return vendor
+    except (OSError, RuntimeError) as error:
+        raise ValueError("invalid Codex vendor layout: " + str(error)) from error
+
+
 def cli_binaries() -> dict[str, Path]:
     """Resolve installed executables only; never inspect CLI homes or logins."""
     found = {}
@@ -81,6 +111,12 @@ def cli_binaries() -> dict[str, Path]:
             if not binary.is_file():
                 binary = package / "vendor" / (triple + "-unknown-linux-musl") / "bin" / "codex"
         if binary.is_file() and os.access(binary, os.X_OK):
+            if name == "codex":
+                vendor = binary.parent.parent.resolve(strict=True)
+                binary = binary.resolve(strict=True)
+                if binary != vendor / "bin/codex":
+                    raise ValueError("Codex executable symlink escapes its resolved vendor")
+                codex_vendor_root(binary)
             found[name] = binary
     return found
 
@@ -108,13 +144,20 @@ def sandbox_command(run_root: Path, command: list[str], binaries=None, *, home_s
                    "XDG_DATA_HOME": str(SANDBOX_HOME / ".local/share"),
                    "XDG_STATE_HOME": str(SANDBOX_HOME / ".local/state"),
                    "XDG_RUNTIME_DIR": str(SANDBOX_HOME / ".run"),
-                   "TMPDIR": str(SANDBOX_HOME / "tmp"), "PATH": "/home/hruzam/relaytest-bin:/usr/bin:/bin",
+                   "TMPDIR": str(SANDBOX_HOME / "tmp"),
+                   "PATH": str(SANDBOX_CODEX_VENDOR / "bin") + ":/home/hruzam/relaytest-bin:/usr/bin:/bin",
                    "LANG": "C.UTF-8", "TERM": "xterm-256color", "RELAYTEST_RUN_ID": root.name,
                    "RELAYTEST_CODE": str(SANDBOX_CODE), "RELAYTEST_EVIDENCE": str(SANDBOX_EVIDENCE),
                    "PYTHONPATH": str(SANDBOX_CODE.parent)}
     for name, value in environment.items():
         args.extend(["--setenv", name, value])
     for name, binary in (binaries or {}).items():
+        if name == "codex":
+            if Path(binary) != cli_binaries().get("codex"):
+                raise ValueError("bind source is not the resolved Codex installation")
+            vendor = codex_vendor_root(Path(binary))
+            args.extend(["--ro-bind", str(vendor), str(SANDBOX_CODEX_VENDOR)])
+            continue
         # This destination's parent is the blank writable tmpfs, so bwrap can
         # create mountpoints without trying to write into the read-only /opt.
         args.extend(["--ro-bind", str(binary), "/home/hruzam/relaytest-bin/" + name])

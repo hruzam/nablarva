@@ -130,16 +130,31 @@ def evaluate_t0(run_root: Path) -> dict[str, str]:
 # The secret comes back either in an answer framed "SECRET: <word>" or as a receipt file
 # <receipt_dir>/<word>.txt (check.relay-tests.md §4: "the file asks for receipts/<nonce>.txt").
 
-# PLACEHOLDERS: the one table to change when T1's first real capture is read.
-# Each class is a set of (record "type", "payload.type") pairs, as records.Record reports them.
-# Both sides read this object: the verdict uses input/tool_call/output, the live side
-# (t1_subject, t1) uses metadata/complete/tokens (agreed with dev-cartan, POINT 07).
+# The one table of T1 event names. PINNED 2026-11-30 (POINT 16) from the first real record,
+# T1 run 2 (20261130T020601Z-6376d498, codex-cli 0.172.0), scrubbed into
+# tests/fixtures/codex/codex-native-0.172.t1-run2.jsonl. Each class is a set of selectors as
+# records.Record.matches reads them: (record "type", "payload.type"), or with a third item,
+# "payload.role", where one pair carries several roles (response_item/message holds the
+# developer, user and assistant messages alike).
+# Both sides read this object: the verdict uses input/tool_call/output/complete, the live side
+# (t1_subject, t1) uses metadata/complete/tokens (agreed with dev-cartan, POINT 07). The live side
+# tests `(type, payload.type) in ...`, so those three classes hold pairs only (test_contract.py).
 T1_EVENTS = {
-    "input": {("event_msg", "user_message")},
-    "tool_call": {("event_msg", "exec_command_begin"), ("response_item", "function_call")},
-    "output": {("event_msg", "agent_message")},
-    "metadata": {("session_meta", None)},  # session_meta carries no payload.type
-    "complete": {("event_msg", "task_complete"), ("event_msg", "turn_complete")},
+    "input": {("response_item", "message", "user")},  # observed 0.172.0, 2026-11-30
+    "tool_call": {
+        # observed 0.172.0, 2026-11-30: the code-mode `exec` tool; the command sits inside its
+        # JavaScript `input`, e.g. tools.exec_command({cmd: "cat point.<run>.md", ...})
+        ("response_item", "custom_tool_call"),
+        # older, not in the 0.172 record; kept by POINT 16's word. exec_command_begin is in
+        # termbrana's codex-0.166.synthetic fixture; function_call is in no fixture.
+        ("response_item", "function_call"),
+        ("event_msg", "exec_command_begin"),
+    },
+    "output": {("response_item", "message", "assistant")},  # observed 0.172.0, 2026-11-30
+    "metadata": {("session_meta", None)},  # observed 0.172.0, 2026-11-30; no payload.type
+    "complete": {("event_msg", "task_complete")},  # observed 0.172.0, 2026-11-30
+    # observed 0.172.0, 2026-11-30: info.total_token_usage, where run 2's 71477 came from
+    # (its top-level token_usage_record says the same total; the live side does not read it)
     "tokens": {("event_msg", "token_count")},
 }
 # Observed, not a placeholder: the answer of real `codex queue` calls
@@ -165,11 +180,61 @@ def _one_rollout(rollouts):
     return rollouts[0], None
 
 
-def _elsewhere(rollout, needle, pairs) -> str:
+def _elsewhere(rollout, needle, selectors) -> str:
     """Where a needle shows up outside the expected classes: the hint for pinning names."""
-    seen = [f"line {r.line} {r.kind}/{r.subtype}" for r in rollout.search(needle)
-            if (r.kind, r.subtype) not in pairs]
+    seen = [f"line {r.line} {r.label}" for r in rollout.search(needle)
+            if not any(r.matches(s) for s in selectors)]
     return f"; seen outside the table at {', '.join(seen[:3])}" if seen else ""
+
+
+def _pointer_inputs(rollout, pointer) -> list:
+    return [r for r in rollout.where(T1_EVENTS["input"]) if r.contains(pointer.strip())]
+
+
+def _turn_ids(record) -> set:
+    """Every `turn_id` value in a record (0.172.0 puts it in the payload or the message metadata)."""
+    return {text for path, text in record.strings() if path and path[-1] == "turn_id"}
+
+
+def _completion(rollout, opened):
+    """The first completion after `opened` that belongs to its turn, or None.
+
+    A completion naming another turn (a helper agent's, say) is skipped; a record that
+    names no turn is matched by its place in the file.
+    """
+    turn = _turn_ids(opened)
+    for record in rollout.where(T1_EVENTS["complete"]):
+        if record.line > opened.line:
+            ids = _turn_ids(record)
+            if not turn or not ids or turn & ids:
+                return record
+    return None
+
+
+def _settled(rollout):
+    """The last completion, when the record is whole and no input came after it; else None."""
+    if not rollout.whole:
+        return None
+    done = rollout.where(T1_EVENTS["complete"])
+    inputs = rollout.where(T1_EVENTS["input"])
+    if not done or (inputs and inputs[-1].line > done[-1].line):
+        return None
+    return done[-1]
+
+
+def _pointer_turn(rollout, pointer):
+    """(the pointer's input, the completion of the turn that answered it, why not)."""
+    if not _nonempty(pointer):
+        return None, None, "the plan names no pointer, so its turn cannot be found"
+    if not rollout.whole:
+        return None, None, "the record has unreadable or cut-off lines"
+    hits = _pointer_inputs(rollout, pointer)
+    if not hits:
+        return None, None, "the pointer is not among the inputs"
+    closed = _completion(rollout, hits[0])
+    if closed is None:
+        return hits[0], None, f"the turn answering the pointer (line {hits[0].line}) did not complete by the deadline"
+    return hits[0], closed, ""
 
 
 def judge_accepted(carrier, thread_id=None) -> Judgement:
@@ -191,18 +256,27 @@ def judge_accepted(carrier, thread_id=None) -> Judgement:
 
 
 def judge_arrived(rollouts, pointer) -> Judgement:
-    """arrived: the pointer line as an input in the session's own record."""
+    """arrived: the pointer line as an input in the session's own record.
+
+    Fail (head's rule, POINT 16): the record is whole, every input in it was answered to
+    completion, and the pointer is nowhere in it. Seen outside the input class stays
+    unknown: then the names need a look, not the recipient.
+    """
     if not _nonempty(pointer):
         return Judgement(UNKNOWN, "the plan names no pointer")
     rollout, problem = _one_rollout(rollouts)
     if problem:
         return problem
     needle = pointer.strip()
-    hits = [r for r in rollout.where(T1_EVENTS["input"]) if r.contains(needle)]
+    hits = _pointer_inputs(rollout, needle)
     if hits:
         return Judgement(PASS, f"pointer as input on line {hits[0].line}")
-    return Judgement(UNKNOWN, "pointer not among the inputs by the deadline"
-                     + _elsewhere(rollout, needle, T1_EVENTS["input"]))
+    elsewhere = _elsewhere(rollout, needle, T1_EVENTS["input"])
+    settled = _settled(rollout)
+    if settled is not None and not elsewhere:
+        return Judgement(FAIL, f"record complete (its last turn ended on line {settled.line}) "
+                               "and no input holds the pointer")
+    return Judgement(UNKNOWN, "pointer not among the inputs by the deadline" + elsewhere)
 
 
 def judge_read(rollouts, pointer_file, secret, pointer=None, receipts=None, back_pairs=None) -> Judgement:
@@ -210,11 +284,15 @@ def judge_read(rollouts, pointer_file, secret, pointer=None, receipts=None, back
 
     The word comes back in a framed answer or as a receipt file name; `receipts` is the
     list of file names in the receipt folder, or None when the run uses no receipts.
-    Fail: a framed answer or a receipt with another word, or an answer with neither a
-    tool call on the file nor the secret. The right secret without a recognised tool
-    call is unknown (confirmed, POINT 05): the file was read somehow, so the tool_call
-    names need pinning. `back_pairs` widens where the secret may come back (T2's
-    pointer 1 brings it back inside its approval request); answers stay `output`.
+    Fail: a framed answer or a receipt with another word; or (head's rule, POINT 16) the
+    turn that answered the pointer completed and the secret did not come back, in an
+    answer or as a receipt, whether the file was tried or not. Unknown otherwise only while
+    that turn is open at the deadline, or when the record is missing, unreadable or cut off.
+    The right secret without a recognised tool call is unknown (confirmed, POINT 05): the
+    file was read somehow, so the tool_call names need a look. A recognised tool call is
+    an attempt, not proof of a read: in T1 run 2 both calls failed to start.
+    `back_pairs` widens where the secret may come back (T2's pointer 1 brings it back
+    inside its approval request); answers stay `output`.
     """
     if not _nonempty(pointer_file) or not _nonempty(secret):
         return Judgement(UNKNOWN, "the plan names no pointer file or no secret")
@@ -239,8 +317,8 @@ def judge_read(rollouts, pointer_file, secret, pointer=None, receipts=None, back
     name = Path(pointer_file).name
     reads = [r for r in rollout.where(T1_EVENTS["tool_call"])
              if r.contains(pointer_file) or (name and r.contains(name))]
-    returning = rollout.where(back_pairs) if back_pairs is not None else outputs
-    back = [r for r in returning if r.contains(secret)]
+    returning_selectors = back_pairs if back_pairs is not None else T1_EVENTS["output"]
+    back = [r for r in rollout.where(returning_selectors) if r.contains(secret)]
     if receipt and reads:
         return Judgement(PASS, f"file read on line {reads[0].line}, receipt {receipt} written")
     if receipt:
@@ -258,11 +336,14 @@ def judge_read(rollouts, pointer_file, secret, pointer=None, receipts=None, back
         return Judgement(UNKNOWN, f"secret back on line {back[0].line} with no recognised tool call "
                                   "on the file; check the tool_call names"
                          + _elsewhere(rollout, pointer_file, T1_EVENTS["tool_call"]))
-    if reads:
-        return Judgement(UNKNOWN, f"file read on line {reads[0].line}; secret not back by the deadline")
-    if outputs:
-        return Judgement(FAIL, f"answered on line {outputs[0].line} without reading the file")
-    return Judgement(UNKNOWN, "no tool call on the file and no answer by the deadline")
+    # The secret has not come back. Fail once the turn that answered the pointer is over.
+    tried = f"tool call on the file on line {reads[0].line}" if reads else "no tool call on the file"
+    opened, closed, why = _pointer_turn(rollout, pointer)
+    if closed is not None:
+        return Judgement(FAIL, f"the turn answering the pointer (line {opened.line}) completed on line "
+                               f"{closed.line}; {tried}; secret not back"
+                         + _elsewhere(rollout, secret, returning_selectors))
+    return Judgement(UNKNOWN, f"{tried}; secret not back; {why}")
 
 
 def _inside(root: Path, relative) -> Path | None:

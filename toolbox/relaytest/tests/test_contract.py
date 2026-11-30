@@ -94,13 +94,34 @@ class T1Seam(unittest.TestCase):
 class OneTable(unittest.TestCase):
     """One table of event names for both sides (POINT 07, agreed with dev-cartan)."""
 
-    def test_table_holds_every_class_as_sets_of_pairs(self):
+    LIVE_CLASSES = ("metadata", "complete", "tokens")  # read by t1_subject/t1 as `(type, payload.type) in ...`
+
+    def test_table_holds_every_class_as_sets_of_selectors(self):
         from relaytest.verdict import T1_EVENTS
         self.assertEqual(set(T1_EVENTS), {"input", "tool_call", "output", "metadata", "complete", "tokens"})
-        for name, pairs in T1_EVENTS.items():
-            self.assertIsInstance(pairs, set, name)
-            for pair in pairs:
-                self.assertTrue(isinstance(pair, tuple) and len(pair) == 2 and isinstance(pair[0], str), (name, pair))
+        for name, selectors in T1_EVENTS.items():
+            self.assertIsInstance(selectors, set, name)
+            for selector in selectors:
+                self.assertTrue(isinstance(selector, tuple) and len(selector) in (2, 3)
+                                and isinstance(selector[0], str), (name, selector))
+                if len(selector) == 3:
+                    self.assertIsInstance(selector[2], str, (name, selector))
+
+    def test_the_live_side_classes_hold_pairs_only(self):
+        # A role selector there would never match the live side's pair test, silently.
+        from relaytest.verdict import T1_EVENTS
+        for name in self.LIVE_CLASSES:
+            self.assertTrue(all(len(selector) == 2 for selector in T1_EVENTS[name]), name)
+
+    def test_every_selector_is_observed_in_the_real_record_or_named_as_kept(self):
+        # POINT 16: only what the 0.172.0 record shows, plus the older tool calls kept by the head's word.
+        from relaytest.records import read_rollout
+        from relaytest.verdict import T1_EVENTS
+        rollout = read_rollout(REAL_RECORD)
+        unseen = {(name, selector) for name, selectors in T1_EVENTS.items() for selector in selectors
+                  if not rollout.where({selector})}
+        self.assertEqual(unseen, {("tool_call", ("response_item", "function_call")),
+                                  ("tool_call", ("event_msg", "exec_command_begin"))})
 
     def test_session_meta_matches_without_a_payload_type(self):
         from relaytest.records import parse_jsonl
@@ -111,6 +132,35 @@ class OneTable(unittest.TestCase):
 
 def _live_side_switched() -> bool:
     return not any("BOOTSTRAP_EVENTS" in path.read_text() for path in _t1_sources())
+
+
+REAL_RECORD = support.FIXTURES / "codex" / "codex-native-0.172.t1-run2.jsonl"
+REAL_THREAD = "01a22a34-edee-7ca2-a1cd-2acc6c2114e7"
+REAL_WORKDIR = Path("/home/hruzam/relaytest-home/work/20261130T020601Z-6376d498")
+
+
+class LiveSideOnTheRealRecord(unittest.TestCase):
+    """The live side's readers, unchanged, on T1 run 2's record with the pinned table (POINT 16)."""
+
+    def test_the_thread_is_found_from_session_meta(self):
+        from relaytest import t1_subject
+        self.assertEqual(t1_subject.thread_from_record(REAL_RECORD, REAL_WORKDIR), REAL_THREAD)
+
+    def test_both_turns_are_seen_to_complete(self):
+        from relaytest import t1_subject
+        events = t1_subject.read_events(REAL_RECORD)
+        self.assertEqual(len(events), 39)
+        self.assertTrue(t1_subject.completed(events[:18]))  # the READY turn, before the queue
+        self.assertTrue(t1_subject.completed(events[18:]))  # the pointer's turn, after it
+        self.assertFalse(t1_subject.completed(events[18:38]))
+
+    def test_tokens_read_71477_from_token_count(self):
+        from relaytest import t1
+        with tempfile.TemporaryDirectory() as scratch:
+            sessions = Path(scratch) / "home" / ".codex" / "sessions"
+            sessions.mkdir(parents=True)
+            (sessions / "rollout-real.jsonl").write_bytes(REAL_RECORD.read_bytes())
+            self.assertEqual(t1.token_usage(Path(scratch))["total_tokens"], 71477)
 
 
 @unittest.skipUnless(_live_side_switched(), "the live side still has its own BOOTSTRAP_EVENTS (dev-cartan)")

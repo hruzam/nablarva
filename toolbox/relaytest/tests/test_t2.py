@@ -139,8 +139,9 @@ QUEUED = {"exit": 0, "stdout": f"Queued message 01a3-m for thread {THREAD}.\n", 
 
 
 def t1_event(cls, text):
-    kind, subtype = sorted(verdict.T1_EVENTS[cls])[0]
-    return {"timestamp": "2026-11-29T12:00:00Z", "type": kind, "payload": {"type": subtype, "message": text}}
+    kind, subtype, *role = sorted(verdict.T1_EVENTS[cls])[0]
+    body = {"type": subtype, "message": text} | ({"role": role[0]} if role else {})
+    return {"timestamp": "2026-11-29T12:00:00Z", "type": kind, "payload": body}
 
 
 class Pointers(unittest.TestCase):

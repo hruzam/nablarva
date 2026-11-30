@@ -10,11 +10,12 @@ CODEX = support.FIXTURES / "codex"
 
 
 class Fixtures(unittest.TestCase):
-    """Shape checks only: these are termbrana's fixtures, not a T1 capture (SOURCE.md)."""
+    """Shape checks: termbrana's fixtures and T1 run 2's scrubbed record (SOURCE.md)."""
 
     def test_every_fixture_reads_with_line_numbers(self):
         expected = {"codex-native-0.167.jsonl": 9, "codex-native-source-derived.jsonl": 6,
-                    "codex-approval.synthetic.jsonl": 2, "codex-0.166.synthetic.jsonl": 6}
+                    "codex-approval.synthetic.jsonl": 2, "codex-0.166.synthetic.jsonl": 6,
+                    "codex-native-0.172.t1-run2.jsonl": 39}
         for name, count in expected.items():
             rollout = read_rollout(CODEX / name)
             self.assertEqual(len(rollout.records), count, name)
@@ -42,6 +43,36 @@ class Fixtures(unittest.TestCase):
         rollout = read_rollout(CODEX / "codex-native-0.167.jsonl")
         self.assertEqual([r.line for r in rollout.search("fixture://not-fetched")], [7])
         self.assertEqual(len(rollout.where({("event_msg", "item_completed")})), 6)
+
+
+class Selectors(unittest.TestCase):
+    """(type, payload.type) pairs, and triples that also name payload.role (POINT 16)."""
+
+    def test_the_real_record_tells_roles_apart(self):
+        rollout = read_rollout(CODEX / "codex-native-0.172.t1-run2.jsonl")
+        self.assertTrue(rollout.whole)
+        messages = rollout.where({("response_item", "message")})
+        self.assertEqual(len(messages), 11)  # 5 developer, 3 user, 3 assistant
+        self.assertEqual([r.line for r in rollout.where({("response_item", "message", "developer")})],
+                         [4, 5, 6, 7, 20])
+        self.assertEqual([r.line for r in rollout.where({("response_item", "message", "user")})], [8, 12, 23])
+        self.assertEqual([r.line for r in rollout.where({("response_item", "message", "assistant")})], [15, 26, 36])
+        self.assertEqual(rollout.records[22].label, "response_item/message/user")
+        self.assertEqual(rollout.records[0].label, "session_meta/None")
+
+    def test_pairs_and_triples_mix_in_one_set(self):
+        rollout = parse_jsonl('{"type":"r","payload":{"type":"m","role":"user"}}\n'
+                              '{"type":"r","payload":{"type":"m","role":"assistant"}}\n'
+                              '{"type":"e","payload":{"type":"done"}}\n'
+                              '{"type":"r","payload":{"type":"m","role":["user"]}}\n')
+        self.assertEqual([r.line for r in rollout.where({("r", "m", "user"), ("e", "done")})], [1, 3])
+        self.assertEqual([r.line for r in rollout.where({("r", "m")})], [1, 2, 4])
+        self.assertIsNone(rollout.records[3].role)  # only a string is a role
+
+    def test_whole_means_nothing_hidden(self):
+        self.assertTrue(parse_jsonl('{"type":"a"}\n').whole)
+        self.assertFalse(parse_jsonl('{"type":"a"}\nnot json\n').whole)
+        self.assertFalse(parse_jsonl('{"type":"a"}').whole)
 
 
 class Tolerance(unittest.TestCase):
