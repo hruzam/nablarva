@@ -1,4 +1,5 @@
 """The sole gateway to a newly created, run-owned tmux server."""
+from datetime import datetime, timezone
 import os
 from pathlib import Path
 import shlex
@@ -35,6 +36,25 @@ ONE_DIGIT = re.compile(r"[0-9]")
 # row's text, never a row of their own (POINT 30).
 ROW_START = re.compile(r"^\W*([0-9])\.\s")
 KEY_SUFFIX = r"(?: \([a-z]+\))?"  # the row's own key hint, as in "Yes, proceed (y)"; never typed
+# POINT 36: every tmux call that fails is kept, with its stderr, as one line of this file in the run root.
+FAILURES = "tmux-failures.jsonl"
+STDERR_KEPT = 500  # characters of a failed call's stderr kept in the file and in the error's text
+
+
+def _kept(stderr) -> str:
+    return (stderr or "").strip()[:STDERR_KEPT]
+
+
+class TmuxFailed(subprocess.CalledProcessError):
+    """A tmux call on the run's own socket exited non-zero. Unlike its parent, its text carries tmux's
+    stderr, so summary.json's error and the runs.md note say why (POINT 36)."""
+
+    def __init__(self, command: str, result):
+        super().__init__(result.returncode, result.args, result.stdout, result.stderr)
+        self.command = command
+
+    def __str__(self):
+        return f"tmux {self.command} exited {self.returncode}: {_kept(self.stderr)}"
 
 
 class RunTmux:
@@ -73,9 +93,34 @@ class RunTmux:
             info = self.socket.lstat()
             if (info.st_dev, info.st_ino) != self._socket_identity or not stat.S_ISSOCK(info.st_mode):
                 raise RuntimeError("run socket was replaced")
-        return subprocess.run(["/usr/bin/tmux", "-S", str(self.socket), "-f", "/dev/null", *args],
-                              env=self.env, cwd=self.run_root, text=True,
-                              capture_output=True, timeout=10, check=check)
+        try:
+            result = subprocess.run(["/usr/bin/tmux", "-S", str(self.socket), "-f", "/dev/null", *args],
+                                    env=self.env, cwd=self.run_root, text=True,
+                                    capture_output=True, timeout=10, check=False)
+        except subprocess.TimeoutExpired as error:
+            self._keep_failure(args, None, f"timed out after {error.timeout} s")
+            raise
+        if result.returncode:
+            self._keep_failure(args, result.returncode, result.stderr)
+            if check:
+                raise TmuxFailed(args[0], result)
+        return result
+
+    def _keep_failure(self, args, code, stderr):
+        """Append one failed call (UTC time, args, exit code, stderr) to the run root's FAILURES file,
+        mode 0600. Best effort: if the file cannot be written, the stderr still travels with the
+        call's result, or in TmuxFailed's text when the call is checked."""
+        line = json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                           "args": list(args), "exit": code, "stderr": _kept(stderr)}, ensure_ascii=False)
+        try:
+            descriptor = os.open(self.run_root / FAILURES,
+                                 os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+            try:
+                os.write(descriptor, (line + "\n").encode())
+            finally:
+                os.close(descriptor)
+        except OSError:
+            pass
 
     def start(self, command: list[str]) -> str:
         if self._started or os.path.lexists(self.socket):
@@ -224,10 +269,20 @@ class RunTmux:
 
         Two reads of this run's pane at least 1 s apart must be equal and must each show the
         half's menu header near the end of the screen's text with exactly one option row reading
-        the label (and the half's footer once below it, where it has one); the pane must not be
-        in a tmux mode. Then that row's one ASCII digit, which must equal the half's pinned digit,
-        is sent as a literal key on this run's own socket: no Enter, never a second key, never a
-        retry (the method is spent before it reads). One read follows 1 s later.
+        the label (and the half's footer once below it, where it has one). Then the pane must not
+        be in a tmux mode: that read comes right before the key, because a paste reaches the
+        program even in copy mode (POINT 35, probe C16). Then that row's one ASCII digit, which
+        must equal the half's pinned digit, goes once on this run's own socket: no Enter, never a
+        second key, never a retry (the method is spent before it reads).
+
+        The key is pasted: `set-buffer -b relaytest-key -- <digit>`, then `paste-buffer -d -b
+        relaytest-key -t <pane>`, without -p, so the pane gets the bare byte, as from a key press.
+        `send-keys` was dropped (POINT 35): with the witness attached read-only (`attach -r`), tmux
+        3.7c refuses it, exit 1, "client is read-only" (T2b run 20261130T225245Z-2d890a19).
+
+        Right after the key, the server's clients are listed (name, client_readonly): the evidence
+        that the witness watched read-only. A failed listing is recorded in the answer, not raised,
+        since the key has gone. One read follows 1 s later.
         """
         if self._typing != "T2b":
             raise RuntimeError("this server may not type")
@@ -250,9 +305,18 @@ class RunTmux:
             raise RuntimeError("the digit is not the half's pinned digit; nothing typed")
         if self._call("display-message", "-p", "-t", self.pane, "#{pane_in_mode}").stdout.strip() != "0":
             raise RuntimeError("the pane is in a tmux mode; nothing typed")
-        self._call("send-keys", "-t", self.pane, "-l", digit)
+        self._call("set-buffer", "-b", "relaytest-key", "--", digit)
+        self._call("paste-buffer", "-d", "-b", "relaytest-key", "-t", self.pane)
+        listed = self._call("list-clients", "-F", "#{client_name}\t#{client_readonly}", check=False)
+        clients = [{"name": name, "client_readonly": readonly}
+                   for name, _, readonly in (row.rpartition("\t") for row in listed.stdout.splitlines())]
         time.sleep(1.0)
-        return {"label": label, "key": digit, "before": second, "after": self.capture()}
+        answer = {"label": label, "key": digit, "before": second}
+        answer["clients"] = clients if listed.returncode == 0 else None
+        if listed.returncode:
+            answer["clients_error"] = _kept(listed.stderr)
+        answer["after"] = self.capture()
+        return answer
 
     def readonly_attach_line(self) -> str:
         """A human command for this already-created server; never execute it here."""

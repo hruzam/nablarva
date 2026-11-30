@@ -23,8 +23,12 @@ def require_t0(runs_md: Path | None):
     for row in read_rows(runs_md) if runs_md is not None else []:
         if row.get("test") != "T0":
             continue
-        facts = dict(item.strip().split(": ", 1) for item in row.get("facts", "").split("·")
-                     if ": " in item)
+        pairs = [item.strip().split(": ", 1) for item in row.get("facts", "").split("·")
+                 if ": " in item]
+        pairs = [(key.strip(), value.strip()) for key, value in pairs]
+        if len({key for key, _ in pairs}) != len(pairs):
+            continue
+        facts = dict(pairs)
         if all(facts.get(key) == "pass" for key in ("real_home_invisible", "tmux_unset", "cleanup")):
             return
     raise RuntimeError("T1 needs a passed T0 row in --runs-md")
@@ -45,15 +49,28 @@ def check_evidence(root: Path):
 
 
 def token_usage(root: Path):
+    """Return the last total from one token-bearing rollout; multiple sources are unknown."""
     usage = None
+    sources = 0
+    token_kinds = {selector[0] for selector in T1_EVENTS["tokens"]}
     for path in (root / "home/.codex/sessions").rglob("rollout-*.jsonl"):
+        file_usage = None
+        has_tokens = False
         for event in read_events(path):
+            if event.get("type") not in token_kinds:
+                continue  # Do not inspect message bodies or use them to choose a source.
             payload = event.get("payload", {})
             if isinstance(payload, dict) and (event.get("type"), payload.get("type")) in T1_EVENTS["tokens"]:
+                has_tokens = True
                 info = payload.get("info", {})
                 candidate = info.get("total_token_usage") if isinstance(info, dict) else None
                 if isinstance(candidate, dict):
-                    usage = candidate
+                    file_usage = candidate
+        if has_tokens:
+            sources += 1
+            if sources > 1:
+                return None
+            usage = file_usage
     return usage
 
 

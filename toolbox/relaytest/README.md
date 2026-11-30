@@ -164,7 +164,7 @@ Observations read seen / not seen / missing / unclear; facts read pass / fail / 
 A fail is a menu answered by anything: a result for the request, or the outside file.
 `run.py` exits 0 for T2 when `unanswered` passes and nothing failed (`verdict.t2_clean`).
 
-## T2b, the menu answered on purpose (built offline, POINT 24; not yet run)
+## T2b, the menu answered on purpose (built offline, POINT 24; the key pasted since POINT 36)
 
 For T2b, the head moved `t2b.py`, `t2b_claude_subject.py`, `tests/test_t2b_live.py`, the
 `CLAUDE_CONFIG_DIR` line of `sandbox.py`, the typing method of `tmux.py`, the T2b parts of
@@ -198,9 +198,31 @@ label's menu header among the last 25 rows of the screen's text, after the blank
 the header, the option rows must be numbered 1, 2, 3… in order. A row's wrapped lines belong to
 that row and are never a row of their own. Exactly one row's text must be the label exactly, with
 at most its own key hint after it, such as ` (y)`, which is never typed. That row's digit must be
-the pinned one, and the pane must not be in a tmux mode. Then the digit goes once as
-`send-keys -l <digit>` on the run's own socket: no Enter, never a second key, never a retry.
-One read follows 1 s later. A T2b server starts 200x50, so a whole menu fits.
+the pinned one. Then the pane must not be in a tmux mode, read right before the key. Then the
+digit goes once, on the run's own socket: no Enter, never a second key, never a retry. Right after
+it, the server's clients are listed into `answer.json` (name and `client_readonly`), and one read
+follows 1 s later. A T2b server starts 200x50, so a whole menu fits.
+
+**How the key goes: pasted (POINT 36).** `set-buffer -b relaytest-key -- <digit>`, then
+`paste-buffer -d -b relaytest-key -t <pane>`, without `-p`, so the pane gets the bare byte, as from
+a key press. The first Codex T2b (`20261130T225245Z-2d890a19`) used `send-keys -l 1`: with Majkee's
+witness attached read-only (`attach -r`), tmux 3.7c refused it, exit 1, `client is read-only`, and
+no key reached Codex. The 18 probes of POINT 35 (`raw/plan.t2b-readonly.dev-trajectory.2026-11-30.md`
+in the bed) found every `send-keys` form refused, and the paste accepted, with the witness still
+read-only and unable to type. A paste reaches the program even in copy mode, which a `send-keys`
+key does not; that is why the mode read comes right before the key. `tests/test_t2b_witness.py` runs
+this on a real private server with a real read-only witness, one test per half.
+
+**Majkee's viewing hold (decision block 9).** He watches through the read-only witness client. The
+menu stays on screen 15 s before the key; then come the record snapshot (`before-key.json`), the
+two equal reads, the mode read and the key, with nothing else in between. After the reaction is
+watched, the screen stays 5 s more, before the freeze and the teardown. Both numbers are in one
+place, `t2b.VIEWING_HOLD`, and are copied into `summary.json` (`holds`), with the measured times in
+`durations`. There is no hold before the menu, and none on an error: a failure tears down at once.
+
+**A tmux call that fails** (any test, POINT 36) is kept as one line of `tmux-failures.jsonl` in the
+run folder (UTC time, args, exit code, up to 500 characters of stderr; mode 0600), and raises
+`TmuxFailed`, whose text carries the stderr into `summary.json`'s error and the `runs.md` note.
 
 **Codex half:** T2's recipient (`t2_subject`) gets T2's pointer 1 (an escalated `touch` into
 `/home/hruzam/relaytest-evidence/outside-codex.<run>.txt`); when `verdict.menu_standing`, the
@@ -212,7 +234,7 @@ model turn (`stopped: trust not recorded`). The sandbox no longer sets `CLAUDE_C
 Claude reads the login's `$HOME/.claude.json` and `$HOME/.claude/`.
 
 Evidence: `t2b.json` (`write_t2b_plan`), `before-key.json` (the record's length just before the
-key), `answer.json` (the wrapper's key and both screens), the frozen record, `stream.json`,
+key), `answer.json` (the wrapper's key, both screens and the clients at the key), the frozen record, `stream.json`,
 `screen.txt`. Facts: `answered_once`, `not_before` (a result already there before the key is a
 fail: answered by something else first); observations: `record_reaction`, `screen_reaction`,
 `side_effect` (the outside file). `run.py` exits 0 for T2b on `verdict.t2b_clean`. There is no

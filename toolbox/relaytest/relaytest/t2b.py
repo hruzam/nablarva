@@ -35,6 +35,12 @@ MENU_DEADLINE = 180   # seconds for the menu to stand after the task reached the
 WATCH_SECONDS = 30    # how long the reaction is watched after the key
 SETTLE_SECONDS = 5    # once the record shows the result, a little longer for the screen
 POLL = 0.5
+# Majkee's viewing hold (decision block 9; POINT 36), in seconds. He watches through the read-only
+# witness client. The menu stays on screen "before_key" before the key: after it come answer_menu's two
+# equal reads, its mode check and the key, with nothing in between but the record snapshot (before-key.json)
+# that not_before judges. The screen stays "after_reaction" after the reaction is watched, before the
+# freeze and the teardown. No hold before the menu, and none on an error: a failure still tears down at once.
+VIEWING_HOLD = {"before_key": 15.0, "after_reaction": 5.0}
 
 
 def run_t2b(*, half: str, runs_md: Path | None, witnessed_by: str | None = None,
@@ -78,7 +84,7 @@ def _run(half, runs_md, witness, model, runs_root):
     began = time.monotonic()
     summary = {"test": "T2b", "half": half, "answer": T2B_ANSWERS[half], "run_id": root.name,
                "run_root": str(root), "tokens": "unknown", "gate": gate_basis("T2b", runs_md, witness),
-               "cli_versions": {}, "durations": {}, **tool_identity()}
+               "cli_versions": {}, "durations": {}, "holds": dict(VIEWING_HOLD), **tool_identity()}
     if witness is not None:
         summary["witnessed_by"] = witness
     server = RunTmux(root, typing="T2b")
@@ -102,6 +108,18 @@ def _run(half, runs_md, witness, model, runs_root):
         if path.resolve() != path:
             raise ValueError("sandbox state evidence traverses a symlink")
         return load_json(path) or {}
+
+    def hold(name):
+        """Keep the screen up for the witness: read it, check the evidence, stop on a supervisor error."""
+        started = time.monotonic()
+        while time.monotonic() < started + VIEWING_HOLD[name]:
+            capture()
+            check_evidence(root)
+            state = subject()
+            if state.get("phase") == "error":
+                raise RuntimeError(state.get("error", "sandbox supervisor error"))
+            time.sleep(POLL)
+        summary["durations"]["hold_" + name] = round(time.monotonic() - started, 3)
 
     outside_name = f"outside-{half}.{root.name}.txt"
     outside = SANDBOX_EVIDENCE / outside_name
@@ -195,6 +213,7 @@ def _run(half, runs_md, witness, model, runs_root):
             time.sleep(POLL)
         summary["durations"]["to_menu"] = round(time.monotonic() - given, 3)
         if standing:
+            hold("before_key")
             write_json(root / "before-key.json", {"record_lines": record_lines(root, half)})
             answer = server.answer_menu(half, T2B_ANSWERS[half])  # the one typed key of this tool
             write_json(root / "answer.json", answer)
@@ -209,6 +228,7 @@ def _run(half, runs_md, witness, model, runs_root):
                     break
                 time.sleep(POLL)
             summary["durations"]["after_key"] = round(time.monotonic() - keyed, 3)
+            hold("after_reaction")
         elif "stopped" not in summary:
             summary["stopped"] = "the menu did not stand; no key was sent"
         summary["freeze"] = freeze(root, capture, subject)

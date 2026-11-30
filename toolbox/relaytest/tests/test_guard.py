@@ -4,8 +4,9 @@ It reads the tool's own source. Outside `relaytest/tmux.py` it fails on:
   * a string naming the tmux executable, as an argv item or a shell command word;
   * an import of any other tmux library;
   * a call to the wrapper's private `_call` (that would bypass its methods);
-  * the two typing commands (TYPING_WORDS) anywhere in the text, comments
-    included, and their short aliases (TYPING_ALIASES) as plain strings.
+  * the typing commands (TYPING_WORDS) anywhere in the text, comments
+    included, and their short aliases (TYPING_ALIASES) as plain strings. Since
+    POINT 36 the key is pasted, so the commands that load a paste buffer count too.
 Docstrings and paths such as /tmp/tmux-1000 are not calls and are allowed.
 Known limit: tmux accepts unambiguous abbreviations of a command; the `_call` and
 executable rules are what stop those from running outside the wrapper.
@@ -21,8 +22,8 @@ from pathlib import Path
 import support
 
 TMUX = "tm" + "ux"
-TYPING_WORDS = ("se" + "nd-keys", "paste" + "-buffer")
-TYPING_ALIASES = {"se" + "nd", "paste" + "b"}
+TYPING_WORDS = ("se" + "nd-keys", "paste" + "-buffer", "set" + "-buffer", "load" + "-buffer")
+TYPING_ALIASES = {"se" + "nd", "paste" + "b", "set" + "b", "load" + "b"}
 WRAPPER = Path("relaytest") / (TMUX + ".py")
 SKIPPED_DIRS = {"__pycache__", "fixtures"}
 SHELL_WORD = re.compile(r"(?:^|[\s;&|(`$])(?:\S*/)?" + TMUX + r"(?:\s|$)")
@@ -126,6 +127,13 @@ class GuardCatches(unittest.TestCase):
         self.bad(f"# later: {TYPING_WORDS[0]} the pointer\n")
         self.bad(f"args = ['{TYPING_WORDS[1]}', '-t', '%1']\n")
         self.bad("server.cmd('send', '-t', '%1')\n")
+
+    def test_catches_the_buffer_loaders_too(self):
+        # POINT 36: a buffer loaded outside the wrapper could be pasted as a key.
+        self.bad(f"args = ['{TYPING_WORDS[2]}', '-b', 'k', '--', '1']\n")
+        self.bad(f"# later: {TYPING_WORDS[3]} from a file\n")
+        self.bad("server.cmd('setb', '-b', 'k')\n")
+        self.bad("server.cmd('loadb', '-')\n")
 
     def test_catches_bypassing_the_wrapper(self):
         self.bad("server._call('display', '-p')\n")

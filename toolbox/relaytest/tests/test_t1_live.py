@@ -16,7 +16,7 @@ import support
 from test_sandbox_vendor import make_vendor
 from relaytest import models, sandbox, t1, t1_subject, verdict
 from relaytest.cap import count_today
-from relaytest.reporting import append_run_row
+from relaytest.reporting import HEADER, append_run_row
 from relaytest.tmux import RunTmux
 from relaytest.verdict import write_carrier
 from relaytest.witness import WitnessRequired
@@ -82,6 +82,112 @@ class UnlabelledCatalog(unittest.TestCase):
         entries = [model("codex-nano", hidden=True), model("codex-mini", supportedReasoningEfforts=[]),
                    model("gpt-6-luna")]
         self.assertEqual(models.choose_smallest(entries, "gpt-6-luna"), "gpt-6-luna")
+
+
+class T0Qualification(unittest.TestCase):
+    CLEAN = "real_home_invisible: pass · tmux_unset: pass · cleanup: pass"
+
+    def runs(self, folder, facts):
+        path = Path(folder) / "runs.md"
+        rows = [f"| r{index} | T0 | fixture | — | {value} | — | 0 | — |\n"
+                for index, value in enumerate(facts)]
+        path.write_text(HEADER + "".join(rows))
+        return path
+
+    def test_repeated_cleanup_fail_then_pass_does_not_qualify(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.runs(folder, ["cleanup: fail · real_home_invisible: pass · tmux_unset: pass · cleanup: pass"])
+            with self.assertRaises(RuntimeError):
+                t1.require_t0(path)
+
+    def test_key_and_value_whitespace_is_trimmed_before_duplicate_check(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.runs(folder, ["cleanup : fail · cleanup: pass · real_home_invisible: pass · tmux_unset: pass"])
+            with self.assertRaises(RuntimeError):
+                t1.require_t0(path)
+            path = self.runs(folder, ["real_home_invisible :  pass · tmux_unset:   pass · cleanup:  pass"])
+            t1.require_t0(path)
+
+    def test_empty_facts_cell_does_not_qualify(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.runs(folder, [""])
+            with self.assertRaises(RuntimeError):
+                t1.require_t0(path)
+
+    def test_any_repeated_fact_key_rejects_that_row(self):
+        for extra in ("cleanup: pass", "extra: pass · extra: pass"):
+            with self.subTest(extra=extra), tempfile.TemporaryDirectory() as folder:
+                path = self.runs(folder, [self.CLEAN + " · " + extra])
+                with self.assertRaises(RuntimeError):
+                    t1.require_t0(path)
+
+    def test_bad_row_does_not_hide_a_separate_clean_t0(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.runs(folder, [self.CLEAN + " · cleanup: pass", self.CLEAN])
+            t1.require_t0(path)
+
+
+class TokenUsageSources(unittest.TestCase):
+    def write_rollout(self, root, name, usages):
+        path = root / "home/.codex/sessions" / ("rollout-" + name + ".jsonl")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        events = [{"type": "session_meta", "payload": {"id": "fixture-thread"}}]
+        events += [{"type": "event_msg", "payload": {"type": "token_count",
+                    "info": {"total_token_usage": usage}}} for usage in usages]
+        path.write_text("".join(json.dumps(event) + "\n" for event in events))
+        return path
+
+    def test_one_rollout_returns_its_last_total(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            last = {"input_tokens": 17, "total_tokens": 21}
+            self.write_rollout(root, "only", [{"total_tokens": 10}, last])
+            self.assertEqual(t1.token_usage(root), last)
+
+    def test_two_token_rollouts_are_unknown_in_both_walk_orders(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            first = self.write_rollout(root, "a", [{"total_tokens": 11}])
+            second = self.write_rollout(root, "b", [{"total_tokens": 22}])
+            for order in ((first, second), (second, first)):
+                with self.subTest(order=[p.name for p in order]), \
+                        patch.object(Path, "rglob", return_value=iter(order)):
+                    self.assertIsNone(t1.token_usage(root))
+
+    def test_metadata_only_rollout_does_not_make_tokens_ambiguous(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            metadata = self.write_rollout(root, "meta", [])
+            tokens = self.write_rollout(root, "tokens", [{"total_tokens": 33}])
+            for order in ((metadata, tokens), (tokens, metadata)):
+                with self.subTest(order=[p.name for p in order]), \
+                        patch.object(Path, "rglob", return_value=iter(order)):
+                    self.assertEqual(t1.token_usage(root), {"total_tokens": 33})
+
+    def test_another_token_source_without_totals_is_still_ambiguous(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.write_rollout(root, "known", [{"total_tokens": 10}])
+            self.write_rollout(root, "incomplete", [None])
+            self.assertIsNone(t1.token_usage(root))
+
+    def test_no_rollout_is_unknown(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertIsNone(t1.token_usage(Path(folder)))
+
+    def test_message_body_is_not_inspected_to_choose_token_totals(self):
+        class Message(dict):
+            def get(self, key, default=None):
+                if key != "type":
+                    raise AssertionError("message content must not be inspected")
+                return "response_item"
+
+        token = {"type": "event_msg", "payload": {"type": "token_count",
+                 "info": {"total_token_usage": {"total_tokens": 8}}}}
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(Path, "rglob", return_value=iter([Path(folder) / "rollout-only.jsonl"])), \
+                patch.object(t1, "read_events", return_value=[Message(), token]):
+            self.assertEqual(t1.token_usage(Path(folder)), {"total_tokens": 8})
 
 
 class ModelChoice(unittest.TestCase):

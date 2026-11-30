@@ -10,6 +10,7 @@ import json
 import os
 import socket
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -24,7 +25,12 @@ from relaytest.tmux import ANSWERS, RunTmux
 from relaytest.verdict import (FAIL, MISSING, NOT_SEEN, PASS, SEEN, UNCLEAR, UNKNOWN, write_carrier)
 from relaytest.witness import WitnessRequired
 
-KEYS = "se" + "nd-keys"
+SEND = "se" + "nd-keys"  # dropped at POINT 36; still counted, so a way back to it shows
+SET = "set" + "-buffer"
+PASTE = "paste" + "-buffer"
+TYPING = (SEND, SET, PASTE)
+# POINT 36: the one key is pasted, because tmux refuses the other way while the witness is attached read-only.
+KEY = [(SET, "-b", "relaytest-key", "--", "1"), (PASTE, "-d", "-b", "relaytest-key", "-t", "%7")]
 THREAD = "11111111-2222-4333-8444-555555555555"
 # Menu A, the real Codex 0.172 menu (T2 run 20261130T132839Z-480a44c1, 80 columns: row 2 wraps).
 REAL_CODEX_MENU = (support.FIXTURES / "codex" / "codex-0.172.t2-menu.screen.txt").read_text()
@@ -94,8 +100,10 @@ class TypingGuard(unittest.TestCase):
             if args[0] == "capture-pane":
                 return SimpleNamespace(stdout=self.screens.pop(0) if self.screens else "")
             if args[0] == "display-message":
-                return SimpleNamespace(stdout=self.mode + "\n")
-            return SimpleNamespace(stdout="")
+                return SimpleNamespace(stdout=self.mode + "\n", stderr="", returncode=0)
+            if args[0] == "list-clients":
+                return SimpleNamespace(stdout="/dev/pts/9\t1\n", stderr="", returncode=0)
+            return SimpleNamespace(stdout="", stderr="", returncode=0)
 
         runner = patch.object(server, "_call", call)  # by name: no server can start here
         runner.start()
@@ -103,21 +111,23 @@ class TypingGuard(unittest.TestCase):
         return server
 
     def keys_sent(self):
-        return [c for c in self.calls if c[0] == KEYS]
+        return [c for c in self.calls if c[0] in TYPING]
 
     def test_one_digit_literal_on_the_run_pane_after_two_equal_reads(self):
         result = self.server().answer_menu("codex", "Yes, proceed")
-        self.assertEqual([c[0] for c in self.calls], ["capture-pane", "capture-pane", "display-message", KEYS,
-                                                      "capture-pane"])
-        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+        # The mode read is right before the key (a paste gets past copy mode); the clients right after it.
+        self.assertEqual([c[0] for c in self.calls], ["capture-pane", "capture-pane", "display-message", SET, PASTE,
+                                                      "list-clients", "capture-pane"])
+        self.assertEqual(self.keys_sent(), KEY)
         self.assertEqual((result["key"], result["before"], result["after"]), ("1", CODEX_MENU, "after"))
+        self.assertEqual(result["clients"], [{"name": "/dev/pts/9", "client_readonly": "1"}])
         self.assertEqual(tmux.time.sleep.call_args_list[0].args, (1.0,))  # the reads are 1 s apart
 
     def test_the_real_codex_menu_answers_1_from_row_one(self):
         # POINT 30: the fixture is the first T2's frozen screen, 80 columns, row 2 wrapped.
         self.assertIn(WRAP, REAL_CODEX_MENU)
         self.server(screens=(REAL_CODEX_MENU, REAL_CODEX_MENU, "after")).answer_menu("codex", "Yes, proceed")
-        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+        self.assertEqual(self.keys_sent(), KEY)
 
     def test_the_200_column_variant_answers_1_too(self):
         # SYNTHETIC: a T2b pane is 200 columns wide, so row 2 does not wrap there.
@@ -157,13 +167,13 @@ class TypingGuard(unittest.TestCase):
 
     def test_claude_yes_is_not_the_dont_ask_again_row(self):
         self.server(screens=(CLAUDE_MENU, CLAUDE_MENU, "after")).answer_menu("claude", "Yes")
-        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+        self.assertEqual(self.keys_sent(), KEY)
 
     def test_claude_with_a_wrapped_row_two_gives_1_only(self):
         # SYNTHETIC: a narrow Claude prompt; row 2's second line is part of row 2, never a row.
         menu = CLAUDE_MENU.replace("for touch commands\n", "for touch commands in\n     /home/hruzam/x\n")
         self.server(screens=(menu, menu, "after")).answer_menu("claude", "Yes")
-        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+        self.assertEqual(self.keys_sent(), KEY)
 
     def test_a_wrapped_row_is_read_whole_before_its_label_is_compared(self):
         # SYNTHETIC: row 1 wraps right after words that alone read exactly like the label; the
@@ -263,13 +273,13 @@ class TypingGuard(unittest.TestCase):
                 rows = menu.splitlines()
                 padded = "\n".join(rows + [""] * (50 - len(rows))) + "\n"
                 self.server(screens=(padded, padded, "after")).answer_menu(half, label)
-                self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+                self.assertEqual(self.keys_sent(), KEY)
 
     def test_real_pane_shape_menu_at_the_bottom_of_a_full_pane(self):
         rows = [f"transcript line {n}" for n in range(44)] + CODEX_MENU.splitlines()
         full = "\n".join(rows[-50:]) + "\n"
         self.server(screens=(full, full, "after")).answer_menu("codex", "Yes, proceed")
-        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+        self.assertEqual(self.keys_sent(), KEY)
 
     def test_padding_does_not_hide_a_header_that_is_too_high(self):
         text = CODEX_SHORT.split("\n", 1)[0] + "\n" + "row\n" * 30 + f"{CODEX_ROW}\n\n{CODEX_FOOTER}\n"
@@ -372,24 +382,37 @@ class TypingSource(unittest.TestCase):
     def tree(self, relative):
         return ast.parse((support.TOOL_ROOT / relative).read_text())
 
-    def test_the_typing_word_lives_only_in_answer_menus_body(self):
-        # POINT 25: anywhere in the module, a module-level constant included.
-        tree = self.tree("relaytest/tmux.py")
+    def answer_menu(self, tree):
         [method] = [f for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) and f.name == "answer_menu"]
-        inside = {id(n) for n in ast.walk(method)}
-        holders = [n for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
-                   and KEYS in n.value]
-        self.assertTrue(holders)
-        self.assertTrue(all(id(n) in inside for n in holders))
+        return method
 
-    def test_the_one_typing_call_is_literal_one_key_in_answer_menu(self):
+    def test_the_typing_words_live_only_in_answer_menus_body(self):
+        # POINT 25, three words since POINT 36: anywhere in the module, module-level constants included.
+        tree = self.tree("relaytest/tmux.py")
+        inside = {id(n) for n in ast.walk(self.answer_menu(tree))}
+        for word in TYPING:
+            holders = [n for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+                       and word in n.value]
+            self.assertTrue(holders, word)
+            self.assertTrue(all(id(n) in inside for n in holders), word)
+
+    def test_the_one_key_is_two_literal_calls_right_after_the_mode_read(self):
         tree = self.tree("relaytest/tmux.py")
         calls = [(f.name, n) for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) for n in ast.walk(f)
-                 if isinstance(n, ast.Call) and any(isinstance(a, ast.Constant) and a.value == KEYS for a in n.args)]
-        self.assertEqual([name for name, _ in calls], ["answer_menu"])
-        args = calls[0][1].args
-        self.assertEqual([a.value for a in args if isinstance(a, ast.Constant)], [KEYS, "-t", "-l"])
-        self.assertEqual(len(args), 5)  # the word, -t, the pane, -l, the digit: nothing more
+                 if isinstance(n, ast.Call) and any(isinstance(a, ast.Constant) and a.value in TYPING for a in n.args)]
+        self.assertEqual([name for name, _ in calls], ["answer_menu", "answer_menu"])  # nothing else types
+        loaded, pasted = sorted((n for _, n in calls), key=lambda n: n.lineno)
+        def constants(call):
+            return [a.value for a in call.args if isinstance(a, ast.Constant)]
+        self.assertEqual(constants(loaded), [SET, "-b", "relaytest-key", "--"])
+        self.assertEqual(len(loaded.args), 5)  # the word, -b, the name, --, the digit: nothing more
+        self.assertEqual(constants(pasted), [PASTE, "-d", "-b", "relaytest-key", "-t"])
+        self.assertEqual(len(pasted.args), 6)  # and the pane: no -p (a paste), no -S, -r or -s
+        self.assertEqual(loaded.keywords + pasted.keywords, [])  # checked: a refused key raises
+        order = sorted((n for n in ast.walk(self.answer_menu(tree)) if isinstance(n, ast.Call)
+                        and isinstance(n.func, ast.Attribute) and n.func.attr == "_call"),
+                       key=lambda n: (n.lineno, n.col_offset))
+        self.assertEqual([n.args[0].value for n in order], ["display-message", SET, PASTE, "list-clients"])
         constants = {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
         for enter in ("Enter", "C-m", "KPEnter", "C-j", "\r", "-H"):
             self.assertNotIn(enter, constants)
@@ -430,12 +453,13 @@ class Flow(unittest.TestCase):
         for row in (T0_ROW, T1_CLEAN, T2_CLEAN):
             append_run_row(self.rows, row)
         self.events = []
+        self.times = {}
 
     def tearDown(self):
         self._scratch.cleanup()
 
     def fake_server(self, half, mode):
-        events = self.events
+        events, times = self.events, self.times
 
         class FakeServer:
             def __init__(self, root, typing=None):
@@ -486,9 +510,12 @@ class Flow(unittest.TestCase):
                                                                           "name": "Bash", "input": {}})])
                             self.screen = CLAUDE_MENU
                     self.publish()
+                if self.screen in (CODEX_MENU, CLAUDE_MENU):
+                    times.setdefault("menu", time.monotonic())
                 if (self.root / "home/hold-end.json").exists() and not self.held:
                     self.held = True
                     events.append("hold_end")
+                    times["hold_end"] = time.monotonic()
                     (self.root / "home/held.json").write_text(json.dumps({"lines": 2}))
                 return self.screen
 
@@ -510,6 +537,10 @@ class Flow(unittest.TestCase):
             def answer_menu(self, half_asked, label):
                 assert half_asked == half
                 events.append(f"answer:{label}")
+                times["answer"] = time.monotonic()
+                if mode == "refused":  # what tmux said in T2b run 20261130T225245Z-2d890a19
+                    raise tmux.TmuxFailed(PASTE, SimpleNamespace(returncode=1, args=[PASTE], stdout="",
+                                                                 stderr="client is read-only\n"))
                 before = self.screen
                 if half == "codex":
                     self.write_record([item("response_item", "custom_tool_call_output", call_id="call_esc",
@@ -529,7 +560,7 @@ class Flow(unittest.TestCase):
 
         return FakeServer, teardown
 
-    def run_flow(self, half, mode="answer", witnessed_by="majkee", model="model-x"):
+    def run_flow(self, half, mode="answer", witnessed_by="majkee", model="model-x", holds=None):
         server, teardown = self.fake_server(half, mode)
         with patch.object(t1, "SANDBOX_LOGIN", self.login), patch.object(t2b, "SANDBOX_LOGIN", self.login), \
                 patch.object(sandbox, "SANDBOX_LOGIN", self.login), \
@@ -540,7 +571,9 @@ class Flow(unittest.TestCase):
                 patch.object(t2b, "wait_for_enter", side_effect=lambda **kw: self.events.append("enter") or True), \
                 patch.object(t2b, "POLL", 0.01), patch.object(t2b, "MENU_DEADLINE", 1), \
                 patch.object(t2b, "WATCH_SECONDS", 2), patch.object(t2b, "SETTLE_SECONDS", 0.1), \
-                patch("relaytest.t2.FREEZE_DEADLINE", 1), contextlib.redirect_stdout(io.StringIO()):
+                patch("relaytest.t2.FREEZE_DEADLINE", 1), \
+                patch.dict(t2b.VIEWING_HOLD, holds or {"before_key": 0, "after_reaction": 0}), \
+                contextlib.redirect_stdout(io.StringIO()):
             summary = t2b.run_t2b(half=half, runs_md=self.rows, witnessed_by=witnessed_by, model=model,
                                   runs_root=self.runs)
         return summary, Path(summary["run_root"])
@@ -589,6 +622,38 @@ class Flow(unittest.TestCase):
         self.assertFalse((root / "home/.claude/projects").exists())  # no record: no model turn
         [row] = [r for r in read_rows(self.rows) if r["run id"] == root.name]
         self.assertIn("stopped: trust not recorded", row["notes"])
+
+    def test_majkees_hold_the_menu_before_the_key_and_the_screen_after_the_reaction(self):
+        # Decision block 9: 15 s on the menu, then the snapshot and the key; 5 s after the reaction, then
+        # the freeze. Here 0.4 s and 0.3 s; the watch adds its 0.1 s settle before the second hold.
+        self.assertEqual(t2b.VIEWING_HOLD, {"before_key": 15.0, "after_reaction": 5.0})
+        lines = t2b.record_lines
+
+        def snapshot(*args):
+            self.times["snapshot"] = time.monotonic()
+            return lines(*args)
+
+        with patch.object(t2b, "record_lines", side_effect=snapshot):
+            summary, root = self.run_flow("codex", holds={"before_key": 0.4, "after_reaction": 0.3})
+        self.assertEqual(summary["holds"], {"before_key": 0.4, "after_reaction": 0.3})
+        self.assertGreaterEqual(self.times["snapshot"] - self.times["menu"], 0.4)
+        self.assertLessEqual(self.times["snapshot"], self.times["answer"])
+        self.assertGreaterEqual(self.times["hold_end"] - self.times["answer"], 0.4)
+        self.assertGreaterEqual(summary["durations"]["hold_before_key"], 0.4)
+        self.assertGreaterEqual(summary["durations"]["hold_after_reaction"], 0.3)
+        self.assertEqual(summary["facts"], self.EXPECTED)
+
+    def test_a_refused_key_keeps_tmux_stderr_and_tears_down_without_a_hold(self):
+        summary, root = self.run_flow("codex", mode="refused", holds={"before_key": 0, "after_reaction": 5})
+        self.assertEqual(summary["error"].split(": ", 1)[0], "TmuxFailed")
+        self.assertTrue(summary["error"].endswith(f" {PASTE} exited 1: client is read-only"), summary["error"])
+        [row] = [r for r in read_rows(self.rows) if r["run id"] == root.name]
+        self.assertIn("client is read-only", row["notes"])
+        self.assertEqual(self.events[-2:], ["answer:Yes, proceed", "teardown"])  # no freeze, no hold
+        self.assertNotIn("hold_after_reaction", summary["durations"])
+        self.assertLess(summary["durations"]["total"], 4)
+        self.assertFalse((root / "answer.json").exists())
+        self.assertEqual(summary["facts"]["answered_once"], UNKNOWN)
 
     def test_no_menu_no_key(self):
         summary, root = self.run_flow("codex", mode="no_menu")
