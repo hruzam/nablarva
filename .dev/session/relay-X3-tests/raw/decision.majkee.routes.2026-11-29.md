@@ -111,3 +111,72 @@ How the head reads it:
   @103, not to be confused with audit2's pane %103). The head looks first and sends one pointer line, by file.
   decisionRag's answer is advice in Majkee's direction, not his gavel. Anything that locks canon or changes the gate
   goes into ASK.majkee.md for him. `.dev/_experiences/` stays decisionRag's.
+
+## 6 · 2026-11-30, about 13:52 UTC (his message to the head) — T2b's Claude half; CACHE files for the three main agents
+
+Verbatim:
+
+> 1. test: haiku ok, I will do the trust edit by hand.
+> 2. flged: spontaneous autocompact happened, so when I realized that I set on 10% of lefting context for opus and fable rather. I knew about that can happened but forgot check opus setting. that is why controller should release making Chache file when ctx of main agents in team (you, +2 devs) should be created by: `$36 | 1 supervisor-relay @57 | %59` to help agent restore from 'breakdown' after autocompact.
+
+How the head reads it:
+- **T2b, Claude half:** the model is **haiku** (his answer to A5 question 2). He makes the trust edit himself, by hand,
+  in his sandbox login's `.claude.json` (A5 question 1). The head and the team never touch that file.
+- **The autocompact:** one main agent (dev-trajectory's status line read "ctx 100% left" at 13:33 UTC) was compacted
+  without warning. Majkee has now set Opus and Fable seats to compact at 10% context left.
+- **The CACHE rule:** the controller (supervisor-relay, pane %59) builds and keeps a CACHE file for each of the
+  three main agents: the head, dev-trajectory and dev-cartan. Today only `CACHE.head.md` exists. Each one is
+  refreshed before that agent's context runs low, so that after an autocompact the agent can read its own file and
+  recover. This is bed practice, not canon. How the controller notices "low" is its plan (POINT 29).
+
+## 7 · 2026-11-30, about 14:08 UTC (his answer to the head's key question) — number keys work in Codex
+
+Verbatim:
+
+> Codex: number keys are working same as letters, provved by hand. If you need test, lets go confirm by test. So I assume, both CLI TUI can have same sort of reaction on approval message (of course depending on type of output). Not sure (you can relese research) but same I think is for letters `p` and `y` for both vendors, but maybe my memory in calude case is unperfest, we should to check.
+
+How the head reads it:
+- **The guard's rule stays "one digit".** Majkee has seen by hand that a number key answers the Codex approval menu
+  the way its letter does. So T2b types `1` in both halves, read from the row's `1.` prefix, and it must equal the
+  half's pinned digit. The witnessed T2b run confirms it. There is no change to K3a's wording.
+- **Letters (`y`, `p`) in both vendors:** a research question, not a key to type now. dev-trajectory reads the
+  Codex 0.172 binary and the Claude 2.1.332 bundle offline and reports which letters each menu takes, marked as a
+  prediction. Majkee's memory for Claude is uncertain by his own words.
+
+## 8 · 2026-11-30, about 14:38 UTC (his message to the head) — a 2-hour break; a timer that asks the head
+
+Verbatim:
+
+> 1. taking 2 hours break, please. Other work (1h), personal affair (1H)
+> 2. than we can continue ~5:45 pm. yo make set (ask devs for creating) som timer which will ask you. Your prdecessor had such. If I will be back until signal we can continue, in other case you may increase timer another half and hour. This script should be tracked for later use.
+
+How the head reads it:
+- **Back at about 17:45 Prague, which is 16:45 UTC.** The Codex T2b (A6) waits for him. No live run happens
+  without him.
+- **The timer:** a developer builds a small script that, at a set time, types one line into the head's own pane
+  (%78) to wake the head. It looks first and sends once, as the bed's pokes do. This is his authorization for that
+  output channel, for this purpose. The script is **tracked** (committed on `core`) for later use.
+- **When it fires:** if Majkee is back, we continue. If not, the head may re-arm it for another 30 minutes.
+- This is not the deferred G10 "friendly reminder" (a check-in on another seat's cycle). This one only wakes the
+  head, at a time the head sets.
+
+## 9 · 2026-11-30, about 22:58 UTC (his messages to the head) — after T2b Codex run 1: a viewing hold
+
+Verbatim (three messages; the first two came while the head was reading the run):
+
+> It was to fast, so I haven't seen the 'doubt|thinking' phase be eyes. But test was in fac sucessfull
+
+> Session was killed (I mean testing subject).
+
+> 15 s before and 5 s after is more than ok. I am sitting on than window.
+
+How the head reads it:
+- **"successful":** what he saw is the menu appearing and the guard reaching it. The record says the key was
+  refused by tmux (`client is read-only`, his read-only witness client), so no key reached Codex and the outside
+  file was never made. The head told him so plainly. The guard's match on a live screen is the part that passed.
+- **"killed":** the run's own teardown after the error. It worked as built.
+- **The hold, his numbers:** the menu stays on screen **15 s before the key**, and the screen stays **5 s after**
+  the reaction, before the teardown. This replaces the head's default (10 s / 15 s) in POINT 35 item 4. The two
+  equal reads still come right before the key, after the hold.
+- **"I am sitting on that window":** he watches through the read-only witness client. The fix must keep that
+  client attached and unable to type.
