@@ -41,3 +41,39 @@ How the head reads it:
   read-only. The head's other settled points from the same message (model by label, keep the sandbox login's
   leftovers, one tier up only if the model cannot read) stand as written in STATUS.
 - The lead (window lead, pane %70) can be asked for shared experience from the beds before this one.
+
+---
+
+> from MAJKEE, in the head's pane, 2026-11-29 about 13:05 UTC (answering the head's options A, B, C on reaching audit2):
+```
+picking A, but you may type to all as same as you can ask `$36 | 1 supervisor-relay @57 | %59` to provide. Lets say I promissing, that will not kill anybodys window or change agents without previous consultation. So in case you can 'unleash' colleague from ID observation.
+
+Also:  I explicitly wrote to roster. So if that part was de-intepreted, or some of mine reactions looked like. I have to apologize. You have full controll as leader abouve whole your team. I only allowed as maybe unstandard direct chanell between: `$36 | 7 dev-cartan @100 | %102` <--> `$36 | 12 dev-trajectory @105 | %107`.
+
+2. `$36 | 1 supervisor-relay @57 | %59` might not see details, and I am working on alternative solution as twin helper window, which should show necessary values for relaying|poking.
+
+3. Error, failure or mistake is not anything fatal, even better. If we have such situation, we can teach us from such event. So mayby you can ask `$36 | 1 supervisor-relay @57 | %59` to start make your personal cache which we can also use f.e. for inheritance of such events|scars for future.
+
+4. What is `CACHE.<*>.md` is explained in roster file (target under line). At first place is transcript collection by easy `*js`
+- protection again orphans
+- continuity file for case when `ctx` is close to `/compact`. For claude is this proces little more destructive than for codex, but as much as I saw depending more on hom much forkative or complicated structure session (I mean tasks) and disturbation was.
+- we can use this file, if you do not want to have another (than I propose shared between workers) file to collect session experiences. You have free hand. If such shape approve itself we can do it more cononical.
+
+---
+
+roster draft is here: `/home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/raw/roster.relay-X3.md` I talking to former `lead` so it might for you in 'unpersonal' tone.
+```
+> from MAJKEE END
+
+How the head reads it:
+- **The head may type a pointer line into any team pane** (the roster's seats), after looking first, as the
+  controller may. Majkee promises that no team window is killed and no agent changed without consulting first.
+  So a pane's identity on the roster stays stable. **The controller is released from the full-session-id check:**
+  window name + pane id from the roster confirm the seat. The other look-first checks stay: the row is empty
+  (caret, no typed text), the seat is not working, there is no dialog, and the pane is not in copy mode.
+- The roster already gave the head full control of the team. The one unusual direct channel is
+  **dev-cartan ⇄ dev-trajectory**: they may reach each other directly.
+- The controller may not see every detail on screen. Majkee is building a helper window for that.
+- A mistake is material to learn from, not a failure. The controller starts the head's own `CACHE.head.md` from the
+  head's transcript (by a small script): protection against orphans, continuity before a compaction, and a home for
+  this bed's events and scars, so they can be inherited.

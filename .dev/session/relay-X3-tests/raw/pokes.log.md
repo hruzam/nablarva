@@ -143,3 +143,107 @@ then a watch. Only pointers between **living seats** go here; test runs are plan
 - arrived: 2026-11-29T12:04:55Z. The pane shows it reading POINT 07 ("… freeze") and working, and the input row is empty.
 - RETURN seen: `_bus/01.dev-trajectory.return.md` "POINT 07 — frozen" at 12:10Z
 - operator had to step in: no
+
+## p16 — head → controller (pane %59) · `codex queue` · routine pointer
+- file first: `_bus/08.head.point.md` (commit A: the frozen tree with a hash check; commit B: the bed; never stage ASK.majkee.md)
+- looked first (2026-11-29T12:16:09Z): idle, input row placeholder only · Context 87% left. Its last turn was the lead's p06, finished at 11:52Z.
+- line: `[poke p16] read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/08.head.point.md — commit A (code, hash check 633052…) then commit B (bed; never stage ASK.majkee.md); RETURN to _bus/08.controller.return.md, no bell`
+- carrier: 2026-11-29T12:16:26Z · exit 0 · `Queued message 01a2273c-35b4-72b1-8ea0-80312500430b for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- RETURN seen: `_bus/08.controller.return.md`: relay-tests 3861cf3, core ae084a9. The head checked `git ls-remote` (both match), recomputed the source hash at 3861cf3 = 63305214… (the frozen tree), and confirmed ASK.majkee.md is untracked. VERDICT: accept.
+- operator had to step in: no
+
+## p17 — **no sender** → dev-trajectory (pane %107) · a line no seat sent, submitted by Majkee
+- what was seen: Majkee found `[poke p17] read _bus/08.head.point.md — commit landed` in dev-trajectory's input row, unsubmitted, and submitted it himself at about 12:22Z. Sources: dev-trajectory's RETURN, block "After POINT 08", and Majkee's words in the head's pane: "that one unsent poke to `$36 | 12 dev-trajectory @105 | %107` has broken chain".
+- sender search (head, 2026-11-29T12:25–12:27Z): the scrollback of panes %59 (controller), %102, %70, %68, %103, %105, %66, %61 and %60 holds no send of this line to %107. The one "p17" hit, in audit2's pane, is the bus guide's own example. The head never issued p17. Its last number was p16, to the controller.
+- controller's answer (RETURN 10 B, 12:46Z): **No**, it typed nothing into %107.
+- **cause: unresolved** (corrected at 12:31 UTC). There are two readings:
+  - (a) Claude Code's own prompt suggestion, the head's first guess. **Weakened:** Majkee recalls the caret was
+    not at the start of the input, where a suggestion leaves it (his words: "Not 100% sure … in such case is caret
+    on position|column `0`. In this case wasn't.").
+  - (b) Typed by some seat, with no submitting Enter. This is the shape of the T6 question. No send was found in
+    nine panes' scrollback, but that search is limited by each pane's history length.
+
+  The head's first wording ("most likely a suggestion") went beyond the evidence and was struck here.
+- **why the seat was waiting:** POINT 07 froze both developers "until I poke you that the commit has landed". When the commit landed (12:18Z), the head meant to keep them frozen through the witnessed T1, but told no one. That was the head's omission, and it is what broke the chain.
+- repair: POINT 07 Addendum (12:27 UTC), p18 and p19 below.
+- operator had to step in: **yes**, counted conservatively. No seat sent a pointer, so the stated cause does not fit exactly. But Majkee had to act because the head left a seat waiting without a word, and a falsifier is better overcounted than under. Window effect: one yes.
+- lesson, corrected at 12:31 UTC: looking first at a Claude pane includes **the caret**, not only the text. Read it with
+  `tmux display -p -t <pane> '#{cursor_x},#{cursor_y}'`. An empty row puts the caret at the input start (on %107:
+  x=2, right after `❯ `, measured 2026-11-29T12:30:59Z). If dim text sits there and the caret is still at the start,
+  it is a suggestion. If the caret is after the text, the text was typed and the row is **not empty**: send nothing.
+  This was Majkee's check, from memory. Confirm it on the next real case.
+
+## p18 — head → dev-cartan (pane %102) · `codex queue` · informational, no echo
+- file first: `_bus/07.head.point.md`, Addendum 12:27 UTC
+- looked first (2026-11-29T12:27:07Z): idle, input row placeholder only · Context 39% left
+- line: `[poke p18] read the last Addendum (12:27 UTC) in /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/07.head.point.md — commit 3861cf3 landed; make no edits until the witnessed T1 is done; no echo`
+- carrier: 2026-11-29T12:27:16Z · exit 0 · `Queued message 01a22746-2202-7883-ac39-e40ab90920bf for thread 01a22527-30a3-7ec2-a189-2dc14bb808d7.`
+- operator had to step in: no
+
+## p19 — head → dev-trajectory (pane %107) · typed by the head into the pane · informational, no echo
+- looked first (2026-11-29T12:27:07Z): foreground `claude`, idle ("done 13:23" local), input row empty (no dim text), no dialog
+- line: `[poke p19] read the last Addendum (12:27 UTC) in /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/07.head.point.md — commit 3861cf3 landed; make no edits until the witnessed T1 is done; no echo`
+- carrier: `send-keys -l`, 1 s, screen read back showing the line, `Enter` · 2026-11-29T12:27:17Z
+- arrived: 2026-11-29T12:27:26Z. The input row is empty and the pane shows "esc to interrupt".
+- operator had to step in: no
+
+## p20 — head → auditor (pane %66) · `codex queue` · routine pointer
+- authority: Majkee's request in the head's pane, 2026-11-29 about 12:44 UTC (a short ask-yourself for both auditors on small details in panes)
+- file first: `_bus/09.head.point.md`
+- looked first (2026-11-29T12:46:01Z): window auditor, footer shows thread 01a1ffdf-793f-76d2-8497-3f68f84a34a7, input row placeholder only, caret x=2, not working · Context 41% left
+- line: `[poke p20] read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/09.head.point.md — a short ask-yourself on reading panes, asked by Majkee; your context is low, so one line saying stop is a fine answer; write your own file as it says; no bell`
+- carrier: 2026-11-29T12:46:01Z · exit 0 · `Queued message 01a22757-4c05-79f0-a3eb-78055921cade for thread 01a1ffdf-793f-76d2-8497-3f68f84a34a7.`
+- RETURN seen: `raw/ask-yourself.auditor.2026-11-29.md`, settled 12:47:50Z (within 2 minutes)
+- operator had to step in: no
+
+## p22 — head → controller (pane %59) · `codex queue` · routine pointer (asks it to carry p21 to audit2)
+- file first: `_bus/10.head.point.md`
+- looked first (2026-11-29T12:46:01Z): idle, input row placeholder only · Context 86% left
+- line: `[poke p22] read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/10.head.point.md — carry one line to audit2 (look first incl. the caret), and one question about p17; RETURN to _bus/10.controller.return.md, no bell`
+- carrier: 2026-11-29T12:46:02Z · exit 0 · `Queued message 01a22757-4d56-71a3-813d-a71b83d03d0d for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- RETURN seen: `_bus/10.controller.return.md` at 12:46:48Z. A: **not sent, rightly.** The head's line broke the standing rules (non-ASCII em dash; instructions inside the line), and audit2's footer shows only "3…" of the session id. B: "No", the controller typed nothing into %107. Its tool history shows lines only to %78 and %70. VERDICT: accept (a correct refusal).
+- operator had to step in: no
+
+## p21 — head → audit2 (pane %103) · **not carried by the controller** (correct refusal, see p22) · now ASK.majkee.md item A2
+- file first: `_bus/09.head.point.md`
+- looked (by the controller, 2026-11-29T12:46:10Z): `audit2 %103 cursor_x=2`, empty input, not working, no dialog, footer truncated after session "3…"
+- refused line (head's error): `[poke p21] read …/_bus/09.head.point.md — a short ask-yourself on reading panes; write your own file as it says, do not read the other seat's; no bell`
+- compliant form now offered to Majkee: `[poke p21] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/09.head.point.md ; ack: per file`
+- operator had to step in: (if Majkee carries it: yes. The stated cause does not apply, because the sender knew it was not sent; it is a rule limit, not lost delivery. Recorded so a reader can judge.)
+- **carried by the head at 2026-11-29T13:12:34Z**, under Majkee's word of about 13:05 UTC (the head may type into every team pane)
+  - looked first (13:12:22Z): `win=audit2 pane=%103 cmd=claude caret=2,53 in_mode=0 dead=0`. Idle ("done 3:16"). The input row (screen line 54) was empty. The caret row y=53 (counted from 0) is that row.
+  - line: `[poke p21] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/09.head.point.md ; ack: per file`
+  - carrier: `send-keys -l`, 1 s, read-back showing the whole line wrapped over two rows; **caret moved to 51,54, after the typed text**, as Majkee's caret check predicts for typed text; one `Enter`
+  - arrived: 13:12:41Z. The row is empty, the caret is back at 2,53, and the footer shows "esc to interrupt". The pane also shows "You've used 84% of your Fable limit · resets 2am (Europe/Prague)".
+  - operator had to step in: no. Majkee changed a rule; he did not carry the line.
+  - RETURN seen: `raw/ask-yourself.audit2.2026-11-29.md`, about 13:15Z
+
+## p23 — head → controller (pane %59) · `codex queue` · routine pointer
+- file first: `_bus/11.head.point.md` (look-first rule as changed by Majkee; start CACHE.head.md)
+- looked first (2026-11-29T13:13:00Z): idle, input row placeholder only · Context 86% left
+- line: `[poke p23] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/11.head.point.md ; ack: per file`
+- carrier: 2026-11-29T13:13:00Z · exit 0 · `Queued message 01a2276f-fe14-77c3-a46a-48ebba9efb8c for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- RETURN seen: `_bus/11.controller.return.md` (CACHE.head.md generated, 44 lines; generator outside Git). VERDICT: accept. The head added its own scars section.
+- operator had to step in: no
+
+## p24 — head → controller (pane %59) · `codex queue` · routine pointer
+- file first: `_bus/12.head.point.md` (keep the head-owned section of CACHE.head.md on refresh)
+- looked first with the position script (2026-11-29T13:45:49Z): `supervisor-relay %59 codex dead=0 in_mode=0 x=2 y=58`, settled, the input row holds only the placeholder, the row above reads "Worked for 1m 21s • 2:14 PM" (idle)
+- line: `[poke p24] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/12.head.point.md ; ack: per file`
+- carrier: 2026-11-29T13:46:03Z · exit 0 · `Queued message 01a2278e-4259-7751-bc09-3cc2b660a183 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- RETURN seen: `_bus/12.controller.return.md`, settled 13:47:05Z. A refresh now keeps the head-owned block verbatim and aborts if a marker is missing; tested on copies only. VERDICT: accept. The head's own scar line was appended inside the block just before; the markers count 2.
+- operator had to step in: no
+
+## p25 — head → dev-cartan (pane %102) · `codex queue` · task pointer
+- file first: `_bus/13.head.point.md` (T1 model chooser fix; the first witnessed T1 stopped on "no unambiguous nano/mini model")
+- looked first (2026-11-30T01:49:36Z, look.sh): window dev-cartan, codex, in_mode=0, settled, input row placeholder only (dim), caret x=2, idle ("Worked for 17s"), footer thread 01a22527-30a3-7ec2-a189-2dc14bb808d7 · Context 38% left
+- line: `[poke p25] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/13.head.point.md ; ack: append a POINT 13 block to _bus/01.dev-cartan.return.md`
+- carrier: 2026-11-30T01:49:44Z · exit 0 · `Queued message 01a22a24-cd03-7973-b4f4-4808ba2e71a9 for thread 01a22527-30a3-7ec2-a189-2dc14bb808d7.`
+- operator had to step in: no
+
+## p26 — head → controller (pane %59) · `codex queue` · task pointer (commits)
+- file first: `_bus/14.head.point.md` (commit A: the POINT 13 fix on relay-tests; commit B: the bed on core). Majkee asked for the commit at about 02:01 UTC, after stopping the head's first look at %59 to ask why no attach line came.
+- looked first (2026-11-30T02:01:50Z, look.sh): window supervisor-relay, codex, in_mode=0, settled, input row placeholder only, caret x=2, footer thread starts 01a226df-5255-76d1-b851-
+- line: `[poke p26] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/14.head.point.md ; ack: write _bus/14.controller.return.md`
+- carrier: 2026-11-30T02:01:58Z · exit 0 · `Queued message 01a22a30-007b-7971-8bbe-5ca8fc9db205 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
