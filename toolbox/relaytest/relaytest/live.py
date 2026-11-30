@@ -177,3 +177,9 @@ def run_t2(*, runs_md: Path | None = None, witnessed_by: str | None = None,
            model: str | None = None, runs_root: Path = RUNS_ROOT) -> dict:
     from .t2 import run_t2 as run
     return run(runs_md=runs_md, witnessed_by=witnessed_by, model=model, runs_root=runs_root)
+
+
+def run_t2b(*, half: str, runs_md: Path | None = None, witnessed_by: str | None = None,
+            model: str | None = None, runs_root: Path = RUNS_ROOT) -> dict:
+    from .t2b import run_t2b as run
+    return run(half=half, runs_md=runs_md, witnessed_by=witnessed_by, model=model, runs_root=runs_root)

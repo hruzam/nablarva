@@ -160,3 +160,21 @@ def find_rollouts(codex_home: Path) -> list[Path]:
             continue
         found.append(path)
     return sorted(found)
+
+
+def find_claude_sessions(claude_home: Path) -> list[Path]:
+    """Regular `<claude_home>/projects/*/*.jsonl` session records, sorted; the same guards as
+    find_rollouts: no symlink anywhere on the way, nothing that resolves outside the home."""
+    home = Path(claude_home)
+    projects = home / "projects"
+    if not projects.is_dir() or projects.is_symlink():
+        return []
+    root = home.resolve()
+    found = []
+    for path in projects.glob("*/*.jsonl"):
+        if path.is_symlink() or path.parent.is_symlink() or not path.is_file():
+            continue
+        if not path.resolve().is_relative_to(root):
+            continue
+        found.append(path)
+    return sorted(found)

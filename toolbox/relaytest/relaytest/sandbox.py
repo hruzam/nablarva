@@ -137,8 +137,10 @@ def sandbox_command(run_root: Path, command: list[str], binaries=None, *, home_s
             "--bind", str(home), str(SANDBOX_HOME),
             "--bind", str(root / "home"), str(SANDBOX_EVIDENCE),
             "--ro-bind", str(Path(__file__).resolve().parent), str(SANDBOX_CODE), "--clearenv"]
+    # No CLAUDE_CONFIG_DIR (POINT 24): with it set, Claude keeps its global state in
+    # $CLAUDE_CONFIG_DIR/.claude.json and misses the login's $HOME/.claude.json. Unset, Claude
+    # reads $HOME/.claude.json and $HOME/.claude/, the way the sandbox login was made.
     environment = {"HOME": str(SANDBOX_HOME), "CODEX_HOME": str(SANDBOX_HOME / ".codex"),
-                   "CLAUDE_CONFIG_DIR": str(SANDBOX_HOME / ".claude"),
                    "XDG_CONFIG_HOME": str(SANDBOX_HOME / ".config"),
                    "XDG_CACHE_HOME": str(SANDBOX_HOME / ".cache"),
                    "XDG_DATA_HOME": str(SANDBOX_HOME / ".local/share"),

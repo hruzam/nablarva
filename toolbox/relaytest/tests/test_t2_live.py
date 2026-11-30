@@ -439,11 +439,27 @@ class NoKeys(unittest.TestCase):
         return tree, [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
 
     def test_no_typing_command_and_no_input_pipe(self):
+        # Since T2b (POINT 24) the wrapper types in one place, answer_menu, which T2 never reaches:
+        # T2's modules hold no typing word, never ask for a typing server, never call it.
         for relative in self.SOURCES:
             tree, constants = self.constants(relative)
+            self.assertNotIn("-I", constants, relative)
+            if relative.endswith("tmux.py"):
+                continue
             for word in TYPING:
                 self.assertFalse(any(word in text for text in constants), (relative, word))
-            self.assertNotIn("-I", constants, relative)
+            self.assertFalse(any(isinstance(n, ast.keyword) and n.arg == "typing" for n in ast.walk(tree)), relative)
+            self.assertFalse(any(isinstance(n, ast.Attribute) and n.attr == "answer_menu" for n in ast.walk(tree)),
+                             relative)
+        # In tmux.py the typing words live only inside answer_menu's body: no module-level constant,
+        # no other method, wherever in the module (POINT 25).
+        tree, _ = self.constants("relaytest/tmux.py")
+        [method] = [f for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) and f.name == "answer_menu"]
+        inside = {id(n) for n in ast.walk(method)}
+        holders = [n for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+                   and any(word in n.value for word in TYPING)]
+        self.assertTrue(holders)
+        self.assertEqual([n.value for n in holders if id(n) not in inside], [])
 
     def test_the_only_pipe_is_output_only(self):
         tree, _ = self.constants("relaytest/tmux.py")

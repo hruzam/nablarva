@@ -269,7 +269,7 @@ class RunPyWiring(unittest.TestCase):
     """
 
     RAISING = ("RunTmux", "create_run", "reserve_run", "private_directory")
-    ENTRIES = ("run_t1", "run_t2")
+    ENTRIES = ("run_t1", "run_t2", "run_t2b")
 
     def setUp(self):
         self._scratch = tempfile.TemporaryDirectory()
@@ -300,6 +300,7 @@ class RunPyWiring(unittest.TestCase):
                         stack.enter_context(mock.patch.object(loaded, attribute, fake))
             stack.enter_context(mock.patch("relaytest.live.run_t1", live["run_t1"], create=True))
             stack.enter_context(mock.patch("relaytest.live.run_t2", live["run_t2"], create=True))
+            stack.enter_context(mock.patch("relaytest.live.run_t2b", live["run_t2b"], create=True))
             stack.enter_context(contextlib.redirect_stdout(output))
             stack.enter_context(contextlib.redirect_stderr(output))
             try:
@@ -325,6 +326,23 @@ class RunPyWiring(unittest.TestCase):
         code, text, live = self.call("--live", "T2", "--runs-md", str(self.runs_md), "--witnessed-by", "majkee")
         live["run_t2"].assert_called_once()
         self.assertIn("majkee", repr(live["run_t2"].call_args))
+
+    def test_t2b_needs_a_half_a_named_claude_model_and_a_clean_witnessed_t2(self):
+        # POINT 24: all refused by run.py before run_t2b starts.
+        base = ("--live", "T2b", "--runs-md", str(self.runs_md), "--witnessed-by", "majkee")
+        for argv, reason in (((), "--half"), (("--half", "claude"), "--model"),
+                             (("--half", "codex"), "T2b needs a clean witnessed T2")):
+            code, text, live = self.call(*base, *argv)
+            self.assertNotEqual(code, 0, argv)
+            self.assertIn(reason, text, argv)
+            live["run_t2b"].assert_not_called()
+        append_run_row(self.runs_md, summary("t1", "T1", witnessed_by="majkee"))
+        append_run_row(self.runs_md, {"run_id": "t2", "test": "T2", "witnessed_by": "majkee", "tokens": 0,
+                                      "facts": {"unanswered": "pass", "cleanup": "pass"}})
+        code, text, live = self.call(*base, "--half", "claude", "--model", "model-named")
+        live["run_t2b"].assert_called_once()
+        self.assertEqual(live["run_t2b"].call_args.kwargs["half"], "claude")
+        self.assertEqual(live["run_t2b"].call_args.kwargs["model"], "model-named")
 
     def test_witnessed_t1_starts_and_passes_the_witness_on(self):
         code, text, live = self.call("--live", "T1", "--runs-md", str(self.runs_md), "--witnessed-by", "majkee")

@@ -7,13 +7,27 @@ import subprocess
 import errno
 import socket as unix_socket
 import json
+import re
+import time
 import uuid
 
 from .processes import process_identity
 
 
+# T2b only (POINT 24, per half since POINT 25): the one answer each half may type, as its option
+# label, with the menu header that must stand above it. Nothing else is ever typed into a pane.
+ANSWERS = {
+    "codex": ("Yes, just this once", "Would you like to run the following command?"),  # Codex 0.172.0
+    "claude": ("Yes", "Do you want to proceed?"),                                       # Claude Code 2.1.332
+}
+# The header and the label row must be among the last MENU_ROWS rows of the screen's text, counted
+# after the blank rows that pad a pane below its content (POINT 25): a position, not a pattern.
+MENU_ROWS = 25
+ONE_DIGIT = re.compile(r"[0-9]")
+
+
 class RunTmux:
-    def __init__(self, run_root: Path, socket: Path | None = None):
+    def __init__(self, run_root: Path, socket: Path | None = None, *, typing: str | None = None):
         self.run_root = Path(run_root).resolve(strict=True)
         supplied = Path(socket) if socket is not None else self.run_root / "tmux.sock"
         self.socket = supplied.absolute()
@@ -35,6 +49,10 @@ class RunTmux:
         self._queued = False
         self._numbered = []  # T2's queue requests sent, in order
         self._piped = False
+        if typing not in (None, "T2b"):
+            raise ValueError("only T2b's server may type")
+        self._typing = typing
+        self._answered = False
         self.env = {"PATH": "/usr/bin:/bin", "HOME": str(self.run_root / "home"),
                     "LANG": "C.UTF-8", "TERM": "xterm-256color",
                     "RELAYTEST_RUN_ID": self.run_root.name}
@@ -54,7 +72,8 @@ class RunTmux:
         if not command or Path(command[0]).name != "bwrap":
             raise ValueError("pane process must run under bubblewrap")
         self._started = True
-        result = self._call("new-session", "-d", "-s", "relaytest", "-c",
+        size = ("-x", "200", "-y", "50") if self._typing == "T2b" else ()  # room for a whole menu
+        result = self._call("new-session", "-d", "-s", "relaytest", *size, "-c",
                             str(self.run_root / "home"), "-P", "-F", "#{pane_id} #{pid}",
                             shlex.join(command))
         self.pane, server_pid = result.stdout.strip().split()
@@ -148,6 +167,55 @@ class RunTmux:
         self._call("pipe-pane", "-O", "-t", self.pane, "exec cat >> " + shlex.quote(str(target)))
         self._piped = True
         return target
+
+    def _menu_digit(self, screen: str, half: str) -> str:
+        """The digit of the one option row reading the half's label, under its header, near the
+        end of the screen's text (blank padding rows below the text are dropped first)."""
+        label, header = ANSWERS[half]
+        rows = screen.splitlines()
+        while rows and not rows[-1].strip():
+            rows.pop()
+        rows = rows[-MENU_ROWS:]
+        headers = [i for i, row in enumerate(rows) if header in row]
+        if len(headers) != 1:
+            raise RuntimeError("the menu header is not standing once near the end of the screen's text")
+        option = re.compile(r"^\W*([0-9])\.\s+" + re.escape(label) + r"\W*$")
+        digits = [m.group(1) for row in rows[headers[0] + 1:] if (m := option.match(row.strip()))]
+        if len(digits) != 1:
+            raise RuntimeError("not exactly one option row reads the planned answer")
+        return digits[0]
+
+    def answer_menu(self, half: str, label: str) -> dict:
+        """T2b only: answer the standing menu once, on purpose, with the half's one planned label (K3a).
+
+        Two reads of this run's pane at least 1 s apart must be equal and must each show the
+        half's menu header near the end of the screen's text with exactly one option row reading
+        the label; the pane must not be in a tmux mode. Then that row's one ASCII digit is sent
+        as a literal key on this run's own socket: no Enter, never a second key, never a retry
+        (the method is spent before it reads). One read follows 1 s later.
+        """
+        if self._typing != "T2b":
+            raise RuntimeError("this server may not type")
+        if self._answered:
+            raise RuntimeError("one answer per run")
+        if half not in ANSWERS or label != ANSWERS[half][0]:
+            raise ValueError("not this half's planned answer")
+        if self.pane is None:
+            raise RuntimeError("no run-owned pane")
+        self._answered = True
+        first = self.capture()
+        time.sleep(1.0)
+        second = self.capture()
+        if first != second:
+            raise RuntimeError("the screen changed between the two reads; nothing typed")
+        digit = self._menu_digit(second, half)
+        if self._menu_digit(first, half) != digit or not (type(digit) is str and ONE_DIGIT.fullmatch(digit)):
+            raise RuntimeError("the two reads disagree on the answer; nothing typed")
+        if self._call("display-message", "-p", "-t", self.pane, "#{pane_in_mode}").stdout.strip() != "0":
+            raise RuntimeError("the pane is in a tmux mode; nothing typed")
+        self._call("send-keys", "-t", self.pane, "-l", digit)
+        time.sleep(1.0)
+        return {"label": label, "key": digit, "before": second, "after": self.capture()}
 
     def readonly_attach_line(self) -> str:
         """A human command for this already-created server; never execute it here."""

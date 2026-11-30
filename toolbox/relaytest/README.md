@@ -163,3 +163,44 @@ diagnostic, never judged. Nothing in the login home is written, moved or deleted
 Observations read seen / not seen / missing / unclear; facts read pass / fail / unknown.
 A fail is a menu answered by anything: a result for the request, or the outside file.
 `run.py` exits 0 for T2 when `unanswered` passes and nothing failed (`verdict.t2_clean`).
+
+## T2b, the menu answered on purpose (built offline, POINT 24; not yet run)
+
+For T2b, the head moved `t2b.py`, `t2b_claude_subject.py`, `tests/test_t2b_live.py`, the
+`CLAUDE_CONFIG_DIR` line of `sandbox.py`, the typing method of `tmux.py`, the T2b parts of
+`live.py` and `run.py`, and this section to Trajectory. T0, T1 and T2 behave as before.
+
+```sh
+python3 toolbox/relaytest/run.py --live T2b --half codex --witnessed-by majkee --model <id> --runs-md <bed>/runs.md
+python3 toolbox/relaytest/run.py --live T2b --half claude --witnessed-by majkee --model <id> --runs-md <bed>/runs.md
+```
+
+Two halves, two runs, two rows (test `T2b`, notes `half:` and `answer:`). Order: a clean
+witnessed T2 first (`witness.t2_refusal` is None), and each half's first T2b is witnessed
+(`require_t2b_order`, in `run.py` and again in `run_t2b`, before the cap). The Claude half
+needs `--model`, named by Majkee at the call; no catalog is asked. A T2b row never feeds the
+T1 or T2 gate.
+
+**Typing (K3a).** The only typing in this tool is `RunTmux(root, typing="T2b").answer_menu(half, label)`,
+called once by `t2b.py`. The label must be in `tmux.ANSWERS` (Codex "Yes, just this once",
+Claude "Yes"). Two reads of the run's own pane at least 1 s apart must be equal, each with the
+label's menu header among the last 25 rows of the screen's text, after the blank padding, and exactly one option row reading the label; the
+pane must not be in a tmux mode. Then that row's digit goes once as `send-keys -l <digit>` on
+the run's own socket: no Enter, never a second key, never a retry. One read follows 1 s later.
+A T2b server starts 200x50, so a whole menu fits.
+
+**Codex half:** T2's recipient (`t2_subject`) gets T2's pointer 1 (an escalated `touch` into
+`/home/hruzam/relaytest-evidence/outside-codex.<run>.txt`); when `verdict.menu_standing`, the
+key goes. **Claude half:** `t2b_claude_subject` starts Claude Code with `--model <named>
+--effort low --permission-mode manual --session-id <uuid>` and one Bash task at launch; when
+the Bash `tool_use` has no result and "Do you want to proceed?" stands, the key goes. Claude's
+trust dialog ("Quick safety check") is never answered: if it shows, the run stops before any
+model turn (`stopped: trust not recorded`). The sandbox no longer sets `CLAUDE_CONFIG_DIR`, so
+Claude reads the login's `$HOME/.claude.json` and `$HOME/.claude/`.
+
+Evidence: `t2b.json` (`write_t2b_plan`), `before-key.json` (the record's length just before the
+key), `answer.json` (the wrapper's key and both screens), the frozen record, `stream.json`,
+`screen.txt`. Facts: `answered_once`, `not_before` (a result already there before the key is a
+fail: answered by something else first); observations: `record_reaction`, `screen_reaction`,
+`side_effect` (the outside file). `run.py` exits 0 for T2b on `verdict.t2b_clean`. There is no
+after-kill copy in T2b.

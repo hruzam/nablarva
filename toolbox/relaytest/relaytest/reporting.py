@@ -44,6 +44,9 @@ def _notes(summary) -> str:
         notes.append("gate: " + str(summary["gate"]))
     if summary.get("model"):
         notes.append("model: " + str(summary["model"]))
+    for key in ("half", "answer", "stopped"):  # T2b (POINT 24)
+        if summary.get(key):
+            notes.append(f"{key}: {summary[key]}")
     if summary.get("error"):
         notes.append("error: " + str(summary["error"]))
     if summary.get("cleanup_error"):

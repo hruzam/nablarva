@@ -159,3 +159,36 @@ def require_t2_order(runs_md: Path | None, witnessed_by: str | None) -> None:
                 if row.get("test") == "T2"] if runs_md is not None else []
         raise WitnessRequired(f"the first T2 is witnessed: run it with --witnessed-by {WITNESS} while he watches"
                               + (" (" + "; ".join(seen) + ")" if seen else ""))
+
+
+T2B_MUST_PASS = ("answered_once", "not_before", "cleanup")
+
+
+def t2b_refusal(row: dict, half: str) -> str | None:
+    """Why a witnessed T2b row of `half` does not let later unwitnessed ones of that half start."""
+    problem = _row_problem(row, "T2b")
+    if problem:
+        return problem
+    if f"half: {half}" not in note_items(row):
+        return f"not the {half} half"
+    facts = fact_items(row)
+    short = [f"{name} {facts.get(name, 'missing')}" for name in T2B_MUST_PASS if facts.get(name) != PASS]
+    return "not clean: " + ", ".join(short) if short else None
+
+
+def require_t2b_order(runs_md: Path | None, witnessed_by: str | None, half: str) -> None:
+    """T2b's order (head's rule, POINT 24), on top of require_witness.
+
+    * T2b needs a clean witnessed T2 first (t2_refusal is None), even with the witness at the call.
+    * Each half's first T2b is witnessed: one opened by the gate alone needs an earlier clean
+      witnessed T2b row of the same half. A T2b row never feeds T1's or T2's gate.
+    Call it before the daily cap is charged.
+    """
+    if not witnessed_t2_rows(runs_md):
+        seen = [f"{row.get('run id')}: {t2_refusal(row)}" for row in read_rows(runs_md)
+                if row.get("test") == "T2"] if runs_md is not None else []
+        raise WitnessRequired("T2b needs a clean witnessed T2 first"
+                              + (" (" + "; ".join(seen) + ")" if seen else " (no T2 row)"))
+    if witnessed_by != WITNESS and not any(t2b_refusal(row, half) is None for row in read_rows(runs_md)):
+        raise WitnessRequired(f"the first T2b of the {half} half is witnessed: "
+                              f"run it with --witnessed-by {WITNESS} while he watches")

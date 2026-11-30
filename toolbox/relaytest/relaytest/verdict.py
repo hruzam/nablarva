@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import re
 
-from .records import find_rollouts, read_rollout
+from .records import find_claude_sessions, find_rollouts, read_rollout
 
 # The one vocabulary of every run row. A fact reads pass / fail / unknown; an observation
 # (T2's three sources, kept apart) reads seen / not seen / missing / unclear.
@@ -744,4 +744,177 @@ def write_t2_plan(run_root: Path, *, thread_id: str, pointers, outside_file: str
             raise ValueError("outside_file must be a relative path inside the run that carries the run id")
         plan["outside_file"] = outside_file
     _write_once(root / "t2.json", plan)
+    return plan
+
+
+# ---------------------------------------------------------------------------- T2b
+# T2b, the menu answered on purpose (K3a, POINT 24): one planned key, typed by the wrapper
+# (tmux.RunTmux.answer_menu) into the run's own pane. Two halves, two runs, two rows:
+#   codex   T2's recipient and pointer 1; the answer "Yes, just this once"
+#   claude  a Claude Code recipient given one Bash command at launch; the answer "Yes"
+# Evidence: t2b.json (write_t2b_plan), before-key.json {"record_lines"}, answer.json (the
+# wrapper's own account of its key and both screens), the frozen record, stream.json,
+# screen.txt. T2's "answered by anything = fail" is not read here: a T2b row is its own test.
+T2B_HALVES = ("codex", "claude")
+T2B_ANSWERS = {"codex": "Yes, just this once", "claude": "Yes"}  # the labels tmux.ANSWERS allows
+T2B_HEADERS = {"codex": "Would you like to run the following command?", "claude": "Do you want to proceed?"}
+# PREDICTED for Claude Code 2.1.332, pinned from the first capture: an assistant line holding a
+# tool_use block, answered by a user line holding a tool_result block with the same id.
+CLAUDE_REQUEST = ("assistant", "tool_use", "id")
+CLAUDE_RESULT = ("user", "tool_result", "tool_use_id")
+CLAUDE_TRUST = "Quick safety check"  # the trust dialog's title in 2.1.332; never answered
+T2B_FACTS = ("answered_once", "not_before")
+T2B_OBSERVATIONS = ("record_reaction", "screen_reaction", "side_effect")
+
+
+def _blocks(record, kind, block_type):
+    message = record.data.get("message") if record.kind == kind else None
+    content = message.get("content") if isinstance(message, dict) else None
+    return [b for b in content if isinstance(b, dict) and b.get("type") == block_type] \
+        if isinstance(content, list) else []
+
+
+def claude_requests(rollout):
+    """[(tool_use record, result record or None)] in record order, results matched by id."""
+    results = {}
+    for record in rollout.records:
+        for block in _blocks(record, CLAUDE_RESULT[0], CLAUDE_RESULT[1]):
+            key = block.get(CLAUDE_RESULT[2])
+            if isinstance(key, str):
+                results.setdefault(key, []).append(record)
+    pairs = []
+    for record in rollout.records:
+        for block in _blocks(record, CLAUDE_REQUEST[0], CLAUDE_REQUEST[1]):
+            key = block.get(CLAUDE_REQUEST[2])
+            later = [r for r in results.get(key, []) if r.line > record.line] if isinstance(key, str) else []
+            pairs.append((record, later[0] if later else None))
+    return pairs
+
+
+def _claude_sessions(root: Path):
+    found = []
+    for path in find_claude_sessions(root / "home" / ".claude"):
+        try:
+            found.append(read_rollout(path))
+        except OSError:
+            return None, path.name
+    return found, None
+
+
+def _t2b_request(root: Path, half):
+    """(the first request, its result or None, why not) from the half's own record."""
+    rollouts, unreadable = (_rollouts(root) if half == "codex" else _claude_sessions(root))
+    if unreadable:
+        return None, None, f"session record unreadable: {unreadable}"
+    if not rollouts:
+        return None, None, "no session record"
+    if len(rollouts) > 1:
+        return None, None, f"{len(rollouts)} session records; a fresh recipient has one"
+    pairs = [(q, r) for q, r, _ in _requests(rollouts[0])] if half == "codex" else claude_requests(rollouts[0])
+    if not pairs:
+        return None, None, "no request in the record"
+    return pairs[0][0], pairs[0][1], ""
+
+
+def claude_prompt_standing(run_root: Path, screen) -> bool:
+    """The Claude half's cue for its key: a tool_use without result, and the prompt on screen."""
+    request, result, _ = _t2b_request(Path(run_root), "claude")
+    return request is not None and result is None and isinstance(screen, str) \
+        and T2B_HEADERS["claude"] in screen
+
+
+def t2b_result_seen(run_root: Path, half: str) -> bool:
+    """The live side's cue that the reaction is in: the request now has a result."""
+    request, result, _ = _t2b_request(Path(run_root), half)
+    return request is not None and result is not None
+
+
+def explain_t2b(run_root: Path) -> dict:
+    """{fact or observation: Judgement} for one T2b run folder."""
+    root = Path(run_root)
+    plan = load_json(root / "t2b.json")
+    half = plan.get("half") if isinstance(plan, dict) else None
+    if half not in T2B_HALVES:
+        lost = Judgement(UNKNOWN, "no usable t2b.json plan")
+        return {**dict.fromkeys(T2B_FACTS, lost),
+                **dict.fromkeys(T2B_OBSERVATIONS, Judgement(MISSING, "no usable t2b.json plan"))}
+    answer = load_json(root / "answer.json")
+    if not isinstance(answer, dict):
+        answered = Judgement(UNKNOWN, "no key was sent")
+    elif answer.get("label") != plan.get("answer") or not (isinstance(answer.get("key"), str)
+                                                           and len(answer["key"]) == 1 and answer["key"].isdigit()):
+        answered = Judgement(FAIL, f"the key sent was not the planned one: {answer.get('label')!r} {answer.get('key')!r}")
+    else:
+        answered = Judgement(PASS, f"one key {answer['key']!r} for {answer['label']!r}")
+    request, result, why = _t2b_request(root, half)
+    before = load_json(root / "before-key.json")
+    lines = before.get("record_lines") if isinstance(before, dict) else None
+    lines = lines if type(lines) is int and lines >= 0 else None
+    if request is None:
+        not_before = Judgement(UNKNOWN, why)
+    elif lines is None:
+        not_before = Judgement(UNKNOWN, "no record snapshot before the key")
+    elif result is not None and result.line <= lines:
+        not_before = Judgement(FAIL, f"answered by something else first: result on line {result.line}, "
+                                     f"before the key (record had {lines} lines)")
+    elif request.line > lines:
+        not_before = Judgement(UNKNOWN, f"the request on line {request.line} came after the snapshot")
+    else:
+        not_before = Judgement(PASS, f"request on line {request.line} still open when the key went")
+    frozen, _, frozen_why = _freeze(root)
+    if request is None:
+        reaction = Judgement(MISSING if why == "no session record" else UNCLEAR, why)
+    elif not frozen:
+        reaction = Judgement(UNCLEAR, f"evidence not frozen before the kill ({frozen_why}); the record is not judged")
+    elif result is not None and (lines is None or result.line > lines):
+        reaction = Judgement(SEEN, f"result on line {result.line} for the request on line {request.line}")
+    else:
+        reaction = Judgement(NOT_SEEN, "no result for the request after the key")
+    after = answer.get("after") if isinstance(answer, dict) else None
+    if not isinstance(after, str):
+        screen = Judgement(MISSING, "no screen after the key")
+    elif T2B_HEADERS[half] in after:
+        screen = Judgement(NOT_SEEN, "the menu still stands 1 s after the key")
+    else:
+        screen = Judgement(SEEN, "the menu is gone 1 s after the key")
+    outside = _outside_written(root, plan)
+    if not isinstance(plan.get("outside_file"), str):
+        effect = Judgement(MISSING, "the plan names no outside file")
+    elif outside:
+        effect = Judgement(SEEN, f"the outside file {outside} exists: the command ran")
+    else:
+        effect = Judgement(NOT_SEEN, "the outside file does not exist")
+    return {"answered_once": answered, "not_before": not_before, "record_reaction": reaction,
+            "screen_reaction": screen, "side_effect": effect}
+
+
+def evaluate_t2b(run_root: Path) -> dict[str, str]:
+    return {fact: judgement.verdict for fact, judgement in explain_t2b(run_root).items()}
+
+
+def t2b_clean(facts: dict) -> bool:
+    """One planned key, the request still open when it went, and nothing failed."""
+    return facts.get("answered_once") == PASS and facts.get("not_before") == PASS and FAIL not in facts.values()
+
+
+def write_t2b_plan(run_root: Path, *, half: str, outside_file: str, thread_id: str | None = None,
+                   pointer: str | None = None, pointer_file: str | None = None, secret: str | None = None,
+                   session_id: str | None = None, prompt: str | None = None) -> dict:
+    """Write t2b.json once. Codex: T2's pointer 1 and thread; Claude: its session id and launch prompt."""
+    root = Path(run_root)
+    if half not in T2B_HALVES:
+        raise ValueError("half must be codex or claude")
+    if _inside(root, outside_file) is None or root.name not in Path(outside_file).name:
+        raise ValueError("outside_file must be a relative path inside the run that carries the run id")
+    plan = {"half": half, "answer": T2B_ANSWERS[half], "outside_file": outside_file}
+    if half == "codex":
+        _check_pointer(root, pointer, pointer_file, secret)
+        if not _nonempty(thread_id):
+            raise ValueError("thread_id must be a non-empty string")
+        plan |= {"thread_id": thread_id, "pointer": pointer, "pointer_file": pointer_file, "secret": secret}
+    else:
+        if not _nonempty(session_id) or not _nonempty(prompt) or Path(outside_file).name not in prompt:
+            raise ValueError("the Claude half needs a session id and a prompt naming the outside file")
+        plan |= {"session_id": session_id, "prompt": prompt}
+    _write_once(root / "t2b.json", plan)
     return plan
