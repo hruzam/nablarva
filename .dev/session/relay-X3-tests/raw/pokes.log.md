@@ -247,3 +247,76 @@ then a watch. Only pointers between **living seats** go here; test runs are plan
 - line: `[poke p26] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/14.head.point.md ; ack: write _bus/14.controller.return.md`
 - carrier: 2026-11-30T02:01:58Z · exit 0 · `Queued message 01a22a30-007b-7971-8bbe-5ca8fc9db205 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - operator had to step in: no
+
+## p27 — head → dev-cartan (pane %102) · `codex queue` · task pointer
+- file first: `_bus/15.head.point.md` (Codex in the sandbox cannot spawn `codex-code-mode-host`; bind the whole vendor folder; offline proof)
+- looked first (2026-11-30T02:11:57Z, look.sh): codex, in_mode=0, settled, input row placeholder only, caret x=2, Context 35% left
+- line: `[poke p27] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/15.head.point.md ; ack: append a POINT 15 block to _bus/01.dev-cartan.return.md`
+- carrier: 2026-11-30T02:12:12Z · exit 0 · `Queued message 01a22a39-600c-7d42-9e39-489456f53798 for thread 01a22527-30a3-7ec2-a189-2dc14bb808d7.`
+- operator had to step in: no
+
+## p28 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer
+- file first: `_bus/16.head.point.md` (pin T1_EVENTS from the first real record; read fails when it fails; gate needs all three pass; scrubbed fixture)
+- looked first (2026-11-30T02:11:58Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=44 between rules, caret x=2, idle (past tense "Cooked for 38s"; "Compacted while idle"; the last input was `/autocompact`, not the head's), footer "← 3 agents", no "esc to interrupt"
+- line: `[poke p28] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/16.head.point.md ; ack: append a POINT 16 block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l`, 1 s, read back (three wrapped rows 45–47 holding the whole line, caret x=61 y=46), one `Enter` · 2026-11-30T02:12:19Z
+- arrived: 2026-11-30T02:12:26Z. The input row is empty and the pane shows "Tinkering…" and "esc to interrupt".
+- operator had to step in: no
+
+## p29 — head → dev-cartan (pane %102) · `codex queue` · task pointer (into a busy seat, on purpose)
+- file first: `_bus/15.head.point.md`, Addendum 1 (02:29 UTC): dev-trajectory frozen; three stale texts; the final combined suite; the final block
+- looked first (2026-11-30T02:29:47Z, look.sh): codex, in_mode=0, **not settled** (the screen changed within 1 s), "esc to interrupt" on screen, input row placeholder only. The seat is busy; a `codex queue` line starts a new turn after the current one (seen 2026-11-29). That is the intent here: the next turn does the final steps.
+- line: `[poke p29] from head -> read Addendum 1 at the end of /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/15.head.point.md ; ack: append your final POINT 15 block`
+- carrier: 2026-11-30T02:29:55Z · exit 0 · `Queued message 01a22a49-989f-7f93-9172-94587f4e69b2 for thread 01a22527-30a3-7ec2-a189-2dc14bb808d7.`
+- operator had to step in: no
+
+### note on p17 (2026-11-30)
+dev-trajectory's RETURN ("Correction to 'After POINT 08'", 02:29Z) now reads p17 as "most likely" a prompt suggestion.
+This log keeps p17 **unresolved**. Majkee saw that the caret was not at column 0, which argues against a suggestion;
+no seat's history shows a send. "operator had to step in: yes" stays as written: Majkee did step in.
+
+## p30 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer
+- file first: `_bus/18.head.point.md` (@Assay's three minor findings: duplicate fact keys, error note case/prefix, SOURCE.md header)
+- looked first (2026-11-30T02:34:51Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle ("Cogitated for 16m 48s · done 3:29"), no "esc to interrupt"
+- line: `[poke p30] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/18.head.point.md ; ack: append a POINT 18 block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` at 2026-11-30T02:34:58Z, 1 s, read back (rows 57–59 hold the whole line, caret x=61 y=58), one `Enter` at 02:35:04Z
+- arrived: 2026-11-30T02:35:10Z. The input row is empty and the footer shows "esc to interrupt".
+- operator had to step in: no
+
+## p31 — head → controller (pane %59) · `codex queue` · task pointer (commit + unattended T0)
+- file first: `_bus/17.head.point.md` (16 paths, POINT 15+16+18; then one T0 on the new commit; no T1/T2)
+- looked first (2026-11-30T02:37:38Z, look.sh): supervisor-relay, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p31] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/17.head.point.md ; ack: write _bus/17.controller.return.md`
+- carrier: 2026-11-30T02:37:46Z · exit 0 · `Queued message 01a22a50-c686-7220-a699-905fa91a79d8 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
+
+## p32 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer (T2 plan only)
+- file first: `_bus/19.head.point.md` (T2 live side: plan file first, then stop; no live run)
+- looked first (2026-11-30T02:41:34Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle (no "esc to interrupt"), ctx 75% left
+- line: `[poke p32] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/19.head.point.md ; ack: append a POINT 19 plan block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` at 2026-11-30T02:41:42Z, 1 s, read back (rows 57–59, caret x=66 y=58), one `Enter` at 02:41:48Z
+- arrived: 2026-11-30T02:41:54Z. The input row is empty and the footer shows "esc to interrupt".
+- operator had to step in: no
+
+## p33 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer (T2 build, offline)
+- file first: `_bus/20.head.point.md` (plan accepted; the head's answers to the 7 questions; A1–A5 moved to dev-trajectory for T2 only; skip A6)
+- looked first (2026-11-30T02:48:25Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle, ctx 69% left
+- line: `[poke p33] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/20.head.point.md ; ack: append a POINT 20 block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` at 2026-11-30T02:48:32Z, 1 s, read back (rows 57–59, caret x=61 y=58), one `Enter` at 02:48:38Z
+- arrived: 2026-11-30T02:48:44Z. The input row is empty and the footer shows "esc to interrupt".
+- operator had to step in: no
+
+## p34 — head → dev-trajectory (pane %107) · typed by the head into the pane · task pointer
+- file first: `_bus/21.head.point.md` (@Assay's three minors on T2: clean-only unlock, diagnostic failure isolated, unfrozen evidence never judged)
+- looked first (2026-11-30T03:03:01Z, look.sh): claude, in_mode=0, settled, input row `❯ ` empty at y=58, caret x=2, idle, ctx 60% left
+- line: `[poke p34] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/21.head.point.md ; ack: append a POINT 21 block to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` at 2026-11-30T03:03:08Z, 1 s, read back (rows 57–59, caret x=61 y=58), one `Enter` at 03:03:14Z
+- arrived: 2026-11-30T03:03:20Z. The footer shows "esc to interrupt".
+- operator had to step in: no
+
+## p35 — head → controller (pane %59) · `codex queue` · task pointer (T2 commit, unattended T0, bed commit)
+- file first: `_bus/22.head.point.md`
+- looked first (2026-11-30T03:08:33Z, look.sh): supervisor-relay, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p35] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/22.head.point.md ; ack: write _bus/22.controller.return.md`
+- carrier: 2026-11-30T03:08:45Z · exit 0 · `Queued message 01a22a6d-27f4-7a43-9caa-ac6e63bd1794 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no

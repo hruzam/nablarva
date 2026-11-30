@@ -77,3 +77,37 @@ How the head reads it:
 - A mistake is material to learn from, not a failure. The controller starts the head's own `CACHE.head.md` from the
   head's transcript (by a small script): protection against orphans, continuity before a compaction, and a home for
   this bed's events and scars, so they can be inherited.
+
+---
+
+## 4 · 2026-11-30, about 02:17 UTC (his message to the head) — nap until about 05:30 Prague (04:30 UTC)
+
+Verbatim:
+
+> fine, thank you U R thinking on mine 'batteries' and to be honest I want to ask you for some time for nap, aprox untill to 5:30 - its enough for me. I know we did not done much. Today was little destructive to mine time schedule. If there is anything what you can done without me at momment, gate is open. Unles I will be back. Thank you for understanding.
+
+How the head reads it:
+- Work that does not need Majkee proceeds until he is back:
+  - POINT 15 and 16 (the two fixes);
+  - their commit and the head's check;
+  - one unattended **T0** on the new sandbox: T0 may run with nobody present, makes no model turn and uses no
+    tokens. It proves the vendor bind keeps the real home invisible, keeps TMUX unset, and still cleans up.
+  - A1 turned READY again.
+- **No live T1 or T2 without him.** "gate is open" is read as "go on with what does not need me". It is not read as
+  a witness: a T1 run is stamped `--witnessed-by majkee`, and that cannot be true while he sleeps. The bed's gate
+  for unattended T1/T2 still needs one witnessed T1 with all three facts pass (POINT 16). If he meant unattended
+  live runs, he can say so in words, and the head will ask what the stamp should then read.
+
+## 5 · 2026-11-30, about 02:20 UTC (his message to the head) — what "gate is open" meant; decisionRag for decisions
+
+Verbatim:
+
+> 'gate is open' was ment, you have my blessing in case when you want to prepare anything else. In case you need some decission, you may try ask `$36 | 11 decisionRag @103 | %105`. Not saying that will work on 100%, but `decisionRag` studied some of mine mental patterns, so could understand mine intents enough as same as collected previous session experiences
+
+How the head reads it:
+- The blessing covers **preparing**: code, tests, offline proofs, commits, the unattended T0, notes and files for him.
+  It does not cover a live T1/T2 stamped as witnessed by him; that still waits for him (block 4).
+- **A decision while he sleeps:** the head may ask decisionRag (window `decisionRag`, pane **%105**; its window id is
+  @103, not to be confused with audit2's pane %103). The head looks first and sends one pointer line, by file.
+  decisionRag's answer is advice in Majkee's direction, not his gavel. Anything that locks canon or changes the gate
+  goes into ASK.majkee.md for him. `.dev/_experiences/` stays decisionRag's.

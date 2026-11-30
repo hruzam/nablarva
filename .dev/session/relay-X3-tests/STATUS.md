@@ -1,7 +1,7 @@
 # STATUS: relay-X3-tests
 
 ```yaml
-updated: 2026-11-30 01:51 UTC
+updated: 2026-11-30 03:08 UTC
 writer: head (flight · claude 4983b4d5 · window head, pane %78) — took this file over at entry, 2026-11-29
 host: home · hruzam
 worktree: 'bed: /home/hruzam/unikuklatrix/nablarva · core at 7077a7e (pushed). Code: /home/hruzam/unikuklatrix/nablarva.wt/relay-tests · branch relay-tests at 7f09734 (pushed; the tree T0 run 2 passed on, source hash 65c825b6… checked by the head).'
@@ -41,13 +41,23 @@ recovery_probe: >
   before building anything on it.
 - 'Majkee back 2026-11-30 about 00:20 UTC. ASK.majkee.md A3: his T1 steps for his journal, text only; the head did not open reposoma/.majkee/ (L22 seal). A1 got step 0: sbx codex login status (head checked read-only 00:25 UTC: Logged in using ChatGPT).'
 - 'T1 run 1 (witnessed by Majkee, 2026-11-30T01:47:58Z, 20261130T014758Z-b4f4266e): error before the witness prompt, no model turn: the chooser needs a nano/mini label and this account''s catalog has none (sol/astra/terra/luna). POINT 13 to dev-cartan (p25, 01:49:44Z): explicit --model when no label exists. Next T1 again witnessed (it ended with an error). Proposed model: gpt-6-luna, Majkee names it.'
+- 'POINT 14 done (RETURN 14, 02:03 UTC): relay-tests d661303 (the POINT 13 fix; head checked: refs pushed, tree clean, 230 OK, src f86f105416b3…), core 08b4d39 (bed). A1 READY again: the same command plus --model gpt-6-luna, witnessed by Majkee. dev-cartan and dev-trajectory frozen.'
+- 'T1 run 2 (witnessed, 02:06:01Z, 20261130T020601Z-6376d498, d661303, gpt-6-luna): row accepted pass, arrived unknown, read unknown, no error, 71477 tokens. In the record: the pointer arrived; both exec calls failed to spawn /home/hruzam/relaytest-bin/codex-code-mode-host (the sandbox binds only bin/codex). HEAD HOLD: run 2 does not open the witness gate, although by the old rule (no fail, no error) it would: its read failed in fact. POINT 15 (dev-cartan, p27 02:12:12Z): whole vendor folder, offline proof. POINT 16 (dev-trajectory, p28 02:12:19Z): pin T1_EVENTS from the record, read/arrived fail when observably failed, gate needs all three pass, scrubbed fixture. Next T1 witnessed again, same model.'
+- 'Majkee naps until about 04:30 UTC (05:30 Prague); his words in raw/decision.majkee.routes.2026-11-29.md block 4. Until then: POINT 15/16, commit, head check, one unattended T0 on the new sandbox, A1 READY. No live T1/T2 without him (the witness stamp cannot be true while he sleeps).'
+- 'Majkee 02:20 UTC (block 5): blessing to prepare anything; for a decision while he sleeps the head may ask decisionRag (pane %105, window id @103). Its answer is advice, not his gavel: canon and gate questions still go to ASK.majkee.md.'
+- 'POINT 15+16+18 committed: relay-tests dcda9b1 (pushed; head checked: tree clean, 273 OK, src 1c47e0342d30… = T0 stamp). @Assay PASS (3 minors, fixed in POINT 18). Unattended T0 on dcda9b1 (20261130T023809Z-a5126616): all pass, 0 tokens. Today 3 of 20 runs. A1 READY for T1 run 3 (witnessed, gpt-6-luna). Both developers frozen; dev-cartan Context 21% left.'
+- 'Open, minor, later (dev-cartan''s file): t1.require_t0 parses the facts cell with dict(), so a hand-edited T0 row with a repeated fact could satisfy the T0 precondition (dev-trajectory, POINT 18 section 4). Only a hand edit reaches it.'
+- 'T2 live side not built (run.py --live T2 has no module). POINT 19 to dev-trajectory (p32, 02:41:48Z): plan file only, then stop; head reviews, then POINT 20 for the build. No live run. T2 is Codex only; Claude enters at T2b.'
+- 'Before T2b (Claude seat): the sandbox sets CLAUDE_CONFIG_DIR=$HOME/.claude, so Claude reads $HOME/.claude/.claude.json (docs, high confidence: code.claude.com/docs/en/claude-directory). The sandbox login has .claude.json at the top of its home and none in .claude/. Fix later in sandbox.py (stop setting CLAUDE_CONFIG_DIR, matching how Majkee logged in); never move his files.'
+- 'T2 plan accepted (raw/plan.t2.dev-trajectory.2026-11-30.md). Head settled its 7 questions in _bus/20.head.point.md: first T2 witnessed; only after a witnessed all-pass T1; outside-write target = run evidence folder; read-only after-kill diagnostic copy; pipe-pane -O with guards; hold 90 s; A1–A5 (tmux.py, live.py, run.py, README T2) moved to dev-trajectory for T2 only, A6 skipped. POINT 20 build, offline (p33, 02:48:38Z). @Assay before any commit. dev-cartan frozen; to be told by file.'
+- 'Run checkout: /home/hruzam/unikuklatrix/nablarva.wt/relay-run, a detached git worktree at dcda9b1 (made by the head 2026-11-30 about 02:48 UTC, read from the clock afterwards; disk src 1c47e034… = T0 stamp; 273 OK). Witnessed runs start there, so dev work in relay-tests never reaches a live run. It moves to a new commit only by the head, after the commit check.'
+- 'T2 live side built offline (POINT 20) and fixed (POINT 21) by dev-trajectory: 311 OK (head ran it). @Assay PASS on POINT 20 (3 minors -> POINT 21) and PASS on POINT 21 (1 minor: an unfrozen run with an answered result reads unanswered unknown, not fail; conservative, blocks the gate). POINT 22 to the controller: commit the 11 T2 paths, one unattended T0, the bed commit. Then the head moves relay-run to the new commit after its check. T2 stays unrun until a witnessed T1 with all three pass, and its first run is witnessed.'
 holds:
 - No living CLI is killed, restarted or typed into; tests touch only what their own run created.
 - T0 passed (run 2). The sandbox login is bound only on the hardened sandbox, after T0 run 3, for T1.
 - At most 20 live runs a day (T0 included). With nobody present - T0 yes; T1 and T2 only after one T1 that Majkee watched.
 - Toward a living Claude seat only the routes above; no other seat types into a Claude pane.
 - The worktree's copy of .dev/ is never edited; the bed lives in the main checkout.
-- 'Before T2 (open, unchecked): Majkee''s sbx launcher sets HOME and CODEX_HOME but not CLAUDE_CONFIG_DIR, while the run sets CLAUDE_CONFIG_DIR=$HOME/.claude. Credentials sit in the same place either way; Claude''s .claude.json may not (head ~75% sure). Check before the first T2, not needed for T1 (Codex only).'
 next: >
   Both developers frozen; the commit; then ASK.majkee.md item A1 turns READY with the exact command. Majkee starts the first
   T1 himself in his own shell and watches it read-only (about 30–60 thousand input tokens, mostly cached, on his sandbox login; corrected from "a few thousand" at 12:19 UTC).
