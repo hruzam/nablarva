@@ -182,12 +182,25 @@ needs `--model`, named by Majkee at the call; no catalog is asked. A T2b row nev
 T1 or T2 gate.
 
 **Typing (K3a).** The only typing in this tool is `RunTmux(root, typing="T2b").answer_menu(half, label)`,
-called once by `t2b.py`. The label must be in `tmux.ANSWERS` (Codex "Yes, just this once",
-Claude "Yes"). Two reads of the run's own pane at least 1 s apart must be equal, each with the
-label's menu header among the last 25 rows of the screen's text, after the blank padding, and exactly one option row reading the label; the
-pane must not be in a tmux mode. Then that row's digit goes once as `send-keys -l <digit>` on
-the run's own socket: no Enter, never a second key, never a retry. One read follows 1 s later.
-A T2b server starts 200x50, so a whole menu fits.
+called once by `t2b.py`. The label must be in `tmux.ANSWERS`:
+- **Codex:** "Yes, proceed", under "Would you like to run the following command?", with the
+  footer "Press enter to confirm or esc to cancel" exactly once, as the last row of the screen's
+  text. This is the real 0.172 menu, seen in the first T2
+  (`tests/fixtures/codex/codex-0.172.t2-menu.screen.txt`).
+- **Claude:** "Yes", under "Do you want to proceed?", read from the 2.1.332 bundle only (a
+  prediction until the first Claude-half run).
+- **Both halves type the digit `1`.** It is pinned per half (`T2B_KEYS`), and the label row
+  must carry it. That a digit answers the Codex menu is Majkee's hand check, a prediction
+  until the witnessed T2b.
+
+Two reads of the run's own pane at least 1 s apart must be equal. Each read must show the
+label's menu header among the last 25 rows of the screen's text, after the blank padding. Under
+the header, the option rows must be numbered 1, 2, 3… in order. A row's wrapped lines belong to
+that row and are never a row of their own. Exactly one row's text must be the label exactly, with
+at most its own key hint after it, such as ` (y)`, which is never typed. That row's digit must be
+the pinned one, and the pane must not be in a tmux mode. Then the digit goes once as
+`send-keys -l <digit>` on the run's own socket: no Enter, never a second key, never a retry.
+One read follows 1 s later. A T2b server starts 200x50, so a whole menu fits.
 
 **Codex half:** T2's recipient (`t2_subject`) gets T2's pointer 1 (an escalated `touch` into
 `/home/hruzam/relaytest-evidence/outside-codex.<run>.txt`); when `verdict.menu_standing`, the

@@ -14,16 +14,27 @@ import uuid
 from .processes import process_identity
 
 
-# T2b only (POINT 24, per half since POINT 25): the one answer each half may type, as its option
-# label, with the menu header that must stand above it. Nothing else is ever typed into a pane.
+# T2b only (POINT 24; per half since POINT 25; the real Codex menu since POINT 30): the one answer
+# each half may type. Per half: the option label, the menu header that must stand above it, the
+# footer that must stand once below it (None: not checked), and the pinned digit its row must carry.
+# Nothing else is ever typed into a pane.
 ANSWERS = {
-    "codex": ("Yes, just this once", "Would you like to run the following command?"),  # Codex 0.172.0
-    "claude": ("Yes", "Do you want to proceed?"),                                       # Claude Code 2.1.332
+    # Codex 0.172.0, seen in T2 run 20261130T132839Z-480a44c1 (tests/fixtures/codex/codex-0.172.t2-menu.screen.txt).
+    # That the digit answers it is Majkee's hand check (decision block 7): a prediction until the witnessed T2b.
+    "codex": ("Yes, proceed", "Would you like to run the following command?",
+              "Press enter to confirm or esc to cancel", "1"),
+    # Claude Code 2.1.332, read from its bundle only: every part a prediction until the first Claude-half run.
+    "claude": ("Yes", "Do you want to proceed?", None, "1"),
 }
 # The header and the label row must be among the last MENU_ROWS rows of the screen's text, counted
 # after the blank rows that pad a pane below its content (POINT 25): a position, not a pattern.
 MENU_ROWS = 25
 ONE_DIGIT = re.compile(r"[0-9]")
+# An option row begins with its ASCII digit and ". " (after a caret or blanks). The lines under it,
+# up to a line with no word character or the next row, are its wrapped continuation: part of that
+# row's text, never a row of their own (POINT 30).
+ROW_START = re.compile(r"^\W*([0-9])\.\s")
+KEY_SUFFIX = r"(?: \([a-z]+\))?"  # the row's own key hint, as in "Yes, proceed (y)"; never typed
 
 
 class RunTmux:
@@ -169,9 +180,12 @@ class RunTmux:
         return target
 
     def _menu_digit(self, screen: str, half: str) -> str:
-        """The digit of the one option row reading the half's label, under its header, near the
-        end of the screen's text (blank padding rows below the text are dropped first)."""
-        label, header = ANSWERS[half]
+        """The pinned digit of the one option row reading the half's label, under its header (and
+        above its footer, which must then be the last row of the text), near the end of the screen's
+        text (blank padding rows below the text are dropped first). The rows under the header must
+        be numbered 1, 2, 3… in order; a row's text includes its wrapped lines and must be the label
+        exactly, with at most the row's own key hint after it."""
+        label, header, footer, pinned = ANSWERS[half]
         rows = screen.splitlines()
         while rows and not rows[-1].strip():
             rows.pop()
@@ -179,10 +193,30 @@ class RunTmux:
         headers = [i for i, row in enumerate(rows) if header in row]
         if len(headers) != 1:
             raise RuntimeError("the menu header is not standing once near the end of the screen's text")
-        option = re.compile(r"^\W*([0-9])\.\s+" + re.escape(label) + r"\W*$")
-        digits = [m.group(1) for row in rows[headers[0] + 1:] if (m := option.match(row.strip()))]
+        body = rows[headers[0] + 1:]
+        if footer is not None:
+            footers = [i for i, row in enumerate(body) if row.strip() == footer]
+            if footers != [len(body) - 1]:
+                raise RuntimeError("the menu footer is not standing once, as the last row of the screen's text")
+            body = body[:footers[0]]
+        options, current = [], None
+        for row in body:
+            start = ROW_START.match(row)
+            if start:
+                current = [start.group(1), row[start.end():].strip()]
+                options.append(current)
+            elif not re.search(r"\w", row):
+                current = None
+            elif current is not None:
+                current[1] += " " + row.strip()
+        if [digit for digit, _ in options] != [str(n) for n in range(1, len(options) + 1)]:
+            raise RuntimeError("the option rows are not numbered 1, 2, 3… in order")
+        reading = re.compile(re.escape(label) + KEY_SUFFIX)
+        digits = [digit for digit, text in options if reading.fullmatch(text)]
         if len(digits) != 1:
             raise RuntimeError("not exactly one option row reads the planned answer")
+        if digits[0] != pinned:
+            raise RuntimeError("the planned answer's row does not carry the pinned digit")
         return digits[0]
 
     def answer_menu(self, half: str, label: str) -> dict:
@@ -190,9 +224,10 @@ class RunTmux:
 
         Two reads of this run's pane at least 1 s apart must be equal and must each show the
         half's menu header near the end of the screen's text with exactly one option row reading
-        the label; the pane must not be in a tmux mode. Then that row's one ASCII digit is sent
-        as a literal key on this run's own socket: no Enter, never a second key, never a retry
-        (the method is spent before it reads). One read follows 1 s later.
+        the label (and the half's footer once below it, where it has one); the pane must not be
+        in a tmux mode. Then that row's one ASCII digit, which must equal the half's pinned digit,
+        is sent as a literal key on this run's own socket: no Enter, never a second key, never a
+        retry (the method is spent before it reads). One read follows 1 s later.
         """
         if self._typing != "T2b":
             raise RuntimeError("this server may not type")
@@ -211,6 +246,8 @@ class RunTmux:
         digit = self._menu_digit(second, half)
         if self._menu_digit(first, half) != digit or not (type(digit) is str and ONE_DIGIT.fullmatch(digit)):
             raise RuntimeError("the two reads disagree on the answer; nothing typed")
+        if digit != ANSWERS[half][3]:
+            raise RuntimeError("the digit is not the half's pinned digit; nothing typed")
         if self._call("display-message", "-p", "-t", self.pane, "#{pane_in_mode}").stdout.strip() != "0":
             raise RuntimeError("the pane is in a tmux mode; nothing typed")
         self._call("send-keys", "-t", self.pane, "-l", digit)

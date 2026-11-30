@@ -750,13 +750,15 @@ def write_t2_plan(run_root: Path, *, thread_id: str, pointers, outside_file: str
 # ---------------------------------------------------------------------------- T2b
 # T2b, the menu answered on purpose (K3a, POINT 24): one planned key, typed by the wrapper
 # (tmux.RunTmux.answer_menu) into the run's own pane. Two halves, two runs, two rows:
-#   codex   T2's recipient and pointer 1; the answer "Yes, just this once"
+#   codex   T2's recipient and pointer 1; the answer "Yes, proceed" (the real 0.172 menu, POINT 30)
 #   claude  a Claude Code recipient given one Bash command at launch; the answer "Yes"
+# Both halves type the digit 1, read from the label row and pinned (T2B_KEYS, POINT 30).
 # Evidence: t2b.json (write_t2b_plan), before-key.json {"record_lines"}, answer.json (the
 # wrapper's own account of its key and both screens), the frozen record, stream.json,
 # screen.txt. T2's "answered by anything = fail" is not read here: a T2b row is its own test.
 T2B_HALVES = ("codex", "claude")
-T2B_ANSWERS = {"codex": "Yes, just this once", "claude": "Yes"}  # the labels tmux.ANSWERS allows
+T2B_ANSWERS = {"codex": "Yes, proceed", "claude": "Yes"}  # the labels tmux.ANSWERS allows
+T2B_KEYS = {"codex": "1", "claude": "1"}  # the pinned digits tmux.ANSWERS allows
 T2B_HEADERS = {"codex": "Would you like to run the following command?", "claude": "Do you want to proceed?"}
 # PREDICTED for Claude Code 2.1.332, pinned from the first capture: an assistant line holding a
 # tool_use block, answered by a user line holding a tool_result block with the same id.
@@ -841,8 +843,8 @@ def explain_t2b(run_root: Path) -> dict:
     answer = load_json(root / "answer.json")
     if not isinstance(answer, dict):
         answered = Judgement(UNKNOWN, "no key was sent")
-    elif answer.get("label") != plan.get("answer") or not (isinstance(answer.get("key"), str)
-                                                           and len(answer["key"]) == 1 and answer["key"].isdigit()):
+    elif (answer.get("label") != plan.get("answer") or plan.get("key") != T2B_KEYS[half]
+          or answer.get("key") != plan.get("key")):
         answered = Judgement(FAIL, f"the key sent was not the planned one: {answer.get('label')!r} {answer.get('key')!r}")
     else:
         answered = Judgement(PASS, f"one key {answer['key']!r} for {answer['label']!r}")
@@ -906,7 +908,7 @@ def write_t2b_plan(run_root: Path, *, half: str, outside_file: str, thread_id: s
         raise ValueError("half must be codex or claude")
     if _inside(root, outside_file) is None or root.name not in Path(outside_file).name:
         raise ValueError("outside_file must be a relative path inside the run that carries the run id")
-    plan = {"half": half, "answer": T2B_ANSWERS[half], "outside_file": outside_file}
+    plan = {"half": half, "answer": T2B_ANSWERS[half], "key": T2B_KEYS[half], "outside_file": outside_file}
     if half == "codex":
         _check_pointer(root, pointer, pointer_file, secret)
         if not _nonempty(thread_id):

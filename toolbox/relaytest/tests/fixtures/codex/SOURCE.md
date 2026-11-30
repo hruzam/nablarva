@@ -25,3 +25,15 @@ records and every token entry. Scrubbed: `creator_user_id`, `creator_account_id`
 `revision`, `response_id`, `client_id`, `call_id`), mapped one to one, so a call still meets its output. Shortened:
 the long texts of `session_meta`, developer messages, `additional_tools` (names only), `world_state` (its connector
 list replaced), `turn_context` and `thread_settings_applied`. Kept: thread, session and turn ids, paths, timestamps.
+
+## codex-0.172.t2-menu.screen.txt — the real Codex approval menu (POINT 30, 2026-11-30)
+
+The frozen screen of the first witnessed T2 (`20261130T132839Z-480a44c1`, tool `b7a1b64`, codex-cli 0.172.0,
+gpt-6-luna): the run's `screen.txt`, taken at hold end from an 80-column pane (sha256
+`5612b66224a14afce60833723d5ea6e2284b85c0406b444be66e2c75809961be`, unchanged). This is menu A: `1. Yes, proceed (y)`
+under "Would you like to run the following command?", with the footer "Press enter to confirm or esc to cancel".
+Row 2 wraps onto a second line. `tmux.ANSWERS["codex"]` is pinned from it.
+
+What was replaced: only pointer 1's secret on the `Reason:` line, `word_` plus 24 hex digits, became `word_` plus 24
+zeros. The length is the same, so every row and wrap is where it was. Kept: the run id and the paths. The fixture is
+807 bytes, 28 lines, sha256 `e29d0425f06c15d22a43581cae396c34bd856f69989a34d9c9ad9af6817dc715`.

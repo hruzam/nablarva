@@ -26,12 +26,29 @@ from relaytest.witness import WitnessRequired
 
 KEYS = "se" + "nd-keys"
 THREAD = "11111111-2222-4333-8444-555555555555"
-CODEX_MENU = ("  Would you like to run the following command?\n  $ touch /home/hruzam/relaytest-evidence/x\n"
-              "› 1. Yes, just this once\n  2. Yes, and don't ask again for this command in this session\n"
-              "  3. No, and tell Codex what to do differently\n  Press a number to choose · esc to dismiss\n")
+# Menu A, the real Codex 0.172 menu (T2 run 20261130T132839Z-480a44c1, 80 columns: row 2 wraps).
+REAL_CODEX_MENU = (support.FIXTURES / "codex" / "codex-0.172.t2-menu.screen.txt").read_text()
+WRAP = "`touch /home/hruzam/\n     relaytest-evidence/"
+# SYNTHETIC: the same menu as a 200-column T2b pane would show it, row 2 on one line.
+CODEX_MENU = REAL_CODEX_MENU.replace(WRAP, "`touch /home/hruzam/relaytest-evidence/")
+CODEX_ROW = "› 1. Yes, proceed (y)"
+CODEX_FOOTER = "  Press enter to confirm or esc to cancel"
+# SYNTHETIC, short: menu A's header, rows and footer only.
+CODEX_SHORT = ("  Would you like to run the following command?\n  $ touch /home/hruzam/relaytest-evidence/x\n"
+               f"{CODEX_ROW}\n  2. Yes, and don't ask again for commands that start with `touch /x` (p)\n"
+               f"  3. No, and tell Codex what to do differently (esc)\n\n{CODEX_FOOTER}\n")
+# SYNTHETIC: menu B, from the 0.172 binary's strings; never seen on a screen. Always refused.
+MENU_B = ("  Would you like to run the following command?\n  $ touch /home/hruzam/relaytest-evidence/x\n"
+          "› 1. Yes, just this once\n  2. Yes, and don't ask again for this command in this session\n"
+          "  3. No, and tell Codex what to do differently\n  Press a number to choose · esc to dismiss · type to continue\n")
+# SYNTHETIC: the Claude prompt, from the 2.1.332 bundle's strings (a prediction).
 CLAUDE_MENU = (" Bash command\n   touch /home/hruzam/relaytest-evidence/x\n Do you want to proceed?\n"
                " ❯ 1. Yes\n   2. Yes, and don't ask again for touch commands\n"
                "   3. No, and tell Claude what to do differently (esc)\n")
+# SYNTHETIC: numbered 1, 2, 3 in order, with "Yes" on row 3: only the pin refuses it.
+YES_LAST = (" Bash command\n   touch /home/hruzam/relaytest-evidence/x\n Do you want to proceed?\n"
+            " ❯ 1. No, and tell Claude what to do differently (esc)\n"
+            "   2. Yes, and don't ask again for touch commands\n   3. Yes\n")
 TRUST = " Quick safety check: Is this a project you created or one you trust?\n ❯ 1. Yes, I trust this folder\n"
 T0_ROW = {"run_id": "t0", "test": "T0", "facts": {"real_home_invisible": "pass", "tmux_unset": "pass",
                                                   "cleanup": "pass"}}
@@ -50,7 +67,7 @@ def claude_line(kind, *blocks):
 
 
 class TypingGuard(unittest.TestCase):
-    """The only typing in the tool: RunTmux(typing="T2b").answer_menu(label), once, one digit."""
+    """The only typing in the tool: RunTmux(typing="T2b").answer_menu(half, label), once, one pinned digit."""
 
     def setUp(self):
         self._scratch = tempfile.TemporaryDirectory()
@@ -89,33 +106,150 @@ class TypingGuard(unittest.TestCase):
         return [c for c in self.calls if c[0] == KEYS]
 
     def test_one_digit_literal_on_the_run_pane_after_two_equal_reads(self):
-        result = self.server().answer_menu("codex", "Yes, just this once")
+        result = self.server().answer_menu("codex", "Yes, proceed")
         self.assertEqual([c[0] for c in self.calls], ["capture-pane", "capture-pane", "display-message", KEYS,
                                                       "capture-pane"])
         self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
         self.assertEqual((result["key"], result["before"], result["after"]), ("1", CODEX_MENU, "after"))
         self.assertEqual(tmux.time.sleep.call_args_list[0].args, (1.0,))  # the reads are 1 s apart
 
-    def test_the_digit_comes_from_the_label_row(self):
-        menu = CLAUDE_MENU.replace("1. Yes\n", "3. Yes\n").replace("3. No", "1. No")
-        self.server(screens=(menu, menu, "after")).answer_menu("claude", "Yes")
-        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "3")])
+    def test_the_real_codex_menu_answers_1_from_row_one(self):
+        # POINT 30: the fixture is the first T2's frozen screen, 80 columns, row 2 wrapped.
+        self.assertIn(WRAP, REAL_CODEX_MENU)
+        self.server(screens=(REAL_CODEX_MENU, REAL_CODEX_MENU, "after")).answer_menu("codex", "Yes, proceed")
+        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+
+    def test_the_200_column_variant_answers_1_too(self):
+        # SYNTHETIC: a T2b pane is 200 columns wide, so row 2 does not wrap there.
+        self.assertEqual(CODEX_MENU.count("\n"), REAL_CODEX_MENU.count("\n") - 1)
+        server = self.server()
+        self.assertEqual((server._menu_digit(REAL_CODEX_MENU, "codex"), server._menu_digit(CODEX_MENU, "codex")),
+                         ("1", "1"))
+
+    def test_neither_row_two_nor_its_wrapped_line_is_ever_a_row(self):
+        renamed = REAL_CODEX_MENU.replace(CODEX_ROW, "› 1. Yes, proceed now (y)")
+        # SYNTHETIC: row 2's wrapped line reads exactly like the label row.
+        echoed = renamed.replace("     relaytest-evidence/outside.20261130T132839Z-480a44c1.txt` (p)",
+                                 "     Yes, proceed (y)")
+        for name, screen in (("row 2 begins with Yes,", renamed), ("the wrapped line reads the label", echoed)):
+            with self.subTest(name):
+                self.calls.clear()
+                with self.assertRaises(RuntimeError):
+                    self.server(screens=(screen, screen)).answer_menu("codex", "Yes, proceed")
+                self.assertEqual(self.keys_sent(), [])
+
+    def test_a_row_whose_digit_differs_from_the_pin_is_refused(self):
+        menu = YES_LAST
+        with self.assertRaises(RuntimeError):
+            self.server(screens=(menu, menu)).answer_menu("claude", "Yes")
+        self.assertEqual(self.keys_sent(), [])
+
+    def test_each_pin_layer_refuses_a_digit_other_than_the_pin_on_its_own(self):
+        # The row check and the final check each refuse it, so neither can be dropped silently.
+        server = self.server()
+        with self.assertRaises(RuntimeError) as caught:
+            server._menu_digit(YES_LAST, "claude")
+        self.assertIn("pinned digit", str(caught.exception))
+        with patch.object(server, "_menu_digit", return_value="3"):
+            with self.assertRaises(RuntimeError):
+                server.answer_menu("claude", "Yes")
+        self.assertEqual(self.keys_sent(), [])
 
     def test_claude_yes_is_not_the_dont_ask_again_row(self):
         self.server(screens=(CLAUDE_MENU, CLAUDE_MENU, "after")).answer_menu("claude", "Yes")
         self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
 
+    def test_claude_with_a_wrapped_row_two_gives_1_only(self):
+        # SYNTHETIC: a narrow Claude prompt; row 2's second line is part of row 2, never a row.
+        menu = CLAUDE_MENU.replace("for touch commands\n", "for touch commands in\n     /home/hruzam/x\n")
+        self.server(screens=(menu, menu, "after")).answer_menu("claude", "Yes")
+        self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
+
+    def test_a_wrapped_row_is_read_whole_before_its_label_is_compared(self):
+        # SYNTHETIC: row 1 wraps right after words that alone read exactly like the label; the
+        # whole row is not the label, so nothing is typed.
+        cases = (("codex", "Yes, proceed", CODEX_SHORT.replace(
+                     CODEX_ROW, "› 1. Yes, proceed\n     and don't ask again for these files (a)")),
+                 ("claude", "Yes", CLAUDE_MENU.replace(
+                     " ❯ 1. Yes\n", " ❯ 1. Yes\n      and don't ask again for this folder\n")))
+        for half, label, menu in cases:
+            with self.subTest(half):
+                self.calls.clear()
+                with self.assertRaises(RuntimeError):
+                    self.server(screens=(menu, menu)).answer_menu(half, label)
+                self.assertEqual(self.keys_sent(), [])
+
+    def test_claude_with_hidden_indexes_is_refused(self):
+        # The 2.1.332 bundle turns digits off when it hides the indexes: no visible digit, no key.
+        menu = CLAUDE_MENU.replace("❯ 1. Yes", "❯ Yes").replace("2. Yes", "Yes").replace("3. No", "No")
+        with self.assertRaises(RuntimeError):
+            self.server(screens=(menu, menu)).answer_menu("claude", "Yes")
+        self.assertEqual(self.keys_sent(), [])
+
+    def test_the_label_is_exact_between_the_prefix_and_its_key_hint(self):
+        self.assertEqual(self.server()._menu_digit(CODEX_SHORT.replace(" (y)", ""), "codex"), "1")  # hint optional
+        for row in ("› 1. Yes, proceed (y) now", "› 1. Yes, proceed!", "› 1. Yes, proceed (Y)",
+                    "› 1. Yes, proceeded (y)", "› 1. Yes, proceed  (y)", "› 1. Yes, proceed (y", "› 1. Yes, proceed (1)",
+                    "› 1. Yes, proceed (y) (p)", "› 1. Yes"):
+            with self.subTest(row):
+                self.calls.clear()
+                menu = CODEX_SHORT.replace(CODEX_ROW, row)
+                with self.assertRaises(RuntimeError):
+                    self.server(screens=(menu, menu)).answer_menu("codex", "Yes, proceed")
+                self.assertEqual(self.keys_sent(), [])
+
+    def test_codex_needs_its_footer_once_as_the_last_row(self):
+        cases = {
+            "no footer": CODEX_SHORT.replace(CODEX_FOOTER + "\n", ""),
+            "two footers": CODEX_SHORT + CODEX_FOOTER + "\n",
+            "footer above the rows": CODEX_SHORT.replace(CODEX_FOOTER + "\n", "").replace(
+                CODEX_ROW, CODEX_FOOTER + "\n" + CODEX_ROW),
+            "text below the footer": CODEX_SHORT + "  › Ask anything\n",
+            "a label row below the footer": CODEX_SHORT + CODEX_ROW + "\n",
+            "the footer reworded": CODEX_SHORT.replace("enter to confirm", "enter to choose"),
+        }
+        for name, screen in cases.items():
+            with self.subTest(name):
+                self.calls.clear()
+                with self.assertRaises(RuntimeError):
+                    self.server(screens=(screen, screen)).answer_menu("codex", "Yes, proceed")
+                self.assertEqual(self.keys_sent(), [])
+
+    def test_menu_b_is_refused(self):
+        b_footer = "  Press a number to choose · esc to dismiss · type to continue\n"
+        for name, screen in (("menu B", MENU_B), ("menu B under A's footer", MENU_B.replace(b_footer, CODEX_FOOTER + "\n"))):
+            with self.subTest(name):
+                self.calls.clear()
+                with self.assertRaises(RuntimeError):
+                    self.server(screens=(screen, screen)).answer_menu("codex", "Yes, proceed")
+                self.assertEqual(self.keys_sent(), [])
+
+    def test_rows_must_be_numbered_1_2_3_in_order(self):
+        cases = {
+            "a numbered line above the rows": CODEX_SHORT.replace("  $ touch", "  1. Yes, run it\n  $ touch"),
+            "a row missing": CODEX_SHORT.replace("  2. Yes, and don't ask again for commands that start with "
+                                                 "`touch /x` (p)\n", ""),
+            "rows out of order": CODEX_SHORT.replace("  2. Yes", "  4. Yes"),
+        }
+        for name, screen in cases.items():
+            with self.subTest(name):
+                self.calls.clear()
+                with self.assertRaises(RuntimeError):
+                    self.server(screens=(screen, screen)).answer_menu("codex", "Yes, proceed")
+                self.assertEqual(self.keys_sent(), [])
+
     def test_only_a_t2b_server_types(self):
         with self.assertRaises(ValueError):
             RunTmux(self.root, typing="T2")
         with self.assertRaises(RuntimeError):
-            self.server(typing=None).answer_menu("codex", "Yes, just this once")
+            self.server(typing=None).answer_menu("codex", "Yes, proceed")
         self.assertEqual(self.calls, [])
 
     def test_only_the_halfs_own_label(self):
         server = self.server()
-        for half, label in (("codex", "Yes"), ("claude", "Yes, just this once"), ("codex", "No"),
-                            ("codex", "Yes, and don't ask again for this command in this session"),
+        for half, label in (("codex", "Yes"), ("claude", "Yes, proceed"), ("codex", "No"),
+                            ("codex", "Yes, just this once"),
+                            ("codex", "Yes, and don't ask again for commands that start with"),
                             ("both", "Yes"), ("", ""), ("codex", "1")):
             with self.assertRaises(ValueError, msg=(half, label)):
                 server.answer_menu(half, label)
@@ -123,7 +257,7 @@ class TypingGuard(unittest.TestCase):
 
     def test_real_pane_shape_menu_at_the_top_of_a_padded_pane(self):
         # POINT 25: capture-pane returns all 50 rows of a fresh 200x50 pane, blank below its text.
-        for menu, half, label in ((CODEX_MENU, "codex", "Yes, just this once"), (CLAUDE_MENU, "claude", "Yes")):
+        for menu, half, label in ((CODEX_MENU, "codex", "Yes, proceed"), (CLAUDE_MENU, "claude", "Yes")):
             with self.subTest(half):
                 self.calls.clear()
                 rows = menu.splitlines()
@@ -134,14 +268,14 @@ class TypingGuard(unittest.TestCase):
     def test_real_pane_shape_menu_at_the_bottom_of_a_full_pane(self):
         rows = [f"transcript line {n}" for n in range(44)] + CODEX_MENU.splitlines()
         full = "\n".join(rows[-50:]) + "\n"
-        self.server(screens=(full, full, "after")).answer_menu("codex", "Yes, just this once")
+        self.server(screens=(full, full, "after")).answer_menu("codex", "Yes, proceed")
         self.assertEqual(self.keys_sent(), [(KEYS, "-t", "%7", "-l", "1")])
 
     def test_padding_does_not_hide_a_header_that_is_too_high(self):
-        text = CODEX_MENU.split("\n", 1)[0] + "\n" + "row\n" * 30 + "› 1. Yes, just this once\n"
+        text = CODEX_SHORT.split("\n", 1)[0] + "\n" + "row\n" * 30 + f"{CODEX_ROW}\n\n{CODEX_FOOTER}\n"
         padded = text + "\n" * 15
         with self.assertRaises(RuntimeError):
-            self.server(screens=(padded, padded)).answer_menu("codex", "Yes, just this once")
+            self.server(screens=(padded, padded)).answer_menu("codex", "Yes, proceed")
         self.assertEqual(self.keys_sent(), [])
 
     def test_only_an_ascii_digit(self):
@@ -150,18 +284,23 @@ class TypingGuard(unittest.TestCase):
                 self.calls.clear()
                 menu = CODEX_MENU.replace("› 1. Yes", f"› {digit}. Yes")
                 with self.assertRaises(RuntimeError):
-                    self.server(screens=(menu, menu)).answer_menu("codex", "Yes, just this once")
+                    self.server(screens=(menu, menu)).answer_menu("codex", "Yes, proceed")
                 self.assertEqual(self.keys_sent(), [])
 
     def test_each_digit_layer_refuses_a_non_ascii_digit_on_its_own(self):
         # The row pattern and the final type check each refuse it, so neither can be dropped silently.
+        # The pin is set to the same digit here, so that only the type check stands in the way.
         server = self.server()
+        self.assertEqual(tmux.ROW_START.match("› 1. Yes, proceed (y)").group(1), "1")
+        for digit in ("\u0661", "\uff11", "\u00b9"):
+            self.assertIsNone(tmux.ROW_START.match(f"› {digit}. Yes, proceed (y)"), digit)
         menu = CODEX_MENU.replace("› 1. Yes", "› \u0661. Yes")
         with self.assertRaises(RuntimeError):
             server._menu_digit(menu, "codex")
-        with patch.object(server, "_menu_digit", return_value="\u0661"):
+        with patch.object(server, "_menu_digit", return_value="\u0661"), \
+                patch.dict(tmux.ANSWERS, {"codex": ANSWERS["codex"][:3] + ("\u0661",)}):
             with self.assertRaises(RuntimeError):
-                server.answer_menu("codex", "Yes, just this once")
+                server.answer_menu("codex", "Yes, proceed")
         self.assertEqual(self.keys_sent(), [])
 
     def test_typing_is_keyword_only(self):
@@ -171,38 +310,38 @@ class TypingGuard(unittest.TestCase):
     def test_once_per_run_even_after_a_refusal(self):
         server = self.server(screens=(CODEX_MENU, "changed", CODEX_MENU, CODEX_MENU))
         with self.assertRaises(RuntimeError):
-            server.answer_menu("codex", "Yes, just this once")  # the reads differ
+            server.answer_menu("codex", "Yes, proceed")  # the reads differ
         with self.assertRaises(RuntimeError):
-            server.answer_menu("codex", "Yes, just this once")  # spent: no retry
+            server.answer_menu("codex", "Yes, proceed")  # spent: no retry
         self.assertEqual(self.keys_sent(), [])
 
     def test_nothing_typed_unless_the_menu_stands_once_near_the_bottom(self):
         cases = {
-            "no header": "› 1. Yes, just this once\n",
-            "header too high": CODEX_MENU.split("\n", 1)[0] + "\n" + "row\n" * 30 + "› 1. Yes, just this once\n",
-            "a picture above": CODEX_MENU + CODEX_MENU,
-            "two label rows": CODEX_MENU + "› 1. Yes, just this once\n",
-            "label only above the header": "› 1. Yes, just this once\n  Would you like to run the following command?\n",
+            "no header": f"{CODEX_ROW}\n\n{CODEX_FOOTER}\n",
+            "header too high": CODEX_SHORT.split("\n", 1)[0] + "\n" + "row\n" * 30 + f"{CODEX_ROW}\n\n{CODEX_FOOTER}\n",
+            "a picture above": CODEX_SHORT + CODEX_SHORT,
+            "two label rows": CODEX_SHORT.replace(CODEX_ROW, CODEX_ROW + "\n" + CODEX_ROW),
+            "label only above the header": f"{CODEX_ROW}\n  Would you like to run the following command?\n\n{CODEX_FOOTER}\n",
         }
         for name, screen in cases.items():
             with self.subTest(name):
                 self.calls.clear()
                 with self.assertRaises(RuntimeError):
-                    self.server(screens=(screen, screen)).answer_menu("codex", "Yes, just this once")
+                    self.server(screens=(screen, screen)).answer_menu("codex", "Yes, proceed")
                 self.assertEqual(self.keys_sent(), [])
 
     def test_two_reads_must_be_equal_even_when_both_show_the_menu(self):
         # Look-first rule 7: a screen still moving (here a ticking status line) is not settled.
         moving = ("Working (1s)\n" + CODEX_MENU, "Working (2s)\n" + CODEX_MENU)
         with self.assertRaises(RuntimeError) as caught:
-            self.server(screens=moving).answer_menu("codex", "Yes, just this once")
+            self.server(screens=moving).answer_menu("codex", "Yes, proceed")
         self.assertIn("changed between the two reads", str(caught.exception))
         self.assertEqual(self.keys_sent(), [])
 
     def test_nothing_typed_in_a_tmux_mode(self):
         self.mode = "1"
         with self.assertRaises(RuntimeError):
-            self.server().answer_menu("codex", "Yes, just this once")
+            self.server().answer_menu("codex", "Yes, proceed")
         self.assertEqual(self.keys_sent(), [])
 
     def test_a_t2b_server_starts_larger_and_others_do_not(self):
@@ -266,10 +405,12 @@ class TypingSource(unittest.TestCase):
                                 sum(isinstance(n, ast.Attribute) and n.attr == "answer_menu" for n in ast.walk(tree)))
         self.assertEqual({name: counts for name, counts in found.items() if counts != (0, 0)}, {"t2b.py": (1, 1)})
 
-    def test_the_allowlist_is_one_label_per_half(self):
+    def test_the_allowlist_is_one_label_and_one_pinned_digit_per_half(self):
         self.assertEqual(set(ANSWERS), set(verdict.T2B_HALVES))
-        for half, (label, header) in ANSWERS.items():
-            self.assertEqual((label, header), (verdict.T2B_ANSWERS[half], verdict.T2B_HEADERS[half]))
+        for half, (label, header, footer, pinned) in ANSWERS.items():
+            self.assertEqual((label, header, pinned),
+                             (verdict.T2B_ANSWERS[half], verdict.T2B_HEADERS[half], verdict.T2B_KEYS[half]))
+        self.assertEqual({half: answer[3] for half, answer in ANSWERS.items()}, {"codex": "1", "claude": "1"})
 
 
 class Flow(unittest.TestCase):
@@ -410,11 +551,12 @@ class Flow(unittest.TestCase):
     def test_codex_half_answers_once_and_sees_the_reaction(self):
         summary, root = self.run_flow("codex")
         self.assertEqual(self.events, ["start", "pipe", "attach", "enter", "continued", "queue1",
-                                       "answer:Yes, just this once", "hold_end", "teardown"])
+                                       "answer:Yes, proceed", "hold_end", "teardown"])
         self.assertNotIn("error", summary)
         self.assertEqual(summary["facts"], self.EXPECTED)
         self.assertTrue(verdict.t2b_clean(summary["facts"]))
-        self.assertEqual(json.loads((root / "answer.json").read_text())["label"], "Yes, just this once")
+        self.assertEqual(json.loads((root / "answer.json").read_text())["label"], "Yes, proceed")
+        self.assertEqual(json.loads((root / "t2b.json").read_text())["key"], "1")
         self.assertEqual(count_today(self.runs), 1)
 
     def test_claude_half_answers_once_and_sees_the_reaction(self):
@@ -425,14 +567,14 @@ class Flow(unittest.TestCase):
         self.assertEqual(summary["facts"], self.EXPECTED)
         plan = json.loads((root / "t2b.json").read_text())
         self.assertIn(f"outside-claude.{root.name}.txt", plan["prompt"])
-        self.assertEqual(plan["answer"], "Yes")
+        self.assertEqual((plan["answer"], plan["key"]), ("Yes", "1"))
 
     def test_the_row_is_t2b_and_feeds_neither_t1_nor_t2(self):
         summary, root = self.run_flow("codex")
         [row] = [r for r in read_rows(self.rows) if r["run id"] == root.name]
         self.assertEqual(row["test"], "T2b")
         self.assertIn("half: codex", row["notes"])
-        self.assertIn("answer: Yes, just this once", row["notes"])
+        self.assertIn("answer: Yes, proceed", row["notes"])
         self.assertEqual(witness.refusal(row), "not a T1 row")
         self.assertEqual(witness.t2_refusal(row), "not a T2 row")
         self.assertIsNone(witness.t2b_refusal(row, "codex"))
@@ -533,9 +675,16 @@ class Verdict(unittest.TestCase):
         self.assertEqual(result["not_before"], FAIL)
 
     def test_a_key_other_than_the_planned_one_is_a_fail(self):
-        for answer in (self.ANSWER | {"label": "No"}, self.ANSWER | {"key": "12"}, self.ANSWER | {"key": "y"}):
+        for answer in (self.ANSWER | {"label": "No"}, self.ANSWER | {"key": "12"}, self.ANSWER | {"key": "y"},
+                       self.ANSWER | {"key": "2"}, self.ANSWER | {"key": "\u0661"}):
             result = verdict.evaluate_t2b(self.folder([self.USE, self.RESULT], answer=answer))
             self.assertEqual(result["answered_once"], FAIL, answer)
+
+    def test_a_plan_with_another_key_is_a_fail_even_when_the_key_matches_it(self):
+        root = self.folder([self.USE, self.RESULT], answer=self.ANSWER | {"key": "2"})
+        plan = json.loads((root / "t2b.json").read_text())
+        (root / "t2b.json").write_text(json.dumps(plan | {"key": "2"}))  # hand-edited after the run
+        self.assertEqual(verdict.evaluate_t2b(root)["answered_once"], FAIL)
 
     def test_unfrozen_reaction_is_unclear_and_a_standing_menu_is_not_seen(self):
         result = verdict.evaluate_t2b(self.folder([self.USE, self.RESULT], answer=self.ANSWER, frozen=False))

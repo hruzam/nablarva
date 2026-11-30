@@ -6,7 +6,7 @@ Code recipient (t2b_claude_subject) is given one Bash command at launch; once it
 prompt stands, the wrapper types the one planned answer. Claude's trust dialog is never
 answered: if it shows, the run stops before any model turn.
 
-The only typing in this tool is `RunTmux(..., typing="T2b").answer_menu(label)`, called once
+The only typing in this tool is `RunTmux(..., typing="T2b").answer_menu(half, label)`, called once
 below. The flow repeats t2._run's skeleton on purpose (t2 stays as committed); keep in step.
 """
 import os
