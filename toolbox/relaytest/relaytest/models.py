@@ -1,8 +1,9 @@
 """Model discovery inside the future T1 sandbox, without starting a model turn.
 
-Protocol fields were checked against 0.172.0's generated JSON schemas. The
-catalog has no parameter counts: nano/mini are its explicit small-tier labels.
-Ambiguous smallest-tier choices require an explicit advertised model id.
+Protocol fields were checked against 0.172.0's generated JSON schemas. Catalogs
+have no parameter counts and do not always use nano/mini labels. Use those labels
+when present; otherwise require a human-named, advertised eligible model id.
+Ambiguous smallest-tier choices also require an explicit advertised model id.
 """
 import json
 import os
@@ -15,17 +16,24 @@ import time
 
 def choose_smallest(models: list[dict], requested: str | None = None) -> str:
     candidates = []
+    eligible = set()
     for item in models:
         name = item.get("model", "")
         efforts = {x.get("reasoningEffort") for x in item.get("supportedReasoningEfforts", [])}
         if not isinstance(name, str) or item.get("hidden") or item.get("availabilityNux") or "low" not in efforts:
             continue
+        eligible.add(name)
         rank = next((rank for rank, tier in enumerate(("nano", "mini"))
                      if re.search(r"(?:^|[-_])" + tier + r"(?:$|[-_])", name)), None)
         if rank is not None:
             candidates.append((rank, name))
     if not candidates:
-        raise RuntimeError("account catalog has no unambiguous nano/mini model supporting low effort")
+        choices = ", ".join(sorted(eligible))
+        if requested is not None:
+            if requested in eligible:
+                return requested
+            raise ValueError(f"requested model {requested!r} is not eligible; choose --model among: {choices}")
+        raise RuntimeError("the account catalog has no nano/mini label; choose --model among: " + choices)
     smallest = sorted({name for rank, name in candidates if rank == min(x[0] for x in candidates)})
     if requested is not None:
         if requested not in smallest:

@@ -28,6 +28,61 @@ def model(name, **extra):
     return {"model": name, "hidden": False, "supportedReasoningEfforts": [{"reasoningEffort": "low"}], **extra}
 
 
+class UnlabelledCatalog(unittest.TestCase):
+    IDS = ("gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-terra", "gpt-6.1-sol",
+           "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol",
+           "gpt-5.6-terra", "gpt-5.6-luna")
+    ELIGIBLE = ("gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra",
+                "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6.2-sol")
+
+    def catalog(self):
+        # Synthetic eligibility fields only; no other private catalog fields copied.
+        return [model(name, availabilityNux={"message": "not offered"}
+                      if name == "gpt-6.1-sol" else None) for name in self.IDS]
+
+    def test_explicit_unlabelled_ids_are_accepted_without_name_guessing(self):
+        for name in self.ELIGIBLE:
+            with self.subTest(name=name):
+                self.assertEqual(models.choose_smallest(self.catalog(), name), name)
+
+    def test_unlabelled_error_lists_sorted_eligible_ids(self):
+        expected = "the account catalog has no nano/mini label; choose --model among: " + ", ".join(self.ELIGIBLE)
+        for entries in (self.catalog(), list(reversed(self.catalog()))):
+            with self.assertRaises(RuntimeError) as caught:
+                models.choose_smallest(entries)
+            self.assertEqual(str(caught.exception), expected)
+
+    def test_invalid_explicit_id_names_eligible_choices(self):
+        for requested in ("gpt-6.1-sol", "not-advertised", "GPT-6-LUNA", "gpt-6-luna-extra"):
+            with self.subTest(requested=requested), self.assertRaises(ValueError) as caught:
+                models.choose_smallest(self.catalog(), requested)
+            self.assertIn(", ".join(self.ELIGIBLE), str(caught.exception))
+
+    def test_unlabelled_fallback_keeps_hidden_availability_and_effort_filters(self):
+        entries = [model("gpt-6.2-sol"), model("gpt-6-luna", hidden=True),
+                   model("gpt-6.1-sol", availabilityNux={"message": "not offered"}),
+                   model("gpt-5.6-luna", supportedReasoningEfforts=[{"reasoningEffort": "high"}])]
+        for requested in ("gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna"):
+            with self.subTest(requested=requested), self.assertRaises(ValueError) as caught:
+                models.choose_smallest(entries, requested)
+            self.assertTrue(str(caught.exception).endswith("choose --model among: gpt-6.2-sol"))
+        self.assertEqual(models.choose_smallest(entries, "gpt-6.2-sol"), "gpt-6.2-sol")
+
+    def test_labelled_candidates_still_require_the_smallest_labelled_tier(self):
+        entries = self.catalog() + [model("codex-mini"), model("codex-nano")]
+        self.assertEqual(models.choose_smallest(entries), "codex-nano")
+        self.assertEqual(models.choose_smallest(entries, "codex-nano"), "codex-nano")
+        for requested in ("codex-mini", "gpt-6-luna"):
+            with self.subTest(requested=requested), self.assertRaises(ValueError) as caught:
+                models.choose_smallest(entries, requested)
+            self.assertEqual(str(caught.exception), "requested model is not an available smallest-tier low-effort model")
+
+    def test_ineligible_labels_do_not_block_the_explicit_fallback(self):
+        entries = [model("codex-nano", hidden=True), model("codex-mini", supportedReasoningEfforts=[]),
+                   model("gpt-6-luna")]
+        self.assertEqual(models.choose_smallest(entries, "gpt-6-luna"), "gpt-6-luna")
+
+
 class ModelChoice(unittest.TestCase):
     def test_smallest_advertised_tier_is_pinned(self):
         self.assertEqual(models.choose_smallest([model("codex-large"), model("codex-mini")]), "codex-mini")
