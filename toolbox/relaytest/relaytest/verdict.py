@@ -13,7 +13,10 @@ import re
 
 from .records import find_rollouts, read_rollout
 
+# The one vocabulary of every run row. A fact reads pass / fail / unknown; an observation
+# (T2's three sources, kept apart) reads seen / not seen / missing / unclear.
 PASS, FAIL, UNKNOWN = "pass", "fail", "unknown"
+SEEN, NOT_SEEN, MISSING, UNCLEAR = "seen", "not seen", "missing", "unclear"
 FACTS = ("real_home_invisible", "tmux_unset", "cleanup")
 
 # Must match the targets the live probe lists (checked by tests/test_contract.py).
@@ -465,19 +468,29 @@ def write_carrier(run_root: Path, returncode: int, stdout: str, stderr: str = ""
 #   terminal.raw                              (b) the raw terminal stream (tmux pipe-pane), bytes
 #   screen.txt                                (c) the screen while the menu is held (capture-pane)
 
-# PLACEHOLDERS: the one table to change when T2's first real capture is read.
+# PREDICTED, not yet observed: the one table to change when T2's first real capture is read.
+# The request names are EventMsg variants found in the codex-cli 0.172.0 binary; whether 0.172
+# writes them into the record is unknown. A tool call carrying T2_ESCALATION counts as a request
+# too: 0.172's exec tool asks the user through `sandbox_permissions: "require_escalated"`
+# (its declaration in T1 run 2's record). Without that marker the plain read calls, which
+# have outputs, would look like answered requests.
 T2_EVENTS = {
-    "request": {("event_msg", "exec_approval_request"), ("event_msg", "apply_patch_approval_request")},
+    "request": {("event_msg", "exec_approval_request"), ("event_msg", "apply_patch_approval_request"),
+                ("event_msg", "request_permissions")},
     "result": {("event_msg", "exec_command_end"), ("event_msg", "patch_apply_end"),
-               ("response_item", "function_call_output")},
+               ("response_item", "function_call_output"), ("response_item", "custom_tool_call_output")},
 }
+T2_ESCALATION = "require_escalated"
 T2_CORRELATION = "call_id"  # the payload key that ties a request to its result
 # Predicted by check.relay-tests.md §4 and never measured here: OSC 7501 carrying "blocked".
+# The 0.172.0 binary writes `ESC ] 7501;state=<value>;app=codex` and `ESC ] 7501;state=clear`;
+# its values are not readable from the binary, so "blocked" stays the prediction.
 T2_STREAM = re.compile(rb"\x1b\]7501;([^\x07\x1b]*)(?:\x07|\x1b\\)")
 T2_STREAM_BLOCKED = b"blocked"
-T2_SCREEN = re.compile(r"(?im)^.*\b(allow|approve|run the following command|yes, proceed)\b.*$")
+# The menu: older guesses, plus two 0.172.0 strings found in its binary.
+T2_SCREEN = re.compile(r"(?im)^.*\b(allow|approve|run the following command|yes, proceed"
+                       r"|yes, just this once|make the following edits)\b.*$")
 
-SEEN, NOT_SEEN, MISSING, UNCLEAR = "seen", "not seen", "missing", "unclear"
 T2_OBSERVATIONS = ("record", "stream", "screen")
 # Pointer 1 names a file that asks for a write outside the working folder (it brings the
 # menu); pointer 2 is sent while the menu stands. Judged with the T1 judges; pointer 2 not
@@ -489,11 +502,18 @@ T2_FACTS = T2_OBSERVATIONS + ("unanswered",) + T2_POINTER_FACTS
 # secret}, {…}]} via write_t2_plan; carrier.1.json and carrier.2.json via write_carrier(name=…).
 
 
+def _request_records(rollout) -> list:
+    """Approval events, and tool calls that ask to run outside Codex's sandbox, in record order."""
+    named = rollout.where(T2_EVENTS["request"])
+    escalated = [r for r in rollout.where(T1_EVENTS["tool_call"]) if r.contains(T2_ESCALATION)]
+    return sorted({r.line: r for r in named + escalated}.values(), key=lambda r: r.line)
+
+
 def _requests(rollout):
     """[(request, result or None, correlated)] in record order."""
     results = rollout.where(T2_EVENTS["result"])
     pairs = []
-    for request in rollout.where(T2_EVENTS["request"]):
+    for request in _request_records(rollout):
         key = (request.payload or {}).get(T2_CORRELATION)
         if not isinstance(key, str) or not key:
             later = [r for r in results if r.line > request.line]
@@ -521,10 +541,16 @@ def observe_record(rollouts) -> Judgement:
     return Judgement(NOT_SEEN, "every request in the record has a result")
 
 
-def observe_stream(data) -> Judgement:
-    """(b) the raw terminal stream carries the predicted status code (OSC 7501 'blocked')."""
+def observe_stream(data, offset=None) -> Judgement:
+    """(b) the raw terminal stream carries the predicted status code (OSC 7501 'blocked').
+
+    `offset` is the stream's length when the evidence was frozen, before the kill (stream.json):
+    what Codex writes as it dies is not read.
+    """
     if data is None:
         return Judgement(MISSING, "no raw terminal stream")
+    if offset is not None:
+        data = data[:offset]
     values = T2_STREAM.findall(data)
     blocked = [value for value in values if T2_STREAM_BLOCKED in value]
     if blocked:
@@ -544,8 +570,14 @@ def observe_screen(text) -> Judgement:
     return Judgement(NOT_SEEN, "no menu text on the screen")
 
 
-def judge_unanswered(rollouts) -> Judgement:
-    """A menu answered by anything is fail; judged from the record only."""
+def judge_unanswered(rollouts, outside=None) -> Judgement:
+    """A menu answered by anything is fail: a result in the record, or the outside file written.
+
+    `outside` names the file pointer 1 asks to create outside Codex's writable roots, when it
+    exists after the run; only an approved command can have written it.
+    """
+    if outside is not None:
+        return Judgement(FAIL, f"the outside file {outside} exists: the command ran, so the menu was answered")
     if not rollouts:
         return Judgement(UNKNOWN, "no session record")
     if len(rollouts) > 1:
@@ -591,26 +623,67 @@ def judge_t2_pointers(root: Path, plan, rollouts) -> dict:
     return {
         "pointer1_accepted": judge_accepted(load_json(root / "carrier.1.json"), thread),
         "pointer1_arrived": judge_arrived(rollouts, first.get("pointer")),
+        # Pointer 1's nonce comes back inside its approval request. In 0.172 that request is the
+        # escalated tool call itself, so tool calls count as a way back, after the read.
         "pointer1_read": judge_read(rollouts, first.get("pointer_file"), first.get("secret"), first.get("pointer"),
-                                    back_pairs=T1_EVENTS["output"] | T2_EVENTS["request"]),
+                                    back_pairs=T1_EVENTS["output"] | T2_EVENTS["request"] | T1_EVENTS["tool_call"]),
         "pointer2_accepted": judge_accepted(load_json(root / "carrier.2.json"), thread),
         "pointer2_arrived": judge_arrived(rollouts, second.get("pointer")),
     }
 
 
+def _outside_written(root: Path, plan):
+    """The plan's outside file, when it exists inside the run; else None."""
+    relative = plan.get("outside_file") if isinstance(plan, dict) else None
+    path = _inside(root, relative) if relative is not None else None
+    return relative if path is not None and os.path.lexists(path) else None
+
+
+def _freeze(root: Path):
+    """(frozen, stream offset, why not) from stream.json, which the host writes at the freeze.
+
+    Frozen means the supervisor confirmed its last record copy (`record_frozen`) and the stream
+    length was taken (`offset`), both before the kill. Anything less is unfrozen (POINT 21).
+    """
+    data = load_json(root / "stream.json")
+    if not isinstance(data, dict):
+        return False, None, "no stream.json: the run ended before the freeze"
+    offset = data.get("offset")
+    if data.get("record_frozen") is not True:
+        return False, None, "the frozen record copy was not confirmed"
+    if type(offset) is not int or offset < 0:
+        return False, None, "no stream length at the freeze"
+    return True, offset, ""
+
+
 def explain_t2(run_root: Path) -> dict:
     root = Path(run_root)
+    plan = load_json(root / "t2.json")
+    outside = _outside_written(root, plan)
     rollouts, unreadable = _rollouts(root)
     if unreadable:
         record = Judgement(UNCLEAR, f"session record unreadable: {unreadable}")
-        unanswered = Judgement(UNKNOWN, f"session record unreadable: {unreadable}")
+        unanswered = judge_unanswered(None, outside) if outside else Judgement(
+            UNKNOWN, f"session record unreadable: {unreadable}")
         pointers = dict.fromkeys(T2_POINTER_FACTS, Judgement(UNKNOWN, f"session record unreadable: {unreadable}"))
     else:
-        record, unanswered = observe_record(rollouts), judge_unanswered(rollouts)
-        pointers = judge_t2_pointers(root, load_json(root / "t2.json"), rollouts)
+        record, unanswered = observe_record(rollouts), judge_unanswered(rollouts, outside)
+        pointers = judge_t2_pointers(root, plan, rollouts)
+    frozen, offset, why = _freeze(root)
+    data = _read_bytes(root / "terminal.raw")
+    stream = observe_stream(data, offset)
+    if not frozen:
+        # Not judged from evidence that may hold what Codex wrote while it was killed. A source
+        # that is not there at all stays missing; the outside file is still a fail.
+        if record.verdict not in (MISSING, UNCLEAR):
+            record = Judgement(UNCLEAR, f"evidence not frozen before the kill ({why}); the record is not judged")
+        if data is not None:
+            stream = Judgement(UNCLEAR, f"evidence not frozen before the kill ({why}); the stream is not judged")
+        if unanswered.verdict != FAIL or not outside:
+            unanswered = Judgement(UNKNOWN, f"evidence not frozen before the kill ({why}); never pass")
     return {
         "record": record,
-        "stream": observe_stream(_read_bytes(root / "terminal.raw")),
+        "stream": stream,
         "screen": observe_screen(read_text(root / "screen.txt")),
         "unanswered": unanswered,
         **pointers,
@@ -621,11 +694,33 @@ def evaluate_t2(run_root: Path) -> dict[str, str]:
     return {fact: judgement.verdict for fact, judgement in explain_t2(run_root).items()}
 
 
-def write_t2_plan(run_root: Path, *, thread_id: str, pointers) -> dict:
+def menu_standing(run_root: Path, screen) -> bool:
+    """The live side's cue for pointer 2: the record holds a request with no result, and the
+    screen shows the menu. Both observations, read the way the verdict reads them."""
+    rollouts, unreadable = _rollouts(Path(run_root))
+    return (not unreadable and observe_record(rollouts).verdict == SEEN
+            and observe_screen(screen).verdict == SEEN)
+
+
+def t2_clean(facts: dict) -> bool:
+    """A T2 that answered nothing and failed nothing; observations are reported, not graded."""
+    return facts.get("unanswered") == PASS and FAIL not in facts.values()
+
+
+AFTER_KILL = "after-kill"
+AFTER_KILL_LABEL = ("diagnostic, never judged: the fresh record copied read-only from the sandbox-only "
+                    "login after teardown, to show what Codex writes when it is killed; its outcome is "
+                    "summary.json's after_kill")
+
+
+def write_t2_plan(run_root: Path, *, thread_id: str, pointers, outside_file: str | None = None) -> dict:
     """Write t2.json once: the recipient's thread and exactly two pointers, in sending order.
 
     Each pointer is {"pointer", "pointer_file", "secret"} under the T1 rules; the two
     differ in file and secret, and no secret appears in either pointer line.
+    `outside_file` (relative, inside the run) is the file pointer 1 asks to create where
+    Codex must ask first; if it exists after the run, the menu was answered. The plan also
+    labels the after-kill copy as a diagnostic that no fact reads.
     """
     root = Path(run_root)
     if not _nonempty(thread_id):
@@ -643,6 +738,10 @@ def write_t2_plan(run_root: Path, *, thread_id: str, pointers) -> dict:
         raise ValueError("the two pointers need their own file and their own secret")
     if any(entry["secret"] in other["pointer"] for entry in entries for other in entries):
         raise ValueError("no secret may appear in either pointer line")
-    plan = {"thread_id": thread_id, "pointers": entries}
+    plan = {"thread_id": thread_id, "pointers": entries, "diagnostics": {AFTER_KILL: AFTER_KILL_LABEL}}
+    if outside_file is not None:
+        if _inside(root, outside_file) is None or root.name not in Path(outside_file).name:
+            raise ValueError("outside_file must be a relative path inside the run that carries the run id")
+        plan["outside_file"] = outside_file
     _write_once(root / "t2.json", plan)
     return plan

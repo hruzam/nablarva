@@ -315,6 +315,17 @@ class RunPyWiring(unittest.TestCase):
             self.assertIn("witness", text.lower(), test)
             self.assertFalse(any(fake.called for fake in live.values()), test)
 
+    def test_witnessed_t2_needs_a_clean_witnessed_t1_row_first(self):
+        # POINT 20: run.py refuses it before run_t2 starts, from the same reader the gate uses.
+        code, text, live = self.call("--live", "T2", "--runs-md", str(self.runs_md), "--witnessed-by", "majkee")
+        self.assertNotEqual(code, 0)
+        self.assertIn("T2 needs a witnessed T1", text)
+        live["run_t2"].assert_not_called()
+        append_run_row(self.runs_md, summary("t1", "T1", witnessed_by="majkee"))
+        code, text, live = self.call("--live", "T2", "--runs-md", str(self.runs_md), "--witnessed-by", "majkee")
+        live["run_t2"].assert_called_once()
+        self.assertIn("majkee", repr(live["run_t2"].call_args))
+
     def test_witnessed_t1_starts_and_passes_the_witness_on(self):
         code, text, live = self.call("--live", "T1", "--runs-md", str(self.runs_md), "--witnessed-by", "majkee")
         live["run_t1"].assert_called_once()

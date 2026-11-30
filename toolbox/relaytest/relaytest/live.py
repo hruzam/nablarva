@@ -173,5 +173,7 @@ def run_t1(*, runs_md: Path | None = None, witnessed_by: str | None = None,
     return run(runs_md=runs_md, witnessed_by=witnessed_by, model=model, runs_root=runs_root)
 
 
-def run_t2(**kwargs):
-    raise RuntimeError("T2 live side is not built")
+def run_t2(*, runs_md: Path | None = None, witnessed_by: str | None = None,
+           model: str | None = None, runs_root: Path = RUNS_ROOT) -> dict:
+    from .t2 import run_t2 as run
+    return run(runs_md=runs_md, witnessed_by=witnessed_by, model=model, runs_root=runs_root)

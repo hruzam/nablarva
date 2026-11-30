@@ -31,11 +31,16 @@ def main():
             elif args.live == "T1":
                 result = run_t1(runs_md=args.runs_md, witnessed_by=witness, model=args.model)
             else:
-                result = run_t2(runs_md=args.runs_md, witnessed_by=witness)
+                from relaytest.witness import require_t2_order
+                require_t2_order(args.runs_md, witness)  # run_t2 checks it again; the CLI refuses first
+                result = run_t2(runs_md=args.runs_md, witnessed_by=witness, model=args.model)
         except (CapReached, WitnessRequired, RuntimeError, ValueError) as error:
             print(str(error), file=sys.stderr)
             return 1
         print(json.dumps(result, indent=2, sort_keys=True))
+        if args.live == "T2":  # observations read seen / not seen; success is nothing answered, nothing failed
+            from relaytest.verdict import t2_clean
+            return 0 if t2_clean(result["facts"]) and result.get("cleanup", "pass") == "pass" else 1
         return 0 if (all(v == "pass" for v in result["facts"].values())
                      and result.get("cleanup", "pass") == "pass") else 1
     return subprocess.call([sys.executable, "-m", "unittest", "discover",

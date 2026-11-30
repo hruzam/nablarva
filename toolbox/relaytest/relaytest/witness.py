@@ -38,10 +38,11 @@ RULE = ("a watched T1 opens later runs only when accepted, arrived and read are 
 ERROR_WORD = "error"  # anywhere in a note, in any case (POINT 18): "error: x", "Error: x", "cleanup error: x"
 
 
-def refusal(row: dict) -> str | None:
-    """Why a runs.md row does not open the gate; None when it does."""
-    if row.get("test") != "T1":
-        return "not a T1 row"
+def _row_problem(row: dict, test: str) -> str | None:
+    """The checks every gate row shares: its test, the witness, no error word in any note,
+    facts present, each named once, none failed. None when the row passes them."""
+    if row.get("test") != test:
+        return f"not a {test} row"
     notes = note_items(row)
     if WITNESS_NOTE + WITNESS not in notes:
         return f"not witnessed by {WITNESS}"
@@ -58,6 +59,15 @@ def refusal(row: dict) -> str | None:
     failed = sorted(name for name, value in facts.items() if value == "fail")
     if failed:
         return "a fact failed: " + ", ".join(failed)
+    return None
+
+
+def refusal(row: dict) -> str | None:
+    """Why a runs.md row does not open the gate; None when it does."""
+    problem = _row_problem(row, "T1")
+    if problem:
+        return problem
+    facts = fact_items(row)
     missing = [name for name in T1_FACTS if name not in facts]
     if missing:
         return "facts missing: " + ", ".join(missing)
@@ -102,3 +112,50 @@ def require_witness(test: str, runs_md: Path | None, witnessed_by: str | None) -
     raise WitnessRequired(f"{test} needs one T1 that {WITNESS} watched first ({where}); "
                           f"run it with --witnessed-by {WITNESS} while he watches")
 
+
+
+T2_MUST_PASS = ("cleanup", "unanswered")
+
+
+def t2_refusal(row: dict) -> str | None:
+    """Why a witnessed T2 row does not let later unwitnessed T2s start; None when it is clean.
+
+    The T1 gate's shared checks (error word, repeated or failed facts), plus cleanup and
+    unanswered both pass (head's rule, POINT 21). Observations may read anything but fail.
+    """
+    problem = _row_problem(row, "T2")
+    if problem:
+        return problem
+    facts = fact_items(row)
+    short = [f"{name} {facts.get(name, 'missing')}" for name in T2_MUST_PASS if facts.get(name) != PASS]
+    if short:
+        return "not clean: " + ", ".join(short)
+    return None
+
+
+def witnessed_t2_rows(runs_md: Path | None) -> list[dict]:
+    """Clean T2 rows witnessed by majkee (t2_refusal)."""
+    if runs_md is None:
+        return []
+    return [row for row in read_rows(runs_md) if t2_refusal(row) is None]
+
+
+def require_t2_order(runs_md: Path | None, witnessed_by: str | None) -> None:
+    """T2's own order (head's rule, POINT 20), on top of require_witness.
+
+    * Even with the witness at the call, T2 needs a witnessed T1 that opens the gate (all
+      three facts pass, no error): T2's pointer 1 needs a working read.
+    * The first T2 is itself witnessed: one opened by the gate alone needs an earlier clean
+      T2 row witnessed by majkee (t2_refusal). Stricter than the RUNBOOK; Majkee may relax it.
+    Call it before the daily cap is charged.
+    """
+    if not witnessed_t1_rows(runs_md):
+        seen = [f"{row.get('run id')}: {refusal(row)}" for row in read_rows(runs_md)
+                if row.get("test") == "T1"] if runs_md is not None else []
+        raise WitnessRequired("T2 needs a witnessed T1 with accepted, arrived and read all pass first"
+                              + (" (" + "; ".join(seen) + ")" if seen else " (no T1 row)"))
+    if witnessed_by != WITNESS and not witnessed_t2_rows(runs_md):
+        seen = [f"{row.get('run id')}: {t2_refusal(row)}" for row in read_rows(runs_md)
+                if row.get("test") == "T2"] if runs_md is not None else []
+        raise WitnessRequired(f"the first T2 is witnessed: run it with --witnessed-by {WITNESS} while he watches"
+                              + (" (" + "; ".join(seen) + ")" if seen else ""))

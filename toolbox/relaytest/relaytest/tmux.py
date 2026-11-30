@@ -33,6 +33,8 @@ class RunTmux:
         self.server_identity = None
         self._screen_read = False
         self._queued = False
+        self._numbered = []  # T2's queue requests sent, in order
+        self._piped = False
         self.env = {"PATH": "/usr/bin:/bin", "HOME": str(self.run_root / "home"),
                     "LANG": "C.UTF-8", "TERM": "xterm-256color",
                     "RELAYTEST_RUN_ID": self.run_root.name}
@@ -96,6 +98,56 @@ class RunTmux:
             temporary.unlink()
         self._queued = True
         self._screen_read = False
+
+    T2_PHASES = {1: "ready", 2: "queued_1"}  # the supervisor's phase each T2 request needs
+
+    def queue_numbered(self, number: int, thread_id: str, message: str):
+        """T2 only: request native queue call 1, then 2, from the sandbox supervisor.
+
+        Each number once and in order, each after a fresh read of the run pane, each only
+        while the supervisor's published phase and thread are this run's (T2_PHASES). The
+        request file is `home/queue-request.<number>.json`; T1 keeps `queue_pointer` and its
+        single `home/queue-request.json`, unchanged.
+        """
+        if self._queued or number not in self.T2_PHASES or self._numbered != list(range(1, number)):
+            raise RuntimeError("T2 queue requests are 1 then 2, each once, never beside T1's")
+        if not self._screen_read:
+            raise RuntimeError("read the run pane before each queue request")
+        if str(uuid.UUID(thread_id)) != thread_id:
+            raise ValueError("thread must be a canonical UUID")
+        state = json.loads((self.run_root / "home/subject-state.json").read_text())
+        if state.get("phase") != self.T2_PHASES[number] or state.get("thread_id") != thread_id:
+            raise ValueError("thread is not this run's recipient in the phase this request needs")
+        path = self.run_root / f"home/queue-request.{number}.json"
+        temporary = path.with_suffix(".tmp")
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w") as output:
+            json.dump({"thread_id": thread_id, "message": message}, output)
+        try:
+            os.link(temporary, path)  # publish complete JSON without replacing an existing request
+        finally:
+            temporary.unlink()
+        self._numbered.append(number)
+        self._screen_read = False
+
+    def pipe_output(self) -> Path:
+        """T2: copy the pane's output bytes, as the program wrote them, into terminal.raw.
+
+        Output direction only (`-O`); this wrapper never pipes into a pane. The target is
+        built here, always `<run root>/terminal.raw`, never taken from a caller, and quoted.
+        tmux runs the copying `cat` as a child of this run's server, so teardown's scan of the
+        server's process tree covers it, and it ends with the server.
+        """
+        if self.pane is None:
+            raise RuntimeError("no run-owned pane")
+        if self._piped:
+            raise RuntimeError("the pane's output is already piped")
+        target = self.run_root / "terminal.raw"
+        if os.path.lexists(target):
+            raise ValueError("refusing a terminal.raw that existed before")
+        self._call("pipe-pane", "-O", "-t", self.pane, "exec cat >> " + shlex.quote(str(target)))
+        self._piped = True
+        return target
 
     def readonly_attach_line(self) -> str:
         """A human command for this already-created server; never execute it here."""
