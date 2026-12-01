@@ -24,7 +24,8 @@ ANSWERS = {
     # That the digit answers it is Majkee's hand check (decision block 7): a prediction until the witnessed T2b.
     "codex": ("Yes, proceed", "Would you like to run the following command?",
               "Press enter to confirm or esc to cancel", "1"),
-    # Claude Code 2.1.332, read from its bundle only: every part a prediction until the first Claude-half run.
+    # Claude Code 2.1.332, read from its bundle; seen on 2.1.333 in T2b run 20261201T012453Z-530f4c79 (POINT 41,
+    # tests/fixtures/claude/): "❯ 1. Yes" first of four rows under the header. Its closing line is not checked.
     "claude": ("Yes", "Do you want to proceed?", None, "1"),
 }
 # The header and the label row must be among the last MENU_ROWS rows of the screen's text, counted
@@ -224,13 +225,12 @@ class RunTmux:
         self._piped = True
         return target
 
-    def _menu_digit(self, screen: str, half: str) -> str:
-        """The pinned digit of the one option row reading the half's label, under its header (and
-        above its footer, which must then be the last row of the text), near the end of the screen's
-        text (blank padding rows below the text are dropped first). The rows under the header must
-        be numbered 1, 2, 3… in order; a row's text includes its wrapped lines and must be the label
-        exactly, with at most the row's own key hint after it."""
-        label, header, footer, pinned = ANSWERS[half]
+    def _menu_block(self, screen: str, half: str) -> list[str]:
+        """The half's menu block: its header row through the last row of the screen's text, after the
+        blank padding rows below the text are dropped. The header must stand exactly once among the
+        last MENU_ROWS rows. Rows above it (tool lines, spinners, notices) are not part of the block
+        (POINT 41)."""
+        header = ANSWERS[half][1]
         rows = screen.splitlines()
         while rows and not rows[-1].strip():
             rows.pop()
@@ -238,7 +238,15 @@ class RunTmux:
         headers = [i for i, row in enumerate(rows) if header in row]
         if len(headers) != 1:
             raise RuntimeError("the menu header is not standing once near the end of the screen's text")
-        body = rows[headers[0] + 1:]
+        return rows[headers[0]:]
+
+    def _menu_digit(self, screen: str, half: str) -> str:
+        """The pinned digit of the one option row reading the half's label, in the half's menu block
+        (under its header, and above its footer, which must then be the last row of the text). The
+        rows under the header must be numbered 1, 2, 3… in order; a row's text includes its wrapped
+        lines and must be the label exactly, with at most the row's own key hint after it."""
+        label, _, footer, pinned = ANSWERS[half]
+        body = self._menu_block(screen, half)[1:]
         if footer is not None:
             footers = [i for i, row in enumerate(body) if row.strip() == footer]
             if footers != [len(body) - 1]:
@@ -267,9 +275,12 @@ class RunTmux:
     def answer_menu(self, half: str, label: str) -> dict:
         """T2b only: answer the standing menu once, on purpose, with the half's one planned label (K3a).
 
-        Two reads of this run's pane at least 1 s apart must be equal and must each show the
-        half's menu header near the end of the screen's text with exactly one option row reading
-        the label (and the half's footer once below it, where it has one). Then the pane must not
+        Two reads of this run's pane at least 1 s apart must show the same menu block (_menu_block:
+        the half's header row through the last row of text), and each must show that header once
+        near the end of the screen's text with exactly one option row reading the label (and the
+        half's footer once below it, where it has one). Rows above the header do not count (POINT 41):
+        Claude's tool line above its prompt blinks its bullet on every read, so two whole screens
+        never matched (T2b run 20261201T012453Z-530f4c79). Then the pane must not
         be in a tmux mode: that read comes right before the key, because a paste reaches the
         program even in copy mode (POINT 35, probe C16). Then that row's one ASCII digit, which
         must equal the half's pinned digit, goes once on this run's own socket: no Enter, never a
@@ -296,8 +307,8 @@ class RunTmux:
         first = self.capture()
         time.sleep(1.0)
         second = self.capture()
-        if first != second:
-            raise RuntimeError("the screen changed between the two reads; nothing typed")
+        if self._menu_block(first, half) != self._menu_block(second, half):
+            raise RuntimeError("the menu block changed between the two reads; nothing typed")
         digit = self._menu_digit(second, half)
         if self._menu_digit(first, half) != digit or not (type(digit) is str and ONE_DIGIT.fullmatch(digit)):
             raise RuntimeError("the two reads disagree on the answer; nothing typed")

@@ -56,6 +56,16 @@ YES_LAST = (" Bash command\n   touch /home/hruzam/relaytest-evidence/x\n Do you 
             " ❯ 1. No, and tell Claude what to do differently (esc)\n"
             "   2. Yes, and don't ask again for touch commands\n   3. Yes\n")
 TRUST = " Quick safety check: Is this a project you created or one you trust?\n ❯ 1. Yes, I trust this folder\n"
+# REAL: the Claude 2.1.333 prompt, two reads 0.5 s apart in T2b run 20261201T012453Z-530f4c79 (POINT 41; run id
+# replaced). The tool line above the prompt blinks its bullet ("● Creating…", then "  Creating…"); the prompt is
+# the same in both. Whole-screen equality refused this pair, so the run typed nothing.
+REAL_CLAUDE_PAIR = tuple((support.FIXTURES / "claude" / f"claude-2.1.333.t2b-prompt.{n}.screen.txt").read_text()
+                         for n in ("0031", "0032"))
+BLINK = ("● Creating the evidence file by touching it", "  Creating the evidence file by touching it")
+CLAUDE_ROWS = (("1", "Yes"),
+               ("2", "Yes, and always allow access to /home/hruzam/relaytest-evidence from this project"),
+               ("3", "Yes, and switch to auto mode · auto mode handles these prompts for you"),
+               ("4", "No"))
 T0_ROW = {"run_id": "t0", "test": "T0", "facts": {"real_home_invisible": "pass", "tmux_unset": "pass",
                                                   "cleanup": "pass"}}
 T1_CLEAN = {"run_id": "t1", "test": "T1", "witnessed_by": "majkee",
@@ -163,6 +173,32 @@ class TypingGuard(unittest.TestCase):
         with patch.object(server, "_menu_digit", return_value="3"):
             with self.assertRaises(RuntimeError):
                 server.answer_menu("claude", "Yes")
+        self.assertEqual(self.keys_sent(), [])
+
+    def test_the_real_claude_pair_differs_only_above_the_header_and_answers_1(self):
+        first, second = REAL_CLAUDE_PAIR
+        rows = first.splitlines()
+        self.assertEqual(len(rows), len(second.splitlines()))
+        changed = [i for i, (a, b) in enumerate(zip(rows, second.splitlines())) if a != b]
+        self.assertEqual([(rows[i], second.splitlines()[i]) for i in changed], [BLINK])
+        self.assertLess(changed[0], rows.index(" Do you want to proceed?"))  # above the header: not in the block
+        result = self.server(screens=(first, second, "after")).answer_menu("claude", "Yes")
+        self.assertEqual(self.keys_sent(), KEY)
+        self.assertEqual(result["before"], second)
+
+    def test_the_real_claude_prompt_reads_four_rows_whole_under_one_header(self):
+        server = self.server()
+        for name, screen in zip(("0031", "0032"), REAL_CLAUDE_PAIR):
+            with self.subTest(name):
+                block = server._menu_block(screen, "claude")
+                self.assertEqual((block[0], block[1], block[-1]),
+                                 (" Do you want to proceed?", " ❯ 1. Yes", " Esc to cancel · Tab to amend"))
+                self.assertEqual(server._menu_digit(screen, "claude"), "1")
+                # Each of the four rows reads whole, row 2 with its wrapped "project", numbered 1 to 4, and the
+                # closing line joins no row: pinned to each row's own text and digit, the parse finds that row.
+                for digit, text in CLAUDE_ROWS:
+                    with patch.dict(tmux.ANSWERS, {"claude": (text, ANSWERS["claude"][1], None, digit)}):
+                        self.assertEqual(server._menu_digit(screen, "claude"), digit, text)
         self.assertEqual(self.keys_sent(), [])
 
     def test_claude_yes_is_not_the_dont_ask_again_row(self):
@@ -320,7 +356,7 @@ class TypingGuard(unittest.TestCase):
     def test_once_per_run_even_after_a_refusal(self):
         server = self.server(screens=(CODEX_MENU, "changed", CODEX_MENU, CODEX_MENU))
         with self.assertRaises(RuntimeError):
-            server.answer_menu("codex", "Yes, proceed")  # the reads differ
+            server.answer_menu("codex", "Yes, proceed")  # the second read shows no menu
         with self.assertRaises(RuntimeError):
             server.answer_menu("codex", "Yes, proceed")  # spent: no retry
         self.assertEqual(self.keys_sent(), [])
@@ -340,13 +376,44 @@ class TypingGuard(unittest.TestCase):
                     self.server(screens=(screen, screen)).answer_menu("codex", "Yes, proceed")
                 self.assertEqual(self.keys_sent(), [])
 
-    def test_two_reads_must_be_equal_even_when_both_show_the_menu(self):
-        # Look-first rule 7: a screen still moving (here a ticking status line) is not settled.
-        moving = ("Working (1s)\n" + CODEX_MENU, "Working (2s)\n" + CODEX_MENU)
-        with self.assertRaises(RuntimeError) as caught:
-            self.server(screens=moving).answer_menu("codex", "Yes, proceed")
-        self.assertIn("changed between the two reads", str(caught.exception))
-        self.assertEqual(self.keys_sent(), [])
+    def test_two_reads_must_show_the_same_menu_block_even_when_both_parse(self):
+        # Look-first rule 7, on the menu block since POINT 41: a menu still moving is not settled.
+        first, second = REAL_CLAUDE_PAIR
+        cases = {
+            "claude: the caret moved to row 2": ("claude", "Yes", first,
+                                                 second.replace(" ❯ 1. Yes\n   2.", "   1. Yes\n ❯ 2.")),
+            "claude: the caret left row 1": ("claude", "Yes", first, second.replace(" ❯ 1. Yes", "   1. Yes")),
+            "claude: the header row moved": ("claude", "Yes", first,
+                                             second.replace(" Do you want to proceed?", "  Do you want to proceed?")),
+            "claude: a row reworded": ("claude", "Yes", first, second.replace("   4. No\n", "   4. No, not this\n")),
+            "claude: the closing line changed": ("claude", "Yes", first,
+                                                 second.replace(" Esc to cancel · Tab to amend", " Esc to cancel")),
+            "claude: a line came below the block": ("claude", "Yes", first, second + " Press ctrl+o to expand\n"),
+            "codex: its command changed": ("codex", "Yes, proceed", CODEX_MENU,
+                                           CODEX_MENU.replace("  $ touch /home/", "  $ touch -a /home/")),
+        }
+        server = self.server()
+        for name, (half, label, one, two) in cases.items():
+            with self.subTest(name):
+                self.assertEqual((server._menu_digit(one, half), server._menu_digit(two, half)), ("1", "1"))
+                self.calls.clear()
+                with self.assertRaises(RuntimeError) as caught:
+                    self.server(screens=(one, two)).answer_menu(half, label)
+                self.assertIn("menu block changed between the two reads", str(caught.exception))
+                self.assertEqual(self.keys_sent(), [])
+
+    def test_rows_above_the_header_do_not_count_for_either_half(self):
+        # POINT 41: a ticking line above Codex's menu; notices above Claude's prompt gone in the second read.
+        first, second = REAL_CLAUDE_PAIR
+        notices = "\n".join(second.splitlines()[:6]) + "\n"
+        self.assertIn("1 more notice hidden", notices)
+        cases = {"codex": ("Yes, proceed", "Working (1s)\n" + CODEX_MENU, "Working (2s)\n" + CODEX_MENU),
+                 "claude": ("Yes", first, second.replace(notices, ""))}
+        for half, (label, one, two) in cases.items():
+            with self.subTest(half):
+                self.calls.clear()
+                self.server(screens=(one, two, "after")).answer_menu(half, label)
+                self.assertEqual(self.keys_sent(), KEY)
 
     def test_nothing_typed_in_a_tmux_mode(self):
         self.mode = "1"

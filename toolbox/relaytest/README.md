@@ -187,14 +187,18 @@ called once by `t2b.py`. The label must be in `tmux.ANSWERS`:
   footer "Press enter to confirm or esc to cancel" exactly once, as the last row of the screen's
   text. This is the real 0.172 menu, seen in the first T2
   (`tests/fixtures/codex/codex-0.172.t2-menu.screen.txt`).
-- **Claude:** "Yes", under "Do you want to proceed?", read from the 2.1.332 bundle only (a
-  prediction until the first Claude-half run).
+- **Claude:** "Yes", under "Do you want to proceed?", read from the 2.1.332 bundle and seen on
+  2.1.333 in Claude-half run `20261201T012453Z-530f4c79`: `❯ 1. Yes` first of four rows, then the
+  line "Esc to cancel · Tab to amend", which is not checked (`tests/fixtures/claude/`).
 - **Both halves type the digit `1`.** It is pinned per half (`T2B_KEYS`), and the label row
   must carry it. That a digit answers the Codex menu is Majkee's hand check, a prediction
   until the witnessed T2b.
 
-Two reads of the run's own pane at least 1 s apart must be equal. Each read must show the
-label's menu header among the last 25 rows of the screen's text, after the blank padding. Under
+Two reads of the run's own pane at least 1 s apart must show the same menu block: the half's
+header row through the last row of text, after the blank padding. Rows above the header do not
+count (POINT 41): in Claude-half run `20261201T012453Z-530f4c79` the tool line above the prompt
+blinked its bullet on every read, so two whole screens never matched and nothing was typed. Each
+read must show the label's menu header once among the last 25 rows of the screen's text. Under
 the header, the option rows must be numbered 1, 2, 3… in order. A row's wrapped lines belong to
 that row and are never a row of their own. Exactly one row's text must be the label exactly, with
 at most its own key hint after it, such as ` (y)`, which is never typed. That row's digit must be
