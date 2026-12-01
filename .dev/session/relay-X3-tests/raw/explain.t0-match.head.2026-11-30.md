@@ -130,3 +130,27 @@ changing right now.
 > from-majkee-01-END
 
 ---
+>from-head-01 (2026-12-01 00:05 UTC):
+>
+>**Agreed:** B, later, as a separate dev side-quest after the test loop. Strict fingerprint plus the same CLI
+>versions.
+>
+>**"Do you have anything, or running from memory?"** Honestly, mostly from memory. The deferred items lived in
+>STATUS lines and in my compaction summary, and there was no queue file. That is weak: an autocompact can drop an
+>item silently.
+>
+>**Now there is one:** `queue.md` in this bed: a plain list, one line per item. (First named `program.pulse.md`;
+>renamed after your note that the `/program-pulse` skill has not been used for a long time. Only its line shape is
+>borrowed.)
+>- One line per task, with its status, the files it owns, its gate, and a pointer to its detail.
+>- This item is Q1. Three more dev items (Q2–Q4) and the head's closure steps (H1–H6) are there too, all
+>  **parked**.
+>
+>**"Special plan, RUNBOOK, own solution? A new buddy or skill?"** No new buddy and no new skill. What exists is
+>enough:
+>- **Small side-quest** (Q1–Q4, a few tasks): run from `queue.md` in this bed after the test loop, with the
+>  same flow (POINT, build, @Assay, commit, T0).
+>- **If it grows** (more than a handful of tasks, or a new goal), the planning-head writes a RUNBOOK for its own
+>  bed with `/runbook`, and the parked lines move there.
+>
+>from-head-01-END

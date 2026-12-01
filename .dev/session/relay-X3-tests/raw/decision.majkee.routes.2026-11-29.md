@@ -180,3 +180,19 @@ How the head reads it:
   equal reads still come right before the key, after the hold.
 - **"I am sitting on that window":** he watches through the read-only witness client. The fix must keep that
   client attached and unable to type.
+
+## 10 · 2026-12-01, about 00:10 UTC (his message to the head) — one append to his journal
+
+Verbatim:
+
+> before realy leave, can you report that skill and potential update from workflow experience here (smart note for `harness experts`) as checkbox `[]`: `/home/hruzam/reposoma/.majkee/journal/raw.2026-11-28.md` LN158 is last.
+
+How the head reads it:
+- **A one-time exception to the `.majkee/` seal (L22), by his live word:** one append, at the end of that one file.
+- The head did **not** read the file's text. It checked only:
+  - the line count: 157 newlines, so 158 lines;
+  - whether the last byte is a newline: it was not.
+
+  Then it appended a blank line and one checkbox note.
+- Not committed anywhere: `.majkee/` stays out of git, as always.
+- The seal stands for everything else.
