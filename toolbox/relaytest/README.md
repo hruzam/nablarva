@@ -4,21 +4,20 @@ Python 3 standard-library tests for the relay-X3-tests bed. This tooling does
 not choose the product language. Code is in this worktree; session documents
 and returns live in the main checkout. The worktree's `.dev/` is never edited.
 
-Offline (no tokens, no server):
+Offline (no tokens; only private synthetic tmux servers, never the default server):
 
 ```sh
 python3 -m unittest discover toolbox/relaytest/tests
 python3 toolbox/relaytest/run.py --watch
 ```
 
-Live, T0 only, blank home (no login and no tokens):
+Live T0, blank home (no login and no tokens):
 
 ```sh
 python3 toolbox/relaytest/run.py --live T0 --runs-md /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/runs.md
 ```
 
-T1 is built for the first witnessed sitting; POINT 05 authorizes building it,
-not running it. T2's live side remains unavailable. Private evidence belongs under
+Live T0, T1, T2 and T2b are implemented. Private evidence belongs under
 `/home/hruzam/.local/share/nablarva/relaytest/runs/`, outside Git.
 
 ## File ownership and shared interfaces (POINT 01)
@@ -243,3 +242,34 @@ key), `answer.json` (the wrapper's key, both screens and the clients at the key)
 fail: answered by something else first); observations: `record_reaction`, `screen_reaction`,
 `side_effect` (the outside file). `run.py` exits 0 for T2b on `verdict.t2b_clean`. There is no
 after-kill copy in T2b.
+
+## Using the sandbox from another group
+
+Groups using this launcher on this host share one daily cap.
+The limit is 20 runs per UTC day, counted by `relaytest/cap.py` in
+`/home/hruzam/.local/share/nablarva/relaytest/runs/live-runs.ledger`.
+T0 consumes one slot too, although it uses no model tokens.
+
+Pass your group's absolute `runs.md` path with `--runs-md`.
+`require_t0` accepts any T0 row there with `real_home_invisible`, `tmux_unset`
+and `cleanup` all `pass` and no repeated fact key.
+Until Q1 checks that T0 used the same code, the group's head checks the tool
+commit and full source hash against a passed T0 by hand, using `summary.json`.
+
+T1, T2 and T2b mount `/home/hruzam/.local/share/nablarva/sandbox-home/` whole.
+A separate work folder does not provide a separate login or CLI state.
+One live run at a time on a host, by agreement between groups.
+There is no host-wide lock for the lifetime of a live run.
+
+Live runs spend Majkee's subscription. Each group takes its witness rule from Majkee, in its own RUNBOOK.
+In relay-X3-tests: T0 may run unattended (no model tokens); T1 and T2 only after one T1 he watched ended with
+no fact fail; every T2b run there was watched. Stamp `--witnessed-by majkee` only when he really watched.
+Keep raw run folders in the private runs tree, outside Git; never commit them.
+Never print actual run secrets into chat or a bed.
+
+Replace the absolute bed path and run T0 first:
+```sh
+python3 toolbox/relaytest/run.py --live T0 --runs-md /absolute/path/to/your/bed/runs.md
+```
+
+For pointer handling, read `~/reposoma/raw.guides/bus/res/file-poke.md`.
