@@ -897,3 +897,88 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p117] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/88.head.point.md (the head's last commit: nablarva 6 paths + the reposoma card; plain pushes) ; ack: append "## POINT 88" to _bus/48.controller.return.md`
 - carrier: queued just after this entry was written (the entry goes into the same commit)
 - operator had to step in: no
+
+## p118 — successor head → codex-rag (pane %114, codex) · `codex queue` · task pointer (POINT 89: office read-only check, three script names)
+
+- no look needed (queue types nothing); queued 11:45:03Z, message 01a23692-8d11…
+- line: `[POINT 89] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/89.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/89.codex-rag.return.md ; no poke`
+- operator had to step in: no
+
+## p119 — successor head → dev-cartan (pane %102, codex) · `codex queue` · task pointer (POINT 90: the scripts register)
+
+- no look needed (queue types nothing); queued 11:45:04Z, message 01a23692-8e69…
+- line: `[POINT 90] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/90.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/90.dev-cartan.return.md ; no poke`
+- operator had to step in: no
+
+## p120 — successor head → dev-trajectory (pane %107, claude) · typed · task pointer (POINT 91: B1 merge prep, lead)
+
+- looked 11:45:08Z: settled, caret x=2, input row empty; guard re-run at send, read back, Enter at 11:45:24Z
+- line: `[POINT 91] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/91.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/91.dev-trajectory.return.md ; no poke`
+- operator had to step in: no
+
+## p121 — successor head → harness-claude (pane %112, claude) · typed · task pointer (POINT 92: A2 + A3 commits)
+
+- looked 11:45:09Z: settled, caret x=2, input row held only dim whisper text (typed over); guard re-run, read back, Enter at 11:45:26Z
+- line: `[POINT 92] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/92.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/92.harness-claude.return.md ; no poke`
+- operator had to step in: no
+
+## p122 — successor head → eSharp (pane %77, claude) · typed · task pointer (POINT 93: F1 commit)
+
+- looked 11:45:11Z: settled, caret x=2, input row held only dim whisper text (typed over); guard re-run, read back, Enter at 11:45:29Z
+- line: `[POINT 93] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/93.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/93.eSharp.return.md ; no poke`
+- operator had to step in: no
+- (entries written 2026-12-02 11:45 UTC)
+
+## p123 — successor head → dev-cartan (pane %102, codex) · `codex queue` · note (RETURN 89 landed, input to POINT 90)
+
+- no look needed (queue types nothing); queued 11:49:31Z
+- line: `[note to POINT 90] … RETURN 89 (office check) has landed -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/89.codex-rag.return.md … ; no ack needed`
+- operator had to step in: no
+
+## p124 — successor head → auditor (pane %66, codex) · `codex queue` · task pointer (POINT 94: B1 audit, second brand)
+
+- no look needed (queue types nothing); queued 11:52:38Z
+- line: `[POINT 94] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/94.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/94.auditor.return.md ; no poke`
+- operator had to step in: no
+
+## p125 — successor head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 95: custody copy to office)
+
+- no look needed (queue types nothing); queued 11:55:44Z
+- line: `[POINT 95] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/95.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/95.germline-lead.return.md ; no poke`
+- operator had to step in: no
+
+## p126 — successor head → dev-trajectory (pane %107, claude) · typed · task pointer (POINT 96: B1 audit FAIL, two fixes)
+
+- looked: settled, caret x=2, input row empty; guard at send, read back, Enter at 11:57:40Z
+- line: `[POINT 96] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/96.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/96.dev-trajectory.return.md ; no poke`
+- operator had to step in: no
+
+## p127 — successor head → eSharp (pane %77, claude) · typed · note (the final enclosure from the scripts register)
+
+- looked: settled, caret x=2, input row empty or dim only; guard at send, read back, Enter at 11:58:43Z
+- line: `[note, the final enclosure] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/90.dev-cartan.enclosure.eSharp.md ; no ack needed ; no poke`
+- operator had to step in: no
+
+## p128 — successor head → audit2 (pane %103, claude) · typed · task pointer (POINT 97: debts and orphans, step 2)
+
+- looked: settled, caret x=2, input row empty or dim only; guard at send, read back, Enter at 11:58:45Z
+- line: `[POINT 97] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/97.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/97.audit2.return.md ; no poke`
+- operator had to step in: no
+
+## p129 — successor head → auditor (pane %66, codex) · `codex queue` · task pointer (POINT 98: B1 bounded recheck)
+
+- no look needed (queue types nothing); queued 12:03:57Z
+- line: `[POINT 98] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/98.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/98.auditor.return.md ; no poke`
+- operator had to step in: no
+
+## p130 — successor head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 99: land B1, then the late files)
+
+- no look needed (queue types nothing); queued 12:06:56Z (this entry goes into the same commit)
+- line: `[POINT 99] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/99.head.point.md ; ack: write a ## POINT 99 block in /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/48.controller.return.md ; no poke`
+- operator had to step in: no
+
+## p131 — successor head → controller (pane %59, codex) · `codex queue` · note (POINT 99 step 2 again, after the head's redaction)
+
+- no look needed (queue types nothing); queued 12:09:17Z (this entry goes into the same commit)
+- line: `[POINT 99, step 2 again] … RETURN 92 redacted (head's note at its end) … run step 2 as written, same 35 paths ; receipt: a ## POINT 99b block … ; no poke`
+- operator had to step in: no

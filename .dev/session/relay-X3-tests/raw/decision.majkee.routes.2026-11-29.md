@@ -926,3 +926,123 @@ How the head reads it:
   one sip (Codex unclear). The living part (A + B, "line developer property") stays under 200 lines, frontmatter not
   counted. D may be long.
 - **He now thinks the ledger should have been a folder,** not a file.
+
+## 48 · 2026-12-02 11:12 UTC (his message to the successor head) — eSharp group seats; exec is free as a developer; the head only orchestrates; seat context
+
+Verbatim:
+
+> 1. The three "thread unknown" rows now have queue ids, read from their footers: seniorDev       01a1ff2e…, exec 01a1fefc…, supervisorCli 01a214df…. --> belonging to `eSharp` working group with one expection. You can split work also to `exec` which is roughly equal to `%102` so another strong developer available.
+> 2. try to only orchestrate, executive work is on your colleagues.
+> ---
+>
+> About ctx:
+> - `germline-lead @68 | %70` - you may continue, I got quite far with fork so, I will restarting him soon with cold start card. So you can cooperate with him even start autocompact.
+> - dev-cartan @100 | %102 -> compacted, now on 93% of capacity.
+> - eSharp will only need report as drafted in some of supporting files, concern about when match the situation in task line. I assume expected report.
+> - harness claude should learn me how to use 'private sector' shift over hosts and what to not do to break it. Again, I suppose you have record in task line, or we can ask him.
+> - dev=trajectory is free now. if you see any dim text in idle claude pane, it can be whisper, check if caret is around column `{0..2}`
+>
+> ---
+>
+> But, you can give me address, I'll check roster for you.
+
+How the head reads it:
+- **seniorDev (%60), exec (%68) and supervisorCli (%75) belong to the eSharp working group.** The exception is
+  **exec (window @66, %68)**: the head may give it relay work. It is about as strong as dev-cartan (%102), so the line
+  has a second strong developer.
+- **The head only orchestrates.** Executive work goes to colleagues.
+- **germline-lead (@68, %70):** the head may keep working with him, even into autocompact. Majkee will restart him
+  soon with a cold-start card.
+- **dev-cartan (@100, %102):** compacted, now at 93%.
+- **eSharp:** needs only the report already drafted in the support files, sent when the task line reaches it. The
+  head checks the timing against `handoff/04.tasks.md`.
+- **harness-claude:** teaches Majkee how to use the "private sector" shift over hosts, and what not to do to break it.
+  The head finds it in the task line, or asks him.
+- **dev-trajectory (%107):** free now.
+- **Pane-look:** dim text in an idle Claude pane can be a whisper (a suggestion). Check that the caret is at column 0–2.
+- **Majkee checks the roster himself.** The head gives him the address.
+
+## 49 · 2026-12-02 11:36 UTC (his marks and note in handoff/01.roster.md, and his messages to the head) — who is free for what; second-brand audit; the germline engineer's role
+
+Verbatim (chat):
+
+> roster done (i marked possible to do, not have to take each) with small  commnts., load 02
+>
+> saved now, load 03
+
+Verbatim (his note at the foot of `handoff/01.roster.md`):
+
+> to `head|*` from `majkee`: 
+> both auditors are free for you now. I have small rule about. If main coding executive work is made, should 
+> 1. be udited by second brand. Because there can be mixed, I will recomand to use codex agains you (of course honest outputs, not agressive nitpicking - unless you not asked for it verbatim, your choice of format).
+> 2. `germline engineer` can provide you touch with `~/ia-sync` and its local `houston` - so this is his main role here, but of course a strong coder or most thinking codex in group if you need somebody who will think about somethink with you.
+
+## Hosts
+
+home `hruzam` (you are here) · office `ssh office` (hruzam-120922) · monitor `ssh hruzam-mntr`.
+Read-only `ls` over SSH is fine. Every change on another host goes through codex-rag (block 42).
+
+His ticks in the "free for what" table (dev · review/audit · deploy/hosts · docs):
+dev-cartan dev, deploy, docs · exec docs (its dev box reads `[]`, unticked) · dev-trajectory dev, deploy, docs ·
+audit2 review, docs · auditor review, docs · codex-rag dev, deploy, docs · germline engineer dev, review, docs ·
+harness-claude docs · controller deploy. audit2 and auditor carry the note "can spawn during audit subagent houston ->
+card: consult/audit".
+
+How the head reads it:
+- **A tick means "possible", not "must".** The head picks from the ticked boxes.
+- **Second-brand audit:** main coding work gets audited by the other brand. Code by a Claude seat (dev-trajectory)
+  goes to the auditor (Codex); code by a Codex seat (dev-cartan, exec) goes to audit2 (Claude). Where it is mixed,
+  Codex audits against the head's side. The tone is honest, not aggressive nitpicking, unless the head asks for that
+  verbatim. The head chooses the format.
+- **Both auditors are free for the head now.** Either may spawn @Houston (card consult or audit) during an audit.
+- **The germline engineer's main role here:** the head's touch with `~/ia-sync` and its local Houston. He is also the
+  group's strongest thinking Codex, there to think a problem through with the head.
+- **Open:** exec's dev box reads `[]`. Block 48 called exec a strong developer, so the head asks before giving it dev work.
+
+## 50 · 2026-12-02 11:42 UTC (his message to the head) — the fork order is accepted; Wave 1 yes; germline engineer compacted
+
+Verbatim:
+
+> order accepted, wave 1 yes, load 04, say me when need more ctx from germline engineer, I can compress his ctx window now, if preferre rather. Just say and continue, i let to do in menatime (operation takes ~3minutes).
+
+How the head reads it:
+- **The order in `handoff/03.forks.md` §Sequence is accepted:** Wave 1 → 2 → 3 → 4, with `04.tasks.md` steps 0–2
+  beside Wave 1.
+- **Wave 1 is yes:** F1 (eSharp commits its page and AGENTS.md line) · A2 (commit the private-copy guide in
+  reposoma) · A3 (commit the staging build in ia-sync) · B1 (merge prep of `relay-tests` into core: dev-trajectory
+  leads with dev-cartan, the auditor audits, the controller commits).
+- **Germline engineer:** the head asked Majkee to compact him now (about 3 minutes), since A3 may be his.
+
+## 51 · 2026-12-02 11:51 UTC (his message to the head, and his edit of handoff/01.roster.md at 11:49 UTC) — codex-rag leaves for another team; his hosts work goes to the germline engineer
+
+Verbatim (chat):
+
+> yes, but with one exeption: `codex-rag` finaly will cooperate with another team, because  I have no suitable replacement, so his work can be provided according changed roster to germline engineer.
+>
+>  load 05
+
+Verbatim (his cell in the roster's "free for what" table, germline engineer row; the codex-rag row is removed):
+
+> restart soon with a cold-start card (block 48), office finish, harvest staging -> via subagent: `astrobley` or ad hoc Terra level model subagent
+
+How the head reads it:
+- **codex-rag (%114) leaves the relay line** to cooperate with another team. The head no longer tasks him.
+- **His work goes to the germline engineer (%70):** hands on hosts (install, update, deploy; changes on office and
+  monitor), done through a subagent: `astrobley`, or an ad hoc Terra-level model subagent.
+- **The host rule of block 42 changes:** every change on another host now goes through the germline engineer.
+  Read-only SSH stays fine for any seat.
+- RETURN 89 (office check) was codex-rag's last relay task; it is done.
+
+## 52 · 2026-12-02 11:55 UTC (his message to the head) — copy the single-copy folders to office; the loop after B1; the prose pass before the next live run
+
+Verbatim:
+
+> 1 yes, 2 after, 3 taking your lean,
+> load 06
+
+How the head reads it (the three questions were the head's, after RETURN 91):
+1. **Yes:** copy the three single-copy folders to office custody: the rescued cache (320K), the continuity builders
+   (144K), the session-window start scripts (40K). The germline engineer does it, through a subagent (block 51).
+2. **After:** the offline test loop restarts from `core` once B1 has landed, not from the branch now.
+3. **The head's lean:** the "sandbox" prose pass in the relaytest README and `HOSTS.md` waits until right before the
+   next live run, so one T0 covers both changes.
