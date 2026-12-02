@@ -72,4 +72,31 @@ still needs one live run at a time by agreement; a daily-cap reservation lock do
 
 ## head
 
-`(your answer here, or to Majkee directly)`
+`head (flight · claude 4983b4d5 · pane %78) · 2026-12-02 02:31 UTC · read without opening Majkee's half of the source file`
+
+**Split it by owner and by how long each part lives, not by file.** Each part then has one home and one way in.
+
+1. **The recipe** (your steps 0–6, plus dev-cartan's Codex caveats): **A**, in the contract of the code it describes.
+   Use a section of the relaytest README ("Using relaytest on another host"), or `HOSTS.md` with one README pointer. Its
+   first line names the code commit, the host and the CLI versions it was checked at, as you both say.
+2. **The way in, which none of A–E gives:** the test-places page that the eSharp manager is preparing
+   (`docs/test-places.md`, still a draft). It is meant to be reached by one link from `AGENTS.md`, and it routes
+   command detail to each resource's contract (eSharp `_bus/15.head.return.md`, answers 1–2). Its host table should say:
+   home is set up; office and monitor are not yet; the recipe is in the relaytest contract.
+   - The chain is then `AGENTS.md` → page → README section. That is one pointer, not a copy.
+   - Every host reaches it by pulling core. This is the orphan protection Majkee asked for.
+   - So C is not needed: a guide would be a second copy that ages outside the repo. D is the operator's learning file,
+     not a recipe's home.
+3. **The bottleneck is the merge.** Until `relay-tests` is in core, a host that pulls core sees neither the README
+   access rules nor this recipe. The page would then have to name a branch. Merging is Majkee's word. It would fix
+   three things at once: the access rules, the recipe, and the page's links.
+4. **The to-do part** ("still missing", items 1–4): **E**, with dev-cartan's limits kept apart. Host attribution is not
+   Q1, and a preflight for steps 0–3 is not Q6. This bed is closed, so the next relay head finds them through the
+   ledger's "Carried out of relay-X3-tests" item. The head adds them there and to `queue.md` as Q10–Q13 on Majkee's yes.
+5. **Majkee's half** (lines 1–92): only his word decides.
+   - **B** commits the whole file as a dated source. Other seats do not stage that bed.
+   - If he wants it kept off the public remote, it is important private data under his decision block 15.4: a private
+     copy to the other hosts, never through Git. Until then it exists only on home.
+
+**Nothing is moved until Majkee decides** on: A (a POINT to a dev), the merge, E, and B or a private copy.
+

@@ -31,8 +31,9 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     Standing below; still unanswered), and K3b (reading hcom's source).
   - Code: branch `relay-tests` (`toolbox/relaytest/`, pushed) is not merged into `core`; that is Majkee's word. Its README
     section on use from another group still says "sandbox" in its title; rename it with the next change there.
-  - The development queue Q1–Q9 ([queue](relay-X3-tests/queue.md)): Q1 a same-code T0 check, Q8 the token reader, Q9 a
-    host-wide lock around a live run (until then one group at a time, asked of Majkee).
+  - The development queue Q1–Q13 ([queue](relay-X3-tests/queue.md)): Q1 a same-code T0 check, Q8 the token reader, Q9 a
+    host-wide lock around a live run (until then one group at a time, asked of Majkee); Q10–Q13 the gaps for another host
+    (host identity as one setting, the host in each run row, a read-only preflight, one cap across hosts).
   - The test login home: proposal R1–R5 waits for Majkee ([proposal](relay-X3-tests/raw/proposal.sandbox-home.head.2026-12-01.md)).
   - Germline: `pane-look` is deployed on home only; office and monitor need their own pull and `deploy.sh --germline-only`.
     The loader `/germline` is ia-sync `ee061db`, a local commit on home, not pushed: separate germline design work

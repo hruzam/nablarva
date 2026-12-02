@@ -399,3 +399,65 @@ Verbatim:
 How the head reads it: he reconfigures @agol himself. This time the Codex auditor (pane %66) writes the harvest with
 the same instructions @agol had, as at the relay-X1-probes close (`harvest.2026-11-26.auditor.md`); the head collects it (checks,
 indexes, commits at H6). → BRIEF 54.
+
+## 24 · 2026-12-02 02:39 UTC (his message to the head, after the closing commit) — yes to A; Q10–Q13?; merge later; "my half?"; the eSharp page; where to leave a message
+
+Verbatim (his paste of the eSharp manager's report replaced by a pointer line):
+
+> 1. yes to A
+> 2. what is it Q10–Q13?
+> 3. merge later
+> 4. my half?
+>
+> ---
+>
+> I know about `eSharp` asked me for this: `
+> [his paste: the eSharp manager's report — docs/test-places.md written as a 114-line draft, not committed; it waits for his yes on (1) one AGENTS.md substrate-map line, (2) one row in Houston's map, .germline/agents/houston/nablarva.md §1, (3) the notice to the teams]
+> `
+> -> is something now in contradiction, or you can give her the part which is solved already.
+>
+> ---
+>
+> Auditor is parked with some batch. say me where I can left to release message for you.
+
+How the head reads it:
+- **1, yes to A:** the "another host" recipe (the devs' lines 93–273 of `architecture-X2-goal-plan/raw/sandbox-drafted.2026-11-29.md`)
+  gets its maintained home in the relaytest code: `toolbox/relaytest/HOSTS.md` with a README pointer, on `relay-tests`. → POINT 56.
+- **2 and 4:** questions about the head's answer under "## head" in `raw/note.dev-trajectory.to-head.2026-12-02.another-host.md`; answered in chat.
+- **3:** the merge of `relay-tests` into core waits.
+- **eSharp:** check the manager's page plan against what is already done, and give her the solved parts. → eSharp `_bus/15.head.return.md`, Addendum 3.
+- **Auditor:** he asks where to leave a message that releases something for the head; answered in chat.
+
+## 25 · 2026-12-02 02:56 UTC (his message to the head) — add Q10–Q13; "my half" is in his notes; his answer to the eSharp manager; audit2's undelivered pointer
+
+Verbatim (his paste of audit2's message replaced by a pointer line):
+
+> ## 1
+> yes add Q10–Q13
+>
+> ---
+>
+> ## 2
+> "my half" I have in my personal notes, one uncanonical copy of it can go as similar helper but only in case nothing will change -> `/home/hruzam/reposoma/.majkee/helpers/tmux-session-window-pane/HELP.md`
+>
+> ---
+>
+> ## `eSharp` if you are planning to write her, that is mine reply.
+>
+> 1. yes
+> 2. gaveled
+> 3. of course
+>
+> ---
+>
+> ## auditor2 reply
+>
+> [his paste: audit2's message — the loss audit is written in _bus/52.audit2.return.md; it did not type its pointer into the head's pane because Majkee was typing a draft there; its gaps 1–7 as in that file]
+
+How the head reads it:
+- **1:** add Q10–Q13 to `queue.md` and to the ledger's carried item.
+- **2:** his half (lines 1–92 of the setup draft) is safe in his personal notes. An uncanonical copy may become a helper like
+  the named one, under `.majkee/helpers/`, only if its content will not change. The head does not read or write `.majkee/` (L22).
+- **eSharp:** his answers to her three items: (1) the AGENTS.md substrate-map line: yes; (2) the row in Houston's map:
+  gaveled; (3) the notice to the teams: yes. → eSharp `_bus/15.head.return.md`, Addendum 4, his words verbatim.
+- **audit2:** the head had already read RETURN 52 (its watch saw the file) and acted on it in the closing commit `6e6ffc2`.

@@ -611,3 +611,31 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p76] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/55.head.point.md (the closing commit H6 + .gitignore guard; Majkee block 14) ; ack: append block "## POINT 55" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T02:02:32Z · exit 0 · `Queued message 01a2347d-3e2b-7281-9d57-72567571abca for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - operator had to step in: no
+
+## p77 — head → dev-trajectory (pane %107, claude) · typed by the head into the pane · task pointer (POINT 56: the another-host recipe into toolbox/relaytest/HOSTS.md; Majkee's yes to A, decision block 24)
+
+- looked first (2026-12-02T02:39:36Z, installed pane-look): dev-trajectory, claude, in_mode=0, settled; input row = prompt + a DIM suggestion only ("ok, wait for head answer")
+- line: `[POINT 56] from head of relay-X3-tests (Majkee: yes to A) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/56.head.point.md ; ack: block "## POINT 56" in _bus/01.dev-trajectory.return.md, then one pointer line into %78 after a look`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T02:39:46Z
+- operator had to step in: no
+
+## p78 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 3: her page checked; Majkee, decision block 24)
+
+- looked first (2026-12-02T02:40:24Z, installed pane-look): eSharp, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[RETURN e15 Addendum 3] Majkee asked the head to check your page: no contradiction; what is solved since -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 3) ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T02:40:26Z
+- operator had to step in: no
+
+## p79 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 4: Majkee's answers relayed verbatim; decision block 25)
+
+- looked first (2026-12-02T02:57:00Z, installed pane-look): eSharp, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[RETURN e15 Addendum 4] Majkee answers your three items (yes / gaveled / of course) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 4) ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T02:57:02Z
+- operator had to step in: no
+
+## p80 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 58: HOSTS.md commit on relay-tests after Assay PASS, and the bed's follow-up commit on core; Majkee, decision blocks 24–25)
+
+- looked first (2026-12-02T02:59:00Z, installed pane-look): supervisor-relay %59, codex, in_mode=0, settled
+- line: `[poke p80] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/58.head.point.md (two commits: HOSTS.md on relay-tests, Assay PASS; bed follow-up on core; Majkee blocks 24-25) ; ack: append block "## POINT 58" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T02:59:01Z · exit 0 · `Queued message 01a234b0-f3ec-72e1-95c4-19408e9a397a for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
