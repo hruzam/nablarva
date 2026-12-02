@@ -11,7 +11,7 @@ _Read-only. Stage 6 (write-back) NOT run — gated, awaiting explicit clearance.
 ## per stage
 
 ### Stage 1 — Reachability — PASS
-- `[SEEN]` `100.110.27.60  hruzam  ...  active; direct 94.112.47.33:41641`; ssh returned `reachable` / `hruzam`.
+- `[SEEN]` `100.110.27.60  hruzam  ...  active; direct <public address removed 2026-12-02>:41641`; ssh returned `reachable` / `hruzam`.
 - `[INFERRED]` home is up and directly reachable over Tailscale (rests on `active; direct` + the ssh echo).
 
 ### Stage 2 — See the session — FAIL on home → REDESIGNED

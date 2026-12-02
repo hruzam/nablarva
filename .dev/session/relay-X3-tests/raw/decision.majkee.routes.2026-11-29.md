@@ -827,3 +827,30 @@ How the head reads it:
   2. codex-rag finishes office as in POINT 81. → chained in POINT 83.
   3. The controller commits the remaining bed files; the head writes the ledger close rows and its observations
      note, then closes.
+
+## 45 · 2026-12-02 09:52 UTC (his message to the head, after RETURNs 82 and 83) — no placements; Q4: clean it; scripts, debts and the testing line
+
+Verbatim:
+
+> All these mentioned files can be quite behind projects today, i thought I do it myslef personaly, but thank you for providing. What matters is Q4 -> please let clean.
+>
+> ---
+>
+> before we go on ledger. I think we again let cover by dust question of all possible scripts from you and your predecessors (zenith crawling and your later look) --> we ned some conclussion -> systemizing them as same as final enclosure for `eSharp`.
+> Also think how we can check orphans, debts if realy solved or we should move them on next session scope.
+>
+> Still feeling damocles sword on wal above our heads, that whole testing matter can be lost. Your predecessor pointed on it, to we should be aware to not lost line. I assume ledger + guide -> to `%102`?
+
+How the head reads it:
+- **P1–P3: no placements.** The five "worth keeping" files may be behind their projects; he sorts them himself
+  later. They stay in `~/.remote` and in the private staging copy.
+- **Q4: GO to clean.** The host's public internet address leaves the one tracked file that holds it,
+  `raw.nablarva/nabla-buffer-brideAndBook/report.seam-probe.2026-08-01.md` (line 14), in a new commit. `raw.nablarva/`
+  is otherwise an append-only pen; his word makes this one exception. Git history keeps the old text, because
+  history is not rewritten (standing rule). ia-sync and reposoma were checked: no copy. → POINT 85.
+- **Three things to plan, proposed in chat and not yet gaveled:**
+  - one conclusion for all scripts found so far (the zenith crawl, the head's later look), as a register, and sent
+    to eSharp as the final enclosure;
+  - a way to check whether the ledger's debts are really solved, and to find orphans, so that open ones move into
+    the next session's scope;
+  - keeping the testing line from being lost ("ledger + guide → %102", dev-cartan).
