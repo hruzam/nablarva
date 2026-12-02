@@ -982,3 +982,63 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - no look needed (queue types nothing); queued 12:09:17Z (this entry goes into the same commit)
 - line: `[POINT 99, step 2 again] … RETURN 92 redacted (head's note at its end) … run step 2 as written, same 35 paths ; receipt: a ## POINT 99b block … ; no poke`
 - operator had to step in: no
+
+## p132 — successor head → dev-trajectory (pane %107, claude) · typed · task pointer (POINT 100: worktree back, loop restarted from core)
+
+- looked: settled, caret x=2, input row empty or dim only; guard at send, read back, Enter at 12:11:11Z
+- line: `[POINT 100] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/100.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/100.dev-trajectory.return.md ; no poke`
+- operator had to step in: no
+
+## p133 — successor head → harness-claude (pane %112, claude) · typed · task pointer (POINT 101: Wave 2)
+
+- looked: settled, caret x=2, input row empty or dim only; guard at send, read back, Enter at 12:30:27Z
+- line: `[POINT 101] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/101.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/101.harness-claude.return.md ; no poke`
+- operator had to step in: no
+
+## p134 — successor head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 102: G7 engine audit)
+
+- no look needed (queue types nothing); queued 12:30:29Z
+- line: `[POINT 102] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/102.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/102.germline-lead.return.md ; no poke`
+- operator had to step in: no
+
+## p135 — successor head → decisionRag (pane %105, claude) · typed · BRIEF 103 — **held by the guard**
+
+- looked 12:30:27Z: settled, but caret x=28 and undimmed text on the caret row → STOP. Two more looks (12:30:34Z,
+  12:30:55Z): `settled: NO`, the row changing → decisionRag busy writing output, not an operator draft.
+- a background look waits for settled + empty twice in a row; **and Majkee's word "leaving" opens the gate (block 55)**; the head sends then, with the guard.
+- operator had to step in: no
+
+## p136 — successor head → harness-claude (pane %112, claude) · typed · task pointer (POINT 104: G7 F1 fix, staging)
+
+- looked: settled, caret x=2, input row empty or dim only; guard at send, read back, Enter at 12:40:08Z
+- line: `[POINT 104] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/104.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/104.harness-claude.return.md ; no poke`
+- operator had to step in: no
+
+## p137 — successor head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 105: Wave 2 hands)
+
+- no look needed (queue types nothing); queued 12:40:09Z
+- line: `[POINT 105] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/105.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/105.germline-lead.return.md ; no poke`
+- operator had to step in: no
+
+## p138 — successor head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 106: G7 recheck, then commit staging)
+
+- no look needed (queue types nothing); queued 12:47:59Z
+- line: `[POINT 106] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/106.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/106.germline-lead.return.md ; no poke`
+- operator had to step in: no
+- (p135 cont.) 12:48:50Z: decisionRag's pane settled and empty twice in a row. **Still held:** Majkee has not said "leaving" (block 55 gate).
+- (p135 cont.) **sent 12:50:54Z** after Majkee's "leaving now, decisionRag gate is open" (block 56): looked settled, caret x=2,
+  row empty; guard, read back, Enter. operator had to step in: no.
+
+## p139–p143 — successor head → five seats (12:54Z) · the safe steps of decisionRag's prediction (RETURN 103, block 53)
+
+- p139 exec (%68, codex) · `codex queue` 12:54:37Z · POINT 107 (G1 count by kind, G10 stash list; private results) · operator had to step in: no
+- p140 germline engineer (%70, codex) · `codex queue` 12:54:37Z · POINT 109 (G8 aliases, listing saved then removed) · no
+- p141 dev-cartan (%102, codex) · `codex queue` 12:54:38Z · POINT 110 (E1 draft, both shapes, Houston consult) · no
+- p142 dev-trajectory (%107, claude) · typed 12:54:40Z · looked settled, caret x=2, row empty; guard, read back · POINT 108 (G2 look) · no
+- p143 session-window lead (seswin %80, claude; not a relay seat) · typed 12:54:43Z · same guard · a note line for G6 (their scripts' only copy is a cache; office snapshot exists; the move is theirs) · no ack · no
+
+## p144 — successor head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 111: commit the batch since cd0310b)
+
+- no look needed (queue types nothing); queued about 13:10:34Z (this entry goes into the same commit)
+- line: `[POINT 111] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/111.head.point.md ; ack: write a ## POINT 111 block in /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/48.controller.return.md ; no poke`
+- operator had to step in: no

@@ -1046,3 +1046,64 @@ How the head reads it (the three questions were the head's, after RETURN 91):
 2. **After:** the offline test loop restarts from `core` once B1 has landed, not from the branch now.
 3. **The head's lean:** the "sandbox" prose pass in the relaytest README and `HOSTS.md` waits until right before the
    next live run, so one T0 covers both changes.
+
+## 53 · 2026-12-02 12:29 UTC (his message to the head) — A1 = rsync, Wave 2 starts; Majkee naps; decisionRag predicts his word; finish without him
+
+Verbatim:
+
+> yes rsync, start wave 2.
+>
+> ---
+>
+> Please, I need to take nap (on feets from yestrday > 24h) - is there something which really needs my decission? If yes, try to first ask: `decisionRag @103 | %105` -> not in roster, but its claude session designed for purpose of possible decission predictions if knowing or estimate according your lean and have enough 'philosophical' content for matter, in case you may consult wit any clever codex. I would be glad if you try to finish job without mine presence.
+
+How the head reads it:
+- **A1 = A5 = `rsync`.** A6 and A7 are moot. A8 follows: `.hlm` the same as `.majkee`, both vault rows his only.
+  **Wave 2 starts:** the germline rsync page, A4 (dry-run list), A11 (chmod + backup), the lesson for Majkee (block 48);
+  G7 (the Codex audit of the engine) beside it.
+- **Majkee is away (asleep).** The head goes on, but holds the rail: it acts on what is gaveled, and on what decisionRag
+  (window @103, pane %105) predicts with high confidence **only when the step is reversible**. Irreversible or canon steps
+  (history rewrite, deletions, rotations, a lock) wait for him, with the prediction attached.
+- decisionRag may consult a clever Codex seat. The head may too.
+
+## 54 · 2026-12-02 12:32 UTC (his message to the head) — git pushes go to a Codex seat
+
+Verbatim:
+
+> One important thing, when need some git operation as push, ask any codex agent, has no bash limitation. Most codex agents have full permission acess.
+
+How the head reads it:
+- **A git operation such as a push goes to a Codex seat.** Claude seats stop on a permission dialog for `git push` (a
+  user-settings rule; eSharp's F1 push waited on it, 2026-12-02). Codex seats have no such limit.
+- For nablarva the Codex seat is the controller, as before. For ia-sync and reposoma: the germline engineer, or any free
+  Codex seat. A Claude seat that has a commit ready hands the push to a Codex seat through the head.
+
+## 55 · 2026-12-02 12:35 UTC (his message to the head) — decisionRag's gate opens on his word; an interview at the end
+
+Verbatim:
+
+> ok, go on, i will finish within minute briefing for `decisionRag @103 | %105`, than is available and say when leaving, than gate is open. You even make after you got to finish or end point from any reason, interview together, what such run teach you.
+
+How the head reads it:
+- **Majkee is briefing decisionRag himself now.** The head does **not** type into %105 until Majkee says he is leaving:
+  that word opens the gate. An idle pane alone does not.
+- **At the end** (the job finished, or stopped for any reason), the head and Majkee hold an interview: what this run
+  taught. Its record goes to `.dev/observations/` (the session-process record).
+
+## 56 · 2026-12-02 12:50 UTC (his message to the head) — leaving; the decisionRag gate is open; rewind on mistakes; critical bash by a Codex seat in the same cwd
+
+Verbatim:
+
+> leaving now, decisionRag gate is open, is there any stucked colleague now. When any mistake is made, you may rewind ant try again, you have auditors who can help to catch, or in general any second, third,..you know pair of eyes.
+>
+> I think controller has saved (at least permission in different cwd than is runing, but rather not risk stuck with approval or try to confirm by pressing there `p` or `1`|`y` in edge situation) all repos to operate in, but rather pick codex for critical bash in same cwd. All should be covered.
+>
+> If you are unsure about anything - you may all the time consult.
+
+How the head reads it:
+- **Majkee leaves now.** The block-55 gate is open: the head sends BRIEF 103 to decisionRag.
+- **Check for stuck colleagues** (a pending dialog, a hung task) and unstick them through their owner, not by key presses.
+- **Mistakes:** rewind and try again; use the auditors and more pairs of eyes to catch them.
+- **Never answer another seat's approval dialog** (`p`, `1`, `y`). Critical bash goes to a Codex seat **working in the
+  same cwd** as the repo it touches.
+- When unsure: consult (auditors, the germline engineer, Houston, decisionRag).
