@@ -1,4 +1,4 @@
-updated: 2026-11-26 04:50 UTC
+updated: 2026-12-02 03:02 UTC
 writer: lead.seswin · claude · flight build, claude-opus-5-5, effort xhigh — the first snapshot the lead wrote itself
 host: home · hruzam
 worktree: >-
@@ -18,14 +18,14 @@ checkpoint: >-
   models, the sandbox server as it now stands, read-only queries, versions, the Claude sample's settings, the pointer text) and
   stays open to change until the read-back at step 2. Step 1 is written; step 2's sheet is in draft 2
   (raw/sheet.readback-1.2026-11-26.md), after audit.seswin's once-read, and is being checked by assay.
-in_flight: none — waiting on Majkee. At about 04:48 UTC he said he will read the sheet himself, after a nap, with a delay
-  of some hours ("fine, going to read, but have small nap"). The lead parks; no poke, no child, nothing on the test server.
-  e46c931 (sheet draft 2) is on origin/core, carried by a later push of another bed; nothing of this bed is waiting to be pushed.
-  - returned: s13 assay PASS on sheet draft 2 (attempt 2, after one FAIL: S2 had cited a script check older than the last
-    script edits); s09 assay PASS attempt 2 on nine checks of the start scripts in their final form; s08 trajectory
-    follow-ups 2–4 (Codex `nohooks` default, pane pin, banner after checks, Enter prompt before exec, README)
-  - lead's own fault, disclosed in the sheet's status: draft 1 as committed in 699c6f7 kept the overclaimed provider wording
-    in "Why now"; draft 2 corrects it
+in_flight: >-
+  A sitting with Majkee by phone (voice, Remote Control), on sheet 1. Since 2026-12-01 17:14 UTC his answers are in
+  raw/decision.majkee.readback-1.2026-12-01.md: S0 the plan, yes and confirmed, with his addition of separate Codex and
+  Claude logins prepared ahead "for case"; S3.1 the session `sandbox` is group 1's alone. Open: S3.2 (which auditor),
+  then S1 release and S2 starts. 2026-12-02 02:58 UTC: notice e16 read — the convention docs/test-places.md says a sample
+  on the tmux test server runs on his real login and the test login home is for isolated runs only (its rule 2); the
+  lead reads his login addition through that page and asks him to confirm. Wording from now on: "tmux test server",
+  not "sandbox".
 recovery_probe: >-
   Read-only, three looks.
   (1) `ls /home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X1-surface/_bus/` — a `.point.md` without its

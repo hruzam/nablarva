@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "bash /home/hruzam/.cache/nablarva/session-window/statusline-multiline.sh"
+  }
+}
