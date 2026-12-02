@@ -48,10 +48,16 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     row unapproved. **Not merged into core** (Majkee, [decision block 31](relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md)):
     harness-claude builds one shared engine in ia-sync for nablarva, reposoma and ia-sync
     ([RETURN 63](relay-X3-tests/_bus/63.harness-claude.return.md)); nablarva then keeps only its registry and skills.
-    Reposoma's `.majkee/` travels only after Majkee's gavel on L22 (opened, untracked), run by him.
+    **L22′ gaveled 2026-12-02** ([flag.md](flag.md)): `.majkee/` (reposoma) and `.hlm/` (nablarva) are open to the team and
+    leave Git; home holds the canonical copy. Collected from all three hosts (POINT 67; `.hlm/` pending), merging by
+    per-file three-way merge with home winning (POINTs 68–69). Erasing the other hosts' copies and untracking wait for
+    the merged vault.
   - For Majkee: ASK A3 (the T1 steps for his journal) exists only in `relay-X3-tests/ASK.majkee.md` on home, never
     committed: he pastes it or says "open it". The instruction files exceed the 120-line rule of `~/AGENTS.md`
     (`~/.codex/AGENTS.md` 115 + `AGENTS.md` 79).
+  - Possibly lost (the crawl): the auditor's detached pane watches (c07…c26 `.watch.sh`) and `tracker.py`/`chain.py`;
+    not found on home, and a handoff says "a copy is on office" (unchecked). `~/.local/bin/ctr` and `tcr` point to a file
+    that no longer exists. Checking office is Majkee's word or his own look.
   - The sibling bed `session-window-X1-surface` keeps its start scripts in `~/.cache/nablarva/session-window/`, a cache
     folder outside Git; its owner moves them.
 - [ ] **The count of the operator's interventions** (the verdict's falsifier; threshold accepted by Majkee 2026-11-26:
@@ -128,6 +134,10 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     secrets; `runs.md` and the audits rest on it; one copy) and the CACHE builders `~/.local/share/nablarva/continuity/`
     (one-bed copies with this bed's ids). The test login home `~/.local/share/nablarva/sandbox-home/` is Majkee's; it
     never travels, and each host signs in on its own.
+  - Rescued from the cache, 2026-12-02: `~/.local/share/nablarva/rescued-cache/2026-12-02/` is a dated private copy of
+    `~/.cache/nablarva/` (relay-X1's doorbell, notice, sample starters, `build-cache.js` and a fork's bus record; the
+    session-window line's start scripts), with a names-only `MANIFEST.md`. The originals are untouched; it is on home only.
+    [The crawl](relay-X3-tests/_bus/65.zenith.crawl.return.md).
   - Disposable: the bed's `CACHE.*.md` cards and their backups (rebuilt from transcripts), and the head's scratchpad.
 - No new session, component ownership, implementation or transport release is created by this ledger.
   No current next action or gate verdict lives here.

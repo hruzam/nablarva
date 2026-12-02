@@ -562,3 +562,85 @@ Verbatim:
 How the head reads it: branch `private-sync` (`d2393dd`) stays unmerged. When harness-claude's one engine in ia-sync is
 ready, nablarva keeps only its registry and its two skills, pointed at that engine, so the deny list and the publishing
 code live in one place. The head carries this into the ledger's carried items at the next commit.
+
+## 32 · 2026-12-02 04:18 UTC (his message to the head) — still ok?; crawl for predecessor scripts not yet collected; then a final report to eSharp
+
+Verbatim:
+
+> Still ok?
+> ---
+> 1. I have one additional request, because still thinking not all predecessor sripts was collected: can you send some crawler as subagent: `zenit` or try with `$36 | 1 supervisor-relay @57 | %59`
+>
+> possible sourcess to search through:
+> - `/home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/raw/`
+> - `/home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X1-surface/raw/note.flight.helpers-timers-team.2026-11-29.md`
+> Sorry but not sure which patterns will work by grep, or glob atc.
+>
+> After we should send to `eSharp` final report. Thx for understanding.
+
+How the head reads it:
+- **The crawl:** a zenith subagent, read-only, from those two sources outward. → `_bus/65.zenith.crawl.return.md`.
+- **The rescue copy:** the head copied `~/.cache/nablarva/` to `~/.local/share/nablarva/rescued-cache/2026-12-02/` under block 12.
+- **eSharp:** the final report follows (Addendum 8).
+
+## 33 · 2026-12-02 04:19 UTC (his message to the head, sent while it worked) — report after zenith; collect `.majkee/` from all hosts, home wins
+
+Verbatim:
+
+> 1. ok, wait for zenith then report.
+> 2. About: The L22 gavel on .majkee/. If yes, back it up on every host first. Pulling the untracking commit deletes the working files on the other hosts. -> can codex `dev*` make collection over all hosts, home is winning in case of contradiction. I spent most time on this host last days.
+
+How the head reads it:
+- **1:** the crawl had already returned. The report goes to him and to eSharp (Addendum 8).
+- **2:** he asks whether a Codex developer can collect `.majkee/` from all three hosts before any untracking. Home wins
+  where the hosts differ, because he worked mostly on home these days. This is the backup step the head named, done as
+  one collection.
+- **What the head needs before dispatch:**
+  - his explicit gavel on L22, because the collection reads `.majkee/` on every host;
+  - his word for the developer to reach office and monitor over SSH.
+
+  The head asks for both in one line.
+
+## 34 · 2026-12-02 04:29 UTC (his message to the head) — GAVEL L22; yes to SSH; collect, check, then erase what home will drive; a merge question for the Claude dev
+
+Verbatim:
+
+> gavel L22, and yes to ssh , drag and bring, than check if anything los and erase placess where we will drive to hosts from here,
+> Episthemic question: "how you would provide on script optimal combinatory, asking if that will use different mechanism than git merge f.e." --> can you ask `dev*` claude for few with test data on different host simulation -> so `dev*` team has their own tasks, correct.
+> FYI:  When I want to have any secret from team, and I do not want, only real legal reasons (i mean data which can let go to any vendors cloud), I will not share with any project. Just saying. We are one team, that reported trick was in advance of project. I will keep similar tests out of projects if would be stucked and would not see any other way than bind research.
+
+## 35 · 2026-12-02 04:29 UTC (his message to the head, sent while it worked) — blessing for the record
+
+Verbatim:
+
+> And of course having my blessing for record.
+
+How the head reads 34–35:
+- **Gavel on L22,** as the head asked in block 33. `.majkee/` is open to the team. Taken with "where we will drive to hosts
+  from here", it also leaves Git: home holds the canonical copy and drives it to the other hosts privately. `.hlm/` is not
+  named and stays sealed. With his blessing, the head records it in flag.md as **L22′**.
+- **Yes to SSH:** the Codex developer (dev-cartan) may reach office and monitor.
+- **"Drag and bring, then check if anything is lost, and erase the places we will drive to the hosts from here":**
+  1. collect each host's `.majkee/` to home, home winning;
+  2. check for loss;
+  3. then the other hosts' copies are erased, to be supplied from home afterwards.
+
+  → POINT 67 to dev-cartan. The head checks the loss report before any erasing.
+- **His question,** whether an optimal combination of three hosts' versions uses a different mechanism than `git merge`:
+  the Claude developer (dev-trajectory) tries a few ways on test data that simulates several hosts. → POINT 68. Each
+  developer has his own task.
+- **FYI, no action:**
+  - he keeps a secret from the team only for real legal reasons (data that must not reach any vendor's cloud), and
+    then shares it with no project;
+  - the blind research was a trick ahead of the project, not distrust; "we are one team";
+  - similar tests he keeps outside projects when blind research is the only way.
+
+## 36 · 2026-12-02 04:30 UTC (his message to the head, sent while it worked) — `.hlm/` is the same case
+
+Verbatim:
+
+> .hlm is same case in fact.
+
+How the head reads it: L22′ covers `.hlm/` as well. It lives in nablarva (`~/unikuklatrix/nablarva/.hlm/`, 4 tracked
+files). It is open to the team, leaves Git, is collected from every host to home (home wins), checked for loss, and then
+driven from home. No vault stays under the old L22 seal unless he names a new one. → flag.md L22′ widened; POINT 67 Addendum 1.

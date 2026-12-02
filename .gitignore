@@ -10,3 +10,5 @@ CACHE.*.md
 # relay-X3-tests: never committed (ASK = the head's asks to Majkee; roster = Majkee's own file)
 .dev/session/relay-X3-tests/ASK.majkee.md
 .dev/session/relay-X3-tests/raw/roster.relay-X3.md
+# relay-X3-tests: lists file names inside Majkee's vault (L22′: private); kept on home only
+.dev/session/relay-X3-tests/_bus/67.dev-cartan.return.md

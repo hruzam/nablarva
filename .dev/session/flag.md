@@ -270,6 +270,19 @@
   reading. The seal is the pattern, not the single path (docs/repo-unification.2026-09-02.md,
   ADDENDUM 2026-09-03). All other L12 provisions remain in force.
 
+- **L22′ · `.majkee/` and `.hlm/` opened to the team and moved out of Git — supersedes L22 for both** (majkee
+  2026-12-02, relay-X3-tests decision block 34: "gavel L22, and yes to ssh, drag and bring, than check if anything los
+  and erase placess where we will drive to hosts from here"; blessing for the record, block 35; ".hlm is same case in
+  fact", block 36;
+  `relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md`):
+  - `.majkee/` (reposoma) and `.hlm/` (nablarva) are no longer sealed from agent reading. Seats read them for the work
+    Majkee assigns.
+  - They leave Git: ignored and untracked in their repos. Home holds the canonical copy and drives it to the other
+    hosts privately (tailscale, never Git).
+  - Before the untracking, every host's copy is collected to home (home wins on contradiction) and checked for loss.
+    Only then are the other hosts' copies erased, to be supplied from home.
+  - A further vault that Majkee names later falls under L22 (tracked, sealed) unless he says otherwise.
+
 - **L23 · L12 qualifier — the retired trio's home** (majkee, X1 check 6, from Houston audit
   2026-10-07 finding C1; adopted by majkee, X1 check-6 answer "L22 L23 adopt", 2026-10-23): L12's "sync.sh / deploy.sh /
   SYNC_DISCIPLINE.md retired" names the trio that lived in `nablarva.devenv`
@@ -345,6 +358,7 @@ seed §open-6 = docket 6.)
 - docket 7 → CLOSED by L13 (majkee 2026-10-01): stridularium = phone app · stridulatrix = broker+CLI · termpanum = lab.
 - untabled-4 path `meshup/nabla_drafts/report.seam-probe.2026-08-01.md` → resolves by the prefix rule to `raw.nablarva/nabla-buffer-brideAndBook/report.seam-probe.2026-08-01.md` (cleanup-00-meshup, 2026-10-01).
 - L9 pulse-role clause → superseded in place by L9′ (2026-08-27); all other L9 clauses live.
+- L22 for `.majkee/` and `.hlm/` (the seal, and "tracked") → superseded by L22′ (majkee, 2026-12-02, blocks 34–36).
 - L14 D4's names `relay-00-research` · `relay-01-pty` · `relay-02-tracker` → `relay-X2-research` · `relay-X3-pty` · `relay-X4-tracker`, or the next free X numbers at opening, in this order (majkee, 2026-11-23; X0 and X1 taken); order, research gate and all other L14 provisions unchanged.
 - docket 1 → lean recorded by L14 D2 (file plane is the spine); formal gavel pending.
 - O2 → lean recorded by L14 D5/D6 + stridularium bridge (hardened Tailscale + Termux, then mosh); transport gavel pending.

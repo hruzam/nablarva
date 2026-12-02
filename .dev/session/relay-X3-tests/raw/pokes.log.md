@@ -709,3 +709,45 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p90] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/64.head.point.md (9 bed paths on core; do not merge private-sync) ; ack: append block "## POINT 64" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T04:15:35Z · exit 0 · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
 - operator had to step in: no
+
+## p91 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 8: final report; Majkee, decision block 32)
+
+- looked first (2026-12-02T04:19:13Z, installed pane-look): eSharp, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[RETURN e15 Addendum 8] final report from relay-X3-tests: the scripts crawl, the rescued cache copy, and where everything stands -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 8) ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T04:19:16Z
+- operator had to step in: no
+
+## p92 — head → dev-cartan (pane %102, codex) · `codex queue` · task pointer (POINT 67: collect .majkee/ from three hosts, loss check; Majkee, decision blocks 33–35, L22′)
+
+- looked first (2026-12-02T04:30:35Z, installed pane-look): dev-cartan, codex, in_mode=0, settled
+- line: `[POINT 67] from head of relay-X3-tests (Majkee: gavel L22 -> L22prime, yes to ssh) -> read …/_bus/67.head.point.md (collect .majkee/ from home, office, monitor to home; loss check; stop before any erase) ; ack: _bus/67.dev-cartan.return.md + one pointer line into %78 after a look`
+- carrier: 2026-12-02T04:30:36Z · exit 0 · `Queued message 01a23504-ccc0-7472-82be-29346a9a018c`
+- operator had to step in: no
+
+## p93 — head → dev-cartan (pane %102, codex) · `codex queue` · correction (POINT 67 Addendum 1: .hlm/ is the same case; Majkee, decision block 36)
+
+- looked first (2026-12-02T04:31:04Z): dev-cartan busy (screen changing): the queued line starts a turn after the current one
+- line: `[POINT 67 Addendum 1] Majkee: .hlm is the same case (block 36) -> read the Addendum at the end of …/_bus/67.head.point.md ; collect and check ~/unikuklatrix/nablarva/.hlm/ like .majkee/ ; the line ".hlm stays sealed" is withdrawn`
+- carrier: 2026-12-02T04:31:05Z · exit 0 · `Queued message 01a23505-3dc2-70e3-871b-f4a5a38f3720`
+- operator had to step in: no
+
+## p94 — head → dev-trajectory (pane %107, claude) · typed by the head into the pane · task pointer (POINT 68: combining three hosts' versions, simulated; Majkee, decision block 34)
+
+- looked first (2026-12-02T04:31:13Z, installed pane-look): dev-trajectory, claude, settled; undimmed input row = prompt + a DIM suggestion "ok" only (the stale draft dev-cartan once pasted is gone)
+- line: `[POINT 68] from head of relay-X3-tests (Majkee, block 34: his merge question) -> read …/_bus/68.head.point.md (combine three hosts versions: tests on simulated hosts, temp data only) ; ack: _bus/68.dev-trajectory.return.md + one pointer line into %78 after a look`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T04:31:16Z
+- operator had to step in: no
+
+## p95 — head → dev-trajectory (pane %107, claude) · typed by the head into the pane · task pointer (POINT 69: the real merge, b2, into a new folder; Majkee, decision blocks 34–36, L22′)
+
+- looked first (2026-12-02T04:43:03Z, installed pane-look): dev-trajectory, claude, settled; undimmed input row = prompt only
+- line: `[POINT 69] from head of relay-X3-tests (Majkee blocks 34-36, L22prime) -> read …/_bus/69.head.point.md (the real merge, b2, of the collected vaults into a new folder; home wins; nothing live touched) ; ack: _bus/69.dev-trajectory.return.md + one pointer line into %78 after a look`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T04:43:05Z
+- operator had to step in: no
+
+## p96 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 70: L22′ and bed files; RETURN 67 kept private)
+
+- looked first (installed pane-look): supervisor-relay, codex, settled
+- line: `[poke p96] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/70.head.point.md (flag.md L22prime + 15 bed paths + .gitignore; never RETURN 67) ; ack: append block "## POINT 70" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T04:44:03Z · exit 0 · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
+- operator had to step in: no
