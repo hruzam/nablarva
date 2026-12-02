@@ -57,6 +57,7 @@ only through the reviewed-merge boundary.
 
 - Design registry: meshup/REGISTRY.md · substrate archived under raw.nablarva/ — every former meshup/<X>/<f> is raw.nablarva/<X>/<f> (prefix rule, raw.nablarva/README.md).
 - `GEMINI.md` — retired Bluebottle stub (pre-project era); superseded by this file.
+- Test places — the tmux test server, the isolated test run, the test login home, the worktrees: `docs/test-places.md` (the word "sandbox" names none of them).
 
 ## Standing rules
 
