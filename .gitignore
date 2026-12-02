@@ -12,3 +12,5 @@ CACHE.*.md
 .dev/session/relay-X3-tests/raw/roster.relay-X3.md
 # relay-X3-tests: lists file names inside Majkee's vault (L22′: private); kept on home only
 .dev/session/relay-X3-tests/_bus/67.dev-cartan.return.md
+# operator vault (L22′, 2026-12-02): out of Git; home is canonical and refills the other hosts privately
+.hlm/
