@@ -890,3 +890,10 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p116] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/87.head.point.md (7 paths: office result + handoff ticks; plain push) ; ack: append "## POINT 87" to _bus/48.controller.return.md`
 - carrier: queued just after this entry was written (the entry goes into the same commit)
 - operator had to step in: no
+
+## p117 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 88: the head's last commit, both repos; Majkee block 47)
+
+- looked first (installed pane-look)
+- line: `[poke p117] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/88.head.point.md (the head's last commit: nablarva 6 paths + the reposoma card; plain pushes) ; ack: append "## POINT 88" to _bus/48.controller.return.md`
+- carrier: queued just after this entry was written (the entry goes into the same commit)
+- operator had to step in: no

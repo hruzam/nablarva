@@ -895,3 +895,34 @@ How the head reads it:
 - **Ledger split ideas** go into a draft for the successor, who may spawn Houston: continuity checkboxes (unresolved,
   parked, history); a group property (tools, scripts, instructions for development, with their cross-wiring);
   frontmatter with grep and glob recipes per sector; one template in a guide, all under one umbrella.
+
+## 47 · 2026-12-02 10:30 UTC (his message to the head) — end the session; will the successor know enough? The ledger's original intent
+
+Verbatim:
+
+> ok, we can end the session. But ask yourself, if your reincarnation really will know enough or can find support in other collegues.
+>
+> ---
+>
+> LEDGER: because (original) intent was,
+> frontmatter - cover document navigation (where grep or glob when agents are touching the file), parts which i can say now are:
+> A - open tasks checkbox
+> B - line property - wraper on docs or signpost if could be longer (FYI: last days I beat me to head, that ledger should be folder instead file, my fault).
+> C - stop here tag.
+> D - behind stop tag finished history.
+> ---
+> So file can be longer, but most important parts should be within ~80 (frontmatter range), according my experiences at least claude reading in touch sip roughly this range, codex is unclear for me, assume little different approach. But living part + lets say collateral info : "line developer property" should be within > 200LNs, - assume without frontmatter.
+
+How the head reads it:
+- **The session may end.** First, the head checks whether its successor will know enough, or knows where to find
+  support among colleagues. The card gets a "where to find more" section.
+- **The ledger's original intent** (it replaces the head's sketch in `handoff/06` where they differ):
+  - frontmatter = navigation: where to grep or glob when an agent touches the file;
+  - **A** open tasks, as checkboxes;
+  - **B** line property: a wrapper over the docs, or a signpost when it would be longer;
+  - **C** a stop-here tag;
+  - **D** behind the tag, the finished history.
+- **Sizes:** the most important part sits in the first ~80 lines, because a Claude reader takes roughly that much in
+  one sip (Codex unclear). The living part (A + B, "line developer property") stays under 200 lines, frontmatter not
+  counted. D may be long.
+- **He now thinks the ledger should have been a folder,** not a file.
