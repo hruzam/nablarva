@@ -854,3 +854,44 @@ How the head reads it:
   - a way to check whether the ledger's debts are really solved, and to find orphans, so that open ones move into
     the next session's scope;
   - keeping the testing line from being lost ("ledger + guide → %102", dev-cartan).
+
+## 46 · 2026-12-02 10:16 UTC (his message to the head) — a cold-start card wraps it all; successor loads files one by one; ledger split ideas
+
+Verbatim (his own words; the pasted part was harness-claude's list of seven open decisions, from RETURN 76):
+
+> my lean is now
+> -> you make cold start card with all three points and base poke|relay to use knowledge and everything what is necessary. cs card as wraper for support files which should not be each longer than 200 lines.
+> -> continuity can be provided also by caches. we can say to your successor (i'll use `/clear` -> go to card) to load files one by one, to not lost attraction.
+> ---
+> only to answer on your comments in points:
+> 0. agree with task per colleague according your roster proposal.
+> 1. offerd by `eSharp` also to docs, but yes test space cwd (worktree) need to be merged properly to `core`.
+> 2. yes to `audit2`, but to whom is output responsible? -> I assume your successor.
+> 3. I think solution is in text above.
+> ---
+> `%112` asking me - probably you've seen, but asking for sure - for some outputs, preview: [harness-claude's seven open decisions]
+> ---
+> All can go to cs card now. I think you can go to end, but I placed on table many forks, so we can with succesor make some sequences of solution including actualisation of rosterwho is avalable for what task (checkbox).
+> ---
+> Ledger - in its guide can be drafted some file parts split
+> - continuity checkboxes unresolved, parked, history
+> - special group property (tools, scripts, instructions optimalized for development with cross wiring -> sucessor or his colleague who can -> spawn `houston`)
+> - frontmatter should show how to grep, glob or search in file sectors by purpose -> guide should include template --> extend or written inside rules, that we can have all under one umbrella.
+> ---
+> is it ok. You may left tasks with checkboxes, so each participand can have clear steps.
+
+How the head reads it:
+- **The head writes one cold-start card** (reposoma `_cold-start/card/`). It wraps support files of at most 200 lines
+  each, in `relay-X3-tests/handoff/`. It carries all three points (scripts conclusion, debts and orphans, the testing
+  line), plus the base poke and relay know-how. The successor (Majkee runs `/clear`) reads the card, then loads the
+  files one at a time. Caches can help continuity too.
+- **0 · yes:** each task goes to the colleague in the head's roster proposal. **The tasks are left as checkboxes for
+  the successor to sequence with Majkee; the head dispatches nothing new.**
+- **1:** eSharp offered the docs page. Also, the test space (the `relay-tests` worktree branch) must be merged
+  properly into `core`: a task.
+- **2 · yes to audit2;** its output goes to the head's successor.
+- **harness-claude's seven decisions** go into the card's forks file.
+- **The roster gets refreshed** with the successor: who is available for what, as checkboxes.
+- **Ledger split ideas** go into a draft for the successor, who may spawn Houston: continuity checkboxes (unresolved,
+  parked, history); a group property (tools, scripts, instructions for development, with their cross-wiring);
+  frontmatter with grep and glob recipes per sector; one template in a guide, all under one umbrella.

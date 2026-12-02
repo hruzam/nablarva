@@ -26,6 +26,8 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
 ## Open
 
 - [ ] **Carried out of `relay-X3-tests` (closed 2026-12-02).** Each item points to its home; this entry releases none.
+  - **Start here: the cold-start card** `~/reposoma/_cold-start/card/CS.relay-x-continuity.2026-12-02.md` and its six
+    files in `relay-X3-tests/handoff/` (roster, carriers, forks, tasks, testing-line map, ledger-split draft; Majkee, block 46).
   - Not run there, in the [launcher](relay-X3-tests/RUNBOOK.md)'s order: T3 (T2 under Codex's automatic reviewer), T4 (the
     token cost of a routine exchange), T5 (a Claude recipient), **T6** (the reserved pty chapter's one small question,
     Standing below; still unanswered), and K3b (reading hcom's source).

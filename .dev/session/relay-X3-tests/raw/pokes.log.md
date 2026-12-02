@@ -876,3 +876,10 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p114] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/85.head.point.md (remove one public host address from a tracked file, Majkee block 45; never print it; 6 paths, then push) ; ack: append "## POINT 85" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T09:52:21Z · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
 - operator had to step in: no
+
+## p115 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 86: commit the handoff and the card, both repos; Majkee block 46)
+
+- looked first (installed pane-look)
+- line: `[poke p115] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/86.head.point.md (commit the continuity handoff in nablarva and the cold-start card in reposoma, path-limited, push both; Majkee block 46) ; ack: append "## POINT 86" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T10:18:53Z · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
+- operator had to step in: no
