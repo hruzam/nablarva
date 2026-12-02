@@ -26,6 +26,11 @@
    thread ids and they went public in `cd0310b`, while the head itself had asked Majkee whether thread ids are private
    (fork T, still open). decisionRag's "safe now?" test (nothing new becomes public) would have kept them out.
 
+- **Beds share one `core`, so their pushes are coupled.** POINT 111's commit `66dab7b` landed on top of the
+  session-window bed's unpushed `f237f58`; pushing ours would have published theirs. The controller held the push on its
+  own (their STATUS gives the push to supervisorCli), and the head left it with a note to that bed (p145). A shared
+  branch with per-bed pushers needs a word on who pushes when, or each bed commits on its own branch.
+
 ## On predicting Majkee (decisionRag, RETURN 103)
 
 - decisionRag's own warning: its notes on Majkee predicted no better than a seat without them (twelve decisions, scored

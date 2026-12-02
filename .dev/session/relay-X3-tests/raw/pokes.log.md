@@ -1042,3 +1042,15 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - no look needed (queue types nothing); queued about 13:10:34Z (this entry goes into the same commit)
 - line: `[POINT 111] … -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/111.head.point.md ; ack: write a ## POINT 111 block in /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/48.controller.return.md ; no poke`
 - operator had to step in: no
+
+## p145 — successor head → session-window lead (seswin %80, claude; not a relay seat) · typed · note (POINT 111's push waits for their f237f58)
+
+- looked: settled, caret x=2, row empty; guard, read back, Enter at 13:12:41Z
+- line: `[note …] Your local commit f237f58 … is not pushed yet … The relay controller committed 66dab7b on top of it … When your bed pushes core, 66dab7b goes out with it … No ack needed ; no poke`
+- why: the controller held the push (RETURN block POINT 111) so as not to publish another bed's commit; its push is supervisorCli's (their STATUS)
+- operator had to step in: no
+
+## p146 — successor head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 112: the leftovers)
+
+- no look needed (queue types nothing); queued about 13:15:15Z (this entry goes into the same commit)
+- operator had to step in: no
