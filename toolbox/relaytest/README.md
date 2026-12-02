@@ -20,6 +20,9 @@ python3 toolbox/relaytest/run.py --live T0 --runs-md /home/hruzam/unikuklatrix/n
 Live T0, T1, T2 and T2b are implemented. Private evidence belongs under
 `/home/hruzam/.local/share/nablarva/relaytest/runs/`, outside Git.
 
+On another host, follow [HOSTS.md](HOSTS.md): what the host needs and how to check it, step by step, at the commit
+it was checked at.
+
 ## File ownership and shared interfaces (POINT 01)
 
 Cartan owns `run.py`, this file, `.gitignore`, `relaytest/__init__.py`,
@@ -243,7 +246,7 @@ fail: answered by something else first); observations: `record_reaction`, `scree
 `side_effect` (the outside file). `run.py` exits 0 for T2b on `verdict.t2b_clean`. There is no
 after-kill copy in T2b.
 
-## Using the sandbox from another group
+## Using isolated test runs from another group
 
 Groups using this launcher on this host share one daily cap.
 The limit is 20 runs per UTC day, counted by `relaytest/cap.py` in
