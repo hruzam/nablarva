@@ -660,3 +660,106 @@ How the head reads it:
   → POINT 71 (dev-cartan: steps 1, 2 for reposoma, 3) and POINT 72 (controller: step 2 for nablarva).
 - **His question, answered in chat:** yes on home; not on office or monitor until step 3 ends. Step 3 refills from
   home's *live* vault, so his newest notes travel too.
+
+## 38 · 2026-12-02 06:44 UTC (his message to the head, after the POINT 73 report) — three questions; answers on the open items
+
+Verbatim:
+
+> Thank you for report.
+> Q1: who teach me how to use it
+> Q2  who teach SYSTEM to be visible for agents.
+> Q3  Can I attach geral shifts on crones (haw one for guides and basic knowledge check already -> `/home/hruzam/reposoma/raw.guides/scheduler`)
+>
+> ---
+>
+> 0. some questions I am not identify on source (where, what, context)
+> 1. Going to read: ` _staging`.
+> 2. ~/AGENTS.md hand made yes.
+> 3. "ASK A3: your journal text." where?
+> 4. that limit is because losing attraction. To be hosnest i do not understand how other people work with agents when need longer text, but this estimation (cap) I probably set according some research.
+> 5. `run evidence` on office: where?
+> 6. merges later. yes.
+
+How the head reads it:
+- Q1 "it" = private-copy, the tool that moves private files between hosts. Q2 = who makes the tool and the vault rule
+  visible to agents. Q3 = whether these moves ("shifts") can run on a systemd timer, like the guides check.
+- 0: he wants each open item with its place, content and context. → `raw/answer.head.open-items.2026-12-02.md`.
+- 1: he reads `~/ia-sync/_staging/private-copy/` himself. 2: `~/AGENTS.md` is his hand-made file. 4: the 120-line
+  cap is about attention, and it stays. 6: merges later, confirmed.
+- No new work is given. Nothing was changed or sent; the answers are in the file.
+
+## 39 · 2026-12-02 07:41 UTC (his message to the head, answering the open-items file) — A3 dropped; yes to the run-evidence copy and the HELP; repair `~/AGENTS.md`; is private copy a merge?
+
+Verbatim:
+
+> 3. A3 - you do not have to insert, that part is over (I mean finished test already any time ago), isn't it? If you are asking on L22, that should be unlocked. Old thing. If you decide or be pushed by some issued - virus harness, it will not stay safe.
+>
+> ---
+>
+> 5. Ok, agree . Not sure if belonging to this point, but lets say that germline once will synthetize selected guides to germline programs, so mine HELP, yes + guide or at least in in living/zsh env. separate pointer file.
+>
+> ---
+>
+> 4. Yes this is problem FYI: I thought that AGENTS should have some park point with small signpost where next. So next reading can be by command|instructions with simple parked fallback. This is my hotfix idea. I reduced `~/ia-sync/AGNETS.md` few days ago, and look again somebody has to put there some lines which cold be written alsewhere and I did noticed that part of my confirmation went also there. I nee push more on me in that way.
+>
+> ---
+>
+> 2. can you ask some of our codex family colleagues to repair this. Maybe is older scar when I installed chatGpt desktop app and there were experimental in fact open ai version of germline, but rude and not clever for mirroring claude agents and skills and was without any further confirmations, and might affect some files - I cleared most of that crap but ...but. BUT same song as 4. need some solution best would be immediately than stay forgotten again and make us troubles.
+>
+> ---
+>
+> ## private sector host update:
+>
+>  my reading from your text is, that 'private files' transfer is not able merge like git , it just overwrittes at least exact same file. Am I correct? So some SHASUM test would be necessary if I want manualy check. Can that be part of mechanism by default then, or any alternative?
+>
+> `[poke]` -> can you explain how it works if you not know, send the who build it -> to this colleague: `$36 | 11 decisionRag @103 | %105`
+
+How the head reads it:
+- **3 · A3 is dropped.** The T1 test ran long ago; the block is history. The vault is open under L22′; a seal would
+  not stop a harmful harness anyway. → ASK.majkee.md A3 marked DROPPED; ledger item removed.
+- **5 · GO for the run-evidence copy** to office `~/.local/share/nablarva/custody/relay-X3-runs-2026-12-02/`.
+  → POINT 74 (controller).
+- **Q1 follow-up · yes to his HELP** for private-copy (`.majkee/helpers/private-copy/HELP.md`), plus a guide or at
+  least a separate pointer file in the live zsh environment. Germline may later turn selected guides into programs.
+  → POINT 76 (harness-claude).
+- **4 · the line cap is a real problem.** His hotfix idea: AGENTS.md is a parking point with small signposts; the
+  next reading goes by a command or instruction, with a simple parked fallback. He sees text regrow in ia-sync
+  AGENTS.md, some of it from his own confirmations. → folded into POINT 75 as a proposal, not a cut.
+- **2 · repair `~/AGENTS.md` by a Codex colleague, now, with a guard** so this kind of leftover is not forgotten
+  again. A likely scar of the ChatGPT desktop app's experimental mirroring. → POINT 75 (germline-lead).
+- **Private copy:** his reading is that it overwrites and cannot merge. The head corrects it: no merge and no
+  overwrite. The tool compares SHA-256 checksums by default: identical → skipped, missing → created, different → the
+  whole run stops (`CONFLICT`). The gap is that `CONFLICT` does not say which file. → answered in chat; the options
+  go to harness-claude (POINT 76).
+- **The poke:** the head knows the mechanism, so it explains it to decisionRag itself.
+  → `_bus/77.head.explain.private-copy.md` + one pointer line into %105.
+
+## 40 · 2026-12-02 08:46 UTC (his message to the head, after RETURNs 75 and 76) — why the line rule; the Codex skills are the app's; repair after a docs check; commit and push
+
+Verbatim:
+
+> That rule was created because I have some bottom number of genral AGENTS (I assume mor from claude angle of sight), so than should be some capacity for other levels (project f.e.). The number 200 was based on comunity opinion research, which was made maybe 6 months ago, but checked once or twice in last months and looking that situation is still same.
+>
+> ---
+>
+> Mentioned codex skills are application property (comming with insltal codex CLI).
+>
+> ---
+>
+> plase for asking germline engineer to repair after his researcher subagent check open ai documents hese errors (if that are errors - I think yes).
+>
+> ---
+>
+> controller full batch of work git->push yes.
+
+How the head reads it:
+- **The line rule:** the global instruction files have a floor size, so the rule keeps room for the project level.
+  The 200-line total rests on a community-opinion research pass about six months old, rechecked once or twice in
+  recent months with the same result. Whether to change the rule text from 120 to 200 is not said here; it stays
+  open. → passed to the germline engineer as the basis for its guard docs (POINT 78).
+- **The 20 skills in `~/.agents/skills/`** come with the Codex CLI install. They are the app's, not leftovers. Keep
+  them. → POINT 78: mark them app-owned in the inventory.
+- **GO to repair the errors of RETURN 75 §2**, after the germline engineer's researcher subagent checks OpenAI's
+  documentation that they are errors: the `multihost` skill's `.Codex` paths and retired `sync.sh` text, and
+  `.codex/hooks.json`. → POINT 78 (germline engineer = germline-lead, pane %70).
+- **GO for the controller:** commit the whole batch of this bed's work and push. → POINT 79.

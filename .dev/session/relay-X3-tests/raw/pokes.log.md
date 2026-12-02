@@ -772,3 +772,44 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p99] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/73.head.point.md (10 bed paths on core; never RETURN 67) ; ack: append block "## POINT 73" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T05:22:36Z · exit 0
 - operator had to step in: no
+
+## p100 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 74: run evidence custody copy to office; Majkee block 39)
+
+- looked first (installed pane-look, 2026-12-02T07:40:30Z): supervisor-relay, codex, settled; input row held "+" (queue does not type)
+- line: `[poke p100] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/74.head.point.md (run evidence: a private custody copy to office; Majkee, decision block 39) ; ack: append block "## POINT 74" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T07:43:09Z · exit 0 · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
+- operator had to step in: no
+
+## p101 — head → germline-lead (pane %70, codex) · `codex queue` · task pointer (POINT 75: repair ~/AGENTS.md, siblings, guard; Majkee block 39)
+
+- looked first (2026-12-02T07:40:32Z): germline-lead, codex, settled, empty row
+- line: `[POINT 75] from head of relay-X3-tests (Majkee: repair ~/AGENTS.md now, find its siblings, add a guard; decision block 39) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/75.head.point.md ; ack: write _bus/75.germline-lead.return.md ; no poke, the head watches the file`
+- carrier: 2026-12-02T07:43:09Z · exit 0 · queued for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa
+- operator had to step in: no
+
+## p102 — head → harness-claude (pane %112, claude, ~/ia-sync) · typed by the head into the pane · task pointer (POINT 76: Majkee's HELP, pointer, merge/checksum answers)
+
+- looked first (2026-12-02T07:40:33Z and again just before typing): undimmed input row = prompt only (a dim suggestion was showing)
+- line: `[POINT 76] from head of relay-X3-tests (Majkee: yes to his own HELP for private-copy; decision block 39) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/76.head.point.md ; ack: write _bus/76.harness-claude.return.md ; no poke, the head watches the file`
+- carrier: `send-keys -l`; read-back after 1 s ok; one Enter 2026-12-02T07:43:17Z; taken (line shown in history)
+- operator had to step in: no
+
+## p103 — head → decisionRag (pane %105, claude, ~/reposoma) · NOT SENT · informational (77: how private-copy works)
+
+- looked first (2026-12-02T07:40:34Z: empty row); second look just before typing: **undimmed text in the input row** (Majkee typing). The head did not type.
+- the file is ready: `/home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/77.head.explain.private-copy.md`; Majkee was told in chat
+- operator had to step in: no
+
+## p104 — head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 78: OpenAI docs check, then repair; Majkee block 40)
+
+- looked first (installed pane-look): settled, empty row
+- line: `[POINT 78] from head of relay-X3-tests (Majkee GO, decision block 40: research OpenAI docs, then repair the RETURN 75 errors; the 20 skills are Codex app property) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/78.head.point.md ; ack: write _bus/78.germline-lead.return.md ; no poke, the head watches the file`
+- carrier: 2026-12-02T08:46:47Z · exit 0 · queued for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa
+- operator had to step in: no
+
+## p105 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 79: commit the batch since POINT 73 and push; Majkee block 40)
+
+- looked first (installed pane-look)
+- line: `[poke p105] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/79.head.point.md (14 bed paths on core, then push; Majkee block 40; never ASK or RETURN 67) ; ack: append block "## POINT 79" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T08:47:03Z · exit 0 · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
+- operator had to step in: no

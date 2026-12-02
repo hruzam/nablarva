@@ -55,9 +55,18 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     live vault and verified (POINT 71). Evidence, private: `~/.local/share/nablarva/majkee-collect/2026-12-02/`.
     **From now on, edit the vaults on home only.** No sync runs: edits on office or monitor stay there until
     `private-copy` (or a one-off SSH copy) drives home's vault out again.
-  - For Majkee: ASK A3 (the T1 steps for his journal) exists only in `relay-X3-tests/ASK.majkee.md` on home, never
-    committed: he pastes it or says "open it". The instruction files exceed the 120-line rule of `~/AGENTS.md`
-    (`~/.codex/AGENTS.md` 115 + `AGENTS.md` 79).
+  - For Majkee: the instruction files exceed the 120-line rule (counts of 2026-12-02 in
+    `relay-X3-tests/raw/answer.head.open-items.2026-12-02.md`; Claude also loads `~/AGENTS.md`). A guard and the
+    repair of `~/AGENTS.md` went to the germline lead (POINT 75, decision block 39). ASK A3 dropped (block 39).
+    Done 2026-12-02 ([RETURN 75](relay-X3-tests/_bus/75.germline-lead.return.md)): `~/AGENTS.md` removed on home (private
+    backup in `~/.local/state/ia-sync/instruction-backups/`). Guard `install-pkgs/maintenance/check-instructions.py` warns
+    in every `deploy.sh --dry-run` (ia-sync `eb1f837`, not pushed). Majkee told the germline lead the budget is 200
+    lines combined; the rule text still says 120. Open for him: push/deploy, the rule's wording, the siblings
+    (`~/ia-sync/_staging/codex/instruction-hygiene.2026-12-02/SIBLINGS.md`) and the parking-point proposal there.
+  - Private copy for the vaults: harness-claude's HELP (`.majkee/helpers/private-copy/HELP.md`) and pointer guide
+    (`~/reposoma/raw.guides/private-copy/GUIDE.md`, untracked) exist. The engine cannot carry edited vault files
+    (no overwrite), and it refuses the vault's 21 links. Proposed: `rsync` by hand for `.majkee`/`.hlm`
+    ([RETURN 76](relay-X3-tests/_bus/76.harness-claude.return.md)). Majkee decides.
   - Possibly lost (the crawl): the auditor's detached pane watches (c07…c26 `.watch.sh`) and `tracker.py`/`chain.py`;
     not found on home, and a handoff says "a copy is on office" (unchecked). `~/.local/bin/ctr` and `tcr` point to a file
     that no longer exists. Checking office is Majkee's word or his own look.
@@ -133,8 +142,10 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
   - `relaytest`, isolated test runs: branch `relay-tests`, `toolbox/relaytest/`. Its README covers use from another group;
     the daily cap is shared host-wide; each group's witness rule is in its own RUNBOOK. The offline test loop is
     `python3 toolbox/relaytest/run.py --watch` in that checkout, restarted by hand.
-  - Private, on home only, outside Git: the run evidence `~/.local/share/nablarva/relaytest/runs/` (20 runs; holds run
-    secrets; `runs.md` and the audits rest on it; one copy) and the CACHE builders `~/.local/share/nablarva/continuity/`
+  - Private, outside Git: the run evidence `~/.local/share/nablarva/relaytest/runs/` on home (18 run folders, the
+    daily-cap file `live-runs.ledger` and one leftover lock; holds run secrets; `runs.md` and the audits rest on it).
+    Custody copy on office since 2026-12-02: `~/.local/share/nablarva/custody/relay-X3-runs-2026-12-02/`, every
+    checksum matched, `MANIFEST.sha256` inside (POINT 74, decision block 39). On home only: the CACHE builders `~/.local/share/nablarva/continuity/`
     (one-bed copies with this bed's ids). The test login home `~/.local/share/nablarva/sandbox-home/` is Majkee's; it
     never travels, and each host signs in on its own.
   - Rescued from the cache, 2026-12-02: `~/.local/share/nablarva/rescued-cache/2026-12-02/` is a dated private copy of
