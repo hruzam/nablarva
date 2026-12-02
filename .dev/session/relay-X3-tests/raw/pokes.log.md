@@ -639,3 +639,31 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p80] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/58.head.point.md (two commits: HOSTS.md on relay-tests, Assay PASS; bed follow-up on core; Majkee blocks 24-25) ; ack: append block "## POINT 58" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T02:59:01Z · exit 0 · `Queued message 01a234b0-f3ec-72e1-95c4-19408e9a397a for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - operator had to step in: no
+
+## p81 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 5: relay-tests a9c9b29 pushed)
+
+- looked first (2026-12-02T03:00:07Z, installed pane-look): eSharp, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[RETURN e15 Addendum 5] HOSTS.md and the renamed README title are pushed (relay-tests a9c9b29) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 5) ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T03:00:09Z
+- operator had to step in: no
+
+## p82 — head → dev-cartan (pane %102, codex) · `codex queue` · task pointer (POINT 60: private ignored files across hosts; lead, second in command; Majkee, decision block 26)
+
+- looked first (2026-12-02T03:15:15Z, installed pane-look): dev-cartan %102, codex, in_mode=0, settled; context 80% left
+- line: `[POINT 60] from head of relay-X3-tests (Majkee, block 26: you lead, second in command) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/60.head.point.md ; first step: _bus/60.dev-cartan.design.md, then dev-trajectory answers there ; ack: _bus/60.devs.return.md + one pointer line into %78 after a look`
+- carrier: 2026-12-02T03:15:16Z · exit 0 · `Queued message 01a234bf-d52b-7300-88bf-7b8b306f54f0 for thread 01a22527-30a3-7ec2-a189-2dc14bb808d7.`
+- operator had to step in: no
+
+## p83 — head → dev-trajectory (pane %107, claude) · typed by the head into the pane · task pointer (POINT 60, second dev; Majkee, decision block 26)
+
+- looked first (2026-12-02T03:15:22Z, installed pane-look): dev-trajectory, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[POINT 60] from head of relay-X3-tests (Majkee, block 26) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/60.head.point.md ; dev-cartan leads: wait for _bus/60.dev-cartan.design.md, then answer there under "## dev-trajectory"`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T03:15:24Z
+- operator had to step in: no
+
+## p84 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 59: the tiny commit; Majkee, decision block 26)
+
+- looked first (2026-12-02T03:15:56Z, installed pane-look): supervisor-relay %59, codex, in_mode=0, settled
+- line: `[poke p84] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/59.head.point.md (the tiny commit, 8 paths, Majkee block 26) ; ack: append block "## POINT 59" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T03:15:58Z · exit 0 · `Queued message 01a234c0-7687-7ae0-aaea-85e971359abe for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no

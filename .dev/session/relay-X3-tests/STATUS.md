@@ -17,6 +17,7 @@ checkpoint: >
   deployed on home), the bus chapter got a Tools section (reposoma 205f8be), AGENTS.md points to team programs
   (core 48630fa). A loss audit (_bus/52.audit2.return.md) and the observations harvest (auditor) were done.
 in_flight:
+- '03:15 UTC (12-02, after the close): MAJKEE (block 26): tiny commit → POINT 59 (controller); POINT 60 → dev-cartan (lead, second in command) + dev-trajectory: private ignored files across hosts, allowlist registry, never Git, a project-bound Claude/Codex skill pair; one design loop first; return _bus/60.devs.return.md. Earlier after the close: relay-tests a9c9b29 (HOSTS.md, Assay PASS), core 26ed893 (Q10–Q13).'
 - '02:00 UTC (12-02): CLOSE. audit2 loss audit read (word_ matches checked: none is a live run token; the fixture token is synthetic). Ledger close rows written; pulse.md row removed; observations: README index +10 lines, head addendum; harvest collected. H6 → controller (POINT 55).'
 - '(12-02 ~02:0x): POINT 53 done: AGENTS.md team-programs line, core 48630fa, pushed (head verified: ls-remote core = 48630fa; line 77). Waiting: audit2 (BRIEF 52), auditor harvest (BRIEF 54).'
 - '(12-02): @agol harvest (observations law) STOPPED: safeguards flagged the request (API error, model claude-fable-5-2, request req_011Chc4FCawfZ2CD7m78HNBn). Head does not do the harvest itself and did not retry; reported to Majkee for his call. Observations folder ready: head file + addendum, three promoted notes (verbatim OK).'

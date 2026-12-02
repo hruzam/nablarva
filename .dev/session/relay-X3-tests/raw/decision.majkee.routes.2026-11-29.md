@@ -461,3 +461,30 @@ How the head reads it:
 - **eSharp:** his answers to her three items: (1) the AGENTS.md substrate-map line: yes; (2) the row in Houston's map:
   gaveled; (3) the notice to the teams: yes. → eSharp `_bus/15.head.return.md`, Addendum 4, his words verbatim.
 - **audit2:** the head had already read RETURN 52 (its watch saw the file) and acted on it in the closing commit `6e6ffc2`.
+
+## 26 · 2026-12-02 03:14 UTC (his message to the head) — the tiny commit; a dev task: private ignored files across hosts; is the head's file watch kept for its successor?
+
+Verbatim:
+
+> yes, send the tiny commit now.
+> ---
+>
+> 1. one small task for anybody from your team, maybe you can send devs to make it and only report back, would be fine at least one loop between them to think about. I would kindly ask let this time cartan dev to be second in command after you.
+>
+> GOAL: move gitignored files (maybe against specific registry file), which can be considered as more 'private|secret' accross hosts. We have project bonded claude|codex skill: f.e. `/home/hruzam/ia-sync/.claude/skills/multihost/SKILL.md`|`/home/hruzam/ia-sync/.agents/skills/multihost/SKILL.md` --> we should have something like this as solution. We can add to their context as nonreadable note: when will be germline finished, can be part of germline programs (my lean).
+>
+> ---
+>
+> Your reporting script about file arrival, is reported as reusable tool|... for your successor?
+
+How the head reads it:
+- **The tiny commit:** the three receipts left after `26ed893`, plus what this block adds. → POINT 59 (controller).
+- **The task:** the devs build it and report back to the head, after at least one thinking loop between them.
+  **dev-cartan is second in command** after the head this time. The goal is the private-data travel of decision
+  block 15.4, which the ledger carries with no owner:
+  - ignored, private files are copied between the hosts by an allowlist in one registry file, never through Git;
+  - the result is a project-bound Claude and Codex skill pair, shaped like ia-sync's `multihost`;
+  - a side note for their context, not a task: when germline programs are finished, this can become one (his lean).
+  → POINT 60.
+- **The file watch:** he asks whether the head's file-arrival watch is recorded as a reusable tool for its successor.
+  Answered in chat.

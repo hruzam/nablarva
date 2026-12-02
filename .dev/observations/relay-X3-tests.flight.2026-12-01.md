@@ -100,3 +100,13 @@ Intervention count, this segment: p69–p74, all "no" (six routine pointers).
   `date -u` showed 01:56. That is four times in one segment. At the close, the @agol child was stopped by a model
   safeguard before it read anything (the same outcome as at the relay-X1-probes close); on Majkee's word the auditor wrote the
   harvest (`harvest.2026-12-02.auditor.md`, candidates U24–U29).
+- (2026-12-02 03:15 UTC) **A practice that worked, for the next head: watch for the return file, not only for a pane line.**
+  Two seats' ready-lines (audit2, dev-trajectory) never reached the head, because Majkee was typing in the head's pane;
+  audit2 rightly held back. The head's watch on the files caught both. The pattern is harness-native and needs no tool:
+  - one file: `until grep -q '^## POINT 58' <bed>/_bus/48.controller.return.md; do sleep 10; done; sleep 5; echo done`,
+    run as a background command; the harness wakes the head when it exits;
+  - several files: the same loop over a few flags, run in the harness's Monitor, printing one line per arrival and
+    exiting when all have arrived.
+
+  The `sleep 5` after the match lets the writer finish. Majkee asked (decision block 26) whether this is kept for the
+  successor; this entry keeps it. The findable home is a line in the bus chapter's "Tools that help", on his yes.
