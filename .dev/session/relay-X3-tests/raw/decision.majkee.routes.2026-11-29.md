@@ -488,3 +488,67 @@ How the head reads it:
   → POINT 60.
 - **The file watch:** he asks whether the head's file-arrival watch is recorded as a reusable tool for its successor.
   Answered in chat.
+
+## 27 · 2026-12-02 03:32 UTC (his message to the head) — tell eSharp after the build; the same kind of build for reposoma and ia-sync, by harness-claude
+
+Verbatim:
+
+> After finish, please inform `eSharp` to know actual state, because has similar worry about dicrecy and leaks.
+>
+> ---
+>
+> Still missing the helper file alongside: `/home/hruzam/reposoma/.majkee/helpers/tmux-session-window-pane/HELP.md` but we can lock full content to safe trezor and tailscale shifting similar like your team planning here. Not having any agent here free to build, but this one, could after your devs would be finished, to make similar for `~/reposoma` and `~/ia-sync` simlar builds: target agent in ia-sync - `$36 | 13 harness-claude @110 | %112
+> `
+
+How the head reads it:
+- **eSharp:** when POINT 60 is finished, the head tells the eSharp manager (pane %77) the actual state of the private
+  copy tool. She has the same worry about discretion and leaks.
+- **His half:** the helper copy beside `.majkee/helpers/tmux-session-window-pane/HELP.md` is still missing. Instead
+  of Git, its full content can be locked in a safe place and moved between hosts over tailscale, like the tool being built here.
+- **The next build:** no agent is free, except harness-claude (ia-sync, window 13, pane %112). After the devs finish,
+  the head briefs it to make similar builds for `~/reposoma` and `~/ia-sync`.
+- **For the head to raise with him:** a reposoma build that carries `.majkee/` meets lock L22 (`.majkee/` sealed from
+  agents). That tool can be built without reading `.majkee/` (synthetic tests), but whether it may copy `.majkee/`,
+  and who runs it, is his word.
+
+## 28 · 2026-12-02 03:40 UTC (his message to the head) — A; `.majkee/` no longer closed to the team; where do general rules of build-thinking live?
+
+Verbatim:
+
+> A,, but in fact is not closed anymore for team, even I rather open it and give that bed same shape as like I would be claude or codex. 'Secrets' there are now behind us. I planned bigger blind research, and it should be in most cases about what we are doing now. I fought amny times when mentioned agents|agentive work, all researchers or thinking models was not easy or almost unpossible cut of to think about matter as general programmatic theme - jumped to today 'golden rush', so I created some blindly covered research, but as you can see, finaly won with explaining of way of thinking. And speaking of devil. If I would have few 'general rules of thinking, when thinking about build', which not want to put to AGENTS verbatim max, point on files or use some project standardization. Where we could put them?
+
+How the head reads it:
+- **A:** he runs the private-copy tool himself for `.majkee/` paths.
+- **`.majkee/`:** he would rather open it to the team, and shape it like a seat's bed, as if he were a Claude or Codex
+  seat. The secrets there are in the past. The head checked: flag.md **L22** still seals every operator vault, `.majkee/`
+  included, from agent reading, and says each vault is *tracked*. So reposoma tracking `.majkee/` is his rule working,
+  and the head's block-10 line "`.majkee/` stays out of git" was wrong. Opening it amends L22: his gavel, then one
+  flag.md entry. Until then the seal holds.
+- **Research:** his blind research kept thinking models on the general programming problem instead of the agent
+  "gold rush"; explaining the way of thinking won in the end.
+- **His question:** where a few general rules of thinking for builds should live: not verbatim in AGENTS.md, at most
+  a pointer, or some standard. Answered in chat.
+
+## 29 · 2026-12-02 03:41 UTC (his message to the head) — reposoma's `.majkee/` is cargo for the same tool
+
+Verbatim:
+
+> If you are asking on reposoma .majkee, so yes, that is what could travel via same tool.
+
+How the head reads it: in the build for `~/reposoma` (harness-claude, after the devs), `.majkee/` is the cargo, moved
+between hosts by the same kind of tool, and run by him (option A, block 28). This is not a gavel on L22. The seal stays,
+and the amendment "`.majkee/` open to the team" stays a proposal until he gavels it. Moving `.majkee/` out of Git
+(ignored, then copied privately) would also change L22's "tracked": the same gavel.
+
+## 30 · 2026-12-02 03:42 UTC (his message to the head) — agree with the germline shape; report it to the germline lead
+
+Verbatim:
+
+> Agree with germline shape -> can you report to `$36 | 6 germline-lead @68 | %70`
+
+How the head reads it: he agrees with the head's answer to block 28:
+- his rules of build-thinking go into one vendor-neutral germline file (`germline/skills/skill.<name>.md`);
+- one pointer line goes into each always-loaded global instruction file.
+
+Moving the three existing "Architecture Bias" rules into that file was left as his call and is not decided by this
+block. → report to the germline lead (pane %70): POINT 61.

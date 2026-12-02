@@ -667,3 +667,17 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p84] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/59.head.point.md (the tiny commit, 8 paths, Majkee block 26) ; ack: append block "## POINT 59" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T03:15:58Z · exit 0 · `Queued message 01a234c0-7687-7ae0-aaea-85e971359abe for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - operator had to step in: no
+
+## p85 — head → germline lead (pane %70, codex, ~/ia-sync) · `codex queue` · task pointer (POINT 61: a germline home for Majkee's rules of build-thinking; decision blocks 28 and 30)
+
+- looked first (2026-12-02T03:42:13Z, installed pane-look): germline-lead %70, codex, in_mode=0, settled
+- line: `[poke p85] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/61.head.point.md (Majkee agrees: his build-thinking rules get a germline home, decision blocks 28 and 30) ; ack: _bus/61.germline-lead.return.md in that folder`
+- carrier: 2026-12-02T03:42:15Z · exit 0 · `Queued message 01a234d8-8890-7010-bfe9-c847d3ec2158 for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa.`
+- operator had to step in: no
+
+## p86 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 62: private-copy on new branch private-sync after Assay PASS; bed files on core)
+
+- looked first (2026-12-02T03:49:06Z, installed pane-look): supervisor-relay %59, codex, in_mode=0, settled
+- line: `[poke p86] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/62.head.point.md (two commits: private-copy on new branch private-sync, Assay PASS; bed files on core) ; ack: append block "## POINT 62" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T03:49:08Z · exit 0 · `Queued message 01a234de-d46b-75a0-ad1e-8457eca6fc12 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
