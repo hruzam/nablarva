@@ -552,3 +552,13 @@ How the head reads it: he agrees with the head's answer to block 28:
 
 Moving the three existing "Architecture Bias" rules into that file was left as his call and is not decided by this
 block. → report to the germline lead (pane %70): POINT 61.
+
+## 31 · 2026-12-02 04:09 UTC (his message to the head) — do not merge private-sync yet
+
+Verbatim:
+
+> agree, don't merge private-sync yet
+
+How the head reads it: branch `private-sync` (`d2393dd`) stays unmerged. When harness-claude's one engine in ia-sync is
+ready, nablarva keeps only its registry and its two skills, pointed at that engine, so the deny list and the publishing
+code live in one place. The head carries this into the ledger's carried items at the next commit.

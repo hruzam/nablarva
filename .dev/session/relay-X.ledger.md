@@ -36,13 +36,19 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     (host identity as one setting, the host in each run row, a read-only preflight, one cap across hosts).
   - The test login home: proposal R1–R5 waits for Majkee ([proposal](relay-X3-tests/raw/proposal.sandbox-home.head.2026-12-01.md)).
   - Germline: `pane-look` is deployed on home only; office and monitor need their own pull and `deploy.sh --germline-only`.
-    The loader `/germline` is ia-sync `ee061db`, a local commit on home, not pushed: separate germline design work
-    ([RETURN 51](relay-X3-tests/_bus/51.germline-engineer.return.md)). The link-check program is parked in ia-sync
+    The loader `/germline` (ia-sync `ee061db`) and Majkee's build-thinking method (`07127c1`, pointer lines in the global
+    Claude and Codex instructions) are pushed and installed on home since 2026-12-02 03:54 UTC; office and monitor
+    get them by their own pull and deploy. The link-check program is parked in ia-sync
     (`_staging/codex/germline-whole-design.2026-10-29/raw/LINK-CHECK.parked.2026-12-02.md`); its first user is
     `docs/test-places.md` (the eSharp side-quest's page). `panewake` moves to germline only after that layout is accepted.
   - Private data between hosts (Majkee, [decision block 15](relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md)):
     important private data has one copy, on home, above all the run evidence (Standing). Proposed: a small allowlist copy
     over tailscale, never through Git; check @ferry and ia-sync `SYNC_DISCIPLINE.md` first. No owner yet.
+  - Private copy between hosts: `private-copy` is built on branch `private-sync` (`d2393dd`, Assay PASS), every registry
+    row unapproved. **Not merged into core** (Majkee, [decision block 31](relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md)):
+    harness-claude builds one shared engine in ia-sync for nablarva, reposoma and ia-sync
+    ([RETURN 63](relay-X3-tests/_bus/63.harness-claude.return.md)); nablarva then keeps only its registry and skills.
+    Reposoma's `.majkee/` travels only after Majkee's gavel on L22 (opened, untracked), run by him.
   - For Majkee: ASK A3 (the T1 steps for his journal) exists only in `relay-X3-tests/ASK.majkee.md` on home, never
     committed: he pastes it or says "open it". The instruction files exceed the 120-line rule of `~/AGENTS.md`
     (`~/.codex/AGENTS.md` 115 + `AGENTS.md` 79).

@@ -681,3 +681,31 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p86] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/62.head.point.md (two commits: private-copy on new branch private-sync, Assay PASS; bed files on core) ; ack: append block "## POINT 62" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T03:49:08Z · exit 0 · `Queued message 01a234de-d46b-75a0-ad1e-8457eca6fc12 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - operator had to step in: no
+
+## p87 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 6: private data across hosts; Majkee, decision block 27)
+
+- looked first (2026-12-02T03:50:32Z, installed pane-look): eSharp, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[RETURN e15 Addendum 6] Majkee asked the head to tell you the actual state of private data across hosts (discretion, leaks) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 6) ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T03:50:35Z
+- operator had to step in: no
+
+## p88 — head → harness-claude (pane %112, claude, ~/ia-sync) · typed by the head into the pane · task pointer (POINT 63: private copy for reposoma and ia-sync; Majkee, decision blocks 27–29)
+
+- looked first (2026-12-02T03:50:52Z, installed pane-look): harness-claude, claude, in_mode=0, settled; undimmed input row = prompt only (an earlier look at 03:49:18Z showed "go ahead, switch me to opus-5-5" in the row; gone by 03:50)
+- line: `[POINT 63] from head of relay-X3-tests (nablarva; Majkee named you, decision blocks 27-29) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/63.head.point.md (a private copy for ~/reposoma and ~/ia-sync, modelled on nablarva private-copy) ; ack: _bus/63.harness-claude.return.md there`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T03:51:01Z
+- operator had to step in: no
+
+## p89 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 7: the final state after harness-claude)
+
+- looked first (2026-12-02T04:15:08Z, installed pane-look): eSharp, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[RETURN e15 Addendum 7] the final state after harness-claude: one shared engine, .majkee operator-only gate, /germline installed on home -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 7) ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T04:15:10Z
+- operator had to step in: no
+
+## p90 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 64: the bed's files after POINT 62; Majkee, decision block 31)
+
+- looked first (installed pane-look): supervisor-relay %59, codex, in_mode=0, settled
+- line: `[poke p90] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/64.head.point.md (9 bed paths on core; do not merge private-sync) ; ack: append block "## POINT 64" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T04:15:35Z · exit 0 · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
+- operator had to step in: no
