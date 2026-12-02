@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "machines_file": "ia-sync/machines.json",
+  "hosts": {
+    "home": {
+      "ssh": "hruzam",
+      "project": "unikuklatrix/nablarva"
+    },
+    "office": {
+      "ssh": "office",
+      "project": "unikuklatrix/nablarva"
+    },
+    "monitor": {
+      "ssh": "hruzam-mntr",
+      "project": "unikuklatrix/nablarva"
+    }
+  },
+  "entries": [
+    {
+      "id": "run-evidence",
+      "base": "home",
+      "path": ".local/share/nablarva/relaytest/runs",
+      "approved_by": null,
+      "children": {
+        "pattern": "^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$",
+        "requires": "summary.json"
+      },
+      "link_targets": [
+        "/home/hruzam/relaytest-bin/codex",
+        "/home/hruzam/relaytest-codex-vendor/bin/codex"
+      ]
+    },
+    {
+      "id": "continuity-builders",
+      "base": "home",
+      "path": ".local/share/nablarva/continuity",
+      "approved_by": null
+    },
+    {
+      "id": "bed-local",
+      "base": "project",
+      "path": null,
+      "approved_by": null
+    }
+  ]
+}
