@@ -763,3 +763,67 @@ How the head reads it:
   documentation that they are errors: the `multihost` skill's `.Codex` paths and retired `sync.sh` text, and
   `.codex/hooks.json`. → POINT 78 (germline engineer = germline-lead, pane %70).
 - **GO for the controller:** commit the whole batch of this bed's work and push. → POINT 79.
+
+## 41 · 2026-12-02 09:04 UTC (his message to the head, after RETURN 78) — release yes; `~/.remote` retired, through the surgical table; 200
+
+Verbatim:
+
+> 1. yes push and deploy 2. `~/.remote` is now unecessary. Found better solution. all should be made through surgical table - in other words by deploy mechanism  3. 200. ok.
+
+How the head reads it:
+- **1 · GO:** the germline engineer pushes ia-sync `eb1f837` (instruction guard) and `cc59dfd` (multihost repair)
+  and deploys. The head reads "deploy" as home now. Office and monitor get a dry-run report first, because each
+  host's release has been per host so far. → POINT 80; the head asks him about office and monitor.
+- **2 · `~/.remote` (the mobile↔desktop task box) is retired;** he has a better way. Retire it **through the surgical
+  table**: change the ia-sync sources and let deploy carry the change. No hand edits to live files. That covers home's
+  Codex SessionStart hook (the remote-task pull), the `remote-read`/`remote-write` skills, the
+  `additionalDirectories` entry in Claude settings, and the other source references. The folder and its own Git
+  remote are not deleted on this word; they are listed for him. → POINT 80.
+- **3 · The rule becomes 200:** "combined line count … exceeds 200". Changed in source (ia-sync
+  `claude/CLAUDE.md` line 17) and deployed. → POINT 80.
+
+## 42 · 2026-12-02 09:08 UTC (his message to the head, after POINT 80) — codex-rag installs and deploys "by hand", other hosts too
+
+Verbatim:
+
+> ok, you can task `$36 | 14 codex-rag @112 | %114` when want install anything update| deploy 'by hand'. He should find isnstruction on the output at the end of stamp whe run `bash deploy.sh`, he will handle it an even can try install on other hosts. Agent is aligned with propper cwd.
+
+How the head reads it:
+- **codex-rag** (codex, pane %114, cwd `~/ia-sync`, thread `01a23539-5627-7f00-8cdc-dbd40c64efb0`, name `codex-rag`) is
+  the seat for by-hand installs, updates and deploys. It runs `bash deploy.sh` and follows the instructions that
+  deploy prints at the end of its stamp. It may also install on the other hosts.
+- **"ok" answers the head's question about office and monitor:** yes. They are deployed after the home release,
+  through codex-rag. → task to codex-rag once RETURN 80 shows the push.
+
+## 43 · 2026-12-02 09:28 UTC (his message to the head, after RETURN 80) — `~/.remote` stays; its harvest goes to dev-trajectory with codex-rag; then close
+
+Verbatim:
+
+> OK, so next plan proposal:
+>
+> 1. task `codex-rag`, but `~/.remote` can stay as is, we only need to cut off that attention from it. I need to do hand cleanup (harvest). -> hand that navigate|task him on on claude `dev*`, I need free from duty in that matter, and `%107` should habe enough knowledge about script. `codex-rag` should be capable enough to do it with her assistance. Agree? If yes, we can finish this session, if there are not any other debts.
+
+How the head reads it:
+- `~/.remote` stays as it is; only its wiring is cut (done on home, POINT 80; on monitor, POINT 81).
+- **The harvest of `~/.remote` is taken off his hands:** dev-trajectory (claude, pane %107) navigates and briefs,
+  and codex-rag (pane %114) does the work. → POINT 82. The head keeps it copy-only. Proposals for canon homes stay
+  proposals, and nothing private goes into public Git.
+- **The head agrees,** and closes the session once the debts are clear. New debt from RETURN 81: office has an
+  unpushed commit on the same multihost skill. → asked in chat.
+
+## 44 · 2026-12-02 09:30 UTC (his message to the head) — office's 22dbf62 is his; go with the plan
+
+Verbatim:
+
+> yes 22dbf62 is mine, go with your plan
+
+How the head reads it:
+- Office's unpushed `22dbf62` (2026-12-02 03:49 +0100, "multihost skill", rewrites `.agents/skills/multihost/SKILL.md`)
+  is Majkee's own work. It must not be lost.
+- **GO for the plan:**
+  1. The germline engineer brings `22dbf62` into ia-sync `main` with a merge commit (no rebase, so office can then
+     fast-forward). In the one file, Majkee's rewrite is the base, and the researched fixes of `cc59dfd` are applied
+     where they still apply. Then push. → POINT 83.
+  2. codex-rag finishes office as in POINT 81. → chained in POINT 83.
+  3. The controller commits the remaining bed files; the head writes the ledger close rows and its observations
+     note, then closes.

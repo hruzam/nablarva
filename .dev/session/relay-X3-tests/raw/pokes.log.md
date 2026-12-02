@@ -813,3 +813,59 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p105] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/79.head.point.md (14 bed paths on core, then push; Majkee block 40; never ASK or RETURN 67) ; ack: append block "## POINT 79" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T08:47:03Z · exit 0 · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
 - operator had to step in: no
+
+## p106 — head → decisionRag (pane %105, claude, ~/reposoma) · typed by the head into the pane · informational + optional answer (note 77 + Addendum 1; Majkee's ask, after block 40)
+
+- looked first (installed pane-look): settled; undimmed input row = prompt only
+- line: `[note 77 + Addendum 1] from head of relay-X3-tests (Majkee asked: how the private copy between hosts works, and how to attach your own private files through a registry row) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/77.head.explain.private-copy.md ; if you want your files attached, answer under "## decisionRag" at its end (which files, written once or edited, which hosts)`
+- carrier: `send-keys -l`; read-back after 1 s ok; one Enter 2026-12-02T08:53:04Z (p103 was never sent; this line carries 77 too)
+- operator had to step in: no
+
+## p107 — head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 80: release, rule 200, retire ~/.remote; Majkee block 41)
+
+- looked first (installed pane-look)
+- line: `[POINT 80] from head of relay-X3-tests (Majkee GO, decision block 41: push+deploy eb1f837+cc59dfd on home; the rule becomes 200; retire ~/.remote through the surgical table) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/80.head.point.md ; ack: write _bus/80.germline-lead.return.md ; no poke, the head watches the file`
+- carrier: 2026-12-02T09:04:25Z · exit 0 · queued for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa
+- operator had to step in: no
+
+## p108 — head → codex-rag (pane %114, codex, ~/ia-sync) · `codex queue` · task pointer (POINT 81: office and monitor up to 80dc5e3; Majkee blocks 41–42)
+
+- looked first (installed pane-look, 2026-12-02 ~09:08 UTC): settled, empty row; thread id read from the joined footer
+- line: `[POINT 81] from head of relay-X3-tests (Majkee, decision blocks 41-42: you deploy by hand, other hosts too) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/81.head.point.md (office then monitor: pull to 80dc5e3, deploy, then --remote-retirement-only; never bypass a HOLD) ; ack: write _bus/81.codex-rag.return.md ; no poke, the head watches the file`
+- carrier: 2026-12-02T09:21:16Z · queued for thread 01a23539-5627-7f00-8cdc-dbd40c64efb0
+- operator had to step in: no
+
+## p109 — head → dev-trajectory (pane %107, claude, relay-tests worktree) · typed by the head into the pane · task pointer (POINT 82: ~/.remote harvest with codex-rag; Majkee block 43)
+
+- looked first (installed pane-look): undimmed input row = prompt only (a dim suggestion showed)
+- line: `[POINT 82] from head of relay-X3-tests (Majkee, decision block 43: take the ~/.remote harvest off his hands; you lead, codex-rag does the work) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/82.head.point.md (copy-only to a private staging folder; never delete, never into a repo) ; ack: write _bus/82.dev-trajectory.return.md ; no poke`
+- carrier: `send-keys -l`; read-back after 1 s; one Enter 2026-12-02T09:28:35Z
+- operator had to step in: no
+
+## p110 — head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 83: merge office's 22dbf62, push, hand office to codex-rag; Majkee block 44)
+
+- looked first (installed pane-look)
+- line: `[POINT 83] from head of relay-X3-tests (Majkee, decision block 44: 22dbf62 on office is his; merge it into main with his rewrite as base, push, then hand office to codex-rag) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/83.head.point.md ; ack: write _bus/83.germline-lead.return.md ; no poke`
+- carrier: 2026-12-02T09:30:53Z · queued for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa
+- operator had to step in: no
+
+## p111 — head → dev-trajectory (pane %107, claude) · typed by the head into the pane · addendum (POINT 82 Addendum 1: keep ~/.remote's file names private)
+
+- looked first (installed pane-look): undimmed input row = prompt only
+- line: `[POINT 82 Addendum 1] from head of relay-X3-tests -> ~/.remote is a PRIVATE repo: put the per-file table in ~/.local/share/remote-harvest/2026-12-02/HARVEST.md (0600); the bed return _bus/82.dev-trajectory.return.md keeps counts, the staging result and a pointer only. Details at the end of /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/82.head.point.md`
+- carrier: `send-keys -l`; read-back after 1 s; one Enter 2026-12-02T09:32:38Z (the seat was working; Claude queues the line)
+- operator had to step in: no
+
+## p112 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 84: the last commit, then push; Majkee blocks 40 and 44)
+
+- looked first (installed pane-look)
+- line: `[poke p112] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/84.head.point.md (16 paths on core, then push; the last commit before the head closes; never ASK, RETURN 67, or later returns 82/83) ; ack: append block "## POINT 84" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T09:33:02Z · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
+- operator had to step in: no
+
+## p113 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 84 Addendum 1: retry after the private-name fix)
+
+- looked first (installed pane-look)
+- line: `[poke p113] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/84.head.point.md, "## Addendum 1 · retry" (your scan was right; the names are removed; same 16 paths, same message, then push) ; ack: append "## POINT 84 · retry" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T09:34:52Z · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
+- operator had to step in: no

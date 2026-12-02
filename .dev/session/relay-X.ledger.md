@@ -9,7 +9,7 @@ authority: Majkee 2026-11-19 — shared provisional protocol and future communic
 naming: relay-X{0,1,…}-<phase> for experimental coordination sessions; first session `relay-X0-carryover` opened 2026-11-21
 attach: Delivery/coordination development; stridulatrix remains the named delivery organ under L13; no new organ adopted
 absorbs: vist-X.ledger.md (VIST · line X) — merged 2026-11-21; tombstone kept at the old address
-updated: 2026-12-02 (`relay-X3-tests` closed: its row under Solved, its carried items under Open, its tools and private data under Standing) · 2026-11-29 (`relay-X3-tests` opened on Majkee's key K1; the reserved chapters take the next free numbers) · 2026-11-27 (relay X2 closed on Majkee's GO; what opens next and the intervention count carried under Open) · 2026-11-26 (entry under the reserved `relay-X3-pty`, on Majkee's direct word in relay-X2-research — the idea it is kept for and its return conditions; written 2026-11-26 23:44 UTC) · 2026-11-22 (relay X0 closed on Majkee's GO, relay X1 `relay-X1-probes` opened by him; origin bed stopped and closed by Majkee — moved to Solved; C04 custody entry added by the exec desk on his direct word; whole-folder custody entry added by the engineer) · 2026-11-21 (VIST line ledger merged in; reshaped to Open / Standing / Solved; first relay session row added; one prospective rule dropped in that step was restored after cartan's check, relay-X0-carryover cycle 06)
+updated: 2026-12-02 later (after-the-close work, blocks 38–44, carried under Open) · 2026-12-02 (`relay-X3-tests` closed: its row under Solved, its carried items under Open, its tools and private data under Standing) · 2026-11-29 (`relay-X3-tests` opened on Majkee's key K1; the reserved chapters take the next free numbers) · 2026-11-27 (relay X2 closed on Majkee's GO; what opens next and the intervention count carried under Open) · 2026-11-26 (entry under the reserved `relay-X3-pty`, on Majkee's direct word in relay-X2-research — the idea it is kept for and its return conditions; written 2026-11-26 23:44 UTC) · 2026-11-22 (relay X0 closed on Majkee's GO, relay X1 `relay-X1-probes` opened by him; origin bed stopped and closed by Majkee — moved to Solved; C04 custody entry added by the exec desk on his direct word; whole-folder custody entry added by the engineer) · 2026-11-21 (VIST line ledger merged in; reshaped to Open / Standing / Solved; first relay session row added; one prospective rule dropped in that step was restored after cartan's check, relay-X0-carryover cycle 06)
 by: nablarva.cartan (2026-11-19 text) · myShell (claude, home) — merge on Majkee's direct request 2026-11-21 ·
   engineer (trajectory, claude, home) — session-open row for relay-X0-carryover, 2026-11-21; origin-bed STOP row, 2026-11-22 ·
   exec desk's Astrobley child (codex, home) — C04 custody entry, 2026-11-21, on Majkee's direct word ·
@@ -35,10 +35,13 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     host-wide lock around a live run (until then one group at a time, asked of Majkee); Q10–Q13 the gaps for another host
     (host identity as one setting, the host in each run row, a read-only preflight, one cap across hosts).
   - The test login home: proposal R1–R5 waits for Majkee ([proposal](relay-X3-tests/raw/proposal.sandbox-home.head.2026-12-01.md)).
-  - Germline: `pane-look` is deployed on home only; office and monitor need their own pull and `deploy.sh --germline-only`.
-    The loader `/germline` (ia-sync `ee061db`) and Majkee's build-thinking method (`07127c1`, pointer lines in the global
-    Claude and Codex instructions) are pushed and installed on home since 2026-12-02 03:54 UTC; office and monitor
-    get them by their own pull and deploy. The link-check program is parked in ia-sync
+  - Germline and ia-sync: pushed to `80dc5e3` (2026-12-02) and deployed on **home and monitor**: `pane-look`, the
+    loader `/germline`, Majkee's build-thinking method, the instruction guard, the 200-line rule, the `~/.remote`
+    retirement ([RETURN 80](relay-X3-tests/_bus/80.germline-lead.return.md), [RETURN 81](relay-X3-tests/_bus/81.codex-rag.return.md)).
+    **Office not yet:** its ia-sync held Majkee's own unpushed commit `22dbf62` (the multihost skill). POINT 83: the
+    germline engineer merges it into `main` (his rewrite as base), pushes, and hands office to codex-rag; results in
+    [RETURN 83](relay-X3-tests/_bus/83.germline-lead.return.md) and `## Addendum 1 — office` of RETURN 81.
+    By-hand installs and deploys, other hosts included, go to **codex-rag** (pane %114, `~/ia-sync`; Majkee, block 42). The link-check program is parked in ia-sync
     (`_staging/codex/germline-whole-design.2026-10-29/raw/LINK-CHECK.parked.2026-12-02.md`); its first user is
     `docs/test-places.md` (the eSharp side-quest's page). `panewake` moves to germline only after that layout is accepted.
   - Private data between hosts (Majkee, [decision block 15](relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md)):
@@ -55,18 +58,32 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     live vault and verified (POINT 71). Evidence, private: `~/.local/share/nablarva/majkee-collect/2026-12-02/`.
     **From now on, edit the vaults on home only.** No sync runs: edits on office or monitor stay there until
     `private-copy` (or a one-off SSH copy) drives home's vault out again.
-  - For Majkee: the instruction files exceed the 120-line rule (counts of 2026-12-02 in
-    `relay-X3-tests/raw/answer.head.open-items.2026-12-02.md`; Claude also loads `~/AGENTS.md`). A guard and the
-    repair of `~/AGENTS.md` went to the germline lead (POINT 75, decision block 39). ASK A3 dropped (block 39).
-    Done 2026-12-02 ([RETURN 75](relay-X3-tests/_bus/75.germline-lead.return.md)): `~/AGENTS.md` removed on home (private
-    backup in `~/.local/state/ia-sync/instruction-backups/`). Guard `install-pkgs/maintenance/check-instructions.py` warns
-    in every `deploy.sh --dry-run` (ia-sync `eb1f837`, not pushed). Majkee told the germline lead the budget is 200
-    lines combined; the rule text still says 120. Open for him: push/deploy, the rule's wording, the siblings
-    (`~/ia-sync/_staging/codex/instruction-hygiene.2026-12-02/SIBLINGS.md`) and the parking-point proposal there.
+  - Instructions (blocks 39–41): `~/AGENTS.md` removed on home (private backup in
+    `~/.local/state/ia-sync/instruction-backups/`). The rule is now **200 lines combined** (Majkee: community-opinion
+    research, rechecked). The guard `install-pkgs/maintenance/check-instructions.py` warns in every `deploy.sh --dry-run`.
+    The multihost skill's errors were repaired after an OpenAI docs check; the 20 skills in `~/.agents/skills/` are the
+    Codex app's (keep). **Still over 200:** Codex in ia-sync 313, Claude in ia-sync 232. Open for him: the cut, with the
+    parking-point proposal in `~/ia-sync/_staging/codex/instruction-hygiene.2026-12-02/PARKING-POINT.proposal.md`.
+    ASK A3 dropped (block 39).
+  - `~/.remote` (the old task box): its wiring is retired on home and monitor (office follows POINT 83); the folder
+    stays, nothing unpushed. Its harvest is off Majkee's hands (block 43): dev-trajectory leads, codex-rag copies the
+    files worth keeping into `~/.local/share/remote-harvest/2026-12-02/` (private), nothing deleted. Result:
+    [RETURN 82](relay-X3-tests/_bus/82.dev-trajectory.return.md), with the placements that need his word.
+  - The scheduler guide (`~/reposoma/raw.guides/scheduler/GUIDE.md`, 2026-11-25) is out of date: `deploy.sh` now enables
+    the timer on all three hosts.
+  - decisionRag's private folders (`.dev/_experiences/`, the game bed's `raw/`): home only, modes 755/644; it proposes
+    `chmod -R go-rwx` and, if wanted, a backup to office ([its answer](relay-X3-tests/_bus/77.head.explain.private-copy.md)).
+    Majkee's word.
+  - Arriving after the head's last commit, so uncommitted until a later batch: RETURN 82, RETURN 83 and
+    `## Addendum 1 — office` of RETURN 81 (all in `relay-X3-tests/_bus/`). `~/.remote` is a private repository
+    (`hruzam/remote-hub`): its file names stay out of public Git. RETURN 80's original table is kept privately in
+    `~/.local/share/nablarva/private-returns/`; the harvest's per-file table goes to
+    `~/.local/share/remote-harvest/2026-12-02/HARVEST.md`.
   - Private copy for the vaults: harness-claude's HELP (`.majkee/helpers/private-copy/HELP.md`) and pointer guide
     (`~/reposoma/raw.guides/private-copy/GUIDE.md`, untracked) exist. The engine cannot carry edited vault files
     (no overwrite), and it refuses the vault's 21 links. Proposed: `rsync` by hand for `.majkee`/`.hlm`
-    ([RETURN 76](relay-X3-tests/_bus/76.harness-claude.return.md)). Majkee decides.
+    ([RETURN 76](relay-X3-tests/_bus/76.harness-claude.return.md)). Still his: plain markdown with `rsync` or a
+    "home wins" script extension; committing the engine; committing the pointer guide in reposoma.
   - Possibly lost (the crawl): the auditor's detached pane watches (c07…c26 `.watch.sh`) and `tracker.py`/`chain.py`;
     not found on home, and a handoff says "a copy is on office" (unchecked). `~/.local/bin/ctr` and `tcr` point to a file
     that no longer exists. Checking office is Majkee's word or his own look.
@@ -80,8 +97,8 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
   next bed of the line that pokes carries the field and the rule in its own log and continues the window; planned
   samples are skipped, a blank is unknown. State at the close of `relay-X3-tests`, 2026-12-02:
   `architecture-X2-goal-plan`'s log ends at p06 (routine pointer 13 of the window, none stepped in); the
-  [poke log of relay-X3-tests](relay-X3-tests/raw/pokes.log.md) has p01–p75: yes 1 (p17), conditional 1 (p21), blank 2
-  (p08, p11). The falsifier (more than two in fifty consecutive) is not reached. The next relay bed that pokes continues
+  [poke log of relay-X3-tests](relay-X3-tests/raw/pokes.log.md) has p01–p110: yes 1 (p17), conditional 1 (p21), blank 2
+  (p08, p11); p76–p110 (after the close) all no. p103 was not sent: the head stopped because Majkee was typing. The falsifier (more than two in fifty consecutive) is not reached. The next relay bed that pokes continues
   the window from that log.
 - [ ] Open work carried out of relay X1 (handoff §2) — lines 8 to 19 of the X0 release menu and the U01 capture, never released;
   the cases X0-U01 … X0-U06; the parked exit race; the paper receiver contract. New from X1's packets, nothing tried: how long an

@@ -110,3 +110,28 @@ Intervention count, this segment: p69–p74, all "no" (six routine pointers).
 
   The `sleep 5` after the match lets the writer finish. Majkee asked (decision block 26) whether this is kept for the
   successor; this entry keeps it. The findable home is a line in the bus chapter's "Tools that help", on his yes.
+
+## Addendum · 2026-12-02 09:31 UTC · after the close (decision blocks 38–44)
+
+Work after the close went through bus files 74–83. Three faults, all caught before they did harm:
+
+- **A count copied without a check.** POINT 74 said "20 runs" because the audit and the ledger said so. The folder
+  holds 18 runs, the daily-cap file and a lock. The controller found it while copying. Count the thing itself before
+  writing a number into a task.
+- **A guide quoted as policy.** The head told Majkee "home runs no timer by design", from the scheduler guide of
+  2026-11-25. `deploy.sh` had since enabled the timer on all three hosts. For how the machine behaves today, read
+  the code that does it (`deploy.sh`), not the guide about it.
+- **A vault folder name in a public draft.** One helper folder name from `.majkee/` reached POINT 76 and RETURN 76.
+  The pre-commit scan for vault paths caught it, and it was replaced by a description. The scan earns its place;
+  run it on other seats' returns too. It caught the head twice more the same hour: two file names from the private
+  `~/.remote` repository in POINT 80, which the head had typed from an `ls`. The controller's scan stopped POINT 84;
+  the head removed them and the commit ran again.
+
+What held:
+- The pane guard stopped a pointer while Majkee was typing in decisionRag's pane (p103). The line went later (p106).
+- The deploy preflight on office caught a commit of Majkee's that was never pushed (`22dbf62`), before anything was
+  overwritten. Practice worth keeping: before pulling on any host, list its local-only commits
+  (`git log --branches --not --remotes`).
+
+One tool slip: an Edit call carried backslash-escaped backticks (a heredoc habit) and wrote the backslashes literally. The text was fixed
+the same minute. In Edit, write plain backticks.

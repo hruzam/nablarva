@@ -88,3 +88,7 @@ No deploy writes it (RETURN 61). I have not checked which Codex seats read it.
 
 **Correction, 2026-12-02 07:44 UTC.** Item 3 says "20 runs". The folder holds 20 entries: 18 run folders, the daily-cap file
 `live-runs.ledger` and one leftover lock. The controller found it while copying (POINT 74).
+
+**Correction, 2026-12-02 09:28 UTC.** Q3 point 3 quoted the scheduler guide ("Home and monitor run no timer by design"). That guide
+is out of date: ia-sync `deploy.sh` now enables the timer on all three hosts (`SCHEDULED_ENABLE_HOSTS="office home monitor"`),
+and RETURN 81 saw it active on monitor. So a timer on home is not against policy; points 1 and 2 still stand.
