@@ -90,7 +90,7 @@ readlink -f "$(command -v codex)" "$(command -v claude)"
   is not proof for the new version: the next witnessed T1 checks the real CLI under Landlock. Check its record shapes
   (below) before relying on its verdict or token count.
 
-## 3 · Inside the sandbox login: three things beyond making it
+## 3 · Inside the test login home: three things beyond making it
 
 ```sh
 S=~/.local/share/nablarva/sandbox-home
