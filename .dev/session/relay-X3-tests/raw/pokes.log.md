@@ -751,3 +751,24 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p96] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/70.head.point.md (flag.md L22prime + 15 bed paths + .gitignore; never RETURN 67) ; ack: append block "## POINT 70" to _bus/48.controller.return.md`
 - carrier: 2026-12-02T04:44:03Z · exit 0 · queued for thread 01a226df-5255-76d1-b851-fa2f2757fba9
 - operator had to step in: no
+
+## p97 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 72: .hlm/ leaves Git; Majkee block 37)
+
+- looked first (installed pane-look)
+- line: `[poke p97] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/72.head.point.md (.hlm/ leaves Git in nablarva, L22prime, Majkee block 37) ; ack: append block "## POINT 72" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T05:01:28Z · exit 0
+- operator had to step in: no
+
+## p98 — head → dev-cartan (pane %102, codex) · `codex queue` · task pointer (POINT 71: steps 1–3; Majkee block 37)
+
+- looked first (installed pane-look)
+- line: `[POINT 71] from head of relay-X3-tests (Majkee: go for steps 1-3, block 37) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/71.head.point.md (vault into home add-only; reposoma untrack; office then monitor: pre-check, pull, erase, refill from home live, verify) ; ack: block "## POINT 71" in _bus/67.dev-cartan.return.md + one pointer line into %78 after a look`
+- carrier: 2026-12-02T05:01:30Z · exit 0
+- operator had to step in: no
+
+## p99 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 73: bed files after the vault work)
+
+- looked first (installed pane-look)
+- line: `[poke p99] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/73.head.point.md (10 bed paths on core; never RETURN 67) ; ack: append block "## POINT 73" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T05:22:36Z · exit 0
+- operator had to step in: no

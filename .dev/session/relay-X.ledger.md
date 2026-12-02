@@ -48,10 +48,13 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
     row unapproved. **Not merged into core** (Majkee, [decision block 31](relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md)):
     harness-claude builds one shared engine in ia-sync for nablarva, reposoma and ia-sync
     ([RETURN 63](relay-X3-tests/_bus/63.harness-claude.return.md)); nablarva then keeps only its registry and skills.
-    **L22′ gaveled 2026-12-02** ([flag.md](flag.md)): `.majkee/` (reposoma) and `.hlm/` (nablarva) are open to the team and
-    leave Git; home holds the canonical copy. Collected from all three hosts (POINT 67; `.hlm/` pending), merging by
-    per-file three-way merge with home winning (POINTs 68–69). Erasing the other hosts' copies and untracking wait for
-    the merged vault.
+    **L22′ gaveled and carried out, 2026-12-02** ([flag.md](flag.md)): `.majkee/` (reposoma) and `.hlm/` (nablarva) are open
+    to the team and out of Git (reposoma `85db401`, nablarva `13c1be4`). They were collected from all three hosts
+    (POINT 67) and merged by per-file three-way merge with home winning (POINTs 68–69): 0 conflicts, 0 unaccounted, 51
+    unique files from office and monitor brought into home. Office and monitor were then erased and refilled from home's
+    live vault and verified (POINT 71). Evidence, private: `~/.local/share/nablarva/majkee-collect/2026-12-02/`.
+    **From now on, edit the vaults on home only.** No sync runs: edits on office or monitor stay there until
+    `private-copy` (or a one-off SSH copy) drives home's vault out again.
   - For Majkee: ASK A3 (the T1 steps for his journal) exists only in `relay-X3-tests/ASK.majkee.md` on home, never
     committed: he pastes it or says "open it". The instruction files exceed the 120-line rule of `~/AGENTS.md`
     (`~/.codex/AGENTS.md` 115 + `AGENTS.md` 79).

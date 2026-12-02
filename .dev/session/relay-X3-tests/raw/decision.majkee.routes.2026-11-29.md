@@ -644,3 +644,19 @@ Verbatim:
 How the head reads it: L22′ covers `.hlm/` as well. It lives in nablarva (`~/unikuklatrix/nablarva/.hlm/`, 4 tracked
 files). It is open to the team, leaves Git, is collected from every host to home (home wins), checked for loss, and then
 driven from home. No vault stays under the old L22 seal unless he names a new one. → flag.md L22′ widened; POINT 67 Addendum 1.
+
+## 37 · 2026-12-02 05:01 UTC (his message to the head) — go for steps 1–3; may he write journal notes meanwhile?
+
+Verbatim:
+
+> go for steps 1–3, can i work on some journal notes in .majkee vault or rather not to paralyze tema workflow?
+
+How the head reads it:
+- **GO for the head's steps 1–3:**
+  1. add the merged extras into home's live vault (add only) and tighten modes;
+  2. untrack `.majkee/` in reposoma and `.hlm/` in nablarva (ignored, `git rm --cached`, commit, push);
+  3. on office and monitor: check unchanged, pull, erase the rest, refill from home, verify.
+
+  → POINT 71 (dev-cartan: steps 1, 2 for reposoma, 3) and POINT 72 (controller: step 2 for nablarva).
+- **His question, answered in chat:** yes on home; not on office or monitor until step 3 ends. Step 3 refills from
+  home's *live* vault, so his newest notes travel too.
