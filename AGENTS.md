@@ -74,4 +74,6 @@ only through the reviewed-merge boundary.
   Composer destination exception, majkee 2026-10-17: flag L8′ supersedes that location
   for composer work; publication passes to or through `~/ia-sync/`, with deploy or
   installer/agent-assisted procedure as suitable. Read L8′ before applying the older location.
+- **Team programs (global germline):** developer-team tools live in `~/.germline/programs/` (source
+  `~/ia-sync/germline/programs/`). First: `pane-look` (read its `controller.md`), look before typing into a pane. Project tools stay in `toolbox/`.
 - Canon is gaveled by majkee. Agents draft; he locks.
