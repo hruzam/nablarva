@@ -302,12 +302,13 @@ class RealRecord(unittest.TestCase):
 
 class Accepted(unittest.TestCase):
     def test_real_queue_answer_passes(self):
-        # Copied from architecture-X2-goal-plan/raw/pokes.log.md, p01 (2026-11-27).
-        stdout = ("Queued message 01a21b39-be3b-7c91-8956-2012ef569e05 "
-                  "for thread 01a1ffdf-793f-76d2-8497-3f68f84a34a7.\n")
-        judgement = verdict.judge_accepted({"exit": 0, "stdout": stdout}, "01a1ffdf-793f-76d2-8497-3f68f84a34a7")
+        # The shape of a real queue answer (architecture-X2's p01, 2026-11-27); both ids are synthetic,
+        # same 8-4-4-4-12 shape, so no real seat's ids sit in the repo.
+        stdout = ("Queued message 01a20000-0000-7000-8000-00000000c0de "
+                  "for thread 01a10000-0000-7000-8000-00000000beef.\n")
+        judgement = verdict.judge_accepted({"exit": 0, "stdout": stdout}, "01a10000-0000-7000-8000-00000000beef")
         self.assertEqual(judgement.verdict, PASS)
-        self.assertIn("01a21b39-be3b-7c91-8956-2012ef569e05", judgement.reason)
+        self.assertIn("01a20000-0000-7000-8000-00000000c0de", judgement.reason)
 
     def test_refusal_fails(self):
         self.assertEqual(verdict.judge_accepted({"exit": 1, "stdout": "", "stderr": "no thread"}).verdict, FAIL)
