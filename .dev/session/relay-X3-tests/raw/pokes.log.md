@@ -485,3 +485,129 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - line: `[poke p58] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/43.head.point.md ; ack: write _bus/43.controller.return.md`
 - carrier: 2026-12-01T01:48:43Z · exit 0 · `Queued message 01a22f4a-3b23-7911-bccb-1b1afd254f11 for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - operator had to step in: no
+
+## p59 — head → auditor (pane %66, codex) · `codex queue` · task pointer (one blind check of the packet; Majkee's word, decision block 11)
+- file first: `_bus/44.head.point.md`
+- looked first (2026-12-01T01:54:07Z, look.sh): auditor, codex, in_mode=0, settled, input row placeholder only, caret x=2; thread read from its status line: 01a1ffdf-793f-76d2-8497-3f68f84a34a7
+- line: `[poke p59] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/44.head.point.md ; ack: write _bus/44.auditor.return.md`
+- carrier: 2026-12-01T01:54:08Z · exit 0 · `Queued message 01a22f4f-2f4c-73e1-b943-719cb05cd2cc for thread 01a1ffdf-793f-76d2-8497-3f68f84a34a7.`
+- operator had to step in: no
+
+## p60 — head → germline engineer (pane %70, codex, ~/ia-sync) · `codex queue` · consult pointer (questions only; Majkee's offer, decision block 14 and his message ~16:20 UTC)
+
+- looked first (2026-12-01T16:23:59Z, look.sh): lead, codex, in_mode=0, settled, input row placeholder only, caret x=2; thread from its process args (`codex resume 01a18b45-7706-7aa2-a1c8-876134cb21fa`) and its status line (`876134cb21fa`)
+- line: `[poke p60] from head of relay-X3-tests (Claude seat, Majkee's offer) -> a short germline consult, questions only: read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/45.head.consult.germline.md ; ack: write _bus/45.germline-builder.return.md in that folder, or answer in your pane if your sandbox cannot write there`
+- carrier: 2026-12-01T16:24:00Z · exit 0 · `Queued message 01a2326b-9486-7623-ada7-f0c42e811104 for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa.`
+- operator had to step in: no
+
+## p61 — head → dev-trajectory (pane %107) · typed by the head into the pane · routine pointer (POINT 46, pane-look; Majkee's word, decision block 15)
+
+- looked first (2026-12-01T16:44:32Z, look.sh): dev-trajectory, claude, in_mode=0, settled, input row `❯ ` empty, caret x=2
+- line: `[poke p61] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/46.head.point.md ; ack: append POINT 46 to _bus/01.dev-trajectory.return.md`
+- carrier: `send-keys -l` 2026-12-01T16:44:40Z; read-back after 1 s showed the line's wrapped tail on the caret row; one Enter 16:44:41Z
+- operator had to step in: no
+
+## p62 — head → dev-cartan (pane %102) · `codex queue` · routine pointer (POINT 47, relaytest README sandbox access; Majkee's word, decision block 15)
+
+- looked first (2026-12-01T16:44:33Z, look.sh): dev-cartan, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p62] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/47.head.point.md ; ack: append POINT 47 to _bus/01.dev-cartan.return.md`
+- carrier: 2026-12-01T16:44:41Z · exit 0 · `Queued message 01a2327e-8435-7d21-86b2-8b30006b6ec4 for thread 01a22527-30a3-7ec2-a189-2dc14bb808d7.`
+- operator had to step in: no
+
+## p63 — head → dev-cartan (pane %102) · `codex queue` · routine pointer (POINT 47 Addendum 1: the witness paragraph, the head's error, and the stale README opening)
+
+- looked first (2026-12-01T16:52:05Z, look.sh): dev-cartan, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p63] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/47.head.point.md Addendum 1 ; ack: append POINT 47 - Addendum 1: done to _bus/01.dev-cartan.return.md`
+- carrier: 2026-12-01T16:52:13Z · exit 0 · `Queued message 01a23285-684e-7882-aa58-274fb2647b89 for thread 01a22527-30a3-7ec2-a189-2dc14bb808d7.`
+- operator had to step in: no
+
+## p64 — head → controller (pane %59) · `codex queue` · routine pointer (POINT 48: commit the relaytest README section; @Assay PASS)
+
+- looked first (2026-12-01T16:54:57Z, the germline pane-look copy, uncommitted): supervisor-relay, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p64] from head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/48.head.point.md ; ack: write _bus/48.controller.return.md`
+- carrier: 2026-12-01T16:55:05Z · exit 0 · `Queued message 01a23288-08e2-7883-aa5a-51c2a2adc0dd for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
+
+## p65 — head → germline engineer (pane %70, codex, ~/ia-sync) · `codex queue` · task pointer (POINT 49: pane-look into the global germline; Majkee's word, decision block 16)
+
+- looked first (2026-12-01T16:57:55Z, pane-look germline copy): lead, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p65] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/49.head.point.md ; ack: write _bus/49.germline-engineer.return.md in that folder, or answer in your pane if your sandbox cannot write there`
+- carrier: 2026-12-01T16:58:04Z · exit 0 · `Queued message 01a2328a-c483-70e3-919f-136469d3cd92 for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa.`
+- operator had to step in: no
+
+## p66 — head → germline engineer (pane %70, codex) · `codex queue` · task pointer (POINT 49 Addendum 1: push ia-sync and deploy on this host via astrobley; Majkee's word, decision block 17)
+
+- looked first (2026-12-01T17:16:11Z, pane-look from ia-sync): lead, codex, in_mode=0, settled, input row placeholder only, caret x=2
+- line: `[poke p66] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/49.head.point.md Addendum 1 (Majkee: via subagent astrobley, push and deploy here) ; ack: append Addendum 1 to _bus/49.germline-engineer.return.md`
+- carrier: 2026-12-01T17:16:17Z · exit 0 · `Queued message 01a2329b-7424-7ea2-b5f4-dd53703befc1 for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa.`
+- operator had to step in: no
+
+## p67 — head → eSharp seat (pane %77, claude, trajectory agent) · typed by the head into the pane · orientation pointer (BRIEF 50: the sandbox and its second logins; Majkee's word, decision block 17)
+
+- looked first (2026-12-01T17:16:52Z, pane-look from ia-sync): eSharp, claude, in_mode=0, settled, caret x=2; the input row held only a **dim** Claude suggestion (`^[[2m` on every word: "commit the board and poke supervisorCli to push"), no typed text
+- line: `[poke p67] from head of relay-X3-tests (Majkee's word) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/50.head.brief.sandbox.md ; ack: append to _bus/50.eSharp.return.md in that folder`
+- carrier: `send-keys -l` 2026-12-01T17:16:58Z; read-back after 1 s showed the whole line on the caret rows (the suggestion was replaced); one Enter 17:16:59Z
+- operator had to step in: no
+
+## p68 — head → eSharp seat (pane %77, claude) · typed by the head into the pane · informational (answers to RETURN 50's questions)
+
+- looked first (2026-12-01T17:18:27Z, pane-look from ia-sync): eSharp, claude, in_mode=0, settled, caret x=2; input row held only a dim suggestion ("re-check the board and group 1's STATUS")
+- line: `[poke p68] from head of relay-X3-tests -> answers to your five questions appended in /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/50.eSharp.return.md (Head's answers) ; no ack needed`
+- carrier: `send-keys -l` 2026-12-01T17:18:33Z; read-back after 1 s showed the line's tail; one Enter
+- operator had to step in: no
+
+## p69 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · ack to its POINT e15 (Majkee's word, eSharp decisions §16)
+
+- looked first (2026-12-01T23:14:41Z, installed pane-look): eSharp, claude, in_mode=0, settled; input row `❯` + no-break space only (first try stopped: the head's own empty-row check did not strip U+00A0; fixed, no text typed)
+- line: `[RETURN e15] from relay-X3-tests head -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (4 answers, one name collision; 399 words)`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-01T23:14:43Z; seat began reading at once
+- operator had to step in: no
+
+## p70 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 1, Majkee's block 18)
+
+- looked first (2026-12-01T23:34:08Z, installed pane-look): eSharp, claude, in_mode=0, settled; input row `❯` + a DIM suggestion "go for 1–4" (`^[[2m`, not typed text). First try stopped on the head's plain-row check; second check stripped dim spans (literal cat -v form) and found only the prompt
+- line: `[RETURN e15 Addendum 1] Majkee corrected answers 1 and 3 -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 1) ; answers 2 and 4 stand ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-01T23:34:29Z
+- operator had to step in: no
+
+## p71 — head → germline engineer (pane %70, codex, ~/ia-sync) · `codex queue` · task pointer (POINT 51: one slash loader for germline programs; Majkee's GO, decision block 19)
+
+- looked first (2026-12-01T23:54:56Z, installed pane-look): lead %70, codex, in_mode=0, settled
+- line: `[poke p71] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/51.head.point.md (Majkee GO, decision block 19: one slash loader for germline programs) ; ack: write _bus/51.germline-engineer.return.md in that folder, or answer in your pane if your sandbox cannot write there`
+- carrier: 2026-12-01T23:54:57Z · exit 0 · `Queued message 01a23408-7025-7d43-8058-6fa0091af430 for thread 01a18b45-7706-7aa2-a1c8-876134cb21fa.`
+- operator had to step in: no
+
+## p72 — head → eSharp manager (pane %77, claude) · typed by the head into the pane · informational (RETURN e15 Addendum 2: germline engineer's word, Majkee's block 20)
+
+- looked first (2026-12-02T01:13:32Z, installed pane-look): eSharp, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[RETURN e15 Addendum 2] germline engineer (relayed by Majkee): the page does not wait for germline work -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/_bus/15.head.return.md (Addendum 2) ; no ack needed`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T01:13:34Z
+- operator had to step in: no
+
+## p73 — head → audit2 (pane %103, claude) · typed by the head into the pane · task pointer (BRIEF 52: loss audit; Majkee's offer, decision block 21)
+
+- looked first (2026-12-02T01:44:58Z, installed pane-look): audit2, claude, in_mode=0, settled; undimmed input row = prompt only
+- line: `[poke p73] from head of relay-X3-tests (Majkee: full loss audit, caches included) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/52.head.brief.loss-audit.md ; ack: write _bus/52.audit2.return.md there, then one pointer line into %78 after a look`
+- carrier: `send-keys -l`; read-back after 1 s showed the line's head; one Enter 2026-12-02T01:45:00Z
+- operator had to step in: no
+
+## p74 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 53: AGENTS.md team-programs line; Majkee's yes, decision block 21)
+
+- looked first (2026-12-02T01:45:57Z, installed pane-look): supervisor-relay %59, codex, in_mode=0, settled
+- line: `[poke p74] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/53.head.point.md (Majkee: yes, block 21: one AGENTS.md line, commit + push core) ; ack: append block "## POINT 53" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T01:45:59Z · exit 0 · `Queued message 01a2346e-155c-7542-91d4-edbf30eeabaa for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no
+
+## p75 — head → auditor (pane %66, codex) · `codex queue` · task pointer (BRIEF 54: observations harvest; Majkee, decision block 23)
+
+- looked first (2026-12-02T01:56:49Z, installed pane-look): auditor %66, codex, in_mode=0, settled
+- line: `[poke p75] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/54.head.brief.harvest.md (Majkee, block 23: the observations harvest, as at X2 close) ; ack: write .dev/observations/harvest.2026-12-02.auditor.md`
+- carrier: 2026-12-02T01:56:50Z · exit 0 · `Queued message 01a23478-0580-7cb3-bd9b-bb18152a33b3 for thread 01a1ffdf-793f-76d2-8497-3f68f84a34a7.`
+- operator had to step in: no
+
+## p76 — head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 55: the closing commit H6 and a .gitignore guard; Majkee, decision block 14)
+
+- looked first (2026-12-02T02:02:31Z, installed pane-look): supervisor-relay %59, codex, in_mode=0, settled
+- line: `[poke p76] from head of relay-X3-tests -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/55.head.point.md (the closing commit H6 + .gitignore guard; Majkee block 14) ; ack: append block "## POINT 55" to _bus/48.controller.return.md`
+- carrier: 2026-12-02T02:02:32Z · exit 0 · `Queued message 01a2347d-3e2b-7281-9d57-72567571abca for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
+- operator had to step in: no

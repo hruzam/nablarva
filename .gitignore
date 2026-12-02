@@ -7,3 +7,6 @@ toolbox/termbrana/target/
 
 # a seat's own continuity file (CACHE.<window name>.md) — never committed (roster 2026-11-29; head of relay-X3-tests)
 CACHE.*.md
+# relay-X3-tests: never committed (ASK = the head's asks to Majkee; roster = Majkee's own file)
+.dev/session/relay-X3-tests/ASK.majkee.md
+.dev/session/relay-X3-tests/raw/roster.relay-X3.md

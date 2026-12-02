@@ -61,3 +61,13 @@ Closure-only reading never fires for beds that stay open (X1). These rows fire o
 - `termpanum-X0-source-contract.cartan.2026-10-23.md` — verbatim X0 process transfer; accepted documentary gate, corpus/path corrections, existing preservation commit
 - `nablarva-X2-builder-narative.cartan.2026-10-23.md` — verbatim X2 process transfer; approval scope, termios correction, live-state hashes; uncommitted source retained
 - `harvest.2026-10-23.agol.md` — bounded X0/X2 closure harvest; U1–U4 carried to X4 authoring input
+- `architecture-X0-spine-and-skin.oraculum.2026-10-24.md` — architecture-X0 head: what the session taught (CS-card briefing → decision package → /runbook authoring of X1 + X5)
+- `harvest.2026-10-24.arch-x0.agol.md` — Agol harvest #4, architecture-X0 closure; candidates U12–U19
+- `relay-X1-probes.flight.2026-11-26.md` — relay-X1-probes head: process record
+- `harvest.2026-11-26.auditor.md` — auditor harvest at relay-X1 closure (the Agol child stopped first); candidates U20–U23
+- `relay-X2-research.flight.2026-11-27.md` — relay-X2-research head: process record
+- `relay-X3-tests.flight.2026-12-01.md` — relay-X3-tests head: process record, faults, intervention count; addendum 2026-12-02
+- `relay-X3-tests.note-to-dev-cartan.dev-trajectory.2026-12-02.md` — promoted verbatim at relay-X3-tests closure: dev-trajectory → dev-cartan note (2026-11-29)
+- `relay-X3-tests.note-to-dev-cartan.flight.2026-12-02.md` — promoted verbatim at relay-X3-tests closure: head → dev-cartan note (2026-11-30)
+- `relay-X3-tests.note-to-dev-trajectory.dev-cartan.2026-12-02.md` — promoted verbatim at relay-X3-tests closure: dev-cartan → dev-trajectory note (2026-11-30, POINT 15)
+- `harvest.2026-12-02.auditor.md` — auditor harvest at relay-X3-tests closure (the Agol child was stopped by a model safeguard); candidates U24–U29

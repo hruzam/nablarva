@@ -2,6 +2,7 @@
 
 One row per live run (RUNBOOK, "Reading a result"). Rows are appended by
 `toolbox/relaytest` (`reporting.append_run_row`) and never rewritten.
+Corrections found later live in `raw/corrections.packet.2026-12-01.md` (C1: T2's tokens).
 
 | run id | test | tool commit | CLI versions | facts | durations (s) | tokens | notes |
 |---|---|---|---|---|---|---|---|

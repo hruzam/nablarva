@@ -9,12 +9,13 @@ authority: Majkee 2026-11-19 — shared provisional protocol and future communic
 naming: relay-X{0,1,…}-<phase> for experimental coordination sessions; first session `relay-X0-carryover` opened 2026-11-21
 attach: Delivery/coordination development; stridulatrix remains the named delivery organ under L13; no new organ adopted
 absorbs: vist-X.ledger.md (VIST · line X) — merged 2026-11-21; tombstone kept at the old address
-updated: 2026-11-29 (`relay-X3-tests` opened on Majkee's key K1; the reserved chapters take the next free numbers) · 2026-11-27 (relay X2 closed on Majkee's GO; what opens next and the intervention count carried under Open) · 2026-11-26 (entry under the reserved `relay-X3-pty`, on Majkee's direct word in relay-X2-research — the idea it is kept for and its return conditions; written 2026-11-26 23:44 UTC) · 2026-11-22 (relay X0 closed on Majkee's GO, relay X1 `relay-X1-probes` opened by him; origin bed stopped and closed by Majkee — moved to Solved; C04 custody entry added by the exec desk on his direct word; whole-folder custody entry added by the engineer) · 2026-11-21 (VIST line ledger merged in; reshaped to Open / Standing / Solved; first relay session row added; one prospective rule dropped in that step was restored after cartan's check, relay-X0-carryover cycle 06)
+updated: 2026-12-02 (`relay-X3-tests` closed: its row under Solved, its carried items under Open, its tools and private data under Standing) · 2026-11-29 (`relay-X3-tests` opened on Majkee's key K1; the reserved chapters take the next free numbers) · 2026-11-27 (relay X2 closed on Majkee's GO; what opens next and the intervention count carried under Open) · 2026-11-26 (entry under the reserved `relay-X3-pty`, on Majkee's direct word in relay-X2-research — the idea it is kept for and its return conditions; written 2026-11-26 23:44 UTC) · 2026-11-22 (relay X0 closed on Majkee's GO, relay X1 `relay-X1-probes` opened by him; origin bed stopped and closed by Majkee — moved to Solved; C04 custody entry added by the exec desk on his direct word; whole-folder custody entry added by the engineer) · 2026-11-21 (VIST line ledger merged in; reshaped to Open / Standing / Solved; first relay session row added; one prospective rule dropped in that step was restored after cartan's check, relay-X0-carryover cycle 06)
 by: nablarva.cartan (2026-11-19 text) · myShell (claude, home) — merge on Majkee's direct request 2026-11-21 ·
   engineer (trajectory, claude, home) — session-open row for relay-X0-carryover, 2026-11-21; origin-bed STOP row, 2026-11-22 ·
   exec desk's Astrobley child (codex, home) — C04 custody entry, 2026-11-21, on Majkee's direct word ·
   lead of relay-X2-research (flight, claude 689d87d0, home) — the `relay-X3-pty` entry under Standing, 2026-11-26, on Majkee's direct word;
-  the session-close rows, 2026-11-27; the session-open row for `relay-X3-tests` and the number note under Standing, 2026-11-29
+  the session-close rows, 2026-11-27; the session-open row for `relay-X3-tests` and the number note under Standing, 2026-11-29 ·
+  head of relay-X3-tests (flight, claude 4983b4d5, home) — the session-close rows for `relay-X3-tests`, 2026-12-02
 ---
 
 # relay · line X · ledger
@@ -24,23 +25,39 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
 
 ## Open
 
-- [ ] **`relay-X3-tests` — open since 2026-11-29** (Majkee's key K1): sandbox tests that describe how a pointer
-  travels between Claude Code and Codex sessions; they qualify no carrier. Head: the seat in the window `head`.
-  [STATUS](relay-X3-tests/STATUS.md) · [launcher](relay-X3-tests/RUNBOOK.md) ·
-  [his keys](architecture-X2-goal-plan/raw/decision.majkee.goal-plan.2026-11-27.md) ·
-  [the signed plan](architecture-X2-goal-plan/GOAL.plan.md), item 1. Code: branch `relay-tests`, folder
-  `toolbox/relaytest/`. Founding reference under L14: [the verdict](relay-X2-research/research-verdict.md).
-  Its test T6 answers, here, the one small question kept under the reserved pty chapter (Standing, below); the
-  finding returns to this ledger and that chapter stays unopened.
-  How this bed came about: [his assignment](relay-X2-research/raw/decision.majkee.original-intent.2026-11-27.md) ·
-  [his remarks with the GO](relay-X2-research/raw/decision.majkee.gate.2026-11-27.md).
+- [ ] **Carried out of `relay-X3-tests` (closed 2026-12-02).** Each item points to its home; this entry releases none.
+  - Not run there, in the [launcher](relay-X3-tests/RUNBOOK.md)'s order: T3 (T2 under Codex's automatic reviewer), T4 (the
+    token cost of a routine exchange), T5 (a Claude recipient), **T6** (the reserved pty chapter's one small question,
+    Standing below; still unanswered), and K3b (reading hcom's source).
+  - Code: branch `relay-tests` (`toolbox/relaytest/`, pushed) is not merged into `core`; that is Majkee's word. Its README
+    section on use from another group still says "sandbox" in its title; rename it with the next change there.
+  - The development queue Q1–Q9 ([queue](relay-X3-tests/queue.md)): Q1 a same-code T0 check, Q8 the token reader, Q9 a
+    host-wide lock around a live run (until then one group at a time, asked of Majkee).
+  - The test login home: proposal R1–R5 waits for Majkee ([proposal](relay-X3-tests/raw/proposal.sandbox-home.head.2026-12-01.md)).
+  - Germline: `pane-look` is deployed on home only; office and monitor need their own pull and `deploy.sh --germline-only`.
+    The loader `/germline` is ia-sync `ee061db`, a local commit on home, not pushed: separate germline design work
+    ([RETURN 51](relay-X3-tests/_bus/51.germline-engineer.return.md)). The link-check program is parked in ia-sync
+    (`_staging/codex/germline-whole-design.2026-10-29/raw/LINK-CHECK.parked.2026-12-02.md`); its first user is
+    `docs/test-places.md` (the eSharp side-quest's page). `panewake` moves to germline only after that layout is accepted.
+  - Private data between hosts (Majkee, [decision block 15](relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md)):
+    important private data has one copy, on home, above all the run evidence (Standing). Proposed: a small allowlist copy
+    over tailscale, never through Git; check @ferry and ia-sync `SYNC_DISCIPLINE.md` first. No owner yet.
+  - For Majkee: ASK A3 (the T1 steps for his journal) exists only in `relay-X3-tests/ASK.majkee.md` on home, never
+    committed: he pastes it or says "open it". The instruction files exceed the 120-line rule of `~/AGENTS.md`
+    (`~/.codex/AGENTS.md` 115 + `AGENTS.md` 79).
+  - The sibling bed `session-window-X1-surface` keeps its start scripts in `~/.cache/nablarva/session-window/`, a cache
+    folder outside Git; its owner moves them.
 - [ ] **The count of the operator's interventions** (the verdict's falsifier; threshold accepted by Majkee 2026-11-26:
   three in fifty consecutive routine pointers). Rule: [poke log of X2](relay-X2-research/raw/pokes.log.md), the quoted
   block before p11. State at X2's closure: seven routine pointers (p11 to p17), none where he had to step in. State on 2026-11-29: ten —
   p18 of X2 and p01, p02 of `architecture-X2-goal-plan` added, none where he had to step in; that bed's
   [poke log](architecture-X2-goal-plan/raw/pokes.log.md) holds any later ones until `relay-X3-tests` takes the window over. The
   next bed of the line that pokes carries the field and the rule in its own log and continues the window; planned
-  samples are skipped, a blank is unknown.
+  samples are skipped, a blank is unknown. State at the close of `relay-X3-tests`, 2026-12-02:
+  `architecture-X2-goal-plan`'s log ends at p06 (routine pointer 13 of the window, none stepped in); the
+  [poke log of relay-X3-tests](relay-X3-tests/raw/pokes.log.md) has p01–p75: yes 1 (p17), conditional 1 (p21), blank 2
+  (p08, p11). The falsifier (more than two in fifty consecutive) is not reached. The next relay bed that pokes continues
+  the window from that log.
 - [ ] Open work carried out of relay X1 (handoff §2) — lines 8 to 19 of the X0 release menu and the U01 capture, never released;
   the cases X0-U01 … X0-U06; the parked exit race; the paper receiver contract. New from X1's packets, nothing tried: how long an
   accepted `codex queue` message is kept and what releases it (of two that did not arrive within their watch, one arrived
@@ -93,11 +110,28 @@ observation approach (L20) and as the origin bed; it no longer has a separate li
   canonical location is `~/reposoma/raw.guides/bus/res/file-poke.md`; not owned by the one VIST bed. RUNBOOKs
   using it carry its retirement obligation. Preserve launched/frozen RUNBOOKs; retain a retired chapter pointer
   while surviving references need it.
+- **Tools and private data left by `relay-X3-tests`** (2026-12-02; the private ones: keep, never delete, never push):
+  - `pane-look`, a look before typing into a pane: global germline program, source `~/ia-sync/germline/programs/pane-look/`,
+    installed per host in `~/.germline/programs/pane-look/`; `AGENTS.md` points to it. `panewake`, a finite wake for a
+    seat's own pane: `toolbox/panewake/`. Both are in the bus chapter's section "Tools that help".
+  - `relaytest`, isolated test runs: branch `relay-tests`, `toolbox/relaytest/`. Its README covers use from another group;
+    the daily cap is shared host-wide; each group's witness rule is in its own RUNBOOK. The offline test loop is
+    `python3 toolbox/relaytest/run.py --watch` in that checkout, restarted by hand.
+  - Private, on home only, outside Git: the run evidence `~/.local/share/nablarva/relaytest/runs/` (20 runs; holds run
+    secrets; `runs.md` and the audits rest on it; one copy) and the CACHE builders `~/.local/share/nablarva/continuity/`
+    (one-bed copies with this bed's ids). The test login home `~/.local/share/nablarva/sandbox-home/` is Majkee's; it
+    never travels, and each host signs in on its own.
+  - Disposable: the bed's `CACHE.*.md` cards and their backups (rebuilt from transcripts), and the head's scratchpad.
 - No new session, component ownership, implementation or transport release is created by this ledger.
   No current next action or gate verdict lives here.
 
 ## Solved
 
+- [x] relay X3 `relay-X3-tests` closed, 2026-12-02 (Majkee: "this work is Ok, we can close session from this side",
+  [decision block 14](relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md)). T0, T1, T2 and both halves of T2b passed,
+  witnessed ([runs](relay-X3-tests/runs.md); [corrections](relay-X3-tests/raw/corrections.packet.2026-12-01.md)); his GO on the
+  packet is decision block 12 · [STATUS](relay-X3-tests/STATUS.md) ·
+  [process record](../observations/relay-X3-tests.flight.2026-12-01.md) · closing commit after nablarva@48630fa
 - [x] Routing split decided: future communication/coordination development follows relay; VIST keeps observation ·
   [decision](vist-X0-helloWorld/raw/decision.shared-file-poke-relay.majkee.2026-11-19.md) · nablarva@97b261c
 - [x] Shared file-poke chapter/manifest and RUNBOOK guide/template carry-forward published · reposoma@ec1aae0

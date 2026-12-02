@@ -196,3 +196,206 @@ How the head reads it:
   Then it appended a blank line and one checkbox note.
 - Not committed anywhere: `.majkee/` stays out of git, as always.
 - The seal stands for everything else.
+
+## 11 · 2026-12-01, about 01:52 UTC (his message to the head) — the blind check goes to a Codex auditor
+
+Verbatim:
+
+> start audit now: but please ask this one because most of today work is claude, so this one is codex agent: `$36 | 4 auditor @64 | %66`, small brief will help to orient.
+
+How the head reads it:
+- **The RUNBOOK's blind check** ("audit2 checks the packet once, blind") goes to the **Codex auditor** in window 4,
+  pane %66, not to audit2 (Claude Fable). The reason: a second vendor's eyes on mostly Claude-made work.
+- **The pane:** tmux reports session `$62` for window `@64` / pane `%66`. Majkee wrote `$36`; the window and pane
+  match, so the head took the pane.
+- **A small brief** that orients without giving the head's reading: POINT 44.
+
+## 12 · 2026-12-01, about 02:05 UTC (his message to the head) — GO on the packet, with a few things first
+
+Verbatim:
+
+> I'll say GO, but there can be few things.
+> 1. Your precessor warns that testing can be lost, I men some automations.
+> 2. That would be best maybe to read some last of his words in transcript. I stopped this session on I assume Sunday. Also flight: `claude --resume 2442ac43-b5e7-405d-8eb2-121ec81eb78a`
+
+How the head reads it:
+- **GO on the relay-X3-tests packet** (ASK A9), with the corrections in `raw/corrections.packet.2026-12-01.md`.
+- **Before the close: protect the automations that could be lost.**
+- **The predecessor's transcript** (`2442ac43…`) is the lead of session-window-X1-surface. Its last turn was
+  2026-11-26 04:48 UTC, a Thursday, not Sunday. Its closest words: its start scripts "are in
+  `~/.cache/nablarva/session-window/`, outside Git, and have never been run."
+- **No explicit "tests can be lost" line was found** in its text. The same warning, as a principle, is the Flight
+  scar G-51: "a receipt only its author can find is a diary; the cure is a pointer at decision time, not a ledger".
+
+## 13 · 2026-12-01, about 04:25 UTC (his message to the head) — the reply to a file; toolbox is fine; germline or a ledger pointer?
+
+Verbatim:
+
+> 1. Can you give me whole output your last to file.
+> 2. toolbox looks fine, what baout `.germline` shape (contoller). Or have at least pointer in ledger (in that case it can gave be subchapter in `/guide ledger` subchapter). Say, so, what will be the best from yur angle of sight, you may consult wit any agent.
+
+How the head reads it:
+- **1:** the head's reply to block 12 goes to a file, unchanged: `raw/automations.at-risk.head.2026-12-01.md`.
+- **2:** item 1 of that proposal (scripts into tracked `toolbox/` folders) is fine with him. He asks the head's view on
+  where the rest belongs: a `.germline` shape (his word: "controller"), or at least a pointer in the line ledger,
+  possibly as a subchapter of a `/guide ledger`. The head may consult any agent.
+- **Not answered yet:** item 3 of the proposal (its own tmux window for the offline test loop). Until he says yes, the
+  loop stays tied to the head's session.
+
+## 14 · 2026-12-01, about 05:00 UTC (his message to the head) — H7 is OK, close from this side; a germline builder to consult
+
+Verbatim:
+
+> 0. haven read the file already but going to do soon.
+> 1. this work is Ok, we can close session from this side. I mean fulfilling intents.
+> 2. houston will not answer probably question of `.germiline`, because here we do not have enough information. I am going to wake in pane: `$36 | 6 lead @68 | %70` germline builder whocan explain - consult, what all can germline do - this is my offer.
+> 3. last lines of transcript of your rredecessor can answer where he parked his tools `2442ac43-b5e7-405d-8eb2-121ec81eb78a` - i cn wake instead germline builder to answer.
+> 4. some of scripts can be property of project, some of developer team.
+> my lean is germline for developing team proprty, toolbox where belonging to project itself.
+> 5. 'ofline test loop' - how can I understand it?
+
+How the head reads it:
+- **1:** the H7 work is OK, and the head may close the session from its side by carrying out the intents (H3–H7).
+- **2:** Houston is not asked about germline. Majkee wakes a germline builder in window 6 `lead`, pane %70 (tmux
+  reports session `$62`; the window and pane match). The head prepares the questions: `_bus/45.head.consult.germline.md`.
+- **3:** the head read the predecessor's last replies itself: the start scripts are in `~/.cache/nablarva/session-window/`
+  (two start scripts, two status-line scripts, two settings files, a README). No one needs to be woken for this.
+- **4:** his lean: **germline for what belongs to the developer team, `toolbox/` for what belongs to the project.**
+  Where each helper goes waits for the builder's answer. `relaytest` is the project's and stays in `toolbox/`.
+- **5:** a question; the head explains the loop.
+
+## 15 · 2026-12-01, about 16:40 UTC (his message to the head) — germline vs toolbox, caches on all hosts, "to be found by case"
+
+Verbatim:
+
+> i can only repeat this: 
+> 1. .germline is agent/team property for executions in general. I want have something more common like for laravel is laravel -boost, so self learning and flushing out later project necessary not harness in tight meaning (based on vendor build) but vendor neutral.
+> 2. scripts which are self project tool (so nablarva behaviour for generic operation) - part of build, some self contained set of operation like nablarva would be an app.
+> 3. I understand, that line between this two types can be thin, but plainly i can say: one should be for developing of project itself, second something, what project can use as its own tool.
+> 4. caches: I would be glad if they in case, when holds something important travel on all hosts. Understand the safety, so `.gitignote` + mechanism how to push to another host by bash f.e.
+> 5. But nomather what and where, most important is "to be found by case" -> so lets say that all working groups from now will use relay meachanism in latest stage. Groups who take care about test in sandbox or need it, they need access to sandbox,...
+> 6. What is your own oppinion.
+
+How the head reads it:
+- **1–3, his rule:** `.germline` = what the team uses to develop (vendor-neutral, grows with experience, like Laravel
+  Boost for Laravel). `toolbox/` = what nablarva itself does, as an app.
+- **4:** private data worth keeping should reach every host: kept out of Git, moved by a small bash mechanism.
+- **5:** findability comes first. **His direction:** from now on, all working groups use the relay mechanism in its
+  latest stage, and groups that test in the sandbox get access to it. The head reads this as his direction, not yet
+  a flag.md lock; a lock text is drafted only if he asks.
+- **6:** a question; the head answers in `raw/automations.at-risk.head.2026-12-01.md` §4.
+
+## 16 · 2026-12-01, about 16:53 UTC (his message to the head) — pane-look to the global germline?
+
+Verbatim:
+
+> I copied all your points to me to read, but about point `(1)` -> pane look, can we move to general germline, in other words, every project builders can reach it (~/ia-sync DEPLOY culture), not only project bond, or you have different opinion about.
+
+How the head reads it:
+- A proposal and a question: `pane-look` belongs in the **global** germline (`~/ia-sync/germline/`, deployed to
+  every host's `~/.germline/`), so builders in every project can reach it, not only nablarva. He asks the head's view.
+- **His answer (2026-12-01 16:57 UTC), verbatim:** "yes, hand it to the germline engineer, please." → POINT 49 to the germline
+  engineer (pane %70). No nablarva commit of pane-look.
+
+## 17 · 2026-12-01 17:16 UTC (his message to the head) — push and deploy pane-look; teach the eSharp seat the sandbox
+
+Verbatim:
+
+> A. plaease let germline engineer via `subagent: astrobley " push and deploy here"`.
+> ---
+>
+> B. please can you learn orchestrating colleague whole sandbox includng second claude|codex logins - this one `$36 | 0 eSharp @75 | %77`. or if you consider also another thing valuable to explain.
+
+How the head reads it:
+- **A:** the germline engineer, through its subagent astrobley, **pushes** ia-sync `ebdee5f` (pull before push) and
+  **deploys** the germline leg **on this host** (home). The other host is not covered. → POINT 49, Addendum 1.
+- **B:** the head teaches ("learn" = teach) the colleague in window 0 `eSharp`, pane %77 (tmux reports session `$62`),
+  the whole sandbox, including its second Claude and Codex logins, plus anything else worth explaining. → BRIEF 50.
+
+## 18 · 2026-12-01 23:33 UTC (his message to the head) — on RETURN e15: three hosts mirror; the keeper as a germline loader
+
+Verbatim:
+
+> 1. project is shared above three hosts. Each host has 100% same file placement mirroring. Germline can work if host installation is applied and confirmed in some amedment or rigistry, project config, whatever what must be checked.
+> 3. nice idea -> houston, so `card` for him or you mean germline pointer as auto-subagent on cheaper model `codex: Terra| claude: Sonnet` or skill? If harness -> prefere : germline when i can have some easy slash loader helping pane|window can load me to germline pointer for agent.
+
+How the head reads it:
+- **1:** my reason "host-bound facts would be wrong on the other host" is false. Three hosts (home, office, monitor in
+  ia-sync `machines.json`) mirror file placement exactly. Germline is fine **if** each host's install is applied and
+  confirmed somewhere that can be checked. → the placement question is decided by ownership only.
+- **3:** he asks what I meant for the keeper's link check: a new Houston card, a germline pointer run as a subagent on a
+  cheaper model (Codex: Terra, Claude: Sonnet), or a skill. If it is harness, he prefers **germline**, reached by an easy
+  **slash loader** that lets a seat in any pane or window load a germline program.
+→ eSharp/_bus/15.head.return.md, Addendum 1 (head's answer, for the manager and for him).
+
+## 19 · 2026-12-01 23:54 UTC (his message to the head) — GO for the germline POINT; the missing wire; keep the knowledge
+
+Verbatim:
+
+> 1. yes, send the POINT to germline engineer
+> 2.  my reading from your text is "missing wire here in nablarva".
+> 3. program sounds fine - still we need to not lost knowledge for next sessions as same as scripts.
+> FYI: sonner or later i will use .germline loader mechenism, at least for me or fast `frontmatter` reading for agents. To get is closesst as possible to harness itself.
+
+How the head reads it:
+- **1:** GO for a POINT to the germline engineer (%70): the loader first; the link check when the test-places page is promoted. → POINT 51.
+- **2:** he reads a missing wire in nablarva. The head checked: `AGENTS.md`, `PROJECT.yaml` and `PROJECT-DESIGN.md`
+  point only at Houston's germline files; nothing points at `~/.germline/programs/`. Confirmed.
+- **3:** the program is fine, but what it knows must survive into the next sessions, as scripts do in Git.
+- **FYI:** he will use the loader himself; agents should list programs by reading frontmatter only, the way the
+  harness discovers skills. → POINT 51 item 2.
+
+## 20 · 2026-12-02 01:13 UTC (his message to the head) — the germline engineer's word after reconciling `.germline`; inform eSharp
+
+Verbatim:
+
+> `[hand relay]` from `germline engineer` after reconsiliation `.germline` state. Sory for my pushing on it to hurry work:
+>
+> `Proceed with standard guides for Nablarva’s current needs. Reference existing germline operations where available. General germline program packaging and loading remain separate design work; they are not prerequisites for this documentation.`, Can you inform also `eSharp` here: `eSharp @75 | %77`
+
+How the head reads it:
+- The test-places documentation goes ahead now, in nablarva's normal doc homes. It cites only germline operations that
+  exist and are installed (`pane-look`; Houston's audit). The loader (`ee061db`, local, not pushed, not installed) and
+  the link-check program (parked) are separate design work and do not block the page.
+- Inform the eSharp manager (pane %77). → eSharp/_bus/15.head.return.md, Addendum 2.
+
+## 21 · 2026-12-02 01:44 UTC (his message to the head) — yes to the AGENTS.md line and the bus chapter; is anything lost?
+
+Verbatim:
+
+> yes to both.
+> Are we sure that nothing is lost?
+
+and, sent while the head was checking:
+
+> You may ask for full audit  also including caches from: `$36 | 10 audit2 @101 | %103`
+
+How the head reads it:
+- **Yes to both:** (1) the AGENTS.md line on team programs (text in the head's reply after block 20: names only the
+  installed `pane-look`), committed by the controller; (2) the bus chapter section
+  (`raw/draft.bus-tools.head.2026-12-01.md`) applied to `~/reposoma/raw.guides/bus/res/file-poke.md`, one reposoma commit.
+- **Is anything lost:** not to be answered from the head's own memory. The audit2 seat (window 10, pane %103, Claude)
+  audits it independently, caches included. → BRIEF 52. The ledger close and the closing commit (H6) wait for its return.
+
+## 22 · 2026-12-02 01:48 UTC (his remark to the head) — no more pruning; bus files may go to .gitignore later (not a plan)
+
+Verbatim:
+
+> We are not pruning anymore, because continuity. after git update I can put bus files to `.gitignore` to spare git on remote bites. Only saying, not tought plan.
+
+How the head reads it: a remark, not a decision. Beds are no longer pruned (continuity), so the bed copies of the
+promoted notes stay. Ignoring `_bus/` files later is an idea he names, not a plan; nothing changes now.
+
+## 23 · 2026-12-02 01:56 UTC (his message to the head) — the harvest goes to the auditor
+
+Verbatim:
+
+> Saw `agol` failed because safeguard. I have to reconfigure.
+>
+> ---
+>
+> Instead agol you may give same instructions to auditor than -> collection.
+
+How the head reads it: he reconfigures @agol himself. This time the Codex auditor (pane %66) writes the harvest with
+the same instructions @agol had, as at the relay-X1-probes close (`harvest.2026-11-26.auditor.md`); the head collects it (checks,
+indexes, commits at H6). → BRIEF 54.
