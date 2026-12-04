@@ -1283,3 +1283,21 @@ How the head reads it:
 - **Yes** to `~/reposoma/raw.guides/bus/res/carriers.md`, built from the general parts of `02.carriers.md`.
 - **In line:** it waits its turn in the queue end (`04.tasks.md` item 6); not dispatched before RETURNs 114–117 and
   the commit. A colleague drafts it; the head does not write it itself.
+
+## 65 · 2026-12-04 06:02 UTC (his message to the head) — nablarva's tracked `.majkee/` stays as is; E1 one file; G1 reposoma to audit2
+
+Verbatim:
+
+> 1. ok, if safe, let as is. I think i wanted to normalise naming and placement ad forgott. That is mine theory. I can live with that files would be public bcause there is nothing more dnagerous than in therapy.
+> 3. E1 one file yes, 2. reposoma G1 to audit2
+
+How the head reads it:
+- **1 · nablarva's tracked `.majkee/` stays tracked and public.** It is not a vault in the L22′ sense. "Safe" as far as
+  the head can show: RETURN 116's scan found none of the secret shapes in those four files; the head did not read
+  the prose, and Majkee judges it no riskier than the therapy records. So **nablarva leaves G1**: cleaning `.hlm/`
+  from history would hide nothing while the same files are public in the tree. No nablarva force push, no commit-id
+  change in nablarva.
+- **3 · E1: one file.** `relay-X.ledger.md` is reshaped in place to A → B → C → D with short prose and one pen
+  (RETURN 115), keeping Houston's two constraints (consult 2026-12-02). In line, by a POINT.
+- **2 · G1, reposoma only, goes to audit2** for the plan audit (RETURN 116 and its private plan). Execution still needs
+  his confirmation after the audit, and a fresh freeze-time inventory.

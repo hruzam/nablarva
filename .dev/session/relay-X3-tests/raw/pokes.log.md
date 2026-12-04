@@ -1068,3 +1068,16 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 ## p151 — successor head → germline engineer (%70, codex) · `codex queue` · task pointer (POINT 117: `.hlm/` custody, wipe, rsync row; after 116)
 
 - queued 05:28:27Z · no look needed · operator had to step in: no
+
+## p152 — successor head → audit2 (pane %103, claude) · typed · task pointer (POINT 119: G1 plan audit, reposoma only)
+
+- looked: settled yes, caret x=2, input row empty; read back, Enter at 06:03:20Z
+- line: `[POINT 119] … -> read …/_bus/119.head.point.md ; ack: write …/_bus/119.audit2.return.md ; no poke`
+- (POINT 120 to dev-cartan went by `codex queue`: no entry, block 62)
+- operator had to step in: no
+
+## p153 — successor head → audit2 (pane %103, claude) · typed · recheck pointer (POINT 119, round 1: the germline engineer's fix1)
+
+- looked: settled yes, input row empty; read back, Enter at 06:16:05Z
+- why the head relays: audit2's seat cannot run `codex queue` (RETURN 119); the pair loop goes through the head
+- operator had to step in: no

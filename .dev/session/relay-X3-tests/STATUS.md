@@ -17,6 +17,8 @@ checkpoint: >
   deployed on home), the bus chapter got a Tools section (reposoma 205f8be), AGENTS.md points to team programs
   (core 48630fa). A loss audit (_bus/52.audit2.return.md) and the observations harvest (auditor) were done.
 in_flight:
+- '06:17 UTC (12-04): E1 done: ledger one file (254 -> 140 lines), Claude check PASS after one fix round (POINT 120). G1 plan reposoma-only: audit2 PASS after one round (POINT 119; head carried the pointers, audit2 cannot codex queue). Waiting for Majkee: A or B, the 3 messages, the 21 stashes, the window. Commit POINT 121.'
+- '06:03 UTC (12-04): 2063f4b on origin (blocks 57-64). Block 65: nablarva .majkee/ stays public, nablarva out of G1; E1 one file -> POINT 120 (dev-cartan, then a Claude check); G1 reposoma plan -> POINT 119 (audit2, pair loop with the germline engineer, one return).'
 - '05:36 UTC (12-04): RETURN 114: relay-tests fast-forwarded a9c9b29 -> 127d158, pushed, 377 tests OK, loop green (head verified on origin). RETURN 115: blind E1 view = one file, cut the prose, one pen. RETURN 116: G1 survey, plan private; far bigger than sheet 08 (23 stashes, mail clones, 571 citing files); nablarva tracks a .majkee/ root holding the same 4 blobs as old .hlm/ -> scope question to Majkee before audit2.'
 - '05:28 UTC (12-04): block 61: L22 retired, L22′ last bullet + record lines edited in flag.md (head, on his word). POINT 117 queued after 116: .hlm custody on home, wipe office + monitor, drop its private-rsync row.'
 - '05:19 UTC (12-04): sheet 08 filled (block 60). G10 done (RETURN 113). G11 + T settled (02 §6). POINT 114 F fast-forward (controller), 115 E1 blind check (auditor), 116 G1 survey read-only (germline engineer). L22 erase: not only .hlm, wording proposed. Queue end in 04.'
