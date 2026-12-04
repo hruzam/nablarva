@@ -1301,3 +1301,82 @@ How the head reads it:
   (RETURN 115), keeping Houston's two constraints (consult 2026-12-02). In line, by a POINT.
 - **2 · G1, reposoma only, goes to audit2** for the plan audit (RETURN 116 and its private plan). Execution still needs
   his confirmation after the audit, and a fresh freeze-time inventory.
+
+## 66 · 2026-12-04 06:24 UTC (his answers to the head's four G1 questions) — B; redact; drop all stashes; everybody may talk to anybody
+
+Verbatim (he answered under the head's list):
+
+> 1. G is reposoma? Missing option A, but yes similar thing as offering B I made once before. Because leaked `.env/`
+> 2. redact
+> 3. dlete all stashes (if meaning is git stash), I commited them all, they were provisional, I should learn to delete them when doing manualy git operations.
+> 4. of course. We can say everybody can comunicate with anybody unless it is specificaly forbidden  from some reason.
+
+How the head reads it:
+- **1 · G1 is reposoma only. Route B:** he deletes the GitHub repository himself, it is created again empty, and the
+  cleaned history is pushed normally. He has done the same before (a leaked `.env/`). The head's list had left option
+  A unexplained; the head explains it in its answer, for the record. He still opens the window and presses delete.
+- **2 · Redact** the three commit messages that name vault paths, in the same rewrite pass.
+- **3 · Drop all Git stashes** (he committed their work; they were provisional). The head keeps the G10 way: a private
+  copy first, then the drop, on every host and repo of this line.
+- **4 · Yes, `codex queue` for audit2's seat. General rule: every seat may talk to every seat, unless something
+  specifically forbids it.** (Into `02.carriers.md` §2, and into the carriers chapter.)
+
+## 67 · 2026-12-04 07:34 UTC (his answers) — the G1 gate is free; redaction notes yes with the original kept; carriers.md stays; poke log by the head's lean; which "key"?
+
+Verbatim:
+
+> 1. gate is free, nobody is commiting now, can I commit in case I found some uncomited work? Because I have permanently opened few scratch-pad files belonging to journal/.
+> 2. yes, but not have to be totaly lost (forgoten i unoticed vault)
+> 3. yes
+> 4. your lean
+> 5. what is target you are speaking of, if you think that should be said out of loud, please for hints.
+
+(He also pasted reposoma's `git status`: two modified files, one card and the bus GUIDE, and the untracked carriers chapter.)
+
+How the head reads it:
+- **1 · The G1 window can open.** He first commits his own uncommitted work in reposoma; the freeze starts after he
+  says it is pushed. Files inside the vault (his journal scratch files) are ignored by Git: they need no commit and
+  G1 never touches them on disk.
+- **2 · A head may add a dated privacy note to another seat's frozen file**, but the original is not lost: a private
+  copy is kept (in a private folder, not in Git).
+- **3 · The chapter keeps the name `carriers.md`.**
+- **4 · The poke log records every line typed into a Claude pane, whoever types it.**
+- **5 · He asks which key the head meant.** The head checked the vault history (values masked, counts only): the long hex
+  strings are SHA-256 checksums (307), Git object ids and GitHub links (74), and one machine id in a systemd log line.
+  No API key or token: nothing to rotate.
+
+## 68 · 2026-12-04 09:53 UTC (his message to the head) — G1: go
+
+Verbatim:
+
+> ok, thx -> go
+
+How the head reads it:
+- **The G1 window opens.** His own reposoma work is pushed (card `28ec148` by the germline engineer; nothing else of
+  his pending). The germline engineer runs the plan up to the gate before the delete; audit2 checks the proofs; then
+  the head hands Majkee the delete. His journal (ignored, on disk) stays untouched (the head's answer before the go).
+
+## 69 · 2026-12-04 14:40 UTC (his message to the head) — reposoma deleted on GitHub
+
+Verbatim:
+
+> "hruzam/reposoma" was successfully deleted.
+
+How the head reads it:
+- **He pressed delete** on the verified repository (id 1262497819, READY 131). The germline engineer now creates it
+  again as private, pushes the cleaned history and runs the fresh-mirror proofs (POINT 132); audit2 checks before public.
+
+## 70 · 2026-12-04 15:09 UTC (his messages to the head) — G1 closed; reposoma stays public; send the two commits
+
+Verbatim:
+
+> It was public only from one reason, to be reached with chatbots. Their connectors failed on private. But last test I made is 2 months old.
+
+> yes, send 1 and 2, keep reposoma public
+
+How the head reads it:
+- **reposoma stays public.** The head's test today (claude.ai GitHub connector): public reposoma readable, a private repo
+  answers 404; his reason still holds. A future switch to private waits for a passing connector test.
+- **Item 1:** the carriers chapter in reposoma, after the auditor rechecks the block-67 lines, committed by the germline engineer (POINT 136).
+- **Item 2:** the controller commits this bed's files in nablarva (POINT 137).
+- G1 closed today (RETURN 134 §Resume); delayed proof due 2026-12-09 14:49:51 UTC (germline engineer through the head).

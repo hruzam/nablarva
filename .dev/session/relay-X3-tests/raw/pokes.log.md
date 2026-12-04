@@ -1081,3 +1081,145 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - looked: settled yes, input row empty; read back, Enter at 06:16:05Z
 - why the head relays: audit2's seat cannot run `codex queue` (RETURN 119); the pair loop goes through the head
 - operator had to step in: no
+
+## p154 — successor head → harness-claude (pane %112, claude) · typed · task pointer (POINT 122: the carriers chapter)
+
+- looked: settled yes, input row empty; read back, Enter at 06:20:36Z
+- operator had to step in: no
+
+## p155 — successor head → audit2 (pane %103, claude) · typed · recheck pointer (POINT 125: the amended G1 plan, round 2)
+
+- looked: settled yes, input row empty; read back, Enter at 06:43:48Z
+- audit2 may now queue the author directly (hook 0b9297f, block 66)
+- operator had to step in: no
+
+## p156 — successor head → harness-claude (pane %112, claude) · typed · POINT 127 (block 67 edits to the carriers chapter)
+
+- looked: settled yes, input row empty; read back, Enter at 07:34:43Z
+- operator had to step in: no
+
+## G1-129-decisionRag — Cartan → decisionRag %105
+
+- 2026-12-04T09:58:28.545595+00:00; pane-look settled/idle, x=2 dim suggestion, exact wrapped request read back then Enter once.
+- Line: [G1 FREEZE 129] read `_bus/129.freeze-request.md`; hold writers including children; ack `_bus/129.freeze.decisionRag.md`; no poke; hold until release.
+
+## G1-129-head — Cartan → head %78
+
+- 2026-12-04T09:59:12.051296+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] read `_bus/129.freeze-request.md`; hold writers including children; ack `_bus/129.freeze.head.md`; no poke; hold until release.
+
+## G1-129-harness-claude — Cartan → harness-claude %112
+
+- 2026-12-04T09:59:12.283392+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] read `_bus/129.freeze-request.md`; hold writers including children; ack `_bus/129.freeze.harness-claude.md`; no poke; hold until release.
+
+## G1-129-audit2 — Cartan → audit2 %103
+
+- 2026-12-04T09:59:12.506869+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] read `_bus/129.freeze-request.md`; hold writers including children; ack `_bus/129.freeze.audit2.md`; no poke; hold until release.
+
+## G1-129-eSharp — Cartan → eSharp %77
+
+- 2026-12-04T09:59:44.916806+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] Majkee block 68; hold all reposoma clones and active children until explicit release; acknowledge clone/writer scope; no poke. Read `_bus/129.freeze-request.md`; ack `_bus/129.freeze.eSharp.md`.
+
+## G1-129-dev-trajectory — Cartan → dev-trajectory %107
+
+- 2026-12-04T09:59:44.948470+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] Majkee block 68; hold all reposoma clones and active children until explicit release; acknowledge clone/writer scope; no poke. Read `_bus/129.freeze-request.md`; ack `_bus/129.freeze.dev-trajectory.md`.
+
+## G1-129-claude-rag — Cartan → claude-rag %116
+
+- 2026-12-04T09:59:45.005468+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] Majkee block 68; hold all reposoma clones and active children until explicit release; acknowledge clone/writer scope; no poke. Read `_bus/129.freeze-request.md`; ack `_bus/129.freeze.claude-rag.md`.
+
+## G1-129-seswin-lead — Cartan → seswin-lead %80
+
+- 2026-12-04T09:59:45.024244+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] Majkee block 68; hold all reposoma clones and active children until explicit release; acknowledge clone/writer scope; no poke. Read `_bus/129.freeze-request.md`; ack `_bus/129.freeze.seswin-lead.md`.
+
+## G1-129-atlas — Cartan → atlas %89
+
+- 2026-12-04T09:59:45.392452+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] Majkee block 68; hold all reposoma clones and active children until explicit release; acknowledge clone/writer scope; no poke. Read `_bus/129.freeze-request.md`; ack `_bus/129.freeze.atlas.md`.
+
+## G1-129-office-seat — Cartan → office-seat %0 on office
+
+- 2026-12-04T09:59:45.781418+00:00; pane-look settled/idle, x=2 empty or dim suggestion; exact wrapped line read back, Enter once.
+- Line: [G1 FREEZE 129] Majkee block 68; hold all reposoma clones and active children until explicit release; acknowledge clone/writer scope; no poke. Full standalone line and exact readback in private freeze/office-seat.paste. Ack private freeze/office-seat.ack.md on office.
+
+## p157 — successor head → audit2 (pane %103, claude) · typed · POINT 130 (G1 receipts before the delete)
+
+- looked: settled yes, input row empty; read back, Enter at 10:10:59Z
+- operator had to step in: no
+
+## p158 — successor head → audit2 (pane %103, claude) · typed · POINT 133 (G1 private replacement before public)
+
+- looked: settled yes, input row empty; read back, Enter at 14:46:03Z
+- operator had to step in: no
+
+## G1-135-release-head — Cartan → head %78
+
+- 2026-12-04T14:57:13.902290+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: head and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.head.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-audit2 — Cartan → audit2 %103
+
+- 2026-12-04T14:57:13.922115+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: audit2 and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.audit2.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-decisionRag — Cartan → decisionRag %105
+
+- 2026-12-04T14:57:13.936312+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: decisionRag and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.decisionRag.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-harness-claude — Cartan → harness-claude %112
+
+- 2026-12-04T14:57:13.952715+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: harness-claude and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.harness-claude.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-eSharp — Cartan → eSharp %77
+
+- 2026-12-04T14:57:13.990104+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: eSharp and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.eSharp.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-dev-trajectory — Cartan → dev-trajectory %107
+
+- 2026-12-04T14:57:14.016688+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: dev-trajectory and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.dev-trajectory.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-claude-rag — Cartan → claude-rag %116
+
+- 2026-12-04T14:57:14.039578+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: claude-rag and children are released from the reposoma hold. Three main clones realigned; mail clones reserved for scheduler. Your reading limit remains. Ack /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.claude-rag.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-seswin-lead — Cartan → seswin-lead %80
+
+- 2026-12-04T14:57:14.076925+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: seswin-lead and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.seswin-lead.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-atlas — Cartan → atlas %89
+
+- 2026-12-04T14:57:14.153143+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: atlas and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.atlas.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-myShell — Cartan → myShell %61
+
+- 2026-12-04T14:57:14.255330+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan, POINT134/135: myShell and children are released from the reposoma hold on the three realigned main clones. Read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/135.release.md ; ack _bus/135.release.myShell.md ; no poke.
+- Authorized named release under POINT134/135; not a completion poke.
+
+## G1-135-release-office-seat — Cartan → office-seat %0 on office
+
+- 2026-12-04T14:57:15.380837+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
+- Line: [G1 RELEASE 135] Cartan on home, POINT134/135: office-seat/Trajectory and children are released from the reposoma hold. All three main clones are realigned with files preserved; normal authority applies. Mail clones reserved for scheduler; Cartan restarts timers. Do not publish old backup history. Ack /home/hruzam/.local/state/ia-sync/reposoma-g1-run-2026-12-04-point129/point135/office-seat.release.md on office. No poke.
+- Authorized named release under POINT134/135; not a completion poke.
