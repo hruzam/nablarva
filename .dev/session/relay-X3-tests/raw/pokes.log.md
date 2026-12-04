@@ -1054,3 +1054,17 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 
 - no look needed (queue types nothing); queued about 13:15:15Z (this entry goes into the same commit)
 - operator had to step in: no
+
+## p147 — successor head → controller (pane %59, codex) · `codex queue` · task pointer (POINT 113: G10, drop the three stashes after a private copy)
+
+- no look needed (queue types nothing); queued at 01:26:53Z (2026-12-03/04, Majkee present, block 58)
+- operator had to step in: no
+
+## p148–p150 — successor head → controller (%59), auditor (%66), germline engineer (%70) · `codex queue` · task pointers
+
+- p148 POINT 114 (F, fast-forward `relay-tests`) queued 05:19:02Z · p149 POINT 115 (E1 blind check) queued 05:19:02Z · p150 POINT 116 (G1 survey, read-only) queued 05:19:03Z
+- no look needed (queue types nothing) · operator had to step in: no
+
+## p151 — successor head → germline engineer (%70, codex) · `codex queue` · task pointer (POINT 117: `.hlm/` custody, wipe, rsync row; after 116)
+
+- queued 05:28:27Z · no look needed · operator had to step in: no

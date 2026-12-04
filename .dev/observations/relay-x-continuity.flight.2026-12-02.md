@@ -50,3 +50,32 @@
 
 - Did holding the rail while Majkee slept keep the right line between "reversible, predicted" and "his word"?
 - Is a head that verifies others but not its own task text the G-50 pattern again?
+
+## Interview, part 1 (2026-12-04, decision blocks 57–64)
+
+**How the coordination should run.** Majkee saw the sequential work hold, and asked whether another coordination fits
+(block 57). His idea (block 60): each card holds its own team (executor ↔ auditor), the head only navigates; a light
+attention gate; or many groups stay eSharp's field. The head's answer, which he accepted (block 62):
+
+- **The head's pain was not chaotic input.** Returns are files and nobody pokes the head, so the bus stayed calm.
+  The pains were:
+  - **bookkeeping:** dropping three stashes took six records;
+  - **relayed failures:** each FAIL → fix → recheck (B1, G7) passed through the head, three POINTs each;
+  - **typing into Claude panes:** the look, the guard, approval dialogs;
+  - **compaction:** every Claude seat lost its working memory at once (block 57).
+- **The picture:**
+  - one small group per bed: head, executor, an auditor of the other brand, controller;
+  - shared seats by POINT only; one-shot work to subagents;
+  - the card names executor and auditor, who loop on their own and return once (PASS, or a stop after three FAILs);
+  - one record per step (the POINT/RETURN pair); STATUS one line per wave;
+  - sequence inside a pair, parallel between pairs when their files do not overlap.
+- **Applied at once:** the poke log is for Claude ↔ Claude only (block 62, `02.carriers.md` §4).
+
+**A blind check overturned an anchored one.** The E1 draft that saw Majkee's lean recommended a folder. The auditor,
+kept away from that lean, recommended one file and shorter prose (RETURN 115). Lesson: a seat that is handed the
+operator's lean tends to return it confirmed; ask blind when the question is "was this only my idea?" (block 57).
+
+**The head's plan sheet hid the real cost.** Sheet 08 described G1 as seven easy steps. The survey (RETURN 116) found
+23 stashes, mail clones still tracking the vault, 571 files citing commit ids that would change, and a tracked
+`.majkee/` root in nablarva holding the same four files as the old `.hlm/`. Majkee ruled on the sheet before the
+survey existed. Lesson: survey first, then ask for the gavel; a sheet is not a plan.

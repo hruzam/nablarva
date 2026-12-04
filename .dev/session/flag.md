@@ -263,12 +263,8 @@
   in force; this line releases no implementation, delivery, activation or transport.
   Record: docs/ARCHITECTURE.md (X3 sitting, promoted at nablarva@f20dda5); sitting bed nablarva@519a211.
 
-- **L22 · L12 seal covers every operator vault** (majkee, X1 check 6, from Houston audit
-  2026-10-07 finding M3; adopted by majkee, X1 check-6 answer "L22 L23 adopt", 2026-10-23): L12's "`.hlm/` = operator vault:
-  tracked, sealed from agent reading" applies to every operator vault — today `.hlm/` and
-  `.majkee/` — and to any further vault majkee names. Each is tracked and sealed from agent
-  reading. The seal is the pattern, not the single path (docs/repo-unification.2026-09-02.md,
-  ADDENDUM 2026-09-03). All other L12 provisions remain in force.
+- **L22 · retired** (majkee, 2026-12-04, relay-X3-tests decision blocks 60–61): every operator vault follows L22′.
+  (Was: the L12 seal covers every operator vault, 2026-10-23; the old text is in Git history.)
 
 - **L22′ · `.majkee/` and `.hlm/` opened to the team and moved out of Git — supersedes L22 for both** (majkee
   2026-12-02, relay-X3-tests decision block 34: "gavel L22, and yes to ssh, drag and bring, than check if anything los
@@ -281,7 +277,8 @@
     hosts privately (tailscale, never Git).
   - Before the untracking, every host's copy is collected to home (home wins on contradiction) and checked for loss.
     Only then are the other hosts' copies erased, to be supplied from home.
-  - A further vault that Majkee names later falls under L22 (tracked, sealed) unless he says otherwise.
+  - A further vault that Majkee names later follows this line (out of Git, carried by `private-rsync`) unless he says
+    otherwise (majkee, 2026-12-04, blocks 60–61).
 
 - **L23 · L12 qualifier — the retired trio's home** (majkee, X1 check 6, from Houston audit
   2026-10-07 finding C1; adopted by majkee, X1 check-6 answer "L22 L23 adopt", 2026-10-23): L12's "sync.sh / deploy.sh /
@@ -358,12 +355,13 @@ seed §open-6 = docket 6.)
 - docket 7 → CLOSED by L13 (majkee 2026-10-01): stridularium = phone app · stridulatrix = broker+CLI · termpanum = lab.
 - untabled-4 path `meshup/nabla_drafts/report.seam-probe.2026-08-01.md` → resolves by the prefix rule to `raw.nablarva/nabla-buffer-brideAndBook/report.seam-probe.2026-08-01.md` (cleanup-00-meshup, 2026-10-01).
 - L9 pulse-role clause → superseded in place by L9′ (2026-08-27); all other L9 clauses live.
-- L22 for `.majkee/` and `.hlm/` (the seal, and "tracked") → superseded by L22′ (majkee, 2026-12-02, blocks 34–36).
+- L22 for `.majkee/` and `.hlm/` (the seal, and "tracked") → superseded by L22′ (majkee, 2026-12-02, blocks 34–36);
+  L22 retired whole, every operator vault follows L22′ (majkee, 2026-12-04, blocks 60–61).
 - L14 D4's names `relay-00-research` · `relay-01-pty` · `relay-02-tracker` → `relay-X2-research` · `relay-X3-pty` · `relay-X4-tracker`, or the next free X numbers at opening, in this order (majkee, 2026-11-23; X0 and X1 taken); order, research gate and all other L14 provisions unchanged.
 - docket 1 → lean recorded by L14 D2 (file plane is the spine); formal gavel pending.
 - O2 → lean recorded by L14 D5/D6 + stridularium bridge (hardened Tailscale + Termux, then mosh); transport gavel pending.
 - L17's phrase "shared mechanisms belong at a narrow integration boundary" and its phrase "no common framework or transport is authorized by the Phase 0 build" → superseded by L21 (majkee, 2026-10-23); all other L17 provisions live.
-- L12's seal wording "`.hlm/` = operator vault" → read as covering every operator vault by L22 (majkee, 2026-10-23); text stays in place.
+- L12's seal wording "`.hlm/` = operator vault" → read as covering every operator vault by L22 (majkee, 2026-10-23); with L22 retired, every operator vault follows L22′ (majkee, 2026-12-04, blocks 60–61); text stays in place.
 - L12's bare "sync.sh / deploy.sh / SYNC_DISCIPLINE.md retired" → qualified to the nablarva.devenv trio by L23 (majkee, 2026-10-23).
 - L13's cultural name “stridularium” for the phone app → retired by L24 (majkee, 2026-10-25); the phone organ, body, existing paths and all other L13 provisions remain.
 - L24's retirement of the cultural name “stridularium” → withdrawn by L25 (majkee, 2026-11-26); the name stays for the phone organ and names the mobile application itself; L24's text stays in place.

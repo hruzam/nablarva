@@ -1107,3 +1107,179 @@ How the head reads it:
 - **Never answer another seat's approval dialog** (`p`, `1`, `y`). Critical bash goes to a Codex seat **working in the
   same cwd** as the repo it touches.
 - When unsure: consult (auditors, the germline engineer, Houston, decisionRag).
+
+## 57 · 2026-12-03 23:52 UTC (his message to the head, after two days away) — E1 sources; sequential coordination; autocompact hit every Claude seat
+
+Verbatim:
+
+> Hi, sorry for late, 2 challenging days just passed.
+> 1. Now reading `handoff/03.forks.md`
+> 2. E1: is ledger as folder based only on mine idea, or has it also sources from anything you reached with your team too?
+> 3. also have seen, you have good experince with sequential work, so maybe alternative session coordination will fits.
+> 4. we are after autocompact on all claude agents, I realised settings which can change but to late. But for future this will not happend only in cae we have it under controll.
+
+How the head reads it:
+- **1:** he is ruling the forks in `03.forks.md` now. The head does not act on any fork until he writes his word.
+- **2:** a question, not a gavel. The head answers from the files (06 draft, POINT 110, the E1 README, Houston's consult),
+  not from memory.
+- **3:** an observation that opens the interview (block 55): is a sequential coordination style a better fit than many
+  standing seats? Not a ruling yet.
+- **4:** every Claude seat ran autocompact (the head too). Their working memory is now a summary; the bus returns are
+  the record. The roster's context figures are stale. He will keep the setting under control in future runs.
+
+## 58 · 2026-12-04 01:26 UTC (his message to the head) — what "private" means; G1 clean the remote if private; G10 yes; G11 not really (head's lean asked); the rest together, by file
+
+Verbatim (he answered inside the head's list; his words after each item):
+
+> First batch of replies, other we have to go together, please. would you prefere by file?
+>
+> Your decisions when you wake, all in handoff/03.forks.md:
+> 0. What means private (as I using whole time): Not mine private data which should be secrets to agent, but data which should not be published on public github remote repo.
+> 1. G1: rewrite the vault's public history, or accept it; If that means data considered as 'private', than we should do on remote make cleanup to get them of -> shared through hosts by alternative mechanism as was build.
+> 2. G10: YES
+> 3. G11: not really, journal could be, but i put there whole vault to not make it to compicated. What is your lean?
+
+How the head reads it:
+- **0 · "Private" means: must not be published on a public GitHub remote.** It does not mean hidden from agents. Agents
+  may read private data for assigned work; it never goes into Git on a public repo. (Into `02.carriers.md` §6.)
+- **1 · G1:** the vault's content is private by rule 0 (he treats the whole vault as private, item 3). So his condition
+  holds: **clean the vault out of the public history**, and share it between hosts by `private-rsync` (A1, block 53).
+  A rewrite needs a force push, which the carried rule forbids ("no rebase, force or amend, ever"). The head does not
+  start it until Majkee approves a written plan, with that one exception named (sheet `handoff/08`).
+- **2 · G10: drop the three old stashes.** The head sends it to the controller, with a private copy first.
+- **3 · G11:** helper paths are "not really" private; the journal could be; he set the whole vault private to keep it
+  simple. He asks the head's lean before ruling. Open.
+- **The rest go together, in a file** (the head prefers a file): `handoff/08`.
+
+## 59 · 2026-12-04 04:03 UTC (his message to the head) — he moved `.hlm` out of nablarva himself; may it be wiped in the remote cleanup?
+
+Verbatim:
+
+> out of promised file -> backuped `.hlm` out of nablarva, later after I will be familiar with setting - how we will call that mechanism for 'out of github shifts' - I will add more normalized `.majkee` aside CLI vaults, you may delete and wipe it out during remote cleaning. Is it ok, or such move technicaly and aslo out for contracted way of exchange making things worse?
+
+How the head reads it:
+- **He moved `.hlm/` out of nablarva on home** and holds a backup. Head checked: home has no `.hlm/`; the ignore
+  line stays; **office still has an ignored copy (4 files)**; monitor did not answer (timeout).
+- **Permission:** the head may delete and wipe `.hlm/` as part of the remote cleanup (G1, nablarva part). A question,
+  too: is it OK, or does it make things worse, technically or for the agreed exchange (`private-rsync`)?
+- **Later:** once he knows the private-copy setting, he adds a normalized `.majkee`-style vault beside the CLI vaults.
+  He asks what the mechanism is called.
+- The head answers in chat; nothing is wiped until his backup is checked against the office copy.
+
+## 60 · 2026-12-04 05:18 UTC (his message to the head + his answers in sheet 08) — the sheet is filled; monitor awake; erase L22 if only about `.hlm`
+
+Verbatim, the message:
+
+> 1. sheet 08 filled
+> 2. `monitor` was sleeping. Now wake.
+> 3. read all your points.
+> 4. L22 seeing to often, please erase it, if only about `.hlm`
+
+Verbatim, his words in `handoff/08.decisions.majkee.md` (after each "Your word"):
+
+### 1 · G11 · Vault helper paths in public files
+> Ok, my mistake, I have there also whole `myShell`s harness. In fact I not need to be moved like other realy 'private' files, but such way would be out of logic and could be later little confusing why this one agent has such private state.
+
+### 2 · T · Thread and session ids in public files
+> Agre with your lean. I thought this is mentioned especially as one file with many IDS which are also in `.majkee`. It is not best place to say "this rule in genereal" but you are recording, assume you will find propper place to write. Private, how we (at least I) talking about s[pecific content is meaned: potential safety leaks (project, system, CLI), like API credentials, tokens with secret informations, personal data (bank account access - this is example not sharing anywhere), customers data in case I relly give permission after contract. If you need some genral scope, not against research with `epoch` + `codex` for case as one of next task cards.
+
+### 3 · F · The dev branch `relay-tests`
+> Agree. If not break any wiring. Or with small control after process.
+
+### 4 · G1 · Clean the vault out of the public history (you ruled yes, block 58; the plan needs your word)
+> plan yes · the one force exception yes · nablarva now
+
+### 5 · E1 · The ledger: folder or one file
+> b - i think according your own analysis or experience, runbook sooner or later will need update acording your idea how treat with tasks (sequencing), roster plans. I am testing with `eSharp` if can orchestrate two working groups, both type of experiences would be valuable. Do you think we can keep ledger in touch? Last two sessions (you+predecesors) comes with quite lot moves and new shapes - like categorize and index scripts according who will use them and for what, how to categorize bench, 'sandbox', second log. I know still repeating same thing, but my two biggest pains is bureocracy (sometimes) and orphans and high prevency means bigger context window fillers. Just saying. Solution over this session range might be considered only if can be listed or any its part at the end of this session task queue.
+
+### 6 · Promote the private-copy engine out of staging (and A9 / A10)
+> Promoting is meaned spread on other hosts? If yes, i'd like soon finish part of work on this one and shift work on office. Will need more resources also because working with one small local model. So I should finish sessions here, not any fast hurry. But finish and than I would need data on office to be valuable. We can even task briefed agents on that machine, but from here perspective we can have better continuity.
+
+### 7 · N · A new bed for the next scope (`handoff/07.next-scope.draft.md`)
+> I'd be glad if we wil be able to make preflight, at least draw work for next session. Interview before preflight, because you can recognize during it something, which can be usable for next session. If you do not mind, I'd like this time put as `head| oraculum|astrobley|houston|*` cartan (main) and give him claude contraweight, or even is `eSharp` style approves two paralele mixed teams. We can adjust your and `eSharp` roster. 
+>
+> - `/home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/handoff/01.roster.md`
+> - `/home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/roster-proposal.eSharp.md`
+
+### 8 · Wave 3 (C2 + C3 doc fixes, then C1)
+> germline engineer - you are asking for fresh one (with CS.card), or after autocompact.
+
+### 9 · The interview
+> read your proposal, agree, what about each card could hold its team (executioner <> audit + ...). with good plan, head only ned to navigate. Not sure if I am clear how much this one approach doing noncontinual work for anybody who holds the pen. My lean is little controlled order (there feeling your biggest pain, or not?). So should not happend you are receiving chaotically inputs from sources. Untill bus loop is not finished, second should not inform you -> light attention script as - gate is open for next in line. 
+> example of scheme: 
+> group 1 - is in the middle of process, you are waiting for feed back. If you are open to obtain another agent task, his respons will not be blocked and he can contact you. If you need focus. gate is closed, so you can have reminder or sending poke to waiting one. Now is your audience. Open to another solution. If you are insisting on hard sequences - card by card, we can left orchestrating on more working group in `eSharp` competences only. So session vault is one working group witch limited number of coleagues, or shared agents like harness expert, controller, decisionRag for specific tasks which are easy - where forsks do not harm (controller), or is touch only causable (harness expert, decissionRag). Or you can kill and resume known session. not sure if that will not make it more complicated.
+> Still open your own scenario, which can be yours own vision totaly independent on mine human needs. Session should be CLI friendly in technical way.
+How the head reads it:
+- **G11:** the head's lean holds: helper pointers may be public; the whole vault (with myShell's harness) stays out of
+  GitHub as one unit, so no seat has a special private state. (Head's reading; he may correct it.)
+- **T:** not private; the head stops redacting ids. **"Private" in the strict sense** = possible safety leaks
+  (project, system, CLI): credentials, secret tokens, personal data such as bank access, customer data under contract.
+  The head records it (02 §6 now); a general home for the rule = a later card, research by Epoch + a Codex seat.
+- **F:** fast-forward `relay-tests` to `core`, then a small check that nothing broke (controller).
+- **G1:** plan yes · the one force-push exception yes · nablarva now (not later).
+- **E1:** (b) the blind check first. He asks whether the ledger can be kept up to date; his pains: bureaucracy,
+  orphans, and context filled by things that come up again and again. A fix only if it fits the end of this
+  session's task queue.
+- **Promotion:** he wants to finish work here and move work to office (more resources); office needs his data. No
+  hurry. The head answers what promotion means.
+- **N:** interview first, then a preflight (draw the next session's work), then the bed. Next time he wants Cartan as
+  the main head (`head|oraculum|astrobley|houston|*`) with a Claude counterweight, or eSharp-style two mixed teams;
+  rosters to adjust (`01.roster.md`, `eSharp/roster-proposal.eSharp.md`).
+- **Wave 3:** he asks whether the head means a fresh germline engineer (with a card) or the one after autocompact.
+- **Interview:** his idea: each card holds its own team (executor ↔ auditor …), the head only navigates; a light
+  attention gate (open: the next seat may report; closed: reports wait); or multi-group orchestration stays with eSharp
+  and this bed keeps one small group plus shared seats. CLI friendly. He asks the head's own view.
+- **L22:** erase it **if** it is only about `.hlm`. Head checked: it is not (it covers every operator vault; L22′
+  keeps it alive for "a further vault"). The head proposes wording; no flag edit before his word.
+- **Monitor** is awake: head checked, it holds an ignored `.hlm/` copy (4 files), same as office.
+
+## 61 · 2026-12-04 05:27 UTC (his message to the head) — L22 wording yes; his `.hlm` backup sits in his own `.majkee` folder, not to be inspected
+
+Verbatim:
+
+> L22 wording yes. shift `~/.majkee`, not important to inspect that folder. Some stock of file which havent their place at time.
+
+How the head reads it:
+- **L22 wording yes:** the head edits `flag.md` as proposed in its answer to block 60: L22 becomes one retired line
+  (every operator vault follows L22′); L22′'s last bullet sends a further vault to L22′ (out of Git, by
+  `private-rsync`); the two record lines follow. The controller commits it.
+- **The `.hlm` backup:** he moved it into his own `.majkee` folder, a stock of files without a place yet. The head does
+  **not** inspect that folder. Instead of comparing with it, the office copy goes into private custody on home first;
+  then office and monitor are wiped and the `.hlm` row leaves `private-rsync` (germline engineer, after POINT 116).
+
+## 62 · 2026-12-04 05:28 UTC (his message to the head, mid-turn) — he agrees with the head's vision; the poke log is for Claude ↔ Claude
+
+Verbatim:
+
+> Agree with your VISION. Assume al least POKE is for you claude <> claude cure?
+
+How the head reads it:
+- **He agrees with the head's picture** (answer to block 60, item 9): one small group per bed (head, executor, an
+  auditor of the other brand, controller); shared seats by POINT; one-shot work to subagents; one record per step (the
+  POINT/RETURN pair); STATUS one line per wave; the card holds its team (executor ↔ auditor loop, one return to the
+  head); sequence inside a pair, parallel between pairs when files do not overlap. Input for the preflight.
+- **The poke log is for Claude ↔ Claude:** an entry only when a line is typed into a Claude pane. A `codex queue` send
+  gets none (unless the operator had to step in). Into `02.carriers.md` §4 now.
+
+## 63 · 2026-12-04 05:31 UTC (his message to the head) — wait for the returns, then commit; would 02.carriers.md be forgotten in a new session?
+
+Verbatim:
+
+> ok, wait for returns, then commit. on;y question: would not be `02.carriers.md` forgotten when we start new session?
+
+How the head reads it:
+- **Order:** wait for RETURNs 114–117, then one commit by the controller.
+- **The question:** yes, it would be. 02 lives inside the closed bed; only the cold-start card points to it. The bus
+  guide (`~/reposoma/raw.guides/bus/`) has no carrier chapter. Head's proposal, into the queue end (`04.tasks.md` item 6):
+  the general parts become `raw.guides/bus/res/carriers.md`; until then the next card points to 02 by path.
+
+## 64 · 2026-12-04 05:32 UTC (his message to the head) — the carriers chapter: yes, as one more task in the line
+
+Verbatim:
+
+> carriers chapter yes, agre as additional task in ine.
+
+How the head reads it:
+- **Yes** to `~/reposoma/raw.guides/bus/res/carriers.md`, built from the general parts of `02.carriers.md`.
+- **In line:** it waits its turn in the queue end (`04.tasks.md` item 6); not dispatched before RETURNs 114–117 and
+  the commit. A colleague drafts it; the head does not write it itself.
