@@ -1380,3 +1380,40 @@ How the head reads it:
 - **Item 1:** the carriers chapter in reposoma, after the auditor rechecks the block-67 lines, committed by the germline engineer (POINT 136).
 - **Item 2:** the controller commits this bed's files in nablarva (POINT 137).
 - G1 closed today (RETURN 134 §Resume); delayed proof due 2026-12-09 14:49:51 UTC (germline engineer through the head).
+
+## 71 · 2026-12-04 19:11 UTC (interview part 2) — verbatim in .dev/observations/relay-x-continuity.flight.2026-12-02.md §"Interview, part 2"
+
+How the head reads it: gates by reversibility; Majkee sees a checklist only for strategic moves; a stale fact is fixed in the same loop and reported after; a real wall goes to a peer, the head or an advisor before Majkee; fallback "the logical next step, not the formal one".
+
+## 72 · 2026-12-05 11:25 UTC (his message to the head) — reconcile the wake-up reading; full blessing; colleagues welcome
+
+Verbatim:
+
+> That saunds goog, that is what i asking all the time.
+>
+> I should maybe look to AGENTS or full 'matrix' (pulse.md, flag.md, project.yaml) if we need load all the time all. Especially after your last output  is now clear, that each task line has quite narrow path, and after 'get to saddle' basics, we can decide, where to go and what to read, and somewhere there should start consumption track. Or if my reading is inperfect, than would be glad for your opinion|plan where you make personaly adjust something. Lets say, nothing is lock or cage now and you can have full blessing to reconsiliate. Of course, if you will ask your colleagues now (more eyes, more angles of sight) I consider it as ceremony which can come with valuable fruit.
+
+How the head reads it: the head drafts a wake-up reading plan (what every seat loads, what is on demand); one blind Codex view first (POINT 138), then the plan to Majkee. Nothing is changed before he sees it.
+
+## 73 · 2026-12-05 13:20 UTC (his message to the head) — open a greenfield chapter with its own organs; chief-engineer mandate
+
+Verbatim:
+
+> Fine - Are you able switch chapter and create session with its own organs ot start little bit on greenfield as optimal example, including all you proposed, not only within known files : your points 1-5 (cards as you started?). You have team free hands to pickup roster, pass knowledge (including scripts, benches, sandboxes,...) ->
+>
+> ---
+>
+> - got to saddle matrix: your team -> rules or  habits  -> i have only one sking here: send `harness-claude` than update appropriate guide `project-base-pattern` or `project-topology` if in conflict, he can take as his buddy `codex-rag` -> inspect|consider|mergeORnot|overwrite. If they have something importand back to me i mean according our own contract (ceremony depth), I can ansfer : to file with context|examples or going throught within `$polyp` with `codex-rag.
+> ---
+> - your plan under your command as proposed with. I suppose, you need to write appropriate substrate files -> plan -> execute -> test -> close.
+> ---
+>
+> you have full competence in all levels, like chief engineer|architect.
+
+How the head reads it:
+- **A new chapter, greenfield:** one session, one gate, built as the lean example (RUNBOOK with one part per seat +
+  STATUS; no handoff folder), carrying plan items 1–5. The head picks the roster and carries the knowledge across.
+- **Saddle matrix:** harness-claude, with codex-rag as buddy, updates `project-base-pattern` or `project-topology` where
+  they conflict (inspect, consider, merge or not, overwrite). Anything important goes back to Majkee at contract depth:
+  a file with context and examples, or a `$polyp` sitting with codex-rag.
+- **The head's mandate:** chief engineer and architect: substrate files → plan → execute → test → close.

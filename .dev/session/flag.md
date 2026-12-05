@@ -1,5 +1,38 @@
 # flag.md — nabLarva locked decisions + pending-gavel docket
 
+## Lock index (read on demand)
+
+Pending gavel blocks dependents; read that docket, Named deferral thresholds, Open and Untabled for related work; Out of scope before namespace/deploy work. New locks get a row.
+
+- L1 · Naming · read when: naming the wrapper or its components; components also need L13.
+- L2 · The ladder · read when: choosing same-host, cross-host or human-facing scope.
+- L3 · Triangulation settled points S1–S8 · read when: revisiting settled relay or transport choices.
+- L4 · Recorded deaths · read when: considering a rejected transport or orchestration design.
+- L5 · Placement [pair superseded by L12] · read when: placing repos or scope-group directories; topology also needs L12.
+- L6 · Experimental-bed role · read when: building experiments or proposing promotion.
+- L7 · Guardrail · read when: relying on unchanged text to imply unchanged model behavior.
+- L8 · Boundary [composer location superseded by L8′] · read when: placing Cluster A or its feed interface; composer work needs L8′.
+- L9 · Session surfaces [pulse clause superseded by L9′] · read when: choosing session surfaces or scratch homes; routing also needs L9′.
+- L10 · Temple pilots run in elements-factory · read when: placing temple-infrastructure experiments.
+- L11 · Toolbox termbrana — founding set A1–A5 [own-repo clause superseded by L12] · read when: changing Termbrana harness, ownership or founding scope; topology also needs L12.
+- L9′ · Pulse = router — supersedes L9's pulse-role clause · read when: routing a live session or locating its doing-state.
+- L12 · Repo topology [vault seal superseded by L22′; retired trio qualified by L23] · read when: working with repo topology, Git transport or subtree history.
+- L13 · Component naming — docket 7 closed · read when: naming phone, broker/CLI or lab components; cultural name also needs L25.
+- L14 · Relay foundations — D1–D7 carried from decisions.relay.2026-09-30 · read when: planning relay/phone architecture, research order or architecture locks.
+- L15 · Archive rule · read when: superseding locks, archiving decisions or closing beds.
+- L16 · Whole-animal architecture coherence · read when: changing architecture, ownership or documentation homes, or invoking Houston.
+- L8′ · Composer destination/publication — supersedes L8's location for this work · read when: placing or publishing composer work.
+- L17 · Termbrana composition and its Phase 0 grammar [shared-mechanism clauses superseded by L21] · read when: changing Termbrana composition or Phase 0 grammar; shared mechanisms also need L21.
+- L18 · Organ-body homes · read when: placing an organ contract or body.
+- L19 · Decision homes · read when: placing decisions or durable project facts.
+- L20 · VIST as observation principle · read when: building observation producers or interpreting observed state.
+- L21 · L17 amendment — one body, floating not chaotic · read when: introducing shared mechanisms or releasing cross-client operations.
+- L22 · retired [retired; replaced by L22′] · read when: interpreting the retired vault seal; follow L22′.
+- L22′ · `.majkee/` and `.hlm/` opened to the team and moved out of Git — supersedes L22 for both · read when: reading, editing, copying or publishing an operator vault.
+- L23 · L12 qualifier — the retired trio's home · read when: interpreting retired nablarva.devenv scripts or ia-sync deployment scripts.
+- L24 · L13 cultural-name amendment [withdrawn by L25] · read when: interpreting the withdrawn name retirement; follow L25.
+- L25 · L24 withdrawn — the name stays · read when: naming the phone organ/mobile app or interpreting L24.
+
 `status: GAVELED — founding set locked 2026-08-02 (majkee). Docket + O-items + untabled`
 `remain PENDING as marked. @Janus challenged 2026-08-01 (O1–O4 catch absorbed).`
 `law: locked items are not re-litigated without new evidence. Pending items block their`

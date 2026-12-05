@@ -23,9 +23,11 @@
 
 ## Read order (any seat)
 
-1. this file → 2. `.dev/session/flag.md` (locked + pending-gavel docket) →
-3. `.dev/session/pulse.md` (active-session router; each linked `STATUS.md` owns its gate's doing-state, L9′) →
-4. `PROJECT.yaml` (contract) → 5. substrate docs only as the task needs them (map below).
+1. this file → 2. your entry in `.dev/session/pulse.md` →
+3. your bed's `RUNBOOK.md` (shared rules/your part where present) and `STATUS.md` →
+4. the lock index in `.dev/session/flag.md`; read a lock's body only when your task touches it →
+5. `PROJECT.yaml` and the relevant substrate docs on demand (map below).
+No pulse entry: read the flag index, follow your brief's scope, and ask your briefer if ownership is unclear.
 
 Session surfaces (flag L9 + L9′): `flag.md` owns locks; `pulse.md` routes to each
 session's sole doing-state, `STATUS.md`. The working project wrapper is
