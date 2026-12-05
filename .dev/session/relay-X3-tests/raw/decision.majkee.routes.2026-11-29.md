@@ -1457,3 +1457,16 @@ Verbatim:
 > yes, ask germline engineer to fix pane-look . you can recognize whisper when caret is between column ~0..2,. probability that i have draft with such possition is quite low (but good idea what conctanly solve or improve on existing mechanism - future task/coder). You can even touch RUNBOOK, BUS STATUS, when make it something smoother. As I said, your competence.
 
 How the head reads it: the germline engineer fixes pane-look so a dim suggestion is not read as typed input (his hint: the cursor sits at column 0–2 while suggestion text is shown); a more robust way is a later coder task. The head may reshape RUNBOOK, bus and STATUS where that makes work smoother.
+
+## 78 · 2026-12-05 20:09 UTC (his message to the head) — G1 proof to the germline engineer; cs-cards; no prune; preflight; developer property
+
+Verbatim:
+
+> 1. germline engineer -> his task + audit (anly back to him confirm -> reporting back to you).
+> 2. We will son open or refresh by cs.cards so reincarnated colleagues will read now, its enough.
+> 3. which bed (retiring as is -> prune is stale thing or better to say, I have no good harvest mechanism to not cause problems, so for now, prune not, if holding something personal like caches, than yes).
+> 4. not understand meaning of `Next bed`. Is it task?
+> 5. preflight yes, with this knowledge or newer style 
+> 5. my obligate: what about developers property, scripts, pokes, roster, bench , sandbox, tests, second logins ?
+
+How the head reads it: (1) the germline engineer owns the 12-09 proof and its audit; the auditor answers him; he reports to the head. (2) Running seats refresh through cs-cards; no broadcast. (3) Closed beds stay as they are, no prune, unless they hold personal caches. (4) answered in chat. (5) The head writes the preflight in the new shape, and it carries the team kit (scripts, pokes, roster, bench, test places, tests, second logins) as an indexed pointer set.
