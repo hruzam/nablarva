@@ -112,8 +112,3 @@
     seat and once by a Codex seat. The packet ends with a recommendation to continue, change or stop.
   - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/preference-prediction-X0-first-game/STATUS.md`
 
-- `wake-X0-saddle`
-  - gate: Majkee records GO or STOP on a measured wake test: two fresh seats (Claude, Codex) reach the saddle of a real
-    task from AGENTS → pulse entry → RUNBOOK prompt + STATUS at about 5,000 tokens, with the flag index, pulse layout
-    and read order applied and audited by the other vendor
-  - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/wake-X0-saddle/STATUS.md`

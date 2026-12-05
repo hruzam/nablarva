@@ -1417,3 +1417,43 @@ How the head reads it:
   they conflict (inspect, consider, merge or not, overwrite). Anything important goes back to Majkee at contract depth:
   a file with context and examples, or a `$polyp` sitting with codex-rag.
 - **The head's mandate:** chief engineer and architect: substrate files → plan → execute → test → close.
+
+## 74 · 2026-12-05 16:22 UTC (his message to the head) — wake-X0-saddle: GO
+
+Verbatim:
+
+> GO, reading questions file now
+
+How the head reads it: **the gate of wake-X0-saddle is met (GO)**. The bed stays open only for his answers in `_bus/02.majkee.questions.md`; then it closes.
+
+## 75 · 2026-12-05 19:10 UTC — his answers in wake-X0-saddle/_bus/02.majkee.questions.md (verbatim there, under each "Your word")
+
+How the head reads it:
+- **§1 · no fixed number as law.** Ask what a seat really needs to start work; the wake carries that, the rest is
+  reached by pointers tied to an operation ("read X before Y"). The ≈5,000 is a local measurement, not a rule.
+- **§2 · pulse is only a router; continuity lives in ledgers and other process files.** Documents not read whole carry
+  navigation in frontmatter (sections, anchors, grep/glob hints) with read tags: "on wake", "before <operation>",
+  "stop here and ask", "only on order: history". Amend the pulse canon so. No standing plan file: not needed by
+  every project; an experiment where a project wants it.
+- **§3 · solved by §2:** align `bootstrap-new-project.md` the same way.
+
+## 76 · 2026-12-05 19:23 UTC (his message to the head) — the dim line was a suggestion; budget = check, not cage
+
+Verbatim:
+
+> Was DIM text from whispher (?)
+> budget if fine idea as check, not cage. As I said, whatever you consider as optimal, if hlep, ok. If hard rule - not sure.
+> Loading files is ASK yourself. You need something to know to be prepared on what you potentialy attract logic, but instead lot of history is fine to say oneliner: if you are not sure - indexed navigation to organ or main architecture scripts is in docs/<slug>, but you do not need to realy know what did different organ session 2 months ago when you need touch it. You do not need to know all builder, poke scripts, if first prompt is - "Haiku|Luna , please where we stopped last month on `prompt-composer`, or where `termbrana pipes`...
+> Just saying in if touching some of your models or created in your head new shape --> go all to sucessfull finish without mess. You are not alone for questions or tests.
+
+How the head reads it: the dim text in harness-claude's input row was a harness suggestion, not typed input. The
+size is a **check, not a cage**. Wake reading = what the first step may pull in; history = one line pointing to
+indexed navigation (e.g. `docs/<slug>`). Carry the new shape to a clean finish; consult and test freely.
+
+## 77 · 2026-12-05 19:28 UTC (his message to the head) — fix pane-look for dim suggestions; head may smooth RUNBOOK, bus, STATUS
+
+Verbatim:
+
+> yes, ask germline engineer to fix pane-look . you can recognize whisper when caret is between column ~0..2,. probability that i have draft with such possition is quite low (but good idea what conctanly solve or improve on existing mechanism - future task/coder). You can even touch RUNBOOK, BUS STATUS, when make it something smoother. As I said, your competence.
+
+How the head reads it: the germline engineer fixes pane-look so a dim suggestion is not read as typed input (his hint: the cursor sits at column 0–2 while suggestion text is shown); a more robust way is a later coder task. The head may reshape RUNBOOK, bus and STATUS where that makes work smoother.
