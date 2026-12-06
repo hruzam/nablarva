@@ -1470,3 +1470,30 @@ Verbatim:
 > 5. my obligate: what about developers property, scripts, pokes, roster, bench , sandbox, tests, second logins ?
 
 How the head reads it: (1) the germline engineer owns the 12-09 proof and its audit; the auditor answers him; he reports to the head. (2) Running seats refresh through cs-cards; no broadcast. (3) Closed beds stay as they are, no prune, unless they hold personal caches. (4) answered in chat. (5) The head writes the preflight in the new shape, and it carries the team kit (scripts, pokes, roster, bench, test places, tests, second logins) as an indexed pointer set.
+
+## 79 · 2026-12-05 21:44 UTC (his message to the head) — doorbell into toolbox under Git
+
+Verbatim:
+
+> move doorbell into toolbox under Git
+
+How the head reads it: dev-cartan moves `doorbell.sh` (scripts inventory #16) from `~/.cache/nablarva/relay-x1-doorbell/` to `toolbox/doorbell/` with a README; privacy check first; audit by audit2; the controller commits; the cache copy stays until the commit is verified.
+
+Head note (block 79, for the record): the doorbell + panewake hand-off covers a file-change-triggered wake of the caller's own pane; arming it on another seat's pane is a completion poke and stays forbidden.
+
+## 80 · 2026-12-06 00:19 UTC (his message to the head) — remove the doorbell cache original, keep the rescue copy
+
+Verbatim:
+
+> 1. remove cache original, keep rescue copy
+> 2. can be instead tema kit germline substrate just asking not commanding?
+
+Done by the head (one verified delete): `~/.cache/nablarva/relay-x1-doorbell/doorbell.sh` removed after SHA-256 equal to the rescue copy `~/.local/share/nablarva/rescued-cache/2026-12-02/relay-x1-doorbell/doorbell.sh` (kept); `notice.sh`, `notice.log`, `state` untouched. Item 2 answered in chat (a question, not an order).
+
+## 81 · 2026-12-06 00:20 UTC (his message to the head) — kit stays in nablarva as written; continue
+
+Verbatim:
+
+> ok, let as is lets continue
+
+How the head reads it: team-X0-kit keeps its kit page in nablarva (no germline split now). Commit the open edits, then the bed is ready for Cartan.
