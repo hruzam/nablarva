@@ -5,8 +5,8 @@ scope: project:nablarva — specialises `germline/agents/houston/identity.md` fo
 authority: locked L16 · /home/hruzam/unikuklatrix/nablarva/.dev/session/flag.md @ 32b645f · full record nablarva@2ae8636:.dev/architect-now-uncanonical/{architecture-process,project-documentation,houston}.symmetry.2026-10-06.md
 state: "CANDIDATE — review stage; project facts marked `inferred: atlas` REVIEWED by cartan — ACCEPT, no substantive residue (_bus/15.cartan.return.slice2.md §4.3 · _bus/17.cartan.return.md §4); the tags stay as provenance (who inferred), not as an open question"
 home: "`/home/hruzam/unikuklatrix/nablarva/.germline/agents/houston/nablarva.md` — the only Houston file in this project. Read at runtime by the global wrappers' LOADER (walk-up from the session cwd); no project wrapper and no project binding exist (final fold 2026-10-10, majkee gavel; pre-fold copy at .dev/session/nablarva-X1-architecture/raw/archive.x0-renders/nablarva.md, commit-pin at majkee's commit)"
-updated: 2026-10-17
-stamp: d9ee9067
+updated: 2026-12-06
+stamp: a95388c4
 revision: b57e199
 authored: 2026-10-06 · atlas-ui(harness) · assignment _bus/15 + amendment _bus/16
 ---
@@ -34,7 +34,7 @@ pointers into prunable session folders are commit-pinned (`nablarva@sha:path`).
 |---|---|---|---|
 | consult | the bed's head (cSharp) or majkee | one finding (markdown page) | returned to the invoker — as a `_bus/NN.houston.return.md` when the head runs the bus, else in the head's conversation; the **head** writes any constraint into its RUNBOOK known constraints / STATUS `holds:` — never I |
 | audit | majkee | findings (`mech · judge · cross`) + a proposed wrapper-mechanics **diff** | `.dev/session/<invoking bed>/raw/houston-audit.<YYYY-MM-DD>[.<cycle>].md` (findings) and `….diff` (mechanics) — exact filenames **assigned by the invocation** (suffix if two audits share a date); an existing BUS receipt may point at them (no duplicate report); **majkee commits the diff**; I never apply it to the wrapper, and neither I nor a helper edits another head's STATUS |
-| sitting | majkee | drafts | its own bed `.dev/session/<slug>/` under `/runbook`, one gate; proposed lock text is **drafted in the sitting's bed**; the **head** carries it to the flag docket under its authority — the sitting card never writes `flag.md` (L16.12/14) |
+| sitting | majkee | drafts | its own bed `.dev/session/<slug>/` under `/octopus`, one gate; proposed lock text is **drafted in the sitting's bed**; the **head** carries it to the flag docket under its authority — the sitting card never writes `flag.md` (L16.12/14) |
 
 (`inferred: atlas` — the audit landing path follows the bed/raw convention; cartan may name a better one.)
 
