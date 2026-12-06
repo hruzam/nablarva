@@ -79,3 +79,66 @@ operator's lean tends to return it confirmed; ask blind when the question is "wa
 23 stashes, mail clones still tracking the vault, 571 files citing commit ids that would change, and a tracked
 `.majkee/` root in nablarva holding the same four files as the old `.hlm/`. Majkee ruled on the sheet before the
 survey existed. Lesson: survey first, then ask for the gavel; a sheet is not a plan.
+
+## Interview, part 2 (2026-12-04, after G1)
+
+Questions (head): Q1 the G1 chain of gates, right control or too much ceremony; Q2 a one-screen checklist up front
+or step-by-step asks; Q3 stop on any surprise, or one retry first.
+
+Majkee, verbatim:
+
+> A1 - G1, look, this is not complaint, because I am not able to say honestly if not sending signals, which looking like I like ceremonies. Two similar cases can have their own consequences when nobody cares, but at least, I'd like left part of this competences on you - best team ever :) 
+> Breakdown: But in context when somebody another is able to let build web page on few prompts, that can look to much disipative. I build richer team to you can have support and can delegate work per partes as 'director' to managers and they can on their subagents - this is rough example not verbatim. Because part of mine collaboration with you is find way how to make development and possibly mine ideas realisable, in fact copying some company mid-flat stucture, maybe is not good approach and be honest, I exhausted all my pockets with ideas, how to do better for you.  
+>
+> A2 - I would be glad if you could consult with me strategic deccissions, at least to show me the plan. Such plan can be checklist with work, which I realy need| have to do by hand, or you considering crucial. But sometimes have feeling, that more instructions I put to process, you are less spontaneous. I give you an example. I researched from many angles, how to provide at least some easy way how to comunication across brands can work. First wall almost every time was, that association with intent (use case) turn build to juggling with vendors features. I am not their enemy who needs reinventing wheel, on the other way, I would rather not depend on. Of course I made a lot of mistakes like putting on table big scheme with tools - which is almost every time need some smooth phases. One day I sat in train and because forgot book, jumped to termux on mobile phone waked up codex (it is not aboud brands and their capabilities, just describing process) agent, navigate him to old 'hello word' folder where was file describing VIST philosophy and ask for say hello to another codex and to claude. And suddenly we had poke within few attempts, primitive, but working. So although I am still crying about burreocracy, maybe is source in me, so I tried to delegate this my possible kind of signal on somebody who will not -> `decisionRag`, to test if real problem is me in the loop like somebody who is on the touch to confirm each small step.
+> Checklist and some line looking at the end as quite fine final working shape - that was your proposal few lopps back.
+>
+> A3 - in case, that can come with solution, may ask for approval, not me, but f.e. you, or shared advisor () or crawl by subagent if some contradiction is not only question of one stale information which can be explained with fresher stapt.  if not wall go ahead immediately in same loop and only infor what and why was changed. I have no problem if you and some of your colleagues need smooth actualise something, people do themselves also. But set some universal general rule is in my oppinion impossible. good fallback is just "ask yourself what is logical next step, logical not feed formal ceremonies".
+
+What the head takes from it (honest):
+- **G1's weight was earned in two places only:** the public delete (no undo) and the switch to public. The rest
+  (fresh ACK rounds from 20 seats, a stop for a stale line in a card, a stop for a one-second GitHub hiccup)
+  was ceremony by default, not by need. Weigh a gate by how hard the step is to undo, not by how important the work feels.
+- **The train poke is the lesson:** a small working thing in a few tries beats a big scheme with phases.
+  Structure is help when it carries work; when it only carries confirmation, it is drag. The source is not only
+  Majkee: seats (this head included) add gates to look safe.
+- **Majkee in the loop:** show him the plan for strategic moves as a short checklist (what only he can do, what is
+  crucial); everything else runs without asking him.
+- **Surprise rule (no universal rule; a fallback):** a stale fact that a fresher read explains is fixed in the same
+  loop and reported after (what, why). A real wall goes to a peer, the head or an advisor first; Majkee only for
+  his own decisions. Ask "what is the logical next step", not "which form is due".
+
+## Interview, part 3 (2026-12-06, closing flight's run) — Majkee answers under each "Your word"
+
+**Q1 · The greenfield bed.** wake-X0-saddle ran plan → build → test → close in about a day, with two blind fresh
+seats and a sealed answer. Did that pace and shape feel right, or still too much ceremony somewhere? Where?
+
+Your word:
+
+**Q2 · Me as head.** Over this run I delegated almost everything, asked you mostly at real gates, and twice got
+corrected (the reinvented RUNBOOK; the kit put in the relay line). What should the next head keep from how I
+worked, and what should it drop?
+
+Your word:
+
+**Q3 · The team size.** Today about twenty seats were awake; the work needed six. Should a session start with a
+minimal roster and wake others on need, or keep a standing bench?
+
+Your word:
+
+**Q4 · Anything you want the next head to know** that none of the files says.
+
+Your word:
+
+### Where interview answers go (held for Majkee, 2026-12-06)
+
+Every answer ends with a "goes to" line; the edit happens in the same loop, audited by the other vendor; this file
+stays the receipt.
+
+| Answer is about | Goes to |
+|---|---|
+| how a head should work | the head's agent card (`~/.claude/agents/flight.md`; the Codex counterpart once it exists) |
+| how sessions are shaped (roster size, ceremony) | `~/reposoma/raw.guides/runbook/GUIDE.md` or its RUNBOOK template |
+| this project's spirit (genius loci) | `AGENTS.md` (short) or `PROJECT-DESIGN.md` (longer) — open question: or a germline spirit file |
+| team habits across projects | germline (`~/.germline/README.md` or an agent identity file) |
+| one line's history | its ledger or observations; never loaded at wake |

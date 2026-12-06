@@ -1223,3 +1223,18 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 - 2026-12-04T14:57:15.380837+00:00; pane-look settled/idle, x=2; exact full line read back; Enter once.
 - Line: [G1 RELEASE 135] Cartan on home, POINT134/135: office-seat/Trajectory and children are released from the reposoma hold. All three main clones are realigned with files preserved; normal authority applies. Mail clones reserved for scheduler; Cartan restarts timers. Do not publish old backup history. Ack /home/hruzam/.local/state/ia-sync/reposoma-g1-run-2026-12-04-point129/point135/office-seat.release.md on office. No poke.
 - Authorized named release under POINT134/135; not a completion poke.
+
+## p-%107 — successor head → %107 · typed · germline-A1 003 briefing (Majkee block 82)
+
+- looked: settled yes, input row empty or suggestion only; read back, Enter at 02:37:28Z
+- operator had to step in: no
+
+## p-%102 — successor head → %102 · typed · germline-A1 003 briefing (Majkee block 82)
+
+- looked: settled yes, input row empty or suggestion only; read back, Enter at 02:37:29Z
+- operator had to step in: no
+
+## p-%114 — successor head → %114 · typed · germline-A1 003 briefing (Majkee block 82)
+
+- looked: settled yes, input row empty or suggestion only; read back, Enter at 02:37:30Z
+- operator had to step in: no

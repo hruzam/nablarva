@@ -1497,3 +1497,36 @@ Verbatim:
 > ok, let as is lets continue
 
 How the head reads it: team-X0-kit keeps its kit page in nablarva (no germline split now). Commit the open edits, then the bed is ready for Cartan.
+
+## 82 · 2026-12-06 02:36 UTC (his message to the head) — hold the table; Codex flight in germline-A1; spirit files; a provisional handoff for everyone
+
+Verbatim:
+
+> 1. Please hold the table, i'll need to se it again later.
+> 2. flight can be fine, but in that case I have to build immediatelly flight as codex (cartan but mirroring flight, because whole cartns identity now is given by AGENTS in ech project, has no special body) -> I can pair isntead your `trajectory` -> `atlas-ui`, `dev-cartan` -> cartan-harness. all in ia-sync as germline session, are you able give them instruction or check first if `flight` has his chapter -> `/home/hruzam/ia-sync/.dev/session/germline-A1-vi-agents/RUNBOOK.md`, this runbook has chapters-sequences. To be honest not sure if is good to have for codex two skills and for claude agent as is now. Maybe it has reason because codex understanding or harness is differnet as claude has, but this is work on this session. Of course, you can brief them from your part. From you and `germline-engineer` I would need to brief - WAY OF THINKING - same how ask themselves, and ceremonies, you know + task itself. These two (know only relaying , that one in charge has from me basic instruction what is about):
+> ## 2.1.  `$36 | 12 cartan-harness @105 | %107` -> holding pen, considering codex side
+> ## 2.2. `$36 | 7 atlas-harness @100 | %102` -> second brain|audit|oposer
+> ## 2.3. you may 'borow' them `$36 | 14 codex-rag @112 | %114` but brieffed as somebody who will be same anoying as me with "ask yourself" (I suppose you understand the points and epistemic|socratic moment where helped) -> somebody needs to explain him.
+> ---
+> 3. AGENTS - short, ..."ask yurself: haven't we in central ~/.germline some spirit files? Should we have them same way or design is better place, how do you feel it". ledgers can have such roles also. but that is also conected with specialisation, later contradiction - actualised part against forgoten orphan somewhere, you saw it many times.  
+> - + one provisional handoff which i can point almost everybody who is working around (`eSharps` teams).
+
+How the head reads it: (1) the table is kept in the interview file. (2) Flight's chapter is germline-A1 group 003-shuttle (not started); Majkee selects it now; the head and the germline engineer each write a way-of-thinking brief; cartan-harness holds the pen (Codex side), atlas-harness is second brain and opposer, codex-rag is borrowed as the Socratic voice. (3) Answered in chat; a provisional refresh card for every team.
+
+## 83 · 2026-12-06 03:47 UTC (his message to the head) — request for later: a fallback timer when an expected return or poke does not arrive
+
+Verbatim:
+
+> Can I have one small request - you may pass some colleague who still with us like or as note for later development: but IDK where to not lost that request: when have second check in case you not expect poke or from some reason did not arrivet, reactive from file response, to have small timer, for case that agent want poke, but from some reason do not relay or poke back to file when finished wait a moment than send aoutopoke to somebody who waiting on it, but must be able recognize that reciever is codex|claude because I assume little different approach.
+
+How the head reads it (design sketch for whoever builds it; not built now):
+- **Case:** a seat waits for a return (a file, or a poke). The worker finished but forgot to write or poke, or the
+  poke was lost. After a grace time, the waiting seat must be woken anyway, to go and look.
+- **Shape:** the waiter arms it for itself at dispatch: doorbell watches the expected return path; if nothing lands
+  by `deadline + grace`, one wake line goes to the waiter ("no return from <seat> for POINT NN by HH:MM — check").
+  If the return lands first, the timer disarms. One send, finite, logged.
+- **Vendor-aware sender:** Codex waiter → `codex queue --thread <id> --message`; Claude waiter → pane-look, typed line,
+  read-back, Enter (panewake's guards). The receiver's vendor is declared at arming (or read from the pane's command).
+- **Limit:** it wakes the waiter (own pane), never the late worker: waking another seat automatically is a completion
+  poke, which the bus forbids. Asking the worker stays a human or head decision.
+- **Home:** an option of `toolbox/doorbell/` (timeout action) reusing panewake as sender; no new tool.

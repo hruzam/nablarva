@@ -23,6 +23,7 @@ pins: "Pinned receipts are dated evidence; current obligations follow the head's
 <!-- A: one independent obligation per row; the ledger grants no execution authority. -->
 | Open | What remains | Accountable owner / custodian | Gate or condition |
 |---|---|---|---|
+| [ ] R-fallback | A fallback wake when an expected return or poke does not arrive: doorbell timeout + panewake, vendor-aware (Codex queue / Claude typed), wakes the waiter only | Unassigned — a coder later; relay head custodian | Majkee 2026-12-06, request for later; design sketch in `X3/raw/decision.majkee.routes.2026-11-29.md` block 83. |
 | [ ] G1-proof | Delayed fresh-remote tree/message proof for reposoma after the G1 cutover: fresh mirror clone in scratch, counts only, nothing pushed | Germline engineer (thread 01a18b45…), through the relay head | Due 2026-12-09 14:49:51 UTC; plan and evidence: `X3/_bus/134.germline-lead.return.md`; custody kept until it passes. Audit by audit2 to the owner; report to `X3/_bus/139.germline-lead.g1-proof.md` (POINT 09). |
 | [ ] D1 | T3, T4, T5, T6 and K3b | Unassigned — needs an owner; relay head custodian | Majkee opens scope; a new live-code hash needs T0. `X3/RUNBOOK.md`. |
 | [ ] D2 | Select and resolve Q1–Q13 | Unassigned — needs an owner; relay head custodian | Next released scope; `X3/queue.md`. |
