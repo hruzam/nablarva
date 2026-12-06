@@ -59,7 +59,10 @@ pointer (relay ledger, Standing) · `before: running, moving or retiring a scrip
   gavels · `before: writing a POINT, RETURN or VERDICT`
 - **carriers**: look, send, watch, record, commit (its own `nav:` names each operation) —
   `~/reposoma/raw.guides/bus/res/carriers.md` · guides keeper; Majkee gavels · `before: sending to another seat`
-- **typed send to a Claude pane** — carriers §1–§2; pane-look · the sending seat · `before: typing into a pane`
+- **typed send to a Claude pane** (the typed POINT route) — look with `~/.germline/programs/pane-look/controller.md`,
+  then `~/reposoma/raw.guides/bus/res/carriers.md` §2, "To a Claude seat, in two phases" · executes: the sending seat;
+  chapter: guides keeper (harness-claude); the provisional file-poke practice behind it: relay head custodian (relay
+  ledger, Standing, "Provisional protocol") · `before: typing into a pane`
 - **queued send to a Codex seat** (`codex queue`) — carriers §2 · the sending seat · `before: sending to a Codex seat`
 - **file-poke**, provisional coordination — `~/reposoma/raw.guides/bus/res/file-poke.md` · relay head custodian (relay
   ledger, Standing) · `before: opening a multi-seat session`
@@ -105,8 +108,10 @@ The home of names and rules: `docs/test-places.md` · Majkee's word, drafted by 
 
 There is no folder named "bench"; these are the suites and runs.
 
-- **relaytest suite** — `toolbox/relaytest/` (on `core`; README, HOSTS) · file ownership in the README (dev-cartan,
-  dev-trajectory) · `before: running or changing a relay test`
+- **relaytest suite** — `toolbox/relaytest/` (on `core`; README, HOSTS); the offline tests: `toolbox/relaytest/tests/`,
+  run as `toolbox/relaytest/README.md`'s opening "Offline" lines say · offline tests: Trajectory (dev-trajectory),
+  except the Cartan-owned (dev-cartan) test files named in the README, "File ownership and shared interfaces"; the rest
+  of the package by the same section · `before: running or changing a relay test`
 - **offline loop** `relaytest-watch.service` — relay-run worktree; contract
   `.dev/session/relay-X3-tests/_bus/100.dev-trajectory.return.md` · dev-trajectory · `before: starting, stopping or restarting it`
 - **live-run release and limits** — test-places, "Rules" and "Isolated test run"; relay ledger, Standing, "Relaytest" ·
