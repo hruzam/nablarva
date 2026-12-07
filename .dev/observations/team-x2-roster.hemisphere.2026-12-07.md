@@ -82,3 +82,42 @@ External contacts: eSharp `@75/%77` is a bounded alignment contact under POINT 0
 ## Temporary source receipts
 
 Cycles 06/07/08/09/10 and their VERDICTs in the source bed carry the detailed commands/returns; raw/queue.hemisphere-c.receipt.md holds the actual sender stdout. Their source paths are provenance, not a future wake prerequisite. The observed outputs, correction and limits above survive the bed.
+
+## Verified publication — 2026-12-07T12:19:54Z
+
+- Nablarva evidence: ff86c119338bfef0c940d445637008de0df497ff, exactly this observation. Tree 75a963de48ee2a4111ebdccc6b63727e9e2ab58c.
+- Reposoma guide: c2ee754a49c30710152d464c7cff291438bd7f73, exactly the six reviewed guide paths. Tree 37216cd1e8bb91d367877f711ab324a119ffe202.
+- Hemisphere independently fetched both origins, checked commit path lists and remote ancestry (both exit 0), and compared all seven committed blobs with audited hashes. The temporary publication worktree was absent from disk and registration. The chapter is labelled RELEASED, not a new GAVELED lock.
+- A dirty-main obstruction plus another team's concurrent f3dbee3725417258b8355e78eaf3c79d3f114f96 commit required the approved detached origin-based publication checkout. That published only our observation. Main core and its unrelated work were left with their owners; this roster task does not merge, reset, rebase or publish that concurrent commit.
+- The closure Agol child was invoked once and failed under a provider reasoning_extraction safeguard. No harvest exists and no retry/substitute was used. Exact failure and source uncertainty are preserved in team-x2-agol-failure.hemisphere.2026-12-07.md and carried to the team-line owner. This is separate from the independently accepted chapter/trial.
+
+Final audited guide hashes (past publication record, not another runtime registry):
+
+```yaml
+raw.guides/runbook/res/roster.md: 94575aaf1974d246b6eb31d7b565414851ae07b480b1627c118773ac0cccf938
+raw.guides/runbook/GUIDE.md: 4db6f4117f4981eb0427e5123599e7cf2681bfeb6623f5b3418d6972fe5586d8
+raw.guides/runbook/ast/RUNBOOK.template.txt: cc690fa758d44b7b40c4cf052a664574e13f40b52b7fa334adcdebaa88b7a127
+raw.guides/bus/res/carriers.md: 61e2ff65e4ade4cf5fd44cea4a327e1e14b66f81a041de31c76c622b6772a77a
+raw.guides/runbook/res/token-economy.md: 7521383dfa5e918d2cf353ce3a93946da07249493197ebc048379b9c5a76f942
+raw.guides/runbook/res/csharp-head-protocol.md: c79c8033b294392cd1ce99b91b985585c365456e6c279350038523cf464e054b
+```
+
+## Promotion manifest
+
+| Source | Disposition before retirement |
+|---|---|
+| candidate.roster.md | Approved content lives at shared RUNBOOK res/roster.md; candidate remains cold local preparation. |
+| roster.md | Exact trial snapshot is embedded in the durable roster observation, with queue/availability proof limits. |
+| raw/pokes.log.md and raw/queue.hemisphere-c.receipt.md | Move verbatim into the durable carriage observation, leaving local moved-pointer stubs. |
+| raw/decisions.majkee.md | Exact release words are preserved in the durable roster observation; local source remains cold. |
+| raw/publication.before.yaml and raw/publication.final-hashes.yaml | Final hashes, immutable commits and checked scope are preserved in the durable publication section; local frame/baseline files remain cold provenance. |
+| raw/frame.before-trial.md | Ephemeral inventory; preserve owners' work, retain local cold copy, do not publish unrelated inventory as new canon. |
+| raw/BRIEF.flight-to-hemisphere.2026-12-07.md | Founding input remains in existing Git history; deregister only its exact tracked path during canonical retirement. |
+| raw/BRIEF.memory-communications.2026-12-07.md and publication NOTICE | Input/notification; current contracts stay at shared guides, branch-boundary facts are preserved in the durable publication section. Cold local copies retained. |
+| RUNBOOK.md, STATUS.md and _bus/ | Temporary work history, retired locally on disk; durable outcomes/limits are in observations and the published guide. |
+| Agol failure | Dedicated durable observation; no synthetic harvest or claimed success. |
+| raw/closure.manifest.md | This disposition table is also preserved in the durable roster observation; cold local manifest remains a pointer. |
+
+## Carriage preservation — 2026-12-07T12:21:31Z
+
+The full raw poke log and native queue receipt moved verbatim to team-x2-roster-carriage.hemisphere.2026-12-07.md before retirement; exact source-byte inclusion was checked. The attempted final eSharp information notice was NOT sent: two fresh looks more than 60 seconds apart showed a busy, moving screen. Its file remains in the cold bed; initial alignment 06 was completed. No uncertain retry or input into a busy pane occurred.
