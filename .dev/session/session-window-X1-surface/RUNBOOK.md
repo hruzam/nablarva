@@ -134,6 +134,23 @@ requires it. These extend steps 1, 3, 4 and 5; they do not replace the original 
   the real audit over the whole work, briefed before the gate. The offered Claude Fable seat %61 is **declined**: its
   working directory is inside `~/reposoma/.majkee/` (L22), so it is not used; a clean Claude auditor would be started in
   nablarva if ever wanted.
+- **Owned state, not inferred** (buddy, `_bus/15.audit.return.md` point 5, taken). Task, message acceptance, completion
+  and wake policy are project-owned records, written at each transition; every display renders them with their age. A
+  POINT without a RETURN, or a process tree, is a hint, never the state, and "unknown" is a valid result. "Ready" reports a
+  runtime condition; it never grants permission to deliver (L20, L21). For the trial the owned state is one small file
+  per sample seat in the scratch folder, written by the lead by hand during the sequence below.
+- **A predeclared message sequence (step 4):** queued → accepted → awaiting operator → completed, then a crash or
+  disconnection. Every route is checked on each state, its age, and on showing "unknown" after the crash. One more
+  check: program output that contains apparent control text must not trigger a wake.
+- **Working state, as verified** (`raw/facts.claude.2.1.337.2026-12-07.md`, buddy point 1). The OSC 7501 lifecycle
+  signal that both CLIs emit has no case in tmux 3.7c's OSC handler (buddy, source-cited), so it is not expected to reach
+  tmux; the sample confirms. Claude's state comes from its hooks on the samples: `UserPromptSubmit` → working, `Stop` →
+  idle (not fired on a user interrupt — the trial records what an interrupted seat shows), `PermissionRequest` → waiting.
+  Codex's comes from its terminal title (tmux `pane_title`, `allow-set-title` on in the session `sandbox` only) and its
+  configured footer, read-only.
+- **The Codex status-line provider** (buddy points 2 and 5: try native first) needs Majkee's hand (`/experimental`, a
+  restart, `/statusline`) and a small provider fixture. Sheet 2 names it as a choice: this run, or a later one. Its
+  snapshot carries no bus task, pointers, wake mode or timer; those come from the owned state either way.
 - **Parked, each with its own later check:** an overview window across several seats; saving the transcript before
   compaction (Claude has native hooks before compaction and at session start after it; the Codex side is a buddy
   question); the "is it ready to talk" check as an extension of pane-look (germline engineer's); the durable home of the

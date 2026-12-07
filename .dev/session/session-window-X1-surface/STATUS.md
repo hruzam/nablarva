@@ -6,11 +6,12 @@ worktree: >-
   .dev/session/eSharp/answers.sheet-2.majkee.2026-11-25.md and .dev/session/eSharp/roster-proposal.eSharp.md (Majkee's
   edits); untracked, not this bed's: eSharp/_bus/10.*, two side-quest files in relay-X1-probes/raw/, nano.2280604.save
 gate: >
-  Majkee records GO or STOP on a witnessed status-surface packet — what the installed Claude status line really receives and
-  shows; the same fields for one Codex session by reading only; the three display routes (native status line · second tmux
-  status row · metadata pane) tried side by side on a separate tmux server, each checked for whether inspection and one
-  pointer line still reach the intended pane; one recommended smallest first version, with the place for the chess clock.
-  No helper is built yet.
+  Majkee records GO or STOP on a witnessed status-surface packet (expanded 2026-12-07, see RUNBOOK) — what the installed
+  Claude status line really receives and shows; the same fields for one Codex session by reading only; four display routes
+  (CLI status line · second tmux status row · small read-only relay pane · one-line pane title) tried side by side on the
+  tmux test server from two grouped terminals, each checked at two widths, for clear reading, and for whether inspection
+  and one pointer line still reach the intended pane; a reserved fifth slot recorded, never built; one recommended smallest
+  first version, with the place for the chess clock and for a group notice. No helper is built yet.
 checkpoint: >-
   Bound. Majkee gave lead.seswin the pen at about 02:43 UTC; his words are in raw/decision.majkee.pen.2026-11-26.md. The party
   matches live tmux: `$44 | 0 lead @78 | %80` claude (this seat) and `$44 | 1 audit @79 | %81` codex (audit.seswin,

@@ -28,9 +28,11 @@ rule: every row is PROVISIONAL until a sample on the tmux test server shows it, 
 
 - ★ **Built-in since 2.1.295: OSC 7501 "Program Status Protocol"** — Claude Code already reports working / waiting / done
   to the terminal. Inside tmux it checks tmux for support; `allow-passthrough` does not apply to it; off switch
-  `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1` (which also kills the tab-title and the status reports). **If tmux 3.7c picks this
-  up, Claude's working-state — the thing Majkee said Claude does not show — is already available and no hook is needed.**
-  The sample's first job on this is to find out whether it surfaces anywhere tmux can read.
+  `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1` (which also kills the tab-title and the status reports).
+  **Correction, same day (buddy, `_bus/15.audit.return.md` point 1, source-cited):** tmux 3.7c's OSC handler has no case
+  for 7501 — the record falls through as unknown, so it is not expected to reach any tmux field, for Claude or Codex. The
+  lead's earlier hope ("Claude may already show it") is withdrawn; the sample only confirms the negative. Claude's
+  working-state comes from the hooks below.
 - If it does not surface readably, the hook route: `UserPromptSubmit` → working (fires every turn, reliable);
   `Stop` → idle (does NOT fire on a user interrupt — handle that, or an interrupted seat stays "working"; `StopFailure` on
   an API error); `PermissionRequest` (matcher = tool name) → waiting, not delayed. (`Notification`/`permission_prompt`
