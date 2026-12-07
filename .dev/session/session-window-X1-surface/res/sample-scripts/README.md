@@ -6,7 +6,7 @@ server before Majkee's sandbox release is in the bed's `raw/`. Every tmux call n
 | file | what it does |
 |---|---|
 | `start-claude-sample.sh [baseline\|multiline]` | Majkee's hand, pane `%1` in `sandbox:claude-sample` only (refuses elsewhere). Banner, Enter, marker, `exec claude --settings <file> --model sonnet --effort low`. |
-| `start-codex-sample.sh [nohooks\|plain]` | Majkee's hand, pane `%0` in `sandbox:codex-sample` only. `codex --disable hooks` (default) or plain. Nothing is typed into it. |
+| `start-codex-sample.sh [nohooks\|plain]` | Majkee's hand, pane `%0` in `sandbox:codex-sample` only. `codex --no-daemon --disable hooks` (default) or plain. Nothing is typed into it. |
 | `claude-sample[.multiline].settings.json` | `statusLine` (tee / multiline) + hooks `UserPromptSubmit`→working, `Stop`→idle, `PermissionRequest`→waiting, `PostToolUse`→working (back from waiting after a permission answer). |
 | `statusline-tee.sh` | Logs input to `raw/statusline-input.jsonl`, passes it to the deployed status line unchanged; sets pane options `@seat_sid` (8) `@seat_model` `@seat_ctx_used` `@seat_ctx_full` `@seat_seen_at`. |
 | `statusline-multiline.sh` | Logs the same; one field per row plus a 300-column ruler; sets the same `@seat_*` pane options as the tee. |

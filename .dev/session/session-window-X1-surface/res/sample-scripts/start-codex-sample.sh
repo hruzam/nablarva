@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # start-codex-sample.sh [nohooks|plain] — starts the Codex sample session. Default: nohooks.
-#   nohooks: codex --disable hooks   (your config otherwise, footer included)
+#   nohooks: codex --no-daemon --disable hooks   (own embedded server; your config otherwise, footer included)
 #   plain:   codex                   (your config as is, hooks included)
 # Run by hand only, from the shell in window codex-sample of session sandbox on
 # tmux server sandbox-server. Refuses anywhere else.
@@ -14,7 +14,7 @@ workdir="$here/sample-codex"
 
 mode=${1:-nohooks}
 case "$mode" in
-  nohooks) cmd=(codex --disable hooks) ;;
+  nohooks) cmd=(codex --no-daemon --disable hooks) ;;
   plain)   cmd=(codex) ;;
   *) printf 'REFUSED: unknown mode "%s" (use nohooks or plain)\n' "$mode" >&2; exit 2 ;;
 esac
@@ -48,7 +48,7 @@ This starts ONE interactive Codex session (the Codex sample, mode: $mode).
 MSG
 if [ "$mode" = nohooks ]; then
   cat <<MSG
-  hooks:     OFF for this session (--disable hooks). The footer config is unchanged.
+  hooks:     OFF for this session (--disable hooks), own server (--no-daemon). The footer config is unchanged.
 MSG
 else
   cat <<MSG

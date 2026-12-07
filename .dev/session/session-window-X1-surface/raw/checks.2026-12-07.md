@@ -1,6 +1,7 @@
 ---
 kind: the lead's predeclared check list for steps 3–4 (RUNBOOK step 4: "before the first check the lead writes down…")
 by: lead.seswin · 2026-12-07 · home
+amended: 2026-12-07 after run 1 (s24 stopped at S2): H2 and X1; S2 follows s25
 release: raw/decision.majkee.release.2026-12-07.md (R1 yes as a standing developer loop; starts, dialogs and grouped sessions by the lead)
 witness: audit.seswin (%81) writes PASS / FAIL / NOT RUN per id from the evidence, before she reads the lead's account
 evidence: ~/.cache/nablarva/session-window/raw/evidence/<id>.* — outside Git; raw, unannotated (captures with -e and plain,
@@ -65,8 +66,10 @@ evidence: ~/.cache/nablarva/session-window/raw/evidence/<id>.* — outside Git; 
 # Working state — H (Claude only; Codex working state is NOT RUN — nothing is sent to it)
 
 - **H1** a pointer by id → `@seat_state` working while the turn runs, idle after `Stop`; the relay and the border show it.
-- **H2** a pointer to a `ping.md` outside the sample folder → a permission prompt → `waiting`; the lead answers yes →
-  `working` (PostToolUse) → `idle`.
+- **H2** a pointer to a `ping.md` in `/tmp` (outside his settings' allowed `Read(//home/hruzam/**)`) → a permission
+  prompt → `waiting`; the lead answers yes → `working` (PostToolUse) → `idle`. The sample starts in his auto mode, which
+  may approve without a prompt (s24 finding 2): then H2 is NOT RUN, and the `PermissionRequest` wiring stands only on the
+  static check of s19.
 - **H3** a pointer, then Escape mid-turn → what state shows (Stop does not fire on an interrupt); the relay's current
   command beside it.
 - **H4** OSC 7501 negative: does any tmux field change with Claude's turn besides those the hooks set (`pane_title` of `%1`
@@ -86,8 +89,9 @@ evidence: ~/.cache/nablarva/session-window/raw/evidence/<id>.* — outside Git; 
 
 # Closing — X
 
-- **X1** `teardown.sh`; close `receiver`, `sandbox-left`, `sandbox-right` by name; end both samples by a signal to their
-  process (no keys into `%0`).
+- **X1** `teardown.sh`; unset `window-size` on both sample windows (`resize-window` sets it to `manual`, s24 finding 3);
+  close `receiver`, `sandbox-left`, `sandbox-right` by name; end both samples by a signal to their process (no keys into
+  `%0`).
 - **X2** the two trust entries, read-only, printing only the sample folders' own entries.
 - **X3** candidate changes outside the scratch folder since the start markers (`find … -newer`): counts, and only what a
   sample's own id ties to it, by name; other sessions' file names are not printed.

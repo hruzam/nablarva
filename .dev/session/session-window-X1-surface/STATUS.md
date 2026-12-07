@@ -1,4 +1,4 @@
-updated: 2026-12-07 12:07 UTC
+updated: 2026-12-07 12:38 UTC
 writer: lead.seswin · claude · flight build, claude-opus-5-5, effort xhigh — the first snapshot the lead wrote itself
 host: home · hruzam
 worktree: >-
@@ -50,9 +50,16 @@ in_flight: >-
     buddy releases each iteration: test → reconcile or research on a failure → release again; eSharp told now and then);
     and yes to the lead starting both samples on his real login, accepting their trust dialogs, and opening the grouped
     sessions — his hands only for architectural calls or a witness only he can give. Pushed earlier: bb6c5aa..92eafca.
-  - in flight since 12:07 UTC: K3 trajectory runs the predeclared checks (raw/checks.2026-12-07.md; _bus/24) on the tmux
-    test server; raw evidence in the cache's raw/evidence/, its account apart in raw/run-account.md. Then the buddy
-    witnesses from the evidence before reading the account, the lead writes the packet, and Majkee's GO or STOP.
+  - the trial ran in three stretches (K3, _bus/24): run 1 stopped correctly at an unexpected Codex dialog (restart the
+    shared Codex daemon with hooks off — ruled out; research s25: option 1 is local, future starts use
+    `codex --no-daemon --disable hooks`, now in the kit); run 2 covered the whole Claude side, C1–X4 (the child's own
+    permission layer refused a key into the Codex pane at that dialog, against its spawn rail — not worked around); run 3
+    covered the Codex side with a fresh `--no-daemon` start (no dialog at all). H2 NOT RUN (auto mode approved without a
+    prompt). Raw evidence: 283 files in the cache's raw/evidence/ with INDEX.txt. The test server is back to S0 except
+    that `sandbox` stays a group of one; the lead restored %0's terminal (`stty opost isig`, from outside) after a SIGTERM
+    left it broken.
+  - in flight since 12:38 UTC: s26, the buddy witnesses every check id from the evidence before reading the account. Then
+    the packet, the real audit's short brief (%66), eSharp, and Majkee's GO or STOP.
   - correction: an earlier version of this STATUS said "in flight since about 08:05 UTC" and "updated 08:07 UTC"; both
     were estimated, not read from the clock, and later than the real times. The real dispatch time is about 07:40 UTC.
   - his standing word 2026-12-07: bureaucracy has his instant yes (no confirmation ceremony); eSharp gets the full sequence
