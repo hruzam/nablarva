@@ -1,4 +1,4 @@
-updated: 2026-12-07 08:10 UTC
+updated: 2026-12-07 12:07 UTC
 writer: lead.seswin · claude · flight build, claude-opus-5-5, effort xhigh — the first snapshot the lead wrote itself
 host: home · hruzam
 worktree: >-
@@ -46,8 +46,13 @@ in_flight: >-
     closers; the trial's limits stated: no relay under Codex, no wake; startup facts on the sheet; kit README scope line and
     the heartbeat fixed). s21 assay on sheet 2 draft 2: PASS 8 of 8; its note on the multiline restart was checked and is
     not a problem (the pane's root is its own zsh; the script's exec replaces only its bash child).
-  - ready at 08:10 UTC: raw/sheet.release-2.2026-12-07.md — three asks for Majkee, one at a time: R1 the release on the
-    tmux test server, R2 his hands (three starts + two grouped terminals, at home), R3 the trust dialogs.
+  - the release is given (raw/decision.majkee.release.2026-12-07.md): R1 yes as a standing developer loop (the lead or the
+    buddy releases each iteration: test → reconcile or research on a failure → release again; eSharp told now and then);
+    and yes to the lead starting both samples on his real login, accepting their trust dialogs, and opening the grouped
+    sessions — his hands only for architectural calls or a witness only he can give. Pushed earlier: bb6c5aa..92eafca.
+  - in flight since 12:07 UTC: K3 trajectory runs the predeclared checks (raw/checks.2026-12-07.md; _bus/24) on the tmux
+    test server; raw evidence in the cache's raw/evidence/, its account apart in raw/run-account.md. Then the buddy
+    witnesses from the evidence before reading the account, the lead writes the packet, and Majkee's GO or STOP.
   - correction: an earlier version of this STATUS said "in flight since about 08:05 UTC" and "updated 08:07 UTC"; both
     were estimated, not read from the clock, and later than the real times. The real dispatch time is about 07:40 UTC.
   - his standing word 2026-12-07: bureaucracy has his instant yes (no confirmation ceremony); eSharp gets the full sequence
@@ -66,7 +71,7 @@ recovery_probe: >-
 holds:
   - reposoma: the G1 freeze (relay-X3-tests POINT 129, 2026-12-04 10:00 UTC) was lifted for this seat and its children at
     14:57 UTC (POINT 135). Publication to reposoma, if ever needed, only from the realigned main clone `~/reposoma`.
-  - The sandbox release is not given. Nothing is run or typed on `tmux -L sandbox-server`, no sample CLI is started, nothing
+  - (superseded 2026-12-07: the release is given — raw/decision.majkee.release.2026-12-07.md) The sandbox release was not given. Nothing is run or typed on `tmux -L sandbox-server`, no sample CLI is started, nothing
     is captured there, until Majkee's yes is in a decision file in this bed's raw/. Read-only queries are allowed
     (RUNBOOK, "What needs no release").
   - The session `sandbox` serves this group only; group 2 has `sandbox-terwor` on the same server. Only options of
