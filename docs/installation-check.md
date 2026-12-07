@@ -49,9 +49,10 @@ recipe runner may initialize local state even for `list`. Its receipt is
 | Reviewed shell or agent files, including shared germline programs | `bash ~/ia-sync/deploy.sh` with the applicable scope. Read the actual flags and preview with `--dry-run` before an authorized copy. |
 | A host installation recipe | `bash ~/ia-sync/install-pkgs/run.sh list` shows eligibility and recorded versions. `update` applies all eligible new or stale automatic recipes and reports manual steps. Follow the specific task for a manual installation and record it only after verification. |
 
-Use the [ia-sync receiving procedure](/home/hruzam/ia-sync/SYNC_DISCIPLINE.md:57)
-and [recipe runner documentation](/home/hruzam/ia-sync/install-pkgs/README.md)
-for actual host actions. The component owner owns payload and dependency
+For host actions, read `SYNC_DISCIPLINE.md` and `install-pkgs/README.md` in the
+local ia-sync checkout. The published copies are the
+[ia-sync receiving procedure](https://github.com/hruzam/ia-sync/blob/main/SYNC_DISCIPLINE.md#steps--deploy-only-receiving-the-other-machines-work)
+and [recipe runner documentation](https://github.com/hruzam/ia-sync/blob/main/install-pkgs/README.md). The component owner owns payload and dependency
 expectations. The ia-sync machine seat owns host activation and local settings.
 Nablarva's build/install direction and component boundaries are recorded in
 [architecture §4.7](ARCHITECTURE.md#4-seam-ledger).
