@@ -89,12 +89,8 @@
   - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/terminal-workspace-X0-approaches/STATUS.md`
 
 - `session-window-X1-surface`
-  - gate: Majkee records GO or STOP on a witnessed status-surface packet (expanded 2026-12-07, see RUNBOOK) — what the installed
-    Claude status line really receives and shows; the same fields for one Codex session by reading only; four display routes
-    (CLI status line · second tmux status row · small read-only relay pane · one-line pane title) tried side by side on the
-    tmux test server from two grouped terminals, each checked at two widths, for clear reading, and for whether inspection
-    and one pointer line still reach the intended pane; a reserved fifth slot recorded, never built; one recommended smallest
-    first version, with the place for the chess clock and for a group notice. No helper is built yet.
+  - gate: **met — GO** (majkee 2026-12-07; `raw/decision.majkee.gate.2026-12-07.md`) on the witnessed status-surface packet
+    `packet.status-surface.2026-12-07.md`. The build is a new session; the bed stays (no pruning).
   - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X1-surface/STATUS.md`
 
 - `architecture-X2-goal-plan`
