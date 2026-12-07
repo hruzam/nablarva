@@ -1,4 +1,4 @@
-updated: 2026-12-07 12:51 UTC
+updated: 2026-12-07 12:57 UTC
 writer: lead.seswin · claude · flight build, claude-opus-5-5, effort xhigh — the first snapshot the lead wrote itself
 host: home · hruzam
 worktree: >-
@@ -56,8 +56,9 @@ in_flight: >-
     permission layer refused a key into the Codex pane at that dialog, against its spawn rail — not worked around); run 3
     covered the Codex side with a fresh `--no-daemon` start (no dialog at all). H2 NOT RUN (auto mode approved without a
     prompt). Raw evidence: 283 files in the cache's raw/evidence/ with INDEX.txt. The test server is back to S0 except
-    that `sandbox` stays a group of one; the lead restored %0's terminal (`stty opost isig`, from outside) after a SIGTERM
-    left it broken.
+    that `sandbox` stays a group of one. %0's terminal was left broken (`-opost -isig`) by a signal-ended Codex; the
+    lead's fix from outside (12:38) did not hold (the shell restores its saved settings), and its typed fix was refused by
+    its permission check — still broken at 12:56:22 UTC (read-only check).
   - witnessed: s26 (runs 1–3) and s27 (run 4, R2 again) — the buddy's rows from the raw evidence before the account.
     PASS: S0 S1 S2b S3 C1–C5 P1–P4 R3 H1 H3 H4 M1–M8 X1–X3. FAIL: S2 (daemon dialog), R1, R2 (cut at 70 columns), R4,
     X4 (sandbox stays a group of one). NOT RUN: H2 and the declared limits (Codex working state, provider, relay under
@@ -67,7 +68,14 @@ in_flight: >-
     row); title and notice row the second increment; sender rules now.
   - open loose end, his choice: the test server's %0 terminal is broken (`-opost -isig`) after a signal-ended Codex; the
     lead's typed fix was refused by its permission check and not worked around.
-  - in flight since 12:51 UTC: s28, the real audit (%66) of the packet. Then eSharp, and Majkee's GO or STOP.
+  - s28, the real audit (%66): "ready with changes", six points, all taken in the packet (sender rule from pane-look's full
+    check, not the caret alone; the witness's limits restored; Claude-first relay; an outside-scratch inventory mapped to
+    the release; the %0 contradiction corrected; an account-state note removed from the public files — an earlier pushed
+    version of _bus/24 still carries it, and only a force push could remove it, which L12 forbids).
+  - Majkee's eSharp decisions 20–22 (2026-12-07) apply here: no pruning of the bed at its end (observations still
+    collected); a Claude seat does not push — pushes go through a Codex supervisor; the window task first, group 2 waits.
+  - in flight since 12:57 UTC: s29, the real audit's re-check of the corrected packet; s30, supervisorCli pushes core.
+    Then eSharp, and Majkee's GO or STOP.
   - correction: an earlier version of this STATUS said "in flight since about 08:05 UTC" and "updated 08:07 UTC"; both
     were estimated, not read from the clock, and later than the real times. The real dispatch time is about 07:40 UTC.
   - his standing word 2026-12-07: bureaucracy has his instant yes (no confirmation ceremony); eSharp gets the full sequence
