@@ -14,7 +14,7 @@ server before Majkee's sandbox release is in the bed's `raw/`. Every tmux call n
 | `state-set.sh <seat> [k=v…]` | The OWNED state `state/<seat>.state`, written by the lead at each transition. Keys: `task`, `msg_state` (queued\|accepted\|awaiting-operator\|completed\|unknown), `wake_mode` (reactive\|manual), `timer_kind` (budget\|wake\|none), `timer_until` (epoch, `+30m`, `+90s`). No pairs = heartbeat. Bad input writes nothing. |
 | `relay-pane.sh <pane> <state-file>` | Route 3 renderer, read-only, stdin `/dev/null`, every 2 s, ≤3 rows: task + msg state · seat + id + wake · timer, each with its age. `unknown` when the file is missing or `updated_at` > 120 s. Strips escapes. Exits when the CLI pane is gone. Wakes nothing. |
 | `notice.sh [-w who] "<text>"` · `--last` | Appends `<UTC> <who> <text>` to `state/group-notice.log`; `--last` feeds the second status row (`#` doubled). |
-| `layout.sh` · `layout.sh group <name>` | Test server only: relay pane under `%1`, pane borders on both sample windows, `status 2` + notice row and `allow-set-title` on session `sandbox` only. Records all in `raw/layout.made`; prints the grouped-terminal commands. NOT RUN by its author. |
+| `layout.sh` · `layout.sh group <name>` | Test server only: relay pane under `%1`, pane borders on both sample windows, `status 2` + notice row on session `sandbox` only, `allow-set-title` on window `codex-sample` only. Records all in `raw/layout.made`; prints the grouped-terminal commands. NOT RUN by its author. |
 | `teardown.sh` | Undoes exactly what `raw/layout.made` lists. Never a session, never `kill-server`. NOT RUN by its author. |
 
 **Guard** (pane-state, statusline-tee, relay-pane): act only when `$TMUX` names a socket whose basename is

@@ -1,4 +1,4 @@
-updated: 2026-12-07 08:05 UTC
+updated: 2026-12-07 08:10 UTC
 writer: lead.seswin · claude · flight build, claude-opus-5-5, effort xhigh — the first snapshot the lead wrote itself
 host: home · hruzam
 worktree: >-
@@ -41,9 +41,13 @@ in_flight: >-
   - K2 sample kit v2 (_bus/17, dispatched about 07:40 UTC): built in the cache, 66 + 28 self-tests on private throwaway
     servers only; attempt 2 added PostToolUse → working and the multiline pane fields on the lead's decision, and fixed an
     unbound-$TMUX bug of attempt 1. Its ten objections are decided in the RUNBOOK ("the kit's own lessons").
-  - in flight at 08:05 UTC: s19 assay on the kit; s20 the buddy's once-read of sheet 2 (raw/sheet.release-2.2026-12-07.md,
-    draft 1: R1 release, R2 starts, R3 trust dialogs, R4 Codex provider now or later). Then an assay on the sheet, and
-    Majkee one question at a time.
+  - s19 assay on the kit: PASS 9 of 9, with its own tests. s20 the buddy's once-read of sheet 2: "send with changes", five
+    points, all taken (R4 dropped — the provider is a run of its own; grouped sessions named sandbox-left/-right with
+    closers; the trial's limits stated: no relay under Codex, no wake; startup facts on the sheet; kit README scope line and
+    the heartbeat fixed). s21 assay on sheet 2 draft 2: PASS 8 of 8; its note on the multiline restart was checked and is
+    not a problem (the pane's root is its own zsh; the script's exec replaces only its bash child).
+  - ready at 08:10 UTC: raw/sheet.release-2.2026-12-07.md — three asks for Majkee, one at a time: R1 the release on the
+    tmux test server, R2 his hands (three starts + two grouped terminals, at home), R3 the trust dialogs.
   - correction: an earlier version of this STATUS said "in flight since about 08:05 UTC" and "updated 08:07 UTC"; both
     were estimated, not read from the clock, and later than the real times. The real dispatch time is about 07:40 UTC.
   - his standing word 2026-12-07: bureaucracy has his instant yes (no confirmation ceremony); eSharp gets the full sequence
@@ -77,8 +81,8 @@ asked_of_majkee:
     lead reads it as audit.seswin (`$44 | 1 audit @79 | %81`) until he says otherwise.
   - That the session `sandbox` is now group 1's alone. His act (the session `sandbox-terwor`) says so; his words do not yet.
 next: >-
-  Majkee says how the sheet reaches him. Then the sheet raw/sheet.readback-1.2026-11-26.md (draft 2) goes that way; his
-  answers go, in his words, into decision files in raw/: the release as decision.majkee.release.2026-11-26.md.
+  Majkee answers R1–R3 of sheet 2, one at a time; the lead records them in raw/decision.majkee.release.2026-12-07.md.
+  With R1 yes and his hands at home: samples started, layout.sh, the grouped terminals, steps 3–5, the witness, the packet.
 expected: >-
   A decision file per answered theme. With an S1 yes and S2 approval, Majkee types the approved starts in the sandbox, and
   step 3 begins. Without them, steps 3 and 4 stay NOT RUN and the packet says so.

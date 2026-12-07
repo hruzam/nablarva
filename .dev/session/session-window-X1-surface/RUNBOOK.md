@@ -28,7 +28,7 @@ gate: >
   shell) recorded, left empty, never built; one recommended smallest first version, with the place for the chess clock (the
   relay pane) and where a group notice would show (the status row). No helper is built yet.
 participant_1: [lead.seswin, {brand: claude, model: claude-opus-5-5, effort: xhigh}, host: home, role: "head and status_owner — the flight build; tmux `$44 | 0 lead @78 | %80`; plans, writes the assignments, verifies, commits by file name; asks for every release"]   # model and effort as launched, own record 2026-11-26
-participant_2: [audit.seswin, {brand: codex, model: gpt-6.1-sol, effort: high}, host: home, role: "the lead's BUDDY and witness — a Codex Oraculum seat, high thinking, profile oraculum; tmux `$44 | 1 audit @79 | %81`, thread 01a21585; the lead consults it, asks for honest opposition and for Codex facts, and it may help with the work, not only audit it; witness of the packet when the test-server part arrives; writes no code itself"]   # model read live 2026-12-07 as GPT-6.1-Sol (the earlier record said gpt-6.2-astra; same seat and thread; buddy role from raw/decision.majkee.readback-1.2026-12-01.md S3.2)
+participant_2: [audit.seswin, {brand: codex, model: gpt-6.1-sol, effort: high}, host: home, role: "the lead's BUDDY and witness — a Codex Oraculum seat, high thinking, profile oraculum; tmux `$44 | 1 audit @79 | %81`, thread 01a21585; the lead consults it, asks for honest opposition and for Codex facts, and it may help with the work, not only audit it; witness of the packet when the test-server part arrives; writes no code itself; pushes `core` on the lead's POINT (Majkee 2026-12-07: \"commit->push rather ask also codex buddy\")"]   # model read live 2026-12-07 as GPT-6.1-Sol (the earlier record said gpt-6.2-astra; same seat and thread; buddy role from raw/decision.majkee.readback-1.2026-12-01.md S3.2)
 participant_3: [supervisorCli, {brand: codex, model: gpt-6.1-sol, effort: max}, host: home, role: "one fresh seat shared with the relay line and, later, with group 2; window `supervisorCli` in `helloWorld`; pushes on a head's poke, runs bounded work a POINT names, makes caches on request"]   # his roster says effort max; its footer showed high on 2026-11-26
 participant_4: [majkee, {brand: human}, host: home, role: "every release; starts the seats and the sample sessions; trust and permission dialogs; GO or STOP"]
 participant_5: [exec, {brand: codex}, host: home, role: "his decision desk, shared by all lines, window `exec`; takes him through a sheet and records his words"]
@@ -111,8 +111,9 @@ requires it. These extend steps 1, 3, 4 and 5; they do not replace the original 
   recommendation may combine them; the trial checks each alone.
 - **The relay pane (route 3)** runs a read-only program, never a shell: it shows the seat's current task (from the bus — a
   POINT to that seat without its RETURN), its unanswered-pointer count, what is running (the process tree under the pane),
-  the wake mode (reactive, doorbell armed on its own CLI · or manual), and the timer. It wakes its own CLI (allowed — its
-  own pane) and **never takes input; the connection point stays a file.** The chess clock sits here. A pass needs a sender
+  the wake mode (reactive, doorbell armed on its own CLI · or manual), and the timer. In the recommended shape it would
+  wake its own CLI (allowed — its own pane); **in this trial it wakes nothing** (see "This trial's limits"). It **never
+  takes input; the connection point stays a file.** The chess clock sits here. A pass needs a sender
   to read it clearly at both widths, and the screen and the data behind it must agree, or the route fails.
 - **Claude's working state (step 3)** comes from Claude Code's own hooks on the test samples only (a prompt in → working;
   stop → idle; a permission prompt → waiting), writing a pane field — not a watcher. Exact hook names verified before the
@@ -156,8 +157,16 @@ requires it. These extend steps 1, 3, 4 and 5; they do not replace the original 
   pane shows the pane's current command beside it. Task ids stay short, so they fit whole in a three-row relay pane.
   Values in a pane title are escaped (`#{q/h:…}`). Majkee's Codex title uses `activity`, a spinner; the parseable item
   is `run-state` — the packet recommends it, his everyday config is not touched.
+- **This trial's limits** (buddy, `_bus/20.audit.return.md` points 3 and 5, taken). The kit makes a relay pane only under
+  the Claude sample, and the relay pane wakes nothing. So route 3 for Codex and every wake behaviour (delivery at a
+  timer's expiry, a doorbell waking its CLI) are NOT RUN in this trial; the doorbell has its own tests in
+  `toolbox/doorbell/`. Showing a wake mode and a countdown is checked as display only. The packet names every NOT RUN
+  and does not call the broader shape witnessed from checks that did not run. A relay pane under Codex is the first
+  candidate for the next run. During the message sequence the lead writes a heartbeat (`state-set.sh <seat>`) at least
+  every 60 s while a state holds, so a valid state is not shown as "unknown" only because no transition happened.
 - **The Codex status-line provider** (buddy points 2 and 5: try native first) needs Majkee's hand (`/experimental`, a
-  restart, `/statusline`) and a small provider fixture. Sheet 2 names it as a choice: this run, or a later one. Its
+  restart, `/statusline`) and a small provider fixture. It is a run of its own, outside this trial's release: if Majkee
+  wants it, the lead prepares that plan — which files change and how they are restored — with its own approval. Its
   snapshot carries no bus task, pointers, wake mode or timer; those come from the owned state either way.
 - **Parked, each with its own later check:** an overview window across several seats; saving the transcript before
   compaction (Claude has native hooks before compaction and at session start after it; the Codex side is a buddy
