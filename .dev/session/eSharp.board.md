@@ -22,7 +22,7 @@ kept_by: the eSharp manager (session `helloWorld`, window `eSharp`, pane `%77`).
 
 ## 1. Shared seats
 
-Rewritten whole by the manager on 2026-12-07 12:25 UTC (group 2 and "Open" touched again at 12:33) from live tmux and the beds' files; every row is `observed`. The rows of
+Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33 and 13:06) from live tmux and the beds' files; every row is `observed`. The rows of
 2026-11-26 are in Git (`git log -p` on this file). Pane ids are from that look: read live tmux before a send.
 
 | Seat | Where (session `helloWorld`) | Reach | Note |
@@ -39,9 +39,9 @@ Gone since 2026-11-26: the windows `exec` and `myShell` (pane `%61` is now `guid
 
 | Line | Head | Bed and STATUS | State on 2026-12-07 |
 |---|---|---|---|
-| **group 1 — window helper** | `lead.seswin` — tmux session `seswin`, window `lead`, pane `%80`, claude. Buddy and witness: `audit.seswin`, window `audit`, pane `%81`, codex | `session-window-X1-surface/STATUS.md` | Working. The design was widened on 2026-12-07 to a per-pane status surface with four display routes. Majkee's release for the trial on the tmux test server is recorded (`raw/decision.majkee.release.2026-12-07.md`). The manager writes nothing in that bed. |
+| **group 1 — window helper** | `lead.seswin` — tmux session `seswin`, window `lead`, pane `%80`, claude. Buddy and witness: `audit.seswin`, window `audit`, pane `%81`, codex | `session-window-X1-surface/STATUS.md` | **Packet written, witnessed and audited "ready"; the gate is with Majkee** (`session-window-X1-surface/packet.status-surface.2026-12-07.md`; notice s31). The trial ran on the tmux test server under his release. The manager writes nothing in that bed. |
 | **group 2 — shared terminal** | none | none new; the old bed is `terminal-workspace-X0-approaches` | **Waits, on Majkee's word of 2026-12-07:** too many agents are running and he keeps resources for the test subjects. No frame is written and no seat is started until he says so. tmux session `terwor` holds two shells (`%82`, `%83`). Reader's brief: `eSharp/brief.terminal-workspace.2026-11-22.md`. |
-| **roster** — not an eSharp group; coordinates with the manager on Majkee's word | `hemisphere` — window `hemisphere`, pane `%126`, codex thread `01a24e6d-421b-7b53-8a5d-401a3c64283a`. Buddy: `hemisphere-c`, pane `%128` | `team-X2-roster/STATUS.md` | Its roster chapter is published in the RUNBOOK guide (reposoma `c2ee754`). No launcher, no layout change. The manager's two answers: `team-X2-roster/_bus/02.eSharp.return.md`, `06.eSharp.return.md`. |
+| **roster** — not an eSharp group; coordinates with the manager on Majkee's word | `hemisphere` — window `hemisphere`, pane `%126`, codex thread `01a24e6d-421b-7b53-8a5d-401a3c64283a`. Buddy: `hemisphere-c`, pane `%128` | `team-X2-roster/STATUS.md` | Gate complete, no task open, bed kept (no pruning). Its roster chapter is published in the RUNBOOK guide (reposoma `c2ee754`). The manager's two answers: `team-X2-roster/_bus/02.eSharp.return.md`, `06.eSharp.return.md`. |
 
 Where things are tried, and what each place is called: `docs/test-places.md`. On the tmux test server group 1 has the session
 `sandbox`, group 2 `sandbox-terwor`.
@@ -50,6 +50,7 @@ Where things are tried, and what each place is called: `docs/test-places.md`. On
 
 | Need | From → to | Pointer |
 |---|---|---|
+| **What the helper's build and the roster line share: one record per seat.** The one contract to fix first is what a seat is called and how its record is found. One page for the session that builds: `eSharp/seam.window-roster.2026-12-07.md`. | group 1 ↔ roster | that page, sections 2–4 |
 | One list of status fields. Group 1 writes it; group 2 reads it for the organ's status line; the roster line reuses its field **names** only — every row is provisional until group 1's samples have run. A changed name goes through the manager. | group 1 → group 2, roster | `session-window-X1-surface/raw/fields.2026-12-07.md` (14 rows; assay PASS on attempt 2, `_bus/18.assay-fields.return.md`) |
 | Work that reads or writes across two lines — a reader of the field list, a roster printed from live panes, a launcher — is started by neither head alone. It comes to the manager as one file; the manager commissions it (coding: `seniorDev`) and names who checks it. | any ↔ any | `eSharp/_bus/18.manager.notice.md`, "The contract" |
 | A change to a shared guide goes to the guides seat, not around it. | any → guides | decisions, section 19 |
