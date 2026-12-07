@@ -38,6 +38,7 @@ got=$(tmux -L "$want_socket" display-message -p -t "$TMUX_PANE" '#{session_name}
 command -v claude >/dev/null || refuse 'claude is not on PATH'
 [ -r "$settings" ] || refuse "settings file missing: $settings"
 [ -r "$sl" ]       || refuse "status-line script missing: $sl"
+[ -r "$here/pane-state.sh" ] || refuse "hook script missing: $here/pane-state.sh"
 
 mkdir -p "$workdir" "$here/raw" || refuse "cannot create $workdir"
 cd "$workdir" || refuse "cannot cd to $workdir"
@@ -47,6 +48,9 @@ This starts ONE interactive Claude Code session (the Claude sample, mode: $mode)
   command:   claude --settings $settings --model $model --effort $effort
   where:     tmux server $want_socket, $want_target, pane $want_pane, working directory $workdir
   status:    every status-line render is appended to $here/raw/statusline-input.jsonl
+  hooks:     prompt in -> working, stop -> idle, permission prompt -> waiting: pane-state.sh sets
+             @seat_state on this pane (log: $here/raw/state-events.jsonl). Claude holds these
+             hooks back until the folder-trust dialog is accepted.
   not set:   no --permission-mode, no --setting-sources, no --strict-mcp-config:
              your settings layers, plugins and connectors load as every day.
   to stop:   type /exit, or press Ctrl+C twice (Ctrl+D on an empty prompt also ends it).

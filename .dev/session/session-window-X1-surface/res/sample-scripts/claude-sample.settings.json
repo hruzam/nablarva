@@ -2,5 +2,53 @@
   "statusLine": {
     "type": "command",
     "command": "bash /home/hruzam/.cache/nablarva/session-window/statusline-tee.sh"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/hruzam/.cache/nablarva/session-window/pane-state.sh working",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/hruzam/.cache/nablarva/session-window/pane-state.sh idle",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/hruzam/.cache/nablarva/session-window/pane-state.sh waiting",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/hruzam/.cache/nablarva/session-window/pane-state.sh working",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }

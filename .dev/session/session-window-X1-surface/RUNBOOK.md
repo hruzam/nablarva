@@ -148,6 +148,14 @@ requires it. These extend steps 1, 3, 4 and 5; they do not replace the original 
   idle (not fired on a user interrupt — the trial records what an interrupted seat shows), `PermissionRequest` → waiting.
   Codex's comes from its terminal title (tmux `pane_title`, `allow-set-title` on in the session `sandbox` only) and its
   configured footer, read-only.
+- **The kit's own lessons** (trajectory, `_bus/17.trajectory-kit.return.md`; the lead's decisions). Grouped terminals are
+  separate sessions and do not inherit the session's options, so `layout.sh group <name>` applies them to each.
+  "Unknown" should come from evidence that the seat is alive, not from the age of a record written only at transitions;
+  the trial uses a heartbeat (`state-set.sh <seat>`), and the packet recommends liveness. `PostToolUse` → working brings
+  a seat back from "waiting"; `Stop` does not fire on an interrupt and a pane's state survives a crash, so the relay
+  pane shows the pane's current command beside it. Task ids stay short, so they fit whole in a three-row relay pane.
+  Values in a pane title are escaped (`#{q/h:…}`). Majkee's Codex title uses `activity`, a spinner; the parseable item
+  is `run-state` — the packet recommends it, his everyday config is not touched.
 - **The Codex status-line provider** (buddy points 2 and 5: try native first) needs Majkee's hand (`/experimental`, a
   restart, `/statusline`) and a small provider fixture. Sheet 2 names it as a choice: this run, or a later one. Its
   snapshot carries no bus task, pointers, wake mode or timer; those come from the owned state either way.

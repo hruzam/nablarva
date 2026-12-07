@@ -1,4 +1,4 @@
-updated: 2026-12-07 07:40 UTC
+updated: 2026-12-07 08:05 UTC
 writer: lead.seswin · claude · flight build, claude-opus-5-5, effort xhigh — the first snapshot the lead wrote itself
 host: home · hruzam
 worktree: >-
@@ -31,8 +31,21 @@ in_flight: >-
   - done this pass: Claude-side facts verified (raw/facts.claude.2.1.337.2026-12-07.md) — notably OSC 7501 means Claude may
     already report working/idle (sample must confirm), and multiline statusLine is real (the old cut-vs-multiline conflict
     is resolved: per-line cut at COLUMNS).
-  - waiting on: s15 consult to the buddy %81 (Codex 0.174.0 working-state, status-line provider, compaction/notify hooks,
-    push, and honest opposition). The field list and sheet 2 are drafted once it returns, so the Codex column is real.
+  - s15 returned (buddy, "holds with corrections") and is taken into the RUNBOOK: owned state, not inferred; a
+    predeclared message sequence; OSC 7501 does not reach tmux 3.7c, so Claude's working-state comes from its hooks;
+    Codex shown first through its own title and footer; its MCP provider is a sheet-2 choice. Gate wording aligned in
+    STATUS and this bed's pulse row (a394556).
+  - K1 field list v2 (_bus/16, dispatched about 07:40 UTC): raw/fields.2026-12-07.md, 14 rows — assay FAIL on attempt 1
+    (four mis-citations, the four routes unnamed), PASS on attempt 2 (_bus/18); the lead corrected one citation the assay
+    noted as minor (line 26).
+  - K2 sample kit v2 (_bus/17, dispatched about 07:40 UTC): built in the cache, 66 + 28 self-tests on private throwaway
+    servers only; attempt 2 added PostToolUse → working and the multiline pane fields on the lead's decision, and fixed an
+    unbound-$TMUX bug of attempt 1. Its ten objections are decided in the RUNBOOK ("the kit's own lessons").
+  - in flight at 08:05 UTC: s19 assay on the kit; s20 the buddy's once-read of sheet 2 (raw/sheet.release-2.2026-12-07.md,
+    draft 1: R1 release, R2 starts, R3 trust dialogs, R4 Codex provider now or later). Then an assay on the sheet, and
+    Majkee one question at a time.
+  - correction: an earlier version of this STATUS said "in flight since about 08:05 UTC" and "updated 08:07 UTC"; both
+    were estimated, not read from the clock, and later than the real times. The real dispatch time is about 07:40 UTC.
   - his standing word 2026-12-07: bureaucracy has his instant yes (no confirmation ceremony); eSharp gets the full sequence
     once (sent with sheet 2, not per step); commit/push may go through the buddy (no tool limits). The test-server release
     and his hand starting the samples are still the only things that come back to him.
