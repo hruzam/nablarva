@@ -2,8 +2,8 @@
 kind: eSharp board — noncanonical and provisional. Availability and pointers only. A group's STATUS owns its doing-state and wins on conflict; pulse.md stays the router.
 what: (1) whether a shared seat can be contacted now · (2) where each working group's STATUS is · (3) what one group needs from another
 not: no gate, no next action, no narrative, no script, no watcher. Plain markdown, read by eye or with `git diff` / `git log -p` on this file.
-authority: Majkee 2026-11-22 — eSharp.decisions.majkee.2026-11-22.md ("we need small helper dashboard … Just markdown … Maybe we will not need that")
-kept_by: the eSharp manager (today the engineer session d1ca16e9, window `engineer`). Each shared seat writes its own row.
+authority: Majkee 2026-11-22 — eSharp/eSharp.decisions.majkee.2026-11-22.md ("we need small helper dashboard … Just markdown … Maybe we will not need that")
+kept_by: the eSharp manager (session `helloWorld`, window `eSharp`, pane `%77`). A seat may write its own row; a row the manager wrote says `observed`.
 ---
 
 # eSharp board
@@ -22,44 +22,48 @@ kept_by: the eSharp manager (today the engineer session d1ca16e9, window `engine
 
 ## 1. Shared seats
 
-| Seat | Where | State | With | Since (UTC) | Reach now | Row by |
-|---|---|---|---|---|---|---|
-| **exec desk** — decision loops with Majkee, for every line; tmux windows on his word | window `exec`, pane `%68`, codex thread `01a1fefc-0356-7ea1-860c-783a66a91211` | free | Idle at its prompt, context 45% left, when seen. Not asked for anything by the manager: Majkee answered sheets 1 and 2 himself. The desk has not been told about this board yet. | seen 2026-11-25 16:28 | Decision sheets: write the file; look at the pane; poke when it is idle at its prompt. | observed by the manager |
-| **myShell** — second eye for continuity, on request | window `myShell`, pane `%61`, claude `a857e21d-3f9d-4cf3-93f4-bbe9aa33ec66`; she works in Majkee's vault, which no seat reads | free | — (note n04 read; no task held) | 2026-11-22 14:40 | One labelled pointer line by look-first paste, after a request file. She answers by a file outside the vault, may ring one reply bell (Majkee 2026-11-22: "pokes are fine"), and commits no project files. | myShell |
-| **manager** — navigates the groups, orders the decision sheets, tells the relay lead about new resources. No longer on call for `relay-X1-probes` (Majkee, 2026-11-26; decisions, section 14). | session `helloWorld`, window `eSharp`, pane `%77` — the old pane `%58` is gone. Claude, attached job `4f923bb7`; older records name this seat by the session `d1ca16e9…`. | free | Group 1 is established and its lead holds the pen. Owed next: group 2's frame when group 1 has closed a cycle. The manager's card for a clear was read after the clear and is archived: `~/reposoma/_cold-start/archive/CS.eSharp-manager.2026-11-26.md`. | 2026-11-26 04:50 | A file plus one pointer line into `%77`. Typed text waits if a turn is running. | manager |
-| **supervisorCli** — the one pusher of the shared checkout; bounded work on a POINT; caches on request. Shared by the relay line and both groups (sheet 1, E3; sheet 2, B1). | session `helloWorld`, window `supervisorCli`, pane `%75`, codex thread `01a214df-7fd9-7952-9987-1750c56ef877` | free | Briefed, and its first push is done: `eSharp/_bus/02.supervisorCli.return.md` (three commits, `70aa917..3a9b91b`). Brief: `eSharp/brief.supervisorCli.2026-11-25.md`. The relay controller (window `supervisor-relay`, pane `%59`) keeps the relay line's push until the relay lead names the new seat. | 2026-11-25 23:50 | A POINT file, then `codex queue --thread <id>` with one pointer line. | the manager, until the seat writes its own row |
-| **seniorDev** — the manager's thinking partner of the other brand: honest critique of what the manager is about to hand on (Majkee's roster, section 4.2). Not a group's auditor. | session `helloWorld`, window `seniorDev`, pane `%60`, codex thread `01a1ff2e-7d3a-7320-a65c-cc34fdea4ee1`, Oraculum profile | free | Briefed; her first opposing read is in: `eSharp/_bus/03.seniorDev.return.md` (group 1's frame holds with changes; she holds for the separate test server). Brief: `eSharp/brief.seniorDev.2026-11-26.md`. | 2026-11-25 23:50 | A POINT from the manager only. | the manager, until the seat writes its own row |
+Rewritten whole by the manager on 2026-12-07 12:25 UTC from live tmux and the beds' files; every row is `observed`. The rows of
+2026-11-26 are in Git (`git log -p` on this file). Pane ids are from that look: read live tmux before a send.
 
-## 2. Working groups
+| Seat | Where (session `helloWorld`) | Reach | Note |
+|---|---|---|---|
+| **manager** — holds the pen of its own orchestrating and orientation: this board, the decisions record, the eSharp bus. Sets the contract for work that crosses lines. | window `eSharp`, pane `%77`, claude | a file, then one pointer line into `%77` | Acts without asking Majkee for each loop (decisions, section 19). |
+| **supervisorCli** — stages, commits and pushes on a POINT that names the paths | window `supervisorCli`, pane `%75`, codex thread `01a214df-7fd9-7952-9987-1750c56ef877` | a POINT file, then `codex queue --thread` | Commit added to its brief by Majkee's word (decisions, section 18). `supervisor-relay`, pane `%59`, may be asked the same. |
+| **seniorDev** — the manager's partner of the other brand; coding tasks may be delegated to it | window `seniorDev`, pane `%60`, codex thread `01a1ff2e-7d3a-7320-a65c-cc34fdea4ee1` | a POINT from the manager | Last work: the test-places names (`eSharp/_bus/14.seniorDev.return.md`). |
+| **guides** — guide master, holds the pen of the shared guides in `~/reposoma/raw.guides/` | window `guides`, pane `%61`, claude (an `atlas` build) | a file, then one pointer line after a look | Named by Majkee 2026-12-07 (decisions, section 19). Told of the roster chapter by `eSharp/_bus/18.manager.notice.md`. |
+| **auditor** | window `auditor`, pane `%66`, codex | — | Spoken for: the real audit over group 1's whole work. Not to be borrowed. |
 
-| Group | Line | STATUS | Head | State |
-|---|---|---|---|---|
-| relay probes | relay | `relay-X1-probes/STATUS.md` | lead — flight, window `lead` | open. Not an eSharp group; it receives resource notices from the manager. |
-| group 1 — `lead.seswin` (Claude, flight on Opus 5.5) · `audit.seswin` (Codex, Oraculum profile) · `supervisorCli` (shared) | session-window (`session-window-X.ledger.md`) | `session-window-X1-surface/STATUS.md` | `lead.seswin` — tmux session `seswin`, window `lead`, pane `%80`; the auditor in window `audit`, pane `%81`, codex thread `01a21585-ca9f-74e1-af4c-6018f2c4c324` | established 2026-11-26: the lead holds the pen (`session-window-X1-surface/raw/decision.majkee.pen.2026-11-26.md`). From here its STATUS speaks; the manager writes nothing in that bed. |
-| group 2 — `lead.terwor` (Codex, the Cartan build on gpt-6.1-sol) · `audit.terwor` (Claude, the flight build on Fable) · `supervisorCli` (shared) | terminal-workspace (`terminal-workspace-X.ledger.md`) | — | `lead.terwor` — tmux session `terwor`, window `lead`, pane `%82`; the auditor in window `audit`, pane `%83` | not established; starts when group 1 has closed a cycle. The tmux session exists with shells only. Bed to come: `terminal-workspace-X1-v0`; the old bed `terminal-workspace-X0-approaches` is closed by the new lead. The NEW card is the master (sheet 1, E5). Reader's brief: `eSharp/brief.terminal-workspace.2026-11-22.md`. Majkee's wishes for it: `eSharp.decisions.majkee.2026-11-22.md`, section 8. |
+Gone since 2026-11-26: the windows `exec` and `myShell` (pane `%61` is now `guides`), and the relay beds' seats.
 
-Group 1's gate is Majkee's own confirmation (sheet 1, E2). Group 2's gate is proposed in sheet 2 (A4) and accepted for now; it is fixed when its RUNBOOK is written.
+## 2. Lines
 
-Where things are tried: Majkee's separate tmux server, `tmux -L sandbox-server` (his map: chapter 6 of his roster). Since 2026-11-26 each group has a session of its own there: `sandbox` for group 1 — windows `codex-sample` (`%0`), `claude-sample` (`%1`), `session` (`%2`) — and `sandbox-terwor` for group 2 — window `terminal` (`%4`). Ids there are local to that server.
+| Line | Head | Bed and STATUS | State on 2026-12-07 |
+|---|---|---|---|
+| **group 1 — window helper** | `lead.seswin` — tmux session `seswin`, window `lead`, pane `%80`, claude. Buddy and witness: `audit.seswin`, window `audit`, pane `%81`, codex | `session-window-X1-surface/STATUS.md` | Working. The design was widened on 2026-12-07 to a per-pane status surface with four display routes. Majkee's release for the trial on the tmux test server is recorded (`raw/decision.majkee.release.2026-12-07.md`). The manager writes nothing in that bed. |
+| **group 2 — shared terminal** | none | none new; the old bed is `terminal-workspace-X0-approaches` | Not established. tmux session `terwor` holds two shells (`%82`, `%83`). Reader's brief: `eSharp/brief.terminal-workspace.2026-11-22.md`. |
+| **roster** — not an eSharp group; coordinates with the manager on Majkee's word | `hemisphere` — window `hemisphere`, pane `%126`, codex thread `01a24e6d-421b-7b53-8a5d-401a3c64283a`. Buddy: `hemisphere-c`, pane `%128` | `team-X2-roster/STATUS.md` | Its roster chapter is published in the RUNBOOK guide (reposoma `c2ee754`). No launcher, no layout change. The manager's two answers: `team-X2-roster/_bus/02.eSharp.return.md`, `06.eSharp.return.md`. |
 
-## 3. What one group needs from another
+Where things are tried, and what each place is called: `docs/test-places.md`. On the tmux test server group 1 has the session
+`sandbox`, group 2 `sandbox-terwor`.
+
+## 3. What one line needs from another
 
 | Need | From → to | Pointer |
 |---|---|---|
-| One ruling on send-keys serves two lines. The relay probes' observation B (a tmux paste with a separate submit) and the shared-terminal card's two uses (a `source` line typed into the dedicated shell pane; a bell to the submitter's pane) are the same class of exception to the recorded death of send-keys injection. Each returns to Majkee with its evidence. | relay probes ↔ group 2 | `relay-X1-probes/RUNBOOK.md` (constraints) · card rules 6 and 11 · `docs/ARCHITECTURE.md` lines 206–219 |
-| The card asks what the existing bus already gives for ids, status and correlation. The relay line's files answer most of it. | relay probes → group 2 | card, "Open question for the human" · `~/reposoma/raw.guides/bus/GUIDE.md` · `relay-X0-carryover/raw/pokes.log.md` |
-| The helper is the likely surface for the organ's status line (card rule 22, v1) and for the chess clock. One small list of status fields serves both: group 1 writes it (`session-window-X1-surface/raw/fields.<date>.md`), group 2 reads it. | group 1 → group 2 | walkthrough T6 of the closed relay bed · card rule 22 · `session-window-X1-surface/RUNBOOK.md`, step 1 |
-| Majkee wants to be told when somebody tries to send a command to a shared terminal that is closed, or not expected to be open for that sender. Group 2 owns the gate that refuses; group 1's surface is where he would see it. Group 1's packet names the place and builds nothing. | group 2 → group 1 | `eSharp.decisions.majkee.2026-11-22.md`, section 8 · `session-window-X1-surface/RUNBOOK.md`, step 5 |
-| One test server serves both groups, each in a session of its own (`sandbox`, `sandbox-terwor`). A status row is an option of the session, so the groups no longer touch each other there; an option of the server itself still reaches both, and neither sets one. A change the other must know about goes through the manager. | group 1 ↔ group 2 | `eSharp/roster-proposal.eSharp.md`, chapter 6 · `eSharp/_bus/07.lead.seswin.return.md`, point 1 |
+| One list of status fields. Group 1 writes it; group 2 reads it for the organ's status line; the roster line reuses its field **names** only — every row is provisional until group 1's samples have run. A changed name goes through the manager. | group 1 → group 2, roster | `session-window-X1-surface/raw/fields.2026-12-07.md` (14 rows; assay PASS on attempt 2, `_bus/18.assay-fields.return.md`) |
+| Work that reads or writes across two lines — a reader of the field list, a roster printed from live panes, a launcher — is started by neither head alone. It comes to the manager as one file; the manager commissions it (coding: `seniorDev`) and names who checks it. | any ↔ any | `eSharp/_bus/18.manager.notice.md`, "The contract" |
+| A change to a shared guide goes to the guides seat, not around it. | any → guides | decisions, section 19 |
+| Majkee wants to be told when somebody tries to send a command to a shared terminal that is closed, or not expected to be open for that sender. Group 2 owns the gate that refuses; group 1's surface is where he would see it. | group 2 → group 1 | `eSharp/eSharp.decisions.majkee.2026-11-22.md`, section 8 |
+| One test server serves both groups, each in a session of its own. Neither sets an option of the server itself. | group 1 ↔ group 2 | `docs/test-places.md`, rule 3 |
+| One ruling on send-keys serves the relay line and group 2 (a `source` line typed into the organ's shell pane; a bell to the submitter's pane). | relay line ↔ group 2 | `docs/ARCHITECTURE.md`; the relay ledger `relay-X.ledger.md` |
 
 ## Open
 
-- The sandbox release for group 1 (sheet 2, A3): worded, not given. The lead asks Majkee for it at its read-back.
-- The exec desk has not been told about this board.
-- The side-quest is collected in three passes — the manager, `seniorDev`, myShell: `eSharp/side-quest.2026-11-26.md`. Its section 10 lists eight points that wait for Majkee's word.
-- The relay group hears about the shared `supervisorCli` and the two projects from Majkee himself (sheet 1, E3; decisions, section 10).
-- The relay bed stays open for a few experiments of his; he retires it himself.
+- **Group 2's frame.** The rule of 2026-11-26 was "when group 1 has closed a cycle". Group 1 has not closed one; its plan grew instead.
+- `lead.seswin` has not been poked about notice e18: its pane was mid-turn at 12:19 UTC, so nothing was typed there. The file stands.
+- `docs/team-kit.md` still names "harness-claude" as guides keeper, and routes group 2 to the old bed.
+- The side-quest of 2026-11-26 (`eSharp/side-quest.2026-11-26.md`, section 10, eight points) was never answered.
+- Whether the gaveled row in Houston's map gets a line in `flag.md`.
 
-Settled since 2026-11-22: one shared seat pushes (E3, B1). Every seat lives on the usual tmux server — the shared seats in
-`helloWorld`, each group in a session of its own (`seswin`, `terwor`); Majkee built the tree on 2026-11-26 and accepted its
-four rules. The tree: `eSharp.decisions.majkee.2026-11-22.md`, section 10. His map: `eSharp/roster-proposal.eSharp.md`.
+The decisions record moved on 2026-11-28: `eSharp/eSharp.decisions.majkee.2026-11-22.md`. Majkee's roster and tmux map:
+`eSharp/roster-proposal.eSharp.md` (his file).

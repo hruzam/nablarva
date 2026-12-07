@@ -526,6 +526,32 @@ from the session transcript.
 - **The manager's place.** The manager stays the orchestrator — "main manager": it keeps the work aligned and delegated
   and does not do the groups' work itself.
 
+## 19. No confirmation each loop; the guides seat; the roster team; "Gate is open, go"
+
+Typed at the computer on 2026-12-07 (transcript stamp 2026-12-07T12:18:12.268Z), after my report on RETURN 06 to `hemisphere`; copied by script
+from the session transcript.
+
+**Majkee:**
+> Please, You do not have to ask for confirmation each loop.
+> If you need free sit for guides only, atlas iteration as guide master with fresh head is free for job: `$36 | 3 guides @59 | %61`. You may brief him in case.
+>
+> If you do not mind, a left roster team to coordinate with you, because there are some work intersections. Who will do what (especially programatic work) is question of your own contract. Each head (per working group) holding his own pen for session, you are holding pen for your own orchestrating and orientation. You do not need ask me for confirmation anything if you can make small inner loop and ask yourself what is logic at moment. So you have mine instant blessing.
+> If some rule saying, majkee must do by hand, you can go through, mine presence is neccessary only on real big strategical decissions or on tests, which could not be whitnessed from technical reasons by anyone else. Gate is open, go.
+
+**My reading — mine, not his words.**
+- **No confirmation each loop.** Where I can make a small inner loop and see what is logical at the moment, I act and report
+  after. His presence is needed only for a real strategic decision, or for a test that nobody else can witness for
+  technical reasons. A rule that says "Majkee does it by hand" no longer stops me by itself.
+- **The guides seat.** An `atlas` build with a fresh head sits free as guide master: `$36 | 3 guides @59 | %61`. I may brief
+  it when a guide job exists. This answers the open question of RETURN 06 (who holds the pen for the shared guides).
+- **The roster team** (`hemisphere`, bed `team-X2-roster`) coordinates with me, because the work crosses. Who does what —
+  programmatic work above all — is a contract I make.
+- **Pens.** Each head holds the pen of its own session. I hold the pen of my own orchestrating and orientation: this record,
+  the board, the eSharp bus.
+- **What I do not read into it.** It is said to the manager about the manager's loops. I do not take it as his answer to a
+  sheet that a head has put to him in its own pane (group 1's sheet 2: the test-server release, his hands, the trust
+  dialogs). The lead gets these words verbatim and judges under its own pen.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
