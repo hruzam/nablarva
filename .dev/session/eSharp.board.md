@@ -22,7 +22,7 @@ kept_by: the eSharp manager (session `helloWorld`, window `eSharp`, pane `%77`).
 
 ## 1. Shared seats
 
-Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33 and 13:06) from live tmux and the beds' files; every row is `observed`. The rows of
+Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33, 13:06 and 20:40) from live tmux and the beds' files; every row is `observed`. The rows of
 2026-11-26 are in Git (`git log -p` on this file). Pane ids are from that look: read live tmux before a send.
 
 | Seat | Where (session `helloWorld`) | Reach | Note |
@@ -39,7 +39,7 @@ Gone since 2026-11-26: the windows `exec` and `myShell` (pane `%61` is now `guid
 
 | Line | Head | Bed and STATUS | State on 2026-12-07 |
 |---|---|---|---|
-| **group 1 — window helper** | `lead.seswin` — tmux session `seswin`, window `lead`, pane `%80`, claude. Buddy and witness: `audit.seswin`, window `audit`, pane `%81`, codex | `session-window-X1-surface/STATUS.md` | **Packet written, witnessed and audited "ready"; the gate is with Majkee** (`session-window-X1-surface/packet.status-surface.2026-12-07.md`; notice s31). The trial ran on the tmux test server under his release. The manager writes nothing in that bed. |
+| **group 1 — window helper** | `lead.seswin` — tmux session `seswin`, window `lead`, pane `%80`, claude. Buddy and witness: `audit.seswin`, window `audit`, pane `%81`, codex | `session-window-X1-surface/STATUS.md` | **Gate met: GO** (Majkee 2026-12-07; `session-window-X1-surface/raw/decision.majkee.gate.2026-12-07.md`). The helper's code goes to `toolbox/`; the readiness word goes into `pane-look` (decisions, section 23). The lead is closing X1; the build is a new session whose frame the lead writes. Its first step is the seat-record contract, drafted for the manager (`eSharp/_bus/28.manager.notice.md`). |
 | **group 2 — shared terminal** | none | none new; the old bed is `terminal-workspace-X0-approaches` | **Waits, on Majkee's word of 2026-12-07:** too many agents are running and he keeps resources for the test subjects. No frame is written and no seat is started until he says so. tmux session `terwor` holds two shells (`%82`, `%83`). Reader's brief: `eSharp/brief.terminal-workspace.2026-11-22.md`. |
 | **roster** — not an eSharp group; coordinates with the manager on Majkee's word | `hemisphere` — window `hemisphere`, pane `%126`, codex thread `01a24e6d-421b-7b53-8a5d-401a3c64283a`. Buddy: `hemisphere-c`, pane `%128` | `team-X2-roster/STATUS.md` | Gate complete, no task open, bed kept (no pruning). Its roster chapter is published in the RUNBOOK guide (reposoma `c2ee754`). The manager's two answers: `team-X2-roster/_bus/02.eSharp.return.md`, `06.eSharp.return.md`. |
 
@@ -60,6 +60,8 @@ Where things are tried, and what each place is called: `docs/test-places.md`. On
 
 ## Open
 
+- **Owed to the manager:** the contract draft from `lead.seswin`. **Owed by the manager then:** one read by the roster head, one opposition by `seniorDev`, and after agreement one POINT to the germline engineer for the readiness word in `pane-look`.
+- The germline engineer (window `germline-lead`, pane `%70`) has notice e28 as a file only: at 20:35 UTC its Codex client was disconnected from the pane.
 - **The window task is the manager's first line:** group 1 to its gate, run together with the roster line (Majkee, 2026-12-07). Group 2 waits.
 - **No Claude seat pushes.** A push, a merge, a worktree change or any other risky shell command goes to `supervisorCli` or `supervisor-relay` as a POINT (decisions, section 21).
 - `lead.seswin` has not been poked about notice e18: its pane was mid-turn at 12:19 UTC, so nothing was typed there. The file stands.

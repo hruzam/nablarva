@@ -599,6 +599,26 @@ roster line. Group 2, the shared terminal, waits — too many agents are running
 subjects; no frame is written and no seat is started until he says so. My plan of section 19's report, to write group 2's
 frame now, is dropped. "Go ahead" is his answer to my account of how I coordinate the two lines.
 
+## 23. GO on the window packet; the helper in toolbox; the readiness word in pane-look
+
+Typed at the computer on 2026-12-07 at about 13:10 UTC, in answer to my report that group 1's packet waits for his GO or
+STOP with three questions; one line, copied whole.
+
+**Majkee:**
+> GO, helper in toolbox, readiness word in pane-look
+
+**My reading — mine, not his words.**
+- **GO** on `session-window-X1-surface/packet.status-surface.2026-12-07.md`. The gate is group 1's, so its record belongs
+  in that bed: the lead gets these words verbatim (`eSharp/_bus/28.manager.notice.md`) and writes the decision file there.
+- **The helper's code lives in the project's `toolbox/`.**
+- **The "is it ready to talk to me" word goes into `pane-look`** — the germline engineer's program, source in
+  `~/ia-sync/germline/programs/pane-look/`. That piece crosses lines, so the manager commissions it; the germline
+  engineer is told now and assigned nothing yet.
+- **Not answered:** my third question, whether a roster listing is wanted at all. I read no answer as "not now"; it stays
+  last in the order and nobody builds it.
+- **The order stands** (`eSharp/seam.window-roster.2026-12-07.md`, section 6): the contract first, then the source and the
+  relay pane under Claude, then the readiness word.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
