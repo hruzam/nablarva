@@ -5,7 +5,7 @@ verified: home, 2026-12-06
 scope: nablarva. Each fact keeps its one home; this page only points. Where a line here disagrees with its home, the home wins and this line is the bug.
 nav:
   - {at: "# Team kit — where the team's working property lives", read: wake}
-  - {at: "## Scripts and tools", read: "before: running, arming, moving or retiring a script or tool"}
+  - {at: "## Scripts and tools", read: "before: running, installing, arming, moving or retiring a script or tool"}
   - {at: "## How seats talk, and poke logs", read: "before: sending to another seat"}
   - {at: "## Roster", read: "before: sending to a seat or naming an owner"}
   - {at: "## Test places and second logins", read: "before: running a test or using a second login"}
@@ -51,6 +51,12 @@ pointer (relay ledger, Standing) · `before: running, moving or retiring a scrip
 - **`sbx`** (#49) — see Test places and second logins.
 - **project organs in `toolbox/`** (not team kit): `toolbox/termbrana/`, `toolbox/sublime-observer/` (READMEs) ·
   **open** (sublime-observer: its line ledger names no owner) · `before: working on that organ`
+- **Nablarva installation check** — [docs/installation-check.md](installation-check.md) · team-X head custodian ·
+  `before: installing, updating or relying on a Nablarva component on a host`
+- **shell and agent configuration deployment** — `~/ia-sync/SYNC_DISCIPLINE.md`, "Steps — deploy only", and
+  `~/ia-sync/deploy.sh` (see the scoped modes) · ia-sync machine seat · `before: deploying shell or agent files`
+- **host installation recipes** — `~/ia-sync/install-pkgs/README.md`, "Using it", and
+  `~/ia-sync/install-pkgs/run.sh` · ia-sync machine seat · `before: installing or updating a host package`
 
 ## How seats talk, and poke logs
 
@@ -138,6 +144,8 @@ Found with `/germline`; source `~/ia-sync/germline/programs/`, deployed `~/.germ
 
 ## Ledgers
 
+- **team-X** — `.dev/session/team-X.ledger.md` (host qualification and evidence, where available) · team line head ·
+  `before: relying on a team tool on another host`
 - **relay-X** — `.dev/session/relay-X.ledger.md` (Open and Standing; normal reading ends at `<!-- STOP HERE -->`) · one
   pen, the relay head · `before: taking up or closing a relay row`
 - **preference-prediction-X**, **session-window-X**, **sublime-observer-X** — `.dev/session/<line>.ledger.md` (each
