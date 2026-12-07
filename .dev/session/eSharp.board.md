@@ -22,7 +22,7 @@ kept_by: the eSharp manager (session `helloWorld`, window `eSharp`, pane `%77`).
 
 ## 1. Shared seats
 
-Rewritten whole by the manager on 2026-12-07 12:25 UTC from live tmux and the beds' files; every row is `observed`. The rows of
+Rewritten whole by the manager on 2026-12-07 12:25 UTC (group 2 and "Open" touched again at 12:33) from live tmux and the beds' files; every row is `observed`. The rows of
 2026-11-26 are in Git (`git log -p` on this file). Pane ids are from that look: read live tmux before a send.
 
 | Seat | Where (session `helloWorld`) | Reach | Note |
@@ -40,7 +40,7 @@ Gone since 2026-11-26: the windows `exec` and `myShell` (pane `%61` is now `guid
 | Line | Head | Bed and STATUS | State on 2026-12-07 |
 |---|---|---|---|
 | **group 1 — window helper** | `lead.seswin` — tmux session `seswin`, window `lead`, pane `%80`, claude. Buddy and witness: `audit.seswin`, window `audit`, pane `%81`, codex | `session-window-X1-surface/STATUS.md` | Working. The design was widened on 2026-12-07 to a per-pane status surface with four display routes. Majkee's release for the trial on the tmux test server is recorded (`raw/decision.majkee.release.2026-12-07.md`). The manager writes nothing in that bed. |
-| **group 2 — shared terminal** | none | none new; the old bed is `terminal-workspace-X0-approaches` | Not established. tmux session `terwor` holds two shells (`%82`, `%83`). Reader's brief: `eSharp/brief.terminal-workspace.2026-11-22.md`. |
+| **group 2 — shared terminal** | none | none new; the old bed is `terminal-workspace-X0-approaches` | **Waits, on Majkee's word of 2026-12-07:** too many agents are running and he keeps resources for the test subjects. No frame is written and no seat is started until he says so. tmux session `terwor` holds two shells (`%82`, `%83`). Reader's brief: `eSharp/brief.terminal-workspace.2026-11-22.md`. |
 | **roster** — not an eSharp group; coordinates with the manager on Majkee's word | `hemisphere` — window `hemisphere`, pane `%126`, codex thread `01a24e6d-421b-7b53-8a5d-401a3c64283a`. Buddy: `hemisphere-c`, pane `%128` | `team-X2-roster/STATUS.md` | Its roster chapter is published in the RUNBOOK guide (reposoma `c2ee754`). No launcher, no layout change. The manager's two answers: `team-X2-roster/_bus/02.eSharp.return.md`, `06.eSharp.return.md`. |
 
 Where things are tried, and what each place is called: `docs/test-places.md`. On the tmux test server group 1 has the session
@@ -59,7 +59,8 @@ Where things are tried, and what each place is called: `docs/test-places.md`. On
 
 ## Open
 
-- **Group 2's frame.** The rule of 2026-11-26 was "when group 1 has closed a cycle". Group 1 has not closed one; its plan grew instead.
+- **The window task is the manager's first line:** group 1 to its gate, run together with the roster line (Majkee, 2026-12-07). Group 2 waits.
+- **No Claude seat pushes.** A push, a merge, a worktree change or any other risky shell command goes to `supervisorCli` or `supervisor-relay` as a POINT (decisions, section 21).
 - `lead.seswin` has not been poked about notice e18: its pane was mid-turn at 12:19 UTC, so nothing was typed there. The file stands.
 - `docs/team-kit.md` still names "harness-claude" as guides keeper, and routes group 2 to the old bed.
 - The side-quest of 2026-11-26 (`eSharp/side-quest.2026-11-26.md`, section 10, eight points) was never answered.

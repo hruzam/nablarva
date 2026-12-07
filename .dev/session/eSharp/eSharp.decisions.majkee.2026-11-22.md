@@ -552,6 +552,53 @@ from the session transcript.
   sheet that a head has put to him in its own pane (group 1's sheet 2: the test-server release, his hands, the trust
   dialogs). The lead gets these words verbatim and judges under its own pen.
 
+## 20. Pruning a session bed is a stale approach; collecting experiences stays
+
+Typed at the computer on 2026-12-07 at 12:25 UTC, while I was reconciling `core` with the remote; copied by script from the
+session transcript.
+
+**Majkee:**
+> One thing, when heads get to part, when want to prune session bed. This is stale approach, collection of experiences yes
+
+**My reading — mine, not his words.** When a head reaches the end of its session, it does not prune the bed any more. What
+the session taught is still collected into `.dev/observations/`. It agrees with his remark to the relay head of 2026-12-02
+("no more pruning", relay-X3-tests decision block 22). Carried to the heads I coordinate with by
+`eSharp/_bus/20.manager.notice.md`. Where the old rule is still written, and not mine to change: `AGENTS.md` line 38
+("beds promote theirs there before prune") and the phrase "dirs that die with the task" — his file; the RUNBOOK guide's
+closure section — the guides seat. In `docs/test-places.md` I corrected my own sentence that said a bed is pruned.
+
+## 21. A Claude seat does not push; risky shell work goes to a supervisor; agol
+
+Typed at the computer on 2026-12-07 (transcript stamp 2026-12-07T12:27:29.951Z), after my report that I had merged and pushed `core` myself;
+copied by script from the session transcript.
+
+**Majkee:**
+> agol has some issue, every time. And one important thing , claude should not do git push, because run/rhythm stopped on bash approvals, so pick some `supervisor` as same as for any other risky bash.
+
+**My reading — mine, not his words.**
+- **No push from a Claude seat.** A Claude session stops on shell approvals, and the run loses its rhythm. So the manager
+  does not run `git push` — and treats every other risky shell command the same way: a merge, a worktree change, a
+  fast-forward of the shared checkout, anything that rewrites files it did not write. Such work goes to a supervisor seat as
+  a POINT: `supervisorCli` (pane `%75`) or `supervisor-relay` (pane `%59`), both Codex.
+- **What I did against it, before he said it:** two pushes (`4c32979` on 2026-12-02, the merge `dbf2fa0` on 2026-12-07) and
+  the fast-forward of the shared checkout. They stand; I do not repeat the route.
+- **agol** fails every time it is called (the roster line met it too: a provider safeguard stopped the call). I do not
+  spawn it and do not plan a step that needs it.
+
+## 22. The window task first, run together with the roster line; the shared terminal waits
+
+Typed at the computer on 2026-12-07, about 12:30 UTC and again at 12:34 UTC; copied by hand from the two messages, whole.
+
+**Majkee:**
+> Fine, are you able to finish 'window tasks' with cordinated `hemisphere` run. shared terminal will wait, because now we have to many running agents and I have to left some resources for testing subjects also. So this one can should wait on later.
+
+> fine, go ahead
+
+**My reading — mine, not his words.** The manager's first line is the window task: group 1 to its gate, coordinated with the
+roster line. Group 2, the shared terminal, waits — too many agents are running and he keeps resources for the test
+subjects; no frame is written and no seat is started until he says so. My plan of section 19's report, to write group 2's
+frame now, is dropped. "Go ahead" is his answer to my account of how I coordinate the two lines.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.

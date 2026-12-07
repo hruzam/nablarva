@@ -111,7 +111,7 @@ Each line's ledger names its live bed, and the bed's RUNBOOK and STATUS hold wha
   isolated run. Both are Majkee's word.
 - A lasting home for the session-window line's sample scripts. The working copy is in `~/.cache/nablarva/session-window/`.
   Since 2026-12-07 they also have a tracked copy in that line's bed (`session-window-X1-surface/res/sample-scripts/`,
-  with checksums), so a cache wipe no longer loses them; but a bed is pruned when its task ends. Where they live after
-  that is open. This page links to neither.
+  with checksums), so a cache wipe no longer loses them. Beds are no longer pruned (Majkee, 2026-12-07), so that copy stays;
+  whether the scripts get a home outside a bed is open. This page links to neither.
 - A mechanical link check for this page. Until one exists: Houston's audit checks that pointers resolve; `/trace-refs`
   lists who links here.
