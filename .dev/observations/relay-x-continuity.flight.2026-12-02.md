@@ -113,22 +113,42 @@ What the head takes from it (honest):
 **Q1 · The greenfield bed.** wake-X0-saddle ran plan → build → test → close in about a day, with two blind fresh
 seats and a sealed answer. Did that pace and shape feel right, or still too much ceremony somewhere? Where?
 
-Your word:
+Your word: haven't meet, but have vider experience f.e. with `/home/hruzam/ia-sync/.dev/session/germline-A1-vi-agents/raw/003-shuttle/` group, but not about ceremony like push anough on team work together from start to end. Your later briefing two other temleader was helpful more than I was able to navigate over files - process, but this is fine we catched. Good observation opening way how to solve. Mayby in mentioned case is more problem not tipical nablarva. But similar situation -> `team-X*` groups. Your navigation its leader was very helpfull. So my lesson from this: maybe I am not able to navigate without support.
 
-**Q2 · Me as head.** Over this run I delegated almost everything, asked you mostly at real gates, and twice got
-corrected (the reinvented RUNBOOK; the kit put in the relay line). What should the next head keep from how I
-worked, and what should it drop?
+**Q2 · Me as head.** Over this run I delegated almost everything, asked you mostly at real gates, and twice got corrected (the reinvented RUNBOOK; the kit put in the relay line). What should the next head keep from how I worked, and what should it drop?
 
-Your word:
+Your word: This is biggest question as you can see from my before answer. So `.majkee` is weaker model than `Luna|Haiku` :)
 
-**Q3 · The team size.** Today about twenty seats were awake; the work needed six. Should a session start with a
-minimal roster and wake others on need, or keep a standing bench?
+**Q3 · The team size.** Today about twenty seats were awake; the work needed six. Should a session start with a minimal roster and wake others on need, or keep a standing bench?
 
-Your word:
+Your word: roster is partly function of task and its own challenge. I see as little harder in general:
+1. convince head or whoever to interact - better to say delegate enoug work to rest of team. But there can be gap, when you need orchestrate bigger group, where is richer competence splited over more agents and when is line one head including subagents, head + buddy : roughly equal colleague which can be second brain|second executor|honest oposer or only auditing final work. But yes bigger team has sense when is one orchestrating agent, delagating work as much as possible to more than one heads which should hold pens but keeping flat structure within own team OR there is pyramide subordination. Maybe we can try to make optimal roster profile, we have a lot of fine substrates. 
+2. I do not know how long should be roster (limit), if should be one central, or delegated more to tasks->subtask possibly including some subagents where its playing significant role as same as token economy. But protect the top of pyramid or one who holds pen on smaller session (smaller team) to not kill to much ctx by initial reading - I know I am repetitve and even thinking that is compromise.
+3. To be honest I'd like this thing at least "bite into" with you because you are holding knowledge. 
 
 **Q4 · Anything you want the next head to know** that none of the files says.
 
-Your word:
+Your word: similar like above, this time I preffere obligatory "ask yourself: what worked, what not, what help you go ahead and what blocked or confused you most. ANd if we can meet some blocking stale or unclear bottelnecks on the road"
+
+**Head's reading (flight), with "goes to":**
+- **Q1.** The briefs to other team leaders helped more than files did. I read this differently from "I can't
+  navigate": our files are written for agents (many, long, cross-linked); a human needs a one-screen view, and a
+  head-to-head brief is that view for another team. → **goes to:** the flight identity (003-shuttle): "brief other
+  heads directly, in a short file + one pointer; give Majkee a one-screen map, not paths".
+- **Q2.** I don't accept the joke: Majkee caught both of my real errors (the reinvented RUNBOOK; the kit in the relay
+  line) after two vendors' audits had passed them. Keep: delegate the work; ask only at real gates; record his words
+  verbatim; blind checks with a sealed answer; survey before proposing. Drop: appending to a closed bed's file;
+  proposing before checking what exists; long chat reports; confirmation rounds that carry no work. → **goes to:**
+  the flight identity (003-shuttle).
+- **Q3.** A roster is a function of the gate. Three shapes to try: (a) **head + buddy** (one other-vendor peer as
+  second brain / opposer / auditor; executive work by subagents); (b) **flat team** (one orchestrator, 2–4 pen-holding
+  peers each with their own subagents, one other-vendor auditor); (c) **pyramid** only when several gates run in
+  parallel. Start minimal, wake on need; every awake seat names its pen or sleeps; protect the pen-holder's context
+  (small wake). Missing piece seen today: a live seat directory. → **goes to:** a roster chapter in the runbook guide
+  (draft with Majkee: "bite into it" together).
+- **Q4.** The closing question becomes obligatory: "ask yourself: what worked, what didn't, what helped you go ahead,
+  what blocked or confused you most — and which stale or unclear bottlenecks we can remove on the road". → **goes to:**
+  runbook guide §On gate closure (the observations promotion) and the flight identity.
 
 ### Where interview answers go (held for Majkee, 2026-12-06)
 

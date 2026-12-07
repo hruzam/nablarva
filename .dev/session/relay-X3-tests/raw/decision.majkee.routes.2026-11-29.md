@@ -1530,3 +1530,11 @@ How the head reads it (design sketch for whoever builds it; not built now):
 - **Limit:** it wakes the waiter (own pane), never the late worker: waking another seat automatically is a completion
   poke, which the bus forbids. Asking the worker stays a human or head decision.
 - **Home:** an option of `toolbox/doorbell/` (timeout action) reusing panewake as sender; no new tool.
+
+## 84 · 2026-12-06 03:49 UTC (his message to the head) — add the decision-file rule to team-X0-kit
+
+Verbatim:
+
+> yes, add it to team-X0-kit
+
+How the head reads it: a closed bed's decision file closes with it; each live bed keeps its own `raw/decision.*`; old blocks stay as history; live items are reached only through ledger rows and STATUS holds. team-X0-kit is open with Cartan as head and the rule is learned mid-session, so it goes into its STATUS `holds:` (runbook guide), written by its STATUS owner.
