@@ -5,6 +5,11 @@
 > back to him. From then on it is fixed. Where things stand is in `STATUS.md`, never here.
 > The pen passed to lead.seswin on 2026-11-26 (`raw/decision.majkee.pen.2026-11-26.md`); its changes before the read-back
 > answer its first read of the frame (`eSharp/_bus/07.lead.seswin.return.md`) and the manager's reply (`eSharp/_bus/09.manager.point.md`).
+> **Reopened 2026-12-07.** The read-back sitting (S0 "yes" on 2026-12-01) was reopened by Majkee in the same sitting; he
+> expanded the design (four routes, the relay pane, the pane title, Claude state hooks, a group notice, the timer, and the
+> buddy/real-audit split). The lead folds that in here under the pen; the gate, roster, and the amendment section below
+> carry it. The plan fixes again at the next read-back — sheet 2. His words: `raw/decision.majkee.shape.2026-12-07.md` and
+> `raw/decision.majkee.readback-1.2026-12-01.md`.
 
 ```yaml
 goal: >
@@ -13,17 +18,22 @@ goal: >
   the decision recorded as T11 on 2026-11-21: a flexible, vendor-neutral status line that can grow to show the clock, alerts
   and other operator information comes first; session generation from a scheme is secondary.
 gate: >
-  Majkee records GO or STOP on a witnessed status-surface packet — what the installed Claude status line really receives and
-  shows; the same fields for one Codex session by reading only; the three display routes (native status line · second tmux
-  status row · metadata pane) tried side by side on a separate tmux server, each checked for whether inspection and one
-  pointer line still reach the intended pane; one recommended smallest first version, with the place for the chess clock.
-  No helper is built yet.
+  Majkee records GO or STOP on a witnessed status-surface packet. Expanded on 2026-12-07 during the sitting
+  (`raw/decision.majkee.shape.2026-12-07.md`): what the installed Claude status line really receives and shows; the same
+  fields for one Codex session by reading only; FOUR display routes tried side by side on the tmux test server — (1) the
+  CLI's own status line, (2) a second tmux status row, (3) a small relay pane under the CLI, (4) a one-line pane title —
+  each checked at two widths and for whether inspection and one pointer line still reach the intended pane, the relay pane
+  also checked for whether a sender reads it clearly; tried the way Majkee works, from two grouped terminals
+  (`tmux new-session -t`); a reserved fifth slot (a restricted command line that calls named functions only, never a full
+  shell) recorded, left empty, never built; one recommended smallest first version, with the place for the chess clock (the
+  relay pane) and where a group notice would show (the status row). No helper is built yet.
 participant_1: [lead.seswin, {brand: claude, model: claude-opus-5-5, effort: xhigh}, host: home, role: "head and status_owner — the flight build; tmux `$44 | 0 lead @78 | %80`; plans, writes the assignments, verifies, commits by file name; asks for every release"]   # model and effort as launched, own record 2026-11-26
-participant_2: [audit.seswin, {brand: codex, model: gpt-6.2-astra, effort: high}, host: home, role: "a fresh Oraculum session; tmux `$44 | 1 audit @79 | %81`; thinks with the lead and criticises honestly while the work is conceptual; witness of the packet when the sandbox part arrives; writes no code herself"]   # model and effort from her own session record, eSharp/_bus/08.audit.seswin.return.md:3
+participant_2: [audit.seswin, {brand: codex, model: gpt-6.1-sol, effort: high}, host: home, role: "the lead's BUDDY and witness — a Codex Oraculum seat, high thinking, profile oraculum; tmux `$44 | 1 audit @79 | %81`, thread 01a21585; the lead consults it, asks for honest opposition and for Codex facts, and it may help with the work, not only audit it; witness of the packet when the test-server part arrives; writes no code itself"]   # model read live 2026-12-07 as GPT-6.1-Sol (the earlier record said gpt-6.2-astra; same seat and thread; buddy role from raw/decision.majkee.readback-1.2026-12-01.md S3.2)
 participant_3: [supervisorCli, {brand: codex, model: gpt-6.1-sol, effort: max}, host: home, role: "one fresh seat shared with the relay line and, later, with group 2; window `supervisorCli` in `helloWorld`; pushes on a head's poke, runs bounded work a POINT names, makes caches on request"]   # his roster says effort max; its footer showed high on 2026-11-26
 participant_4: [majkee, {brand: human}, host: home, role: "every release; starts the seats and the sample sessions; trust and permission dialogs; GO or STOP"]
 participant_5: [exec, {brand: codex}, host: home, role: "his decision desk, shared by all lines, window `exec`; takes him through a sheet and records his words"]
-participant_6: [manager, {brand: claude}, host: home, role: "the eSharp manager; session `helloWorld`, window `eSharp`; carries what one group needs from another and orders the sheets to Majkee; holds no pen in this bed"]
+participant_6: [manager, {brand: claude}, host: home, role: "the eSharp manager; session `helloWorld` = `$36`, window `eSharp` @75, pane %77; carries what one group needs from another and orders the sheets to Majkee; holds no pen in this bed; the lead sends her the full sequence, not each step (majkee 2026-12-07)"]
+participant_7: [audit.hello, {brand: codex}, host: home, role: "the REAL audit — Codex; tmux `$36 helloWorld`, window `auditor` %66, working dir nablarva; audits the whole work and may sit above several sessions; gets a short brief from the lead before the gate (majkee 2026-12-07, raw/decision.majkee.readback-1.2026-12-01.md S3.2)"]
 status_owner: lead.seswin
 schema_note: runbook GUIDE verified 2026-11-19 · status GUIDE verified 2026-09-05 · bus file-poke chapter verified 2026-11-19, provisional
 ```
@@ -85,6 +95,49 @@ group 1 of the experimental shape `eSharp`; group 2 (the shared terminal) starts
   to be open for that sender (decisions, section 8). The packet says where such a notice would be shown; it builds nothing for it.
 - Versions, read on 2026-11-26 at the bind: Claude Code 2.1.332, codex-cli 0.172.0 (the frame had 0.171.0), tmux 3.7c. Read
   them again on the day of every try.
+
+## 2026-12-07 — the sitting expanded the design
+
+His words are in `raw/decision.majkee.shape.2026-12-07.md` and the Q3/Q4 answers in
+`raw/decision.majkee.readback-1.2026-12-01.md`. His blessing for this pass: bureaucracy has his instant yes; strategy and
+his login still come to him; running tests needs him only where a tool limit or his own hand (the samples, the dialogs)
+requires it. These extend steps 1, 3, 4 and 5; they do not replace the original text below, and build nothing.
+
+- **The shape he aligned on — one source, two views.** The truth lives in files and tmux pane options; an agent reads it
+  with one command, a person reads the same data in the pane. Agents never scrape a screen; the person never reads the raw
+  line. Each seat's own information rides in its pane; group-wide information rides in the bottom status row.
+- **Four routes (step 4), per CLI pane, tried side by side:** (1) the CLI's own status line (Claude's line, the Codex
+  footer); (2) a second tmux status row; (3) a small relay pane under the CLI (2–3 rows); (4) a one-line pane title. The
+  recommendation may combine them; the trial checks each alone.
+- **The relay pane (route 3)** runs a read-only program, never a shell: it shows the seat's current task (from the bus — a
+  POINT to that seat without its RETURN), its unanswered-pointer count, what is running (the process tree under the pane),
+  the wake mode (reactive, doorbell armed on its own CLI · or manual), and the timer. It wakes its own CLI (allowed — its
+  own pane) and **never takes input; the connection point stays a file.** The chess clock sits here. A pass needs a sender
+  to read it clearly at both widths, and the screen and the data behind it must agree, or the route fails.
+- **Claude's working state (step 3)** comes from Claude Code's own hooks on the test samples only (a prompt in → working;
+  stop → idle; a permission prompt → waiting), writing a pane field — not a watcher. Exact hook names verified before the
+  sample scripts are written. Codex already shows activity; whether a reader can take it cleanly is a route check.
+- **The group notice (route 2 / the "alerts" field).** One shared notice file for the group; a seat appends one line
+  (who · what · which file) and it shows in the second tmux status row, which every grouped terminal sees. Kept rare — for
+  "I am stuck on you" or "something broke", not "I finished". A Claude session can also push a phone notification; the
+  packet records where this would sit. Builds nothing.
+- **The timer** (step 1 "clock and timers" row): a budget Majkee gives a seat ("you have 30 minutes") or a wake time, shown
+  with the time left, in the relay pane.
+- **The reserved fifth slot:** a restricted command line that calls named functions only, never a full shell. In the trial
+  it stays empty; the packet records its intended shape and the space it costs. Its own check comes with its own demand.
+- **New field-list rows (step 1):** working/idle/waiting; current task; what is running; wake mode; timer (budget or wake,
+  with remainder); group notice. Each with where Claude gives it, where Codex gives it, freshness, and known/not-known.
+- **Tested the way he works (step 4):** two terminals grouped on the same session (`tmux new-session -t <session>`),
+  change focus in one and send from the other — because a split and the active pane belong to the window, shared by all
+  his terminals, while which window shows belongs to each terminal.
+- **The auditor split (roster):** `audit.seswin` %81 is the lead's buddy and the packet's witness; `audit.hello` %66 is
+  the real audit over the whole work, briefed before the gate. The offered Claude Fable seat %61 is **declined**: its
+  working directory is inside `~/reposoma/.majkee/` (L22), so it is not used; a clean Claude auditor would be started in
+  nablarva if ever wanted.
+- **Parked, each with its own later check:** an overview window across several seats; saving the transcript before
+  compaction (Claude has native hooks before compaction and at session start after it; the Codex side is a buddy
+  question); the "is it ready to talk" check as an extension of pane-look (germline engineer's); the durable home of the
+  sample start scripts. nabLarva's messenger-app end state is stage 3 (stridularium) — known, not this bed.
 
 ## The order of work
 

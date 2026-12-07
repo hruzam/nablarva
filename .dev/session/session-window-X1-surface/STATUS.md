@@ -1,4 +1,4 @@
-updated: 2026-12-02 03:02 UTC
+updated: 2026-12-07 07:40 UTC
 writer: lead.seswin · claude · flight build, claude-opus-5-5, effort xhigh — the first snapshot the lead wrote itself
 host: home · hruzam
 worktree: >-
@@ -19,13 +19,22 @@ checkpoint: >-
   stays open to change until the read-back at step 2. Step 1 is written; step 2's sheet is in draft 2
   (raw/sheet.readback-1.2026-11-26.md), after audit.seswin's once-read, and is being checked by assay.
 in_flight: >-
-  A sitting with Majkee by phone (voice, Remote Control), on sheet 1. Since 2026-12-01 17:14 UTC his answers are in
-  raw/decision.majkee.readback-1.2026-12-01.md: S0 the plan, yes and confirmed, with his addition of separate Codex and
-  Claude logins prepared ahead "for case"; S3.1 the session `sandbox` is group 1's alone. Open: S3.2 (which auditor),
-  then S1 release and S2 starts. 2026-12-02 02:58 UTC: notice e16 read — the convention docs/test-places.md says a sample
-  on the tmux test server runs on his real login and the test login home is for isolated runs only (its rule 2); the
-  lead reads his login addition through that page and asks him to confirm. Wording from now on: "tmux test server",
-  not "sandbox".
+  A long phone sitting with Majkee (voice, Remote Control) reopened and expanded the plan on 2026-12-07. His words:
+  raw/decision.majkee.shape.2026-12-07.md and the Q3/Q4 answers in raw/decision.majkee.readback-1.2026-12-01.md. The design
+  is now a per-pane status surface: four display routes (CLI status line · second tmux status row · a small read-only relay
+  pane · a one-line pane title), a group notice in the status row, Claude's working-state from its own hooks or the native
+  OSC 7501 protocol, a timer (budget or wake) in the relay pane where the chess clock sits, a reserved fifth slot recorded
+  but empty, tested from two grouped terminals. Auditors: %81 is the lead's buddy and the packet's witness; %66 is the real
+  audit (briefed before the gate); the Fable seat %61 is declined (its CWD is inside .majkee/, L22). RUNBOOK amended under
+  the pen (gate, roster, header, a 2026-12-07 amendment section); it fixes again at sheet 2.
+  - done this pass: Claude-side facts verified (raw/facts.claude.2.1.337.2026-12-07.md) — notably OSC 7501 means Claude may
+    already report working/idle (sample must confirm), and multiline statusLine is real (the old cut-vs-multiline conflict
+    is resolved: per-line cut at COLUMNS).
+  - waiting on: s15 consult to the buddy %81 (Codex 0.174.0 working-state, status-line provider, compaction/notify hooks,
+    push, and honest opposition). The field list and sheet 2 are drafted once it returns, so the Codex column is real.
+  - his standing word 2026-12-07: bureaucracy has his instant yes (no confirmation ceremony); eSharp gets the full sequence
+    once (sent with sheet 2, not per step); commit/push may go through the buddy (no tool limits). The test-server release
+    and his hand starting the samples are still the only things that come back to him.
 recovery_probe: >-
   Read-only, three looks.
   (1) `ls /home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X1-surface/_bus/` — a `.point.md` without its
@@ -37,6 +46,8 @@ recovery_probe: >-
   `codex-sample %0`, `claude-sample %1`, `session %2`, each `zsh`, while nothing is released. Anything else there without a
   release file in raw/ means something was started without leave: touch nothing and tell Majkee.
 holds:
+  - reposoma: the G1 freeze (relay-X3-tests POINT 129, 2026-12-04 10:00 UTC) was lifted for this seat and its children at
+    14:57 UTC (POINT 135). Publication to reposoma, if ever needed, only from the realigned main clone `~/reposoma`.
   - The sandbox release is not given. Nothing is run or typed on `tmux -L sandbox-server`, no sample CLI is started, nothing
     is captured there, until Majkee's yes is in a decision file in this bed's raw/. Read-only queries are allowed
     (RUNBOOK, "What needs no release").
