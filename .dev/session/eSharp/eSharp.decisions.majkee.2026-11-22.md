@@ -413,6 +413,119 @@ or something was missing in the instructions prepared for it — not for the who
 (`eSharp/_bus/11.manager.notice.md`). Its RUNBOOK still names the duty and the old pane `%58`; that file is the relay lead's
 and is not changed by me.
 
+## 15. "Sandbox" names several things — the naming is the manager's, with seniorDev
+
+Typed at the computer on 2026-12-01 at 22:26 UTC, after my account of the four places that carry the word "sandbox"; copied by
+script from the session transcript (his pasted block replaced by a pointer line).
+
+**Majkee:**
+> fine:
+> 1. naming convention is in your competence, build(s) should be AI fist, and I am know that mine naming can be unperfect against factory standar meanings.
+> My prose: consult because `codex` understanding with `$36 | 2 seniorDev @58 | %60` your idea .
+> than --> task `$36 | 2 seniorDev @58 | %60` via his `subagent: houston "card conslut -> howto define and sytemize within project or .germline sandbox|test server|worktree|...", than via same `seniorDev`s `subagent: astrobley "write conventions and inform team, how and where to get info, keep it from orphanage, call conventions etc."`
+> 2. what also this out colleague help:
+> - this need NAME `/home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/raw/sandbox-drafted.2026-11-29.md`
+> - this need name : `
+>
+> [his paste: `eSharp/roster-proposal.eSharp.md` from line 238 — chapter 6 on `sandbox-server` and the four rules; not repeated here]
+>
+> `.
+> - `.germline` consultant engineer : ` window | pane :  @68 | %70` , agent name  `cartan`, codex. migt ask
+> - this one hold part of script and usage direct experinces categorization: `$36 | 9 head @76 | %78`
+> 3. Lefting on `you->team mate` because should be `AI first`, "context friendly knowledge or way of application, calling --> finish build".
+>
+> ---
+>
+> who can also help with decissions -> `$36 | 9 head @76 | %78` is somebody who knows me from anabase builds|interractions|decissions|gavels.
+
+**My reading — mine, not his words.**
+- **1.** The names are mine to settle, and the result must read right to an AI seat with no gloss. First I consult
+  `seniorDev` (pane `%60`, Codex) on my idea. Then `seniorDev` asks its child `houston`, card `consult`, how these places are
+  defined and kept in order — in the project or in `.germline`. Then its child `astrobley` writes the convention: how a seat
+  calls each place, where the page is found, who owns it so that it is not orphaned, and how the teams are told.
+- **2.** Two things of his need a name: the file `architecture-X2-goal-plan/raw/sandbox-drafted.2026-11-29.md` (the setup of
+  the second login and `sbx`) and chapter 6 of his roster (the tmux server `sandbox-server`). Two colleagues can help: `cartan`
+  (window `lead`, pane `%70`, Codex), the `.germline` consultant engineer, and the head of `relay-X3-tests` (window `head`,
+  pane `%78`), which holds the scripts and what running them taught.
+- **3.** He leaves it to me and the partner, to the finished build.
+- **Last line.** The same head knows his earlier decisions and can help where a decision is needed.
+- **What I did with it.** My idea is `eSharp/proposal.test-places.manager.2026-12-01.md`; the assignment is
+  `eSharp/_bus/14.manager.point.md`. I kept one limit he did not name: `astrobley` writes a candidate in `eSharp/` and drafts
+  the notice to the teams; nothing is renamed and no other file is changed until he has seen the candidate, because a
+  convention is canon and canon is his to lock.
+
+## 16. One loop with the relay head; the names; what "keeper" means
+
+Typed at the computer on 2026-12-01 at about 23:10 UTC (transcript stamp 2026-12-01T23:11:13.275Z), after my report on `seniorDev`'s RETURN e14;
+copied by script from the session transcript (his pasted block replaced by a pointer line).
+
+**Majkee:**
+> Please, take one loop with somebody who is now categorizing nabla property: `$36 | 9 head @76 | %78`. And agree also with docs/. targets and informative documents needs to have cross wiring (orphan protection).
+>
+> ---
+>
+> About your wories:
+>
+>
+> [his paste: three lines of my report — "bench" fails, "second login" fails, "sandbox" no longer names a place]
+>
+>
+> what is your contraproposal? or compromise or "i'd took it" .
+> I only need that result is orphan nothing more. And ok, lets say design for usage - friendly to users context window :)
+>
+> ---
+>
+> Keeper - what is meaning? Management or technical maintenance? IF harness, than can be run via `.germline` (that is why asking for last consultation as above).
+
+**My reading — mine, not his words.**
+- **The loop.** One consult with the head of `relay-X3-tests` (window `head`, pane `%78`), which is sorting what is project
+  property and what is developer-team property. He agrees with a target under `docs/`, and asks that the page and the
+  informative documents be wired to each other so that none is orphaned. Sent as `eSharp/_bus/15.manager.point.md`.
+- **The names.** He asks what I answer to `seniorDev`'s names: a counter-proposal, a compromise, or "I'd take it". He needs
+  only that nothing is orphaned, and that the result is light on a reader's context.
+- **The keeper.** He asks whether it means management or technical maintenance. If it is a harness, it can run through
+  `.germline`; that is why he wants this consult.
+
+## 17. The page is linked, its home row gaveled, the teams told
+
+Written to the head of `relay-X3-tests` for the manager on 2026-12-02 at 02:56 UTC and relayed in
+`eSharp/_bus/15.head.return.md`, Addendum 4; his words stand verbatim in `relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md`,
+block 25. Copied from there, not from my own transcript.
+
+**Majkee:**
+> 1. yes
+> 2. gaveled
+> 3. of course
+
+**My reading — mine, not his words.** The three items were mine: (1) one line in the substrate map of `AGENTS.md` that points
+to `docs/test-places.md` — yes; (2) one row "project conventions" in the map of `.germline/agents/houston/nablarva.md` —
+gaveled; the file got a new stamp, as its rule asks on every edit; (3) the notice to the teams — sent as
+`eSharp/_bus/16.manager.notice.md`. Earlier, through the same head (block 20, Addendum 2), the page itself was told to go
+ahead without waiting for germline work. Not done by me: a line in `flag.md` for the gaveled row — the flag is his.
+
+## 18. Who commits for the manager; group 1 and the roster line; the manager's place
+
+Typed at the computer on 2026-12-07 (transcript stamp 2026-12-07T08:24:58.514Z), after my report on group 1's notice s22; copied by script
+from the session transcript.
+
+**Majkee:**
+> you may ask `$36 | 1 supervisor-relay @57 | %59` or `$36 | 8 supervisorCli @73 | %75` to provide commit operaton.
+>
+> ---
+>
+> to come up with idea to connect your team 1 with `hemisphere`s one was because his roster part can share part of mechanism with team 1 I mean hepler window. So as align them with own resources above all -> coding tasks can be also delegated on : `$36 | 2 seniorDev @58 | %60`. Of course you are still orchestrator so each time should be work only maintained kept align and delegated, you are 'main manager'.
+
+**My reading — mine, not his words.**
+- **The commit.** The manager may ask `supervisor-relay` (pane `%59`) or `supervisorCli` (pane `%75`) to stage, commit and
+  push for it. Until now `supervisorCli`'s brief allowed a push only. Used at once: `eSharp/_bus/17.manager.point.md`.
+- **Group 1 and the roster line.** He brought the seat `hemisphere` (bed `team-X2-roster`) to the manager because its
+  roster part can share a piece of mechanism with group 1's helper window. The two are to be kept aligned, each on its own
+  resources first. My answer to its first question is `team-X2-roster/_bus/02.eSharp.return.md`; the shared piece I named
+  there is group 1's field list.
+- **Coding.** Coding tasks may also be delegated to `seniorDev` (pane `%60`).
+- **The manager's place.** The manager stays the orchestrator — "main manager": it keeps the work aligned and delegated
+  and does not do the groups' work itself.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
@@ -421,3 +534,6 @@ and is not changed by me.
 - The UI of the helper surface — spare places, controls of a shared terminal (section 10, point 6).
 - Group 2's start; the old terminal bed is closed by the new lead.
 - Whether `eSharp` becomes a named protocol in the RUNBOOK guide — his gavel, later; the side-quest gathers what it would need.
+- Whether the gaveled row in Houston's map (section 17) also gets a line in `flag.md`.
+- The merge of `relay-tests` into `core` ("merge later", his word of 2026-12-02) and the host-wide run lock.
+- A durable home for group 1's start scripts in `~/.cache/nablarva/session-window/`.

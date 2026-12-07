@@ -109,8 +109,9 @@ Each line's ledger names its live bed, and the bed's RUNBOOK and STATUS hold wha
 
 - Whether `relay-tests` is merged into `core`, and whether a host-wide run lock is built before a second group makes an
   isolated run. Both are Majkee's word.
-- A durable home for the session-window line's sample start scripts. They sit in `~/.cache/nablarva/session-window/`,
-  outside Git, and a cache wipe would take them. Since 2026-12-02 a dated private copy exists on home at
-  `~/.local/share/nablarva/rescued-cache/2026-12-02/session-window/` — a rescue, not a home. This page does not link to either.
+- A lasting home for the session-window line's sample scripts. The working copy is in `~/.cache/nablarva/session-window/`.
+  Since 2026-12-07 they also have a tracked copy in that line's bed (`session-window-X1-surface/res/sample-scripts/`,
+  with checksums), so a cache wipe no longer loses them; but a bed is pruned when its task ends. Where they live after
+  that is open. This page links to neither.
 - A mechanical link check for this page. Until one exists: Houston's audit checks that pointers resolve; `/trace-refs`
   lists who links here.

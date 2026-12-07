@@ -6,7 +6,7 @@ authority: locked L16 · /home/hruzam/unikuklatrix/nablarva/.dev/session/flag.md
 state: "CANDIDATE — review stage; project facts marked `inferred: atlas` REVIEWED by cartan — ACCEPT, no substantive residue (_bus/15.cartan.return.slice2.md §4.3 · _bus/17.cartan.return.md §4); the tags stay as provenance (who inferred), not as an open question"
 home: "`/home/hruzam/unikuklatrix/nablarva/.germline/agents/houston/nablarva.md` — the only Houston file in this project. Read at runtime by the global wrappers' LOADER (walk-up from the session cwd); no project wrapper and no project binding exist (final fold 2026-10-10, majkee gavel; pre-fold copy at .dev/session/nablarva-X1-architecture/raw/archive.x0-renders/nablarva.md, commit-pin at majkee's commit)"
 updated: 2026-12-06
-stamp: a95388c4
+stamp: e1997c57
 revision: b57e199
 authored: 2026-10-06 · atlas-ui(harness) · assignment _bus/15 + amendment _bus/16
 ---
@@ -23,6 +23,7 @@ pointers into prunable session folders are commit-pinned (`nablarva@sha:path`).
 | **the wrapper** (project index) | `PROJECT-DESIGN.md` | the animal in a few lines, organ one-liners, `checked:` stamps · organ detail, a progress register |
 | whole-animal architecture document | `docs/ARCHITECTURE.md` (today a pre-architecture pointer; becomes the body — `project-documentation` §Migration notes) | layer model, dependency direction, shared grammars, cross-organ ownership · one organ's detail |
 | organ bodies | an organ that has a home keeps it (e.g. termbrana → `toolbox/termbrana/`, own `DECISIONS.md` under L11); otherwise `docs/organs/<organ>.md` → folder when it outgrows a page — **proposed, not locked** (`inferred: symmetry`, open for gavel) | contract, key files, decisions in force, trajectory · another organ's truth |
+| project conventions | `docs/<topic>.md` — first: `docs/test-places.md` (`said: majkee` 2026-12-02 "gaveled", relay-X3-tests decision block 25; no flag line yet) | names, rules and bindings that several lines share, with pointers to each resource's own contract · a bed's doing-state, a launcher's manual |
 | locks | `.dev/session/flag.md` | L-ids, docket, deferral thresholds · a descriptive duplicate |
 | live router | `.dev/session/pulse.md` | one line per live session · next actions, narrative |
 | session work | `.dev/session/<bed>/` (RUNBOOK · STATUS · `_bus/` · `raw/`) | temporary; promoted out at closure, then pruned · durable truth |
