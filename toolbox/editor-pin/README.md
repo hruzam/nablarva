@@ -7,7 +7,7 @@
 > edits it. The install recipe `~/ia-sync/install-pkgs/editor-pin-sublime.md` still names the factory
 > path until its owner updates it. Neighbour: `toolbox/sublime-observer/` is a separate package (it
 > keeps a shared view published), and the two share no code. Live store: `~/.wires/pins.jsonl`.
-> The `~/.pins` path below is H5 history.
+> Other mentions of `~/.pins` below are H5 history; the install step uses `~/.wires`.
 
 ```
 hypothesis:  H5 → H6 — editor line-pin → agent context wire → read-time binding
@@ -51,7 +51,7 @@ __pycache__/              ← Python bytecache (auto-generated)
 
 4. Pre-create the global pin store directory:
    ```
-   mkdir -p ~/.pins
+   mkdir -p ~/.wires
    ```
 
 5. Make the claim script executable:
