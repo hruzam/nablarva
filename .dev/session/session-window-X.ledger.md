@@ -19,7 +19,7 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
 - [ ] **Deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd` (the audit's F1/F3 fix): Majkee's release, then
   the ia-sync machine seat per host (`git pull`, `deploy.sh --dry-run` — full scope, there is no Claude-only scope — the
   real run, a journal entry); home first. Before it, **F2**: the live `~/.claude/settings.json` has an `autoMode` block
-  ia-sync's lacks — carry it in or accept it is dropped (deploy.sh keeps a same-day `.bak` only). After it: the live
+  ia-sync's lacks — carry it in or accept it is dropped. **Today a same-day backup without `autoMode` already exists (`settings.json.bak-2026-12-08`, 07:33 UTC) and deploy.sh keeps it, so a deploy on this date backs up nothing current: route 1, or copy the live file aside by hand first** (X2 `_bus/audit.shared.return-2.md`). After it: the live
   hashes against ia-sync, and one bound pane on the final revision with `refreshInterval: 30` (never run live) ·
   route: X2 `raw/NOTE.nablarva-promotion.claude-seniorDev.2026-12-08.md`
 - [ ] **The Codex side** (Majkee 2026-12-08, "do not forget on codex side") — a Codex runtime producer (its terminal
@@ -41,6 +41,9 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
 - [ ] Deferred here from the relay line (Majkee 2026-11-21 and 2026-11-22): the friendly reminder — a chess clock the operator can inspect, extend, pause and reset, with the helper window as its surface and workflow state shown apart from terminal output. Not built, not released, no owner until this line's group has its own lead. Definition and his words: `relay-X0-carryover/goals/G10.friendly-reminder.md` · `relay-X0-carryover/raw/decision.majkee.walkthrough.2026-11-21.md` (T6, T11) · `relay-X0-carryover/raw/decision.majkee.walkthrough-2.2026-11-22.md` (S5)
 - [ ] Parked: zero-pane read mode (transcripts + `capture-pane`) · vendor adapters for Codex metadata. (The second tmux status row is no longer parked: it is one of the three routes X1 tries.)
 - [ ] Seam to the terminal-workspace line, files only: X1 writes the one list of status fields; the shared terminal's "somebody tried while it was closed" notice may be shown on this line's surface (majkee 2026-11-25, `eSharp.decisions.majkee.2026-11-22.md` §8)
+
+## Carry
+- 2026-12-08 · session-window-X2-first-version · the head's own checks and gate sheet carried its blind spots (five check-design faults reached the runs; a gate-sheet sentence taken from runners' summaries over the raw rows, caught by the shared audit) — read the observations and the audit before writing checks or a gate sheet; the writer's identity rules (generation, the pane's own process, nested CLI, subagent `agent_id`) are the part to build on → `.dev/observations/session-window-X2-first-version.flight.2026-12-08.md`, `session-window-X2-first-version/_bus/audit.shared.return.md`
 
 ## Shared principles, separate organ
 - Sibling line [terminal-workspace](terminal-workspace-X.ledger.md) — shared human-and-agent task terminal. Shares tmux ground and principles (bind to the real session not the newest file, mark stale/estimated values, never `kill-server`, trust dialogs by hand). Different organ: do not merge beds or gates without majkee.

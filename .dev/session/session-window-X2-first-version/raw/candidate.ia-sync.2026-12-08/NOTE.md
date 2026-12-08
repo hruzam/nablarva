@@ -267,6 +267,12 @@ Two routes:
 2. **Deploy knowing it is dropped.** Deploy as is, then re-add `autoMode` from the backup by hand. Until it is
    re-added, the live settings have no `autoMode`, and the next deploy will drop it again unless route 1 follows.
 
+**Today, 2026-12-08, route 2 has nothing to re-add from** (the shared auditor's second look,
+`../../_bus/audit.shared.return-2.md`): `~/.claude/settings.json.bak-2026-12-08` already exists (07:33 UTC, before the
+live file gained `autoMode` at 09:52 UTC) and has no `autoMode`; `deploy.sh` keeps an existing same-day backup, so a
+deploy on this date takes no backup of the current file; the newest backup with the key is `…bak-2026-12-02`, which may
+differ. **So: route 1, or copy the live file aside by hand first.**
+
 The roll-back sentence above is corrected to match: a revert brings back ia-sync's previous file, which never had
 `autoMode`.
 

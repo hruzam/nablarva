@@ -1,4 +1,4 @@
-updated: 2026-12-08 20:18 UTC — closing snapshot
+updated: 2026-12-08 20:23 UTC — closing snapshot (the guide's form, e73)
 writer: lead.seswin · claude (fresh mind, session e15e9ec3) · Flight, work posture
 host: home · hruzam
 worktree: >-
@@ -24,17 +24,9 @@ bindings: >-
   Test server `tmux -L sandbox-server`: sandbox %0 codex-sample, %1 claude-sample, %2 session (plain zsh, 80x24);
   sandbox-terwor %4 is group 2's. Versions today: Claude Code 2.1.339, codex-cli 0.174.0, tmux 3.7c.
 checkpoint: >-
-  CLOSED at the gate, 20:18 UTC. Majkee: "GO, refresh A" (raw/decision.majkee.gate.2026-12-08.md). The seat record's
-  first version: toolbox/seatrec/ on branch seatrec at 191487f (two pieces, six revisions, five assays PASS, 81 tests),
-  merged into core at closing (x2-28). Four runs witnessed by audit.seswin from raw evidence (raw/WITNESS.run-2|3|4.md).
-  The glue in ia-sync: d9fb725 (the merge) and 4ef69cd (the shared audit's F1/F3 fix), both pushed by supervisor-sync,
-  **not deployed**. The review behind the "reviewed merge" (L6, no reviewer named anywhere): this line's assays, witness
-  and the shared audit (e68, narrow fail, answered), then supervisor-sync's commit. The gate sheet carries a dated
-  correction (F4, F5). Deploy, the Codex side, the runs' open rows and the clean-up are ledger rows
-  (.dev/session/session-window-X.ledger.md). The process record: .dev/observations/session-window-X2-first-version.flight.2026-12-08.md.
-in_flight: >-
-  None for this bed. Outside it: the shared auditor's second look (raw/REQUEST.audit-2.2026-12-08.md, through the
-  manager, x2-29) answers the line's next head.
+  concluded — the seat record's first version is in nablarva's toolbox/seatrec/ and its glue in ia-sync (d9fb725, the
+  audit fix 4ef69cd), not deployed, at Majkee's GO with refresh A · raw/decision.majkee.gate.2026-12-08.md
+in_flight: none
 recovery_probe: >-
   (1) `tmux -L sandbox-server list-panes -s -t '=sandbox' -F '#{pane_id} #{window_name} #{pane_current_command}'` — a
   claude or codex command, or a third pane in claude-sample, means the run is live or not torn down. (2) `ls
@@ -109,7 +101,6 @@ open_points:
   - The glue has one more file than the RUNBOOK's split names: the self-contained runtime writer seatrec_write.py,
     which the status-line block and the hooks call as a deployed copy. The ia-sync candidate names it, its deployed
     path and its dependencies (python3 stdlib, tmux) explicitly, and Majkee hears it at the gate (buddy, x2-13 point 7).
-next: >-
-  Nothing in this bed. The line's next work is in the ledger's "Open" rows.
+next: none — gate closed 2026-12-08
 expected: >-
   The bed stays; its row is off pulse.md.
