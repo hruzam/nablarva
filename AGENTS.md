@@ -64,6 +64,9 @@ only through the reviewed-merge boundary.
 - Installation and deploy — one order for every seat: this file → `docs/team-kit.md`, "Scripts and tools" →
   `docs/installation-check.md` → `~/ia-sync` (`deploy.sh` for shell, agent and germline files; `install-pkgs/run.sh`
   recipes for the rest). Nablarva owns the source and the check; ia-sync delivers to hosts (L6: reviewed merge, never auto-deploy).
+- Correction to the line above (2026-12-08, Houston consult): L6 governs **promotion out of Nablarva** (reviewed merge,
+  never auto-deploy), not delivery. Delivery to hosts follows `~/ia-sync/SYNC_DISCIPLINE.md` (pull → `deploy.sh` →
+  `install-pkgs/run.sh`), run by the ia-sync machine seat.
 
 ## Standing rules
 
