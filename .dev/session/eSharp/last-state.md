@@ -1,18 +1,19 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 20:24 UTC
+as_of: 2026-12-08 23:35 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 20:24 UTC
+# Last state per working group — 2026-12-08 23:35 UTC
 
 ## For Majkee first — what only he can move
 
 - [ ] **The deploy of the seat-status glue is yours. The fix passed its second look (pass, 20:23 UTC). Before you run `deploy.sh` today, save your `autoMode` block.** The deploy replaces `~/.claude/settings.json` whole and ia-sync's copy has no `autoMode`. And **today's backup already exists** (`settings.json.bak-2026-12-08`, written 07:33 UTC, before `autoMode` was added at 09:52): `deploy.sh` keeps an existing same-day backup, so a deploy today takes **no** backup of the current file. Two safe routes, the auditor's words: carry `autoMode` into ia-sync first, **or copy the live file aside by hand before the deploy**. After the deploy: one live look that `refreshInterval: 30` is honoured.
 - [ ] For your knowledge, no action: one sentence on the gate sheet you decided on was not borne out by the raw evidence, and the final revision was never run live; the window line has put a dated correction beside it. The auditor's judgement: neither reverses your GO.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
+- [ ] **The guides seat's input row (`%61`) holds an old draft of yours**; team-X4 cannot deliver its guide-writing draft there until it is cleared or sent.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
 
@@ -60,6 +61,13 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **Now:** no runtime or GUI trial has run. First source finding: the installed Sublime API has no supported way to host a native window on Linux; a renderer projection is the route under study. A probe helper is being written in its own development worktree.
 - **Holds:** your live editor is not touched without advance notice; no sender, no shared-terminal execution, no new standing seat.
 - **Reports to the manager** once per major phase (your word to Cartan); the route is acknowledged (`sublime-ide-X0-terminal-surface/_bus/01.eSharp.return.md`).
+
+## 7b. Documentation and reading — team-X4 (GEO + docs) · pen claude-seniorDev (`%123`, Claude) · partner Cartan
+
+- **Opened by you 2026-12-08 about 22:52 UTC**; bed `team-X4-geo-docs` (plan `PLAN.md`; its cache sits in the bed).
+- **Done:** P1 — both vendors found the sealed answer 3 of 3, with and without a locator; Claude reads narrow (the locator cut its bytes by 75%), Codex reads wide. Claude 2.1.340 reads `AGENTS.md` natively; `nablarva/CLAUDE.md → @AGENTS.md` is harmless. P2 — no new card is needed; a draft for the guide-writing guide (a locator section and one writer rule) is ready; crawl fixes are in ia-sync.
+- **Open with their owners:** the draft is not delivered to the guides seat — its input row holds an old draft of yours (`%61`); Cartan owes the git for five ia-sync files and the bed, and the doorbell qualification (P3); four ia-sync files still name `applications-in-common`.
+- **Touches another line:** its reminder spec (`raw/SPEC.reminder.md`: one self-armed wake per open obligation, on `toolbox/panewake`) and the window line's deferred "friendly reminder / chess clock" are two answers to neighbouring questions; noted on the board, nobody asked to merge them.
 
 ## 8. Shared services
 
