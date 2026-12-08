@@ -22,7 +22,8 @@ only timeline. `ls _bus/*<seat>*` gives one team's view.
 2. **Before you name a return path, check that it is free** (the roster pair's finding, 2026-12-08), and the answer
    repeats the number of the question.
 3. **One pointer line, then the file speaks.** To the manager: a typed line into its pane after a look, as for any Claude
-   seat. No completion bell unless the POINT asks for one.
+   seat. **A RETURN to the manager always gets one pointer line**, whatever else the POINT says: the manager cannot
+   watch a file between turns (a RETURN once waited 56 minutes).
 4. **What to report, and when.** At once: a gate met or stopped; a field or contract name changed; anything that touches
    another line; a blocker that only another line or Majkee can lift. Otherwise the full sequence once, at a natural
    end — not each step (Majkee, 2026-12-07, to lead.seswin).

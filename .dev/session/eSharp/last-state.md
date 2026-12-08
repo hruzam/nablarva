@@ -1,12 +1,12 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 08:02 UTC
+as_of: 2026-12-08 09:17 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 08:02 UTC
+# Last state per working group — 2026-12-08 09:17 UTC
 
 ## For Majkee first — what only he can move
 
@@ -14,6 +14,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - [ ] **Who opposes the seat-record contract** in the place of the old seniorDev seat. If it is the global auditor you are building, say so and the contract waits for it.
 - [ ] May the contract be **drafted before** that head is started? (the group's buddy: yes · its lead: no)
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
+- [ ] **The provisional last phase of a session** (six steps; the guides seat writes it now): your gavel when it is in the guides. With it: where a surviving duty goes in a project without a line ledger (proposed: `flag.md`), and whether the bus kinds `notice` / `note` / `consult` are allowed.
+- [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
 - [ ] Cartan's Sublime slice: **inside the window or tiled beside it** — you are clarifying it with Cartan directly.
 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
@@ -46,8 +48,10 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 ## 6. Guides — the guides seat (`guides`, `%61`, Claude, an atlas-ui build), keeper of `~/reposoma/raw.guides/`
 
-- **Done:** the no-pruning rule is in the guides (reposoma `0a5a126`): a closing snapshot, off the router, the bed stays.
-- **Unfinished, yours of 2026-12-08:** the agol harvest and the prune step are retired; the guides still order the harvest, and a provisional last phase of a session is to be written — conclusion, ledger, closed STATUS. The manager navigates it (`eSharp/_bus/40.manager.point.md`); the guides seat writes it.
+- **Done:** the no-pruning rule is in the guides (reposoma `0a5a126`). The agol harvest is taken out of the closing rule, quoting your own sentence (working tree, not committed yet).
+- **Now:** writing the **provisional last phase**, accepted by the manager (`eSharp/_bus/40.manager.verdict.md`): 1 promote the results · 2 promote the observations · 3 clean the ledger (a surviving duty gets a ledger row with a named holder) · 4 close the STATUS, its `checkpoint:` carrying the conclusion in one sentence · 5 off the router · 6 the closing commit through a committer. No harvest, no prune. An older closed bed may get a late closing snapshot.
+- **Then:** it tells the manager the commit; the manager tells lead.seswin (X1's router row), Cartan and Hemisphere once.
+- **Agreed as the manager's own experiment (your "1. agree", 2026-12-08):** no orchestrator agent definition yet; a brief for the seat at its next clear, and a data list in `eSharp/observations.manager.2026-11-22.md`.
 
 ## 7. Cartan's Sublime slice — Cartan (Codex resident), one seat, no bed yet
 

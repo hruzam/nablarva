@@ -51,3 +51,42 @@ why: Majkee — "we can still collect the data … how it is working, where are 
   documented — so: look after the paste, Enter only when the pasted line is in the row.
 - **A shared seat's input row can be in use for hours.** myShell's row held Majkee's own draft when I came to ask her; the
   request waited. A poke is not the only door — a request file that he passes on is as good.
+
+## Data for an orchestrator definition — first entries, 2026-12-08 09:13 UTC
+
+Majkee asked (2026-12-08): should there be an eSharp-based agent — an orchestrator bound to its tmux window name, able to
+brief itself — or is it too early? The manager's answer was: too early for a definition, not too early for a brief. This
+list is what a definition would be written from. One line per event; add, never rewrite.
+
+**Out of role — the seat built or operated instead of delegating**
+- 2026-12-01/02: wrote `docs/test-places.md` itself (a convention that `seniorDev`'s child had drafted).
+- 2026-12-02: pushed `4c32979` itself. 2026-12-07: merged and pushed `dbf2fa0`, and fast-forwarded the shared checkout.
+- 2026-12-07: wrote `raw/ff-shared-checkout.sh`; its first automatic fallback was unsound and was replaced after a test.
+- Cause, as far as I can tell: the seat runs on an implementer's definition (`trajectory`: "I write code"); every
+  orchestrating rule came later, from Majkee, one correction at a time.
+
+**Majkee's corrections that a definition would carry from the start**
+- 2026-12-07: no confirmation for a small inner loop (§19) · a Claude seat does not push; risky shell work goes to a
+  supervisor (§21) · each head holds its own pen; the manager holds only its orchestrating (§19) · a bed is not pruned (§20).
+- 2026-12-08: a last state per working group, his decisions at its top (§24).
+
+**The picture went stale**
+- 2026-12-08: three seats the board named were gone within a day (`supervisorCli`, `seniorDev`, `germline-lead`); one
+  commit had been queued to a thread with no pane and never ran. Found only by a live look made for another reason.
+- A window kept its pane and changed its role (`%60`: `seniorDev` → `supervisor-sync`; `%59`: `supervisor-relay` →
+  `supervisor-nabl`). So a window name is a role label of the moment, not an identity.
+
+**The bus under load**
+- 2026-12-08, one morning: twelve inbound pointers from five seats; four carried a deadline of ten to fifteen minutes.
+- Two number collisions in `_bus/` (38: Cartan took the next number; 40: the guides seat and the manager, minutes apart).
+- Three times the seat stamped a file a few minutes ahead of the clock; fixed by reading `date` before writing a time.
+- Two files waited unread in `_bus/` (a RETURN and a POINT with a deadline) because their pointer line could not be
+  typed while Majkee's own message was in the input row.
+
+**What re-entry took**
+- 2026-11-26: one cold-start card (58 lines) and its four pointers were enough to resume; the card was stale in one
+  debt line within the hour.
+- 2026-12-08: the manager wrote "no poke" into a POINT of its own (e40) and then could not see the RETURN: it sat 56
+  minutes until Majkee asked. A seat that cannot watch a file must ask for one pointer line on return.
+- 2026-12-08: the manager's reading of §21 ("agol fails every time it is called") was stronger than Majkee's sentence
+  ("has some issue, every time"); two October harvests had completed. The guides seat caught it from the record.
