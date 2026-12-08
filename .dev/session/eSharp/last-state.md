@@ -1,12 +1,12 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 10:14 UTC
+as_of: 2026-12-08 10:18 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 10:14 UTC
+# Last state per working group — 2026-12-08 10:18 UTC
 
 ## For Majkee first — what only he can move
 
@@ -15,7 +15,6 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `b3b4f95`, six steps): your gavel. With it: where a surviving duty goes in a project without a line ledger (proposed: `flag.md`), and whether the bus kinds `notice` / `note` / `consult` are allowed.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
-- [ ] Cartan's Sublime slice: **inside the window or tiled beside it** — you are clarifying it with Cartan directly.
 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
@@ -51,11 +50,13 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **Told once** (`eSharp/_bus/44.manager.notice.md`): lead.seswin (X1's router row and a late snapshot are its choice), Cartan, Hemisphere.
 - **Agreed as the manager's own experiment (your "1. agree", 2026-12-08):** no orchestrator agent definition yet; a brief for the seat at its next clear, and a data list in `eSharp/observations.manager.2026-11-22.md`.
 
-## 7. Cartan's Sublime slice — Cartan (Codex resident), one seat, no bed yet
+## 7. Sublime terminal surface — head Cartan (Codex resident) · bed `sublime-ide-X0-terminal-surface`
 
-- **Asked by you 2026-12-08:** a real terminal as a column beside sources in Sublime — placement and rendering, research and small tests.
-- **Bounded by the manager** (`eSharp/_bus/38.manager.return.md`): it is not the shared terminal; your live editor is held by two pending tests (editor-pin, the observer); a column is never a split of a seat's tmux window; no new seat.
-- **Next:** one page comparing "inside the window" and "tiled beside it", no install.
+- **Asked by you 2026-12-08:** a real terminal shown as a column beside sources in Sublime. Now a session with its own bed and ledger (`sublime-ide-X.ledger.md`).
+- **Gate:** your GO or STOP on an independently checked feasibility packet — can a separately running zsh/tmux be shown as a themed editor group, with shell-function fidelity, resizing and lifetime limits evidenced.
+- **Now:** no runtime or GUI trial has run. First source finding: the installed Sublime API has no supported way to host a native window on Linux; a renderer projection is the route under study. A probe helper is being written in its own development worktree.
+- **Holds:** your live editor is not touched without advance notice; no sender, no shared-terminal execution, no new standing seat.
+- **Reports to the manager** once per major phase (your word to Cartan); the route is acknowledged (`sublime-ide-X0-terminal-surface/_bus/01.eSharp.return.md`).
 
 ## 8. Shared services
 
