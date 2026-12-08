@@ -487,6 +487,10 @@ def _glue(argv):
     data = json.loads(raw.decode("utf-8"))
     if not isinstance(data, dict):
         raise Refused("input is not a JSON object")
+    if kind == "hook" and data.get("agent_id") not in (None, ""):
+        # A subagent's tool event (in-process, forks included): it has no CLI process of its own, and its session
+        # id is undocumented. It is not the seat's: no change, no pin, no latch.
+        raise Refused("subagent event, not the seat's")
     sid = data.get("session_id")
     sid = sid if isinstance(sid, str) else ""
 

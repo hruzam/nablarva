@@ -321,6 +321,35 @@ class Glue(Base):
         self.assertIn("not bound", p.stderr)  # the reason, only with --verbose
         self.assertFalse(self.state.exists())
 
+    def test_a_subagent_hook_writes_nothing_and_latches_nothing(self):
+        self.bind_direct()
+        w.owned_set("alpha", {"task": "t"})
+        w.publish("alpha", 1, "statusline", 5, "statusline", {"model": "m"}, SID_A)  # pins SID_A
+        env = self.env_in("%0\t0\talpha\t1\n")
+        parts = lambda: {k: Path(w.part_path("alpha", k)).read_bytes() for k in ("runtime", "owned")}  # noqa: E731
+        before = parts()
+        for sid in (SID_B, SID_A):  # another session id, and the seat's own: nothing either way
+            data = json.dumps({"session_id": sid, "hook_event_name": "PostToolUse", "agent_id": "agent-synthetic-1",
+                               "agent_type": "general-purpose"})
+            for state in ("working", "idle", "waiting"):
+                p, _ = self.glue(["hook", state, "--verbose"], data, env)
+                self.assertEqual((p.returncode, p.stdout), (0, ""))
+                self.assertIn("subagent event, not the seat's", p.stderr)
+                p, _ = self.glue(["hook", state], data, env)
+                self.assertEqual((p.returncode, p.stdout, p.stderr), (0, "", ""))
+        self.assertEqual(parts(), before)
+        self.assertIsNone(self.part("alpha", "runtime")["identity_conflict"])
+        # without agent_id, as before: the seat's own hook publishes ...
+        p, _ = self.glue(["hook", "idle"], json.dumps({"session_id": SID_A, "hook_event_name": "Stop"}), env)
+        self.assertEqual(p.returncode, 0)
+        self.assertEqual(self.part("alpha", "runtime")["fields"]["state"]["value"], "idle")
+        # ... and an empty agent_id counts as none
+        p, _ = self.glue(["hook", "working"], json.dumps({"session_id": SID_A, "agent_id": ""}), env)
+        self.assertEqual(self.part("alpha", "runtime")["fields"]["state"]["value"], "working")
+        # ... and a new session id in the pane's own CLI (a /clear) still latches
+        p, _ = self.glue(["hook", "idle"], json.dumps({"session_id": SID_B, "hook_event_name": "Stop"}), env)
+        self.assertEqual(self.part("alpha", "runtime")["identity_conflict"]["value"], SID_B)
+
     def test_a_dead_own_pane_writes_nothing(self):
         self.bind_direct()
         before = Path(w.part_path("alpha", "runtime")).read_bytes()

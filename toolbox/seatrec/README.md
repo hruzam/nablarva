@@ -164,6 +164,12 @@ latches `identity_conflict`. Only the next bind clears the latch. Hook
 publications carry `state` with source `hook:<hook_event_name>` (the state word when the name is absent) and declare
 refresh `event`.
 
+**Subagent events are not the seat's.** A hook input with a non-empty `agent_id` comes from a subagent's tool event:
+an in-process Agent-tool subagent, forks included. Such a subagent has no CLI process of its own, so rule 3 cannot
+catch it, and the docs do not say which `session_id` it carries. The `hook` entry point writes nothing for it: no
+change, no pin, no latch, exit 0. `--verbose` says `subagent event, not the seat's`. The seat's own main-thread hooks
+(no `agent_id`, or an empty one) publish as before. The `statusline` entry point is unchanged.
+
 **Wiring (for the candidate, not done here).** Keep the existing status line. Call the glue beside it, in the
 foreground, and set a `refreshInterval` equal to the declared refresh. Without one, the status line renders only on
 events and its fields go `glue silent` between them.
