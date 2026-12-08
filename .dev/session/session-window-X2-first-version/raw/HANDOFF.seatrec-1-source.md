@@ -214,3 +214,50 @@ Ran 44 tests in 13.433s
 
 OK
 ```
+
+## Revision 3 (2026-12-08, `#{pane_dead}`, found by piece 2's builder)
+
+Reproduced first on a private server with `remain-on-exit on`. When the stand-in CLI, started as the pane's own
+command, exits, tmux keeps `pane_dead=1` but also the **old `pane_pid` and `pane_current_command=claude`**. The
+reader therefore called the pane live.
+
+What changed (piece-1 files only; relay.py, kit/ and piece 2's tests untouched):
+1. **Reader.** The `list-panes` format carries `#{pane_dead}` as a 6th column, checked before pid and command. A dead
+   pane gives `pane absent` with detail `pane dead: pane %N on <socket> is kept by remain-on-exit`, `process.live`
+   false, and `process.dead` true.
+2. **`bind`** reads `#{pane_dead}` and refuses a dead pane: exit 1, `refused: pane dead: … respawn it first`, nothing
+   written, no option set.
+3. **Glue.** The own-pane lookup is now `'#{pane_id}\t#{pane_dead}\t#{@seat_name}\t#{@seat_generation}'`. A dead
+   pane writes nothing, still silent with exit 0; `--verbose` says `pane dead`. `state-set`'s own-seat check uses the
+   same lookup and fails closed on a dead pane.
+
+Tests:
+- `PrivateServer.test_a_dead_pane_kept_by_remain_on_exit_is_pane_absent_and_refused`. The stand-in CLI (a `claude`
+  symlink to bash) is the pane's own command, with `remain-on-exit on`.
+  - Before the exit the pane reads live.
+  - After the exit it reads `pane absent` with `pane dead` (the test asserts tmux still reported the old pid and
+    `claude`), and bind refuses it.
+  - Then `respawn-pane` with the launcher, bind (generation 2), and the CLI start: live again with a new
+    `pane_pid`.
+- `Glue.test_a_dead_own_pane_writes_nothing`.
+- piece 1's fake-tmux rows are updated to the 4-column glue lookup.
+
+**One compromise to flag.** Piece 2's `tests/test_relay.py` mocks `w.tmux` with 5-column `list-panes` rows (no
+`pane_dead`), and I may not edit it. So the reader accepts a 5-column row as "no dead column".
+- Real tmux always returns all 6 columns for this format, so the real path is exact.
+- Suggest piece 2's builder add a 6th column (`\t0`) to those two synthetic rows. The reader should then require 6
+  columns; it is a one-line change, marked in `check_process`.
+- `relay.dead_check` is now redundant (the reader already marks a dead pane not live, so it returns early). It is
+  harmless and left to piece 2.
+
+Command: `python3 -m unittest discover toolbox/seatrec/tests` (from the worktree root, piece 2's tests included).
+Last lines:
+
+```
+[seatrec] glue statusline, accepted path, n=40: median 49.7 ms, max 64.7 ms
+..............................
+----------------------------------------------------------------------
+Ran 70 tests in 42.626s
+
+OK
+```

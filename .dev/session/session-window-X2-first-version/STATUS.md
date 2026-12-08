@@ -1,13 +1,11 @@
-updated: 2026-12-08 11:44 UTC
+updated: 2026-12-08 17:16 UTC
 writer: lead.seswin · claude (fresh mind, session e15e9ec3) · Flight, work posture
 host: home · hruzam
 worktree: >-
-  Shared checkout /home/hruzam/unikuklatrix/nablarva · core · this line's last commit 72aa950 (x2-12, pushed, 0 0).
-  Uncommitted here, this line's: STATUS.md, raw/pokes.log.md, raw/TASK.seatrec-1-source.2026-12-08.md,
-  _bus/12.supervisor-nabl.return.md, _bus/13.lead.point.md, _bus/13.audit-seswin.return.md — for the next commit POINT.
-  The build's tree: development worktree ~/unikuklatrix/nablarva.wt/seatrec, local branch seatrec from 72aa950.
-  Not this line's: other seats' rows in pulse.md and their files. Cold-start cards in ~/reposoma stay uncommitted
-  (e55: nobody commits there; on Majkee's list).
+  Shared checkout /home/hruzam/unikuklatrix/nablarva · core · this line's last commit 36572ac (x2-14 B, pushed, 0 0).
+  The build's tree: development worktree ~/unikuklatrix/nablarva.wt/seatrec, local branch seatrec — piece 1 at
+  deff84d (x2-14 A, not pushed). Not this line's: other seats' rows in pulse.md and their files. Cold-start cards in
+  ~/reposoma stay uncommitted (e55: nobody commits there; on Majkee's list).
 gate: >
   Majkee records GO or STOP on promoting the seat-status glue into ia-sync, on a witnessed first version: the
   seat-record contract agreed through the eSharp manager (read by the roster line, opposed by an independent reader);
@@ -32,16 +30,14 @@ checkpoint: >-
   all taken: bind before the CLI starts plus pane_pid ancestry, owned checked-binding fields, no reader grace, reject a
   conflicting id whole and latch, bounded waits, invariant tests, the deployed copy named, the handoff path granted).
 in_flight: >-
-  Piece 1: assay PASS (raw/ASSAY.seatrec-1-source.md, 21 items, its own probes). Its two findings — a traceback on a
-  malformed part file in bind/state-set, and the README overstating that a backgrounded glue is rejected (only an
-  orphan is) — went back to the builder as Revision 2 at 11:44 UTC; reconcile by the handoff's "Revision 2". Piece 2's
-  brief (raw/TASK.seatrec-2-relay.2026-12-08.md) is dispatched after it (both touch the README).
+  Piece 2 assay PASS (raw/ASSAY.seatrec-2-relay.md, 31 items, piece 1's Revisions 2–3 included; 71 tests OK). One more
+  kit line with the piece-2 builder since 17:16 UTC — the start receipt records the CLI it resolved (path and version).
+  Then: commit the worktree and the bed, and the run worktree seatrec-run at that commit (x2-16). The runner's brief is
+  drafted: raw/TASK.run-1.2026-12-08.md (<RW> and <COMMIT> filled at the commit).
 recovery_probe: >-
-  (1) `git -C /home/hruzam/unikuklatrix/nablarva log --oneline -2 --
-  .dev/session/session-window-X2-first-version/_bus/12.supervisor-nabl.point.md` — a commit means x2-12's commit
-  happened. (2) `git -C /home/hruzam/unikuklatrix/nablarva worktree list | grep seatrec` — a line means the
-  development worktree exists. (3) `ls ~/unikuklatrix/nablarva.wt/seatrec/toolbox/seatrec 2>/dev/null` — files mean
-  the build began.
+  (1) `git -C ~/unikuklatrix/nablarva.wt/seatrec log --oneline -3` — deff84d is piece 1; a later commit means piece 2
+  was committed. (2) `git -C ~/unikuklatrix/nablarva.wt/seatrec status --porcelain` — untracked relay.py or kit/ means
+  piece 2 is built or building. (3) `ls raw/HANDOFF.seatrec-2-relay.md raw/ASSAY.seatrec-2-*.md` in this bed.
 holds:
   - The RUNBOOK's "Known constraints + destructive holds" — all of them.
   - Every code change happens in the development worktree, never in the shared core checkout; witnessed runs only
@@ -51,6 +47,12 @@ holds:
   - The shared auditor %66 is asked for only through the manager, one file in this bed and one pointer line (e57).
   - The test server's session `sandbox` stays a group of one (X1 packet, "Not restored").
 open_points:
+  - The kit does not refuse a start in a Git work tree: the test panes sit in the shared core checkout, so the run cds
+    into X1's sample folders first (raw/CHECKS.run-1, rules). A guard in start-claude.sh is a follow-up for the kit,
+    not the promoted glue.
+  - Majkee released, for X2's run only, beyond sheet 2's R1: a tool-calling prompt and its permission answer, `/clear`,
+    `/exit` and a restart by the kit with a new binding — Claude sample %1 only, each send after pane-look
+    (raw/decision.majkee.run-release.2026-12-08.md). The Codex sample stays start-and-trust only.
   - Contract §6b's gap is answered (e58, eSharp decisions §27) — the manager keeps the owned parts of groupless seats
     (her own, the supervisors, the global auditor); the guides seat keeps its own. Nothing for the first version; the
     build takes it in when it first writes an owned part for a seat outside this group.
@@ -61,6 +63,12 @@ open_points:
     the real ~/.local/state/nablarva/seats/ (about 11:43 UTC). It removed the three files itself; the head checked at
     11:44 UTC — the directory is empty (only the directory remains, at the product's own path). No seat's record was
     touched. The next assay's rail says it in words: every command under test runs with SEATREC_STATE_DIR set.
+  - Rail slip, recorded (assay of piece 2): one of its probes started the REAL claude on its private tmux server — a
+    pane shell's rc rewrote PATH past the stand-in. It stopped at the folder-trust dialog and was killed unanswered;
+    it used the assay's temp settings. docs/test-places.md rule 2 (real login only on the test server) was broken once.
+    The head checked at 17:15 UTC: no project entry or transcript folder from it (the two /tmp project keys in
+    ~/.claude.json date from 11-13 and 12-02); the real seats dir untouched (the assay's byte-identical listing). The
+    kit's receipt now records the resolved CLI. Majkee is told.
   - Live risk for the run's first check: the glue accepts a write only from a process under the pane's bound
     pane_pid; if the real Claude starts its status-line command or hooks outside that ancestry, every publication is
     refused and the seat reads `glue silent`. Stand-ins passed; only the real CLI on the test server can show it.
@@ -70,7 +78,7 @@ open_points:
     which the status-line block and the hooks call as a deployed copy. The ia-sync candidate names it, its deployed
     path and its dependencies (python3 stdlib, tmux) explicitly, and Majkee hears it at the gate (buddy, x2-13 point 7).
 next: >-
-  On the assay's PASS: dispatch piece 2 (one trajectory child); on FAIL: back to the builder with the findings.
-  Then commit the bed's files and the worktree's toolbox/seatrec/ through supervisor-nabl.
+  On Revision 2: the assay (rail SEATREC_STATE_DIR always set); on PASS, commit the worktree and the bed through
+  supervisor-nabl, then commission the run worktree at that commit.
 expected: >-
-  raw/ASSAY.seatrec-1-source.md with PASS or FAIL, item by item, from its own evidence.
+  relay.py and kit/ in the worktree with passing tests, and the handoff with the run's exact steps.

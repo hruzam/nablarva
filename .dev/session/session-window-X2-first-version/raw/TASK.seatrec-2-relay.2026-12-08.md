@@ -1,7 +1,7 @@
 ---
 kind: TASK — build piece 2 of 2 (the relay pane under Claude and the test-server launcher kit); for one implementing child of lead.seswin
 by: lead.seswin · 2026-12-08
-worktree: /home/hruzam/unikuklatrix/nablarva.wt/seatrec (branch seatrec) — the ONLY tree you edit
+worktree: /home/hruzam/unikuklatrix/nablarva.wt/seatrec (branch seatrec; piece 1 committed as deff84d, assay PASS) — the ONLY tree you edit
 owns: toolbox/seatrec/relay.py · toolbox/seatrec/kit/ · new tests under toolbox/seatrec/tests/ · the README's new
   sections for these — plus the one handoff file below. seatrec.py and seatrec_write.py are piece 1's, assayed: read
   them, import them, do not change them (if one needs a change, stop and say so in the handoff)
