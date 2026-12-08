@@ -1,16 +1,17 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 19:57 UTC
+as_of: 2026-12-08 20:08 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 19:57 UTC
+# Last state per working group — 2026-12-08 20:08 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **The window helper's gate — the question is open in the lead's pane (`seswin:lead`, `%80`), as a choice dialog.** GO or STOP: may the seat-status glue go into ia-sync as a reviewed merge by `supervisor-sync` (four files; inert for unbound sessions; a GO is the merge only, `deploy.sh` stays yours). Choices: GO with a 30-second refresh · GO with no refresh interval · STOP. Sheet: `session-window-X2-first-version/raw/GATE.2026-12-08.md`. **The shared auditor is reading the same build now** (released 19:56 UTC); the head says the audit does not hold the gate. The manager's view, once: the auditor was asked exactly about the writer's identity rules and the one open row (the young-record liveness check failed three times on timing) — its word costs you a short wait and nothing is live before your own deploy either way.
+- [ ] **Do not run `deploy.sh` for the seat-status glue yet.** You gave GO at the window gate (20:01 UTC) and the glue is merged in ia-sync (`d9fb725`), not deployed. The shared auditor's return (20:06 UTC, **fail — narrow**; the record's code passes) names three things to fix in the glue first: **F2 — the deploy replaces `~/.claude/settings.json` whole and would drop today's `autoMode` block**, which ia-sync's copy lacks (the auditor told you directly); F1 — the gate's "at most 0.5 s" is not a bound when the tmux server hangs, and it runs in every session in tmux; F3 — the gate script can exit non-zero, which blocks a prompt. The window line fixes them through `supervisor-sync`. Return: `session-window-X2-first-version/_bus/audit.shared.return.md`.
+- [ ] **One sentence on the gate sheet you decided on is not borne out** (the auditor's F4: the liveness row printed both words in runs 2–4, not "never the age word"), and the final revision `191487f` was never run live (F5). The auditor's judgement: neither reverses your GO.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
@@ -18,8 +19,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
-- **Now:** X2 (`session-window-X2-first-version`) is **at its gate** (`480c1c8`). The first version of the seat record, `seatrec` (branch `seatrec` @ `191487f`, local): the writer, bind, owned setter, reader and Claude glue; the relay pane and a test-server kit; 81 tests; six revisions, five assays by non-authors, all pass. Four runs on the tmux test server with the buddy as witness: run 1 stopped correctly; runs 2–4: 11·5·1, 15·1·1, 8·1·0 (pass · fail · not run). Waiting, the retirement of a generation and a Codex owned-only record are witnessed live. **Open:** the young-record liveness row failed three times on timing; Codex has no glue yet.
-- **Next:** your GO or STOP (above); the auditor's return to the lead (`_bus/audit.shared.return.md`); then closing by the six steps, with one line in the ledger's `## Carry`.
+- **Now:** X2 (`session-window-X2-first-version`): **gate met — your GO, 2026-12-08 20:01 UTC**; the glue is merged in ia-sync (`d9fb725`), not deployed. **Audit: fail — narrow.** The record's code (`seatrec` @ `191487f`, 81 tests, green three times from a clean copy) passes; no way was found for a stale or foreign process to publish as a seat. Owed by the line before a deploy: F1–F3 on the glue; F4, one sentence on the gate sheet. For the next increment: one live run on the final revision; the interrupt and crash rows; the cost of `/clear` (a cleared seat reads `identity unconfirmed` until its CLI is quit and relaunched); one word of the contract's §5.
+- **Next:** the fixes through `supervisor-sync`; a second look at the patched gate script by the auditor if the head asks; then closing by the six steps, with one line in the ledger's `## Carry`.
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
@@ -40,7 +41,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 5. Germline — owner the germline engineer (`ing-germline`, `%114`, Codex)
 
 - **pane-look diagnostic** (one new exit code, 5, for a failed tmux call): the owner's answer is **take**; it replayed the tests itself. **Not merged, not deployed** — the landing is its own next step.
-- **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. The contract is final and the first version of the records is built; the POINT to the owner goes after your GO at the window gate and the audit.
+- **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. From the audit, its builder must know three things: `state` is a hint, not readiness; a cleared seat reads `identity unconfirmed`; the word `pane absent` is printed for more than the contract's §5 says — the contract's holder decides whether to amend §5 or add a word.
 
 ## 6. Guides — the guides seat (`guides`, `%61`, Claude, an atlas-ui build), keeper of `~/reposoma/raw.guides/`
 
@@ -63,7 +64,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). **Running: audit 1 — the window helper's first version** (asked by lead.seswin; released 2026-12-08 19:56 UTC, `eSharp/_bus/68.manager.point.md`). Nothing else is released until it returns. Expected after it: the Sublime surface's packet.
+- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). **Audit 1 returned** 2026-12-08 20:06 UTC — the window helper's first version: fail, narrow. **The queue is free.** Expected: a second look at the patched gate script; the Sublime surface's packet.
 - **Seats that belong to no group** (the manager, the supervisors, the auditor): their records are the manager's to keep (decisions §27). The guides seat is its own team of one.
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
 - **Gone:** supervisorCli, seniorDev, the old germline-lead window.
