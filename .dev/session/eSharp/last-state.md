@@ -1,16 +1,16 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 20:22 UTC
+as_of: 2026-12-08 20:24 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 20:22 UTC
+# Last state per working group — 2026-12-08 20:24 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **The deploy of the seat-status glue is yours — and it would drop your `autoMode` block.** The glue is in ia-sync (`d9fb725`, plus `4ef69cd`, the fix for the audit's F1 and F3), pushed, **not deployed**. `deploy.sh` replaces `~/.claude/settings.json` whole and ia-sync's copy has no `autoMode`: carry it into ia-sync first, or accept that it goes. The auditor's second look at the fix is running (released 20:21 UTC); I would wait for its word before the deploy.
+- [ ] **The deploy of the seat-status glue is yours. The fix passed its second look (pass, 20:23 UTC). Before you run `deploy.sh` today, save your `autoMode` block.** The deploy replaces `~/.claude/settings.json` whole and ia-sync's copy has no `autoMode`. And **today's backup already exists** (`settings.json.bak-2026-12-08`, written 07:33 UTC, before `autoMode` was added at 09:52): `deploy.sh` keeps an existing same-day backup, so a deploy today takes **no** backup of the current file. Two safe routes, the auditor's words: carry `autoMode` into ia-sync first, **or copy the live file aside by hand before the deploy**. After the deploy: one live look that `refreshInterval: 30` is honoured.
 - [ ] For your knowledge, no action: one sentence on the gate sheet you decided on was not borne out by the raw evidence, and the final revision was never run live; the window line has put a dated correction beside it. The auditor's judgement: neither reverses your GO.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
@@ -21,7 +21,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
 - **Done:** X2 (`session-window-X2-first-version`) — **closed 2026-12-08 20:18 UTC at your GO, "refresh A"** (`f80d18f`). The seat record's first version, `seatrec`, is in `toolbox/seatrec/` on `core` (`33b6c30`): writer and Claude glue, CLI, relay pane, a test-server kit, 81 tests. Its glue is in ia-sync (`d9fb725`, `4ef69cd`), not deployed. The first audit: fail, narrow — answered (F1, F3 fixed; F2 carried to your deploy; F4, F5 corrected beside the sheet).
 - **Now:** no session is open on this line. The ledger's open rows carry the deploy, the Codex side (your "do not forget on codex side"), one live run on the final revision, the interrupt and crash rows, the cost of `/clear`, and one word of the contract's §5.
-- **Next:** the auditor's second look returns; your deploy; then the next session of the line, from the ledger. Two small gaps in X2's closing are with its head (no `## Carry` line; STATUS not in the closing-snapshot form).
+- **Next:** your deploy (see the first line of your list); then the next session of the line, from the ledger. The auditor's second look passed: the hung-server bound holds (1.0 s, against a block of more than 6 s before), and no path of the gate script exits non-zero. Two small gaps in X2's closing are with its head (no `## Carry` line; STATUS not in the closing-snapshot form).
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
@@ -65,7 +65,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). Audit 1 returned 20:06 UTC (fail, narrow). **Running: audit 2 — the second look at the patched gate script** (released 2026-12-08 20:21 UTC, `eSharp/_bus/72.manager.point.md`). Nothing else is released until it returns. Expected after it: the Sublime surface's packet.
+- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). Audit 1 (the window helper's first version): fail, narrow, 20:06 UTC. Audit 2 (the second look at its fix): **pass**, about 20:23 UTC. **The queue is free.** Expected: the Sublime surface's packet.
 - **Seats that belong to no group** (the manager, the supervisors, the auditor): their records are the manager's to keep (decisions §27). The guides seat is its own team of one.
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
 - **Gone:** supervisorCli, seniorDev, the old germline-lead window.
