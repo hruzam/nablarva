@@ -89,7 +89,7 @@ seatrec.py read <seat> [--expect-gen N] [--json]
   - `timer_kind`: `budget`, `wake` or `none`.
   - `timer_until`: an epoch, `+30m` or `+90s`.
 
-  `--expect-gen N` is **required** when any `binding.*` or `carrier.*` key is set: those belong to one incarnation.
+  `--expect-gen N` is **required** when any `binding.*` or `carrier.*` key is set: those belong to one incarnation. Any `carrier.*` key also needs `carrier.checked_at` in the same call; otherwise exit 2, nothing written.
   Without it nothing is written (exit 2). It is optional for the assignment keys, which survive a bind on purpose.
   When it is given and N is not the owned part's current generation, nothing is written (exit 3, `rebound` on
   stderr). The check is made under the seat lock, so a bind that slips in between a maintainer's look and its write
@@ -260,7 +260,7 @@ server-wide.
 
 | file | what it is |
 |---|---|
-| `kit/start-claude.sh <seat> <pane>` | Run **inside** the pane as the pane's own process: `exec bash <kit>/start-claude.sh <seat> <pane>`. Runs `stty sane` first. Refuses unless `$TMUX_PANE` is `<pane>`, the pane is on the named server in window `claude-sample` of session `sandbox`, and the script is the pane's own process. Renders the settings, records `bound <seat> <pane>` and the pane's earlier `@seat_*`, runs `seatrec.py bind <seat> --socket <server> --pane <pane> --cli claude` (the CLI not yet running), then `exec claude --settings <rendered> --model sonnet --effort low`. A refusal changes nothing; as the pane's own process it ends in `$SHELL`, so the pane stays. |
+| `kit/start-claude.sh <seat> <pane>` | Run **inside** the pane as the pane's own process: `exec bash <kit>/start-claude.sh <seat> <pane>`. Runs `stty sane` first. Refuses unless `$TMUX_PANE` is `<pane>`, the pane is on the named server in window `claude-sample` of session `sandbox`, and the script is the pane's own process. Renders the settings, records `bound <seat> <pane>` and the pane's earlier `@seat_*`, runs `seatrec.py bind <seat> --socket <server> --pane <pane> --cli claude` (the CLI not yet running), then `exec claude --settings <rendered> --model sonnet --effort low --permission-mode <mode>` (mode: `$SEATREC_KIT_PERMISSION_MODE`, default `manual`, which asks; written as a `permission` receipt line first). A refusal changes nothing; as the pane's own process it ends in `$SHELL`, so the pane stays. |
 | `kit/claude.settings.template.json` | The sample settings in Git, with placeholders only (`@PYTHON@ @WRITER@ @STATUSLINE@ @REFRESH@ @DECLARED@ @ENV@ @HOOK@`). The status line is `statusline.sh 2R` with `refreshInterval` = R. Hooks: `UserPromptSubmit`→`hook working`, `Stop`→`hook idle`, `PermissionRequest`→`hook waiting`, `PostToolUse`→`hook working`, each run in the foreground: the glue directly, or through `tee.py` when the start had a tee dir. |
 | `kit/statusline.sh <2R> [python]` | The status-line command. It hands the exact stdin to `tee.py`, which runs `seatrec_write.py statusline --refresh <2R>` in the foreground with the same bytes, then prints one short line, `model · effort · ctx N% · id`. It always exits 0. |
 | `kit/tee.py <producer> [--display] <glue args…>` | The producers' wrapper. It reads stdin whole. When `$SEATREC_TEE_DIR` is set, it appends one JSON line `{"at": "<UTC, ms>Z", "producer", "args", "raw"}` to `$SEATREC_TEE_DIR/inputs.jsonl` (directory 0700, file 0600, under `flock`). Then it runs the glue as a foreground child with the same bytes. Unset: no tee, nothing written. Always exits 0. |

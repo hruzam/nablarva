@@ -198,10 +198,11 @@ class Kit(pt.Server):
         stty = (self.standin / "stty").read_text().split()
         self.assertIn("opost", stty)
         self.assertIn("isig", stty)
-        # exec claude --settings <rendered> --model sonnet --effort low
+        # exec claude --settings <rendered> --model sonnet --effort low --permission-mode manual
         settings_path = self.run_dir / "alpha.settings.json"
         self.assertEqual((self.standin / "args").read_text().split("\n")[:-1],
-                         ["--settings", str(settings_path), "--model", "sonnet", "--effort", "low"])
+                         ["--settings", str(settings_path), "--model", "sonnet", "--effort", "low",
+                          "--permission-mode", "manual"])
         self.assertEqual(settings_path.stat().st_mode & 0o777, 0o600)
         self.assertEqual(self.run_dir.stat().st_mode & 0o777, 0o700)
         s = json.loads(settings_path.read_text())
@@ -331,7 +332,7 @@ class Kit(pt.Server):
     def test_the_start_receipt_orders_checks_bind_exec(self):
         pane = self.start()
         events = self.receipt()
-        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "env", "cli", "version", "exec"])
+        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "env", "cli", "version", "permission", "exec"])
         self.assertTrue(all(e[1:3] == ("alpha", pane) for e in events))
         self.assertIn("pane %s pid %s" % (pane, self.fmt(pane, "#{pane_pid}")), events[1][4])
         self.assertIn("R 30s, declared 60s", events[1][4])
@@ -340,7 +341,7 @@ class Kit(pt.Server):
         self.assertEqual((self.standin / "no_color").read_text(), "<unset>")  # the CLI did not inherit it
         self.assertEqual(events[4][4], str(self.tmp / "bin" / "claude"))  # the stand-in's absolute path
         self.assertEqual(events[5][4], "0.0.0 (stand-in)")
-        self.assertEqual(events[6][4], "exec claude --settings %s --model sonnet --effort low"
+        self.assertEqual(events[7][4], "exec claude --settings %s --model sonnet --effort low --permission-mode manual"
                          % (self.run_dir / "alpha.settings.json"))
         self.assertEqual((self.run_dir / "start-receipt.log").stat().st_mode & 0o777, 0o600)
         # the receipt's bind line comes before the CLI ran: the stand-in found the pane already bound
@@ -351,7 +352,7 @@ class Kit(pt.Server):
         self.make_window("claude-sample", STANDIN_VERSION_RC="3")
         self.start()
         events = self.receipt()
-        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "env", "cli", "version", "exec"])
+        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "env", "cli", "version", "permission", "exec"])
         self.assertEqual(events[5][4], "failed (rc 3): synthetic version failure")
 
     def test_the_tee_keeps_every_producer_input_whole_and_in_order(self):
@@ -429,8 +430,8 @@ class Kit(pt.Server):
         self.tmux("send-keys", "-t", pane, "-l", "exec " + typed)
         self.tmux("send-keys", "-t", pane, "Enter")
         self.wait(lambda: (self.standin / "seat_at_start").read_text().strip() == "alpha 2", "the second start")
-        self.assertEqual([e[3] for e in self.receipt()], ["begin", "checks passed", "bind", "env", "cli", "version", "exec"] * 2)
-        self.assertIn("generation 2", self.receipt()[-5][4])
+        self.assertEqual([e[3] for e in self.receipt()], ["begin", "checks passed", "bind", "env", "cli", "version", "permission", "exec"] * 2)
+        self.assertIn("generation 2", self.receipt()[-6][4])
         self.assertEqual(self.command(pane), "claude")
         self.assertEqual(self.part("alpha", "runtime")["prev_generation"], 1)
         p = self.cli("read", "alpha", "--expect-gen", "1", "--json")

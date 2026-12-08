@@ -450,7 +450,8 @@ class StateSet(Base):
         self.bind_direct()
         p = self.cli("state-set", "alpha", "--expect-gen", "1", "msg_state=queued", "timer_kind=budget", "timer_until=+30m",
                      "carrier.provenance=demonstrated", "carrier.evidence=.dev/x/evidence.md",
-                     "binding.native_id=" + SID_A, "binding.checked_at=now", "deferral=awaiting until T")
+                     "carrier.checked_at=now", "binding.native_id=" + SID_A, "binding.checked_at=now",
+                     "deferral=awaiting until T")
         self.assertEqual(p.returncode, 0, p.stderr)
         f = self.part("alpha", "owned")["fields"]
         self.assertEqual(f["msg_state"]["value"], "queued")
@@ -466,6 +467,20 @@ class StateSet(Base):
             p = self.cli("state-set", "alpha", *pairs)
             self.assertEqual(p.returncode, 2, pairs)
         self.assertEqual(Path(w.part_path("alpha", "owned")).read_bytes(), before)
+
+    def test_a_carrier_without_its_checked_time_is_refused_whole(self):
+        self.bind_direct()
+        before = Path(w.part_path("alpha", "owned")).read_bytes()
+        before_rt = Path(w.part_path("alpha", "runtime")).read_bytes()
+        p = self.cli("state-set", "alpha", "--expect-gen", "1", "carrier.kind=pane-input", "carrier.provenance=declared")
+        self.assertEqual(p.returncode, 2, p.stderr)
+        self.assertIn("carrier.checked_at", p.stderr)
+        self.assertEqual(len(p.stderr.strip().splitlines()), 1)
+        self.assertEqual(Path(w.part_path("alpha", "owned")).read_bytes(), before)
+        self.assertEqual(Path(w.part_path("alpha", "runtime")).read_bytes(), before_rt)
+        p = self.cli("state-set", "alpha", "--expect-gen", "1", "carrier.kind=pane-input", "carrier.checked_at=now")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(self.part("alpha", "owned")["fields"]["carrier.kind"]["value"], "pane-input")
 
     def test_a_native_id_checked_for_the_old_incarnation_is_refused_after_a_rebind(self):
         self.bind_direct()

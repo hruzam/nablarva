@@ -21,7 +21,7 @@
 #   4. Records "bound <seat> <pane>" (respawn.sh's check) and the pane's earlier @seat_name / @seat_generation in
 #      kit.made (teardown.sh puts them back).
 #   5. seatrec.py bind <seat> --socket <server> --pane <pane> --cli claude, while the CLI is not yet running.
-#   6. exec claude --settings <rendered> --model sonnet --effort low.
+#   6. exec claude --settings <rendered> --model sonnet --effort low --permission-mode <mode> (default manual).
 # A refusal changes nothing. When this script is the pane's own process, a refusal ends in $SHELL so the pane stays.
 # The owned part (task, carrier, …) is the roster maintainer's: this script never writes it.
 if [ -t 0 ]; then stty sane 2>/dev/null; fi
@@ -154,5 +154,7 @@ else
   rc=$?
   receipt version "failed (rc $rc$([ "$rc" = 124 ] && printf ', no answer within 5 s')): $(printf '%s' "$cli_ver" | tr '\n' ' ' | LC_ALL=C tr -cd '[:print:]' | cut -c1-200)"
 fi
-receipt exec "exec claude --settings $settings --model sonnet --effort low"
-exec claude --settings "$settings" --model sonnet --effort low
+perm_mode=${SEATREC_KIT_PERMISSION_MODE:-manual}
+receipt permission "$perm_mode"
+receipt exec "exec claude --settings $settings --model sonnet --effort low --permission-mode $perm_mode"
+exec claude --settings "$settings" --model sonnet --effort low --permission-mode "$perm_mode"

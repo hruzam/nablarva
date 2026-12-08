@@ -193,6 +193,8 @@ def cmd_state_set(a):
     if a.expect_gen is None and any(k.startswith(GEN_BOUND_PREFIXES) for k in values):
         return die(EXIT_USAGE, "nothing written: binding.* and carrier.* keys need --expect-gen N "
                                "(they belong to one incarnation)")
+    if any(k.startswith("carrier.") for k in values) and "carrier.checked_at" not in values:
+        return die(EXIT_USAGE, "nothing written: carrier.* keys need carrier.checked_at in the same call")
     why = own_seat_check(a.seat)
     if why:
         return die(EXIT_UNKNOWN, "refused: %s" % why)
