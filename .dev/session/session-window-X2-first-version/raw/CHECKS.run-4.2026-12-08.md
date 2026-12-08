@@ -1,7 +1,7 @@
 ---
 kind: CHECKS — predeclared before run 4, a focused run (Majkee: "Short run 4, then gate", raw/decision.majkee.run-4.2026-12-08.md)
 by: lead.seswin · 2026-12-08 · derived from raw/CHECKS.run-3.2026-12-08.md (its rules, numbers and evidence conventions hold)
-subject: seatrec at the commit after 84f3f11 that starts the sample in the asking mode and makes state-set write a carrier whole with `carrier.checked_at`
+subject: seatrec at b1bf15e (after 84f3f11: the sample starts in the asking mode; state-set writes a carrier whole with `carrier.checked_at`; a nested CLI does not latch the seat)
 release: as run 3 (X1 R1–R3; raw/decision.majkee.run-release.2026-12-08.md); Claude sample %1 only; nothing typed into Codex
 evidence: private — ~/.cache/nablarva/seswin/run-4/evidence/<id>/; state ~/.cache/nablarva/seswin/run-4/state; tee …/run-4/tee
 witness: audit.seswin — judges every row from raw evidence before the runner's account

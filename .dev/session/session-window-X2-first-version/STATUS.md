@@ -1,4 +1,4 @@
-updated: 2026-12-08 19:34 UTC
+updated: 2026-12-08 19:53 UTC
 writer: lead.seswin · claude (fresh mind, session e15e9ec3) · Flight, work posture
 host: home · hruzam
 worktree: >-
@@ -24,21 +24,15 @@ bindings: >-
   Test server `tmux -L sandbox-server`: sandbox %0 codex-sample, %1 claude-sample, %2 session (plain zsh, 80x24);
   sandbox-terwor %4 is group 2's. Versions today: Claude Code 2.1.339, codex-cli 0.174.0, tmux 3.7c.
 checkpoint: >-
-  Bound for the build (about 11:22 UTC); committed and pushed as 72aa950 (x2-12 RETURN, 0 0). The development worktree
-  ~/unikuklatrix/nablarva.wt/seatrec exists on local branch seatrec at 72aa950. The tool's name is `seatrec` (sweep about
-  11:22 UTC: 0 files across nablarva, ia-sync, ~/.germline, ~/.claude agents/skills/hooks/commands, ~/.config/zsh,
-  reposoma raw.guides and raw.canon; nothing on PATH; `seat-record`, 83 files as the contract's own term, set aside).
-  Piece 1's brief raw/TASK.seatrec-1-source.2026-12-08.md was opposed by the buddy (_bus/13 RETURN, REVISE, 8 points,
-  all taken: bind before the CLI starts plus pane_pid ancestry, owned checked-binding fields, no reader grace, reject a
-  conflicting id whole and latch, bounded waits, invariant tests, the deployed copy named, the handoff path granted).
+  At the gate (19:53 UTC). The first version stands on branch seatrec (local) at 191487f: two pieces, six revisions,
+  five assays PASS (raw/ASSAY.*), 81 tests. Four runs on the tmux test server, witnessed by audit.seswin from raw
+  evidence (raw/WITNESS.run-2|3|4.md): run 1 stopped correctly; 11·5·1; 15·1·1; 8·1·0 — the one open row is C11 (the
+  toolbox reader's young-record liveness, three times on timing). The ia-sync merge candidate
+  raw/candidate.ia-sync.2026-12-08/ (glue.patch against ia-sync 07af74b, NOTE.md with known limits and a Codex section,
+  verify.sh all PASS) — never applied. The gate sheet raw/GATE.2026-12-08.md; the audit request
+  raw/REQUEST.audit.2026-12-08.md (to the manager, e57); the note to the manager _bus/25.
 in_flight: >-
-  Run 3 witnessed: raw/WITNESS.run-3.md — 15 PASS · 1 FAIL (C11: 11 s against 10; no relay — the head's C12(b) made it
-  exit on rebound and nothing re-laid it) · 1 NOT RUN (C4: auto mode approved the read). The head's slip: C13's lines
-  omitted carrier.checked_at. Majkee chose "Short run 4, then gate" (raw/decision.majkee.run-4.2026-12-08.md). In
-  flight since about 19:34 UTC: (1) a delta child — the sample starts with `--permission-mode manual`, state-set
-  writes a carrier only with carrier.checked_at (raw/TASK.fix-run4.2026-12-08.md); (2) a trajectory child writes the
-  ia-sync merge candidate (raw/TASK.candidate-ia-sync.2026-12-08.md → raw/candidate.ia-sync.2026-12-08/). Run 4's
-  focused checks: raw/CHECKS.run-4.2026-12-08.md.
+  x2-24 (the gate commit of this bed, core, pushed); then x2-25's pointer to the manager; then the question to Majkee.
 recovery_probe: >-
   (1) `tmux -L sandbox-server list-panes -s -t '=sandbox' -F '#{pane_id} #{window_name} #{pane_current_command}'` — a
   claude or codex command, or a third pane in claude-sample, means the run is live or not torn down. (2) `ls
@@ -53,6 +47,17 @@ holds:
   - The shared auditor %66 is asked for only through the manager, one file in this bed and one pointer line (e57).
   - The test server's session `sandbox` stays a group of one (X1 packet, "Not restored").
 open_points:
+  - Launcher rule, from the Revision 5 assay (raw/ASSAY.seatrec-4-nested.md): a seat is bound only when its launcher
+    execs the CLI as the pane's own process (the kit does); a bound CLI started as a shell's child publishes nothing and
+    reads `glue silent` — fail-safe, stated at the gate and in the candidate's NOTE, not changed in code. Residual: a
+    nested CLI that does not name itself `claude` (a `node …/cli.js` install) still latches the parent seat.
+  - **The Codex side — Majkee 19:47 UTC: "do not forget on codex side".** The gate note gives it its own section:
+    witnessed — a Codex seat is owned-only (C13 runs 3–4: no runtime file, `runtime unavailable`, liveness from the
+    process `codex`, the carrier `codex-queue` with the whole thread id and `carrier.checked_at`); not built — a Codex
+    runtime producer (its terminal title or the status-line provider, each after its own check), a relay pane under
+    Codex, a demonstrated (not declared) Codex carrier; nothing for Codex in the ia-sync candidate, said in its NOTE.
+    A ledger row names the Codex increment and its holder at closing. On the test server the Codex sample from run 3
+    is still running in %0, for Majkee.
   - Left on the test server and around it after run 2, for cleanup or Majkee's word at the gate: `%0` keeps the
     `@seat_*` options C13's bind set (teardown does not undo a bind it did not record); the Codex sample in `%0` is left
     running for Majkee; an untracked __pycache__ in the run worktree (the kit's own python runs); ~/.claude.json was
@@ -92,10 +97,9 @@ open_points:
     which the status-line block and the hooks call as a deployed copy. The ia-sync candidate names it, its deployed
     path and its dependencies (python3 stdlib, tmux) explicitly, and Majkee hears it at the gate (buddy, x2-13 point 7).
 next: >-
-  The delta's fix is in (79 tests OK). No separate assay: run 4's witness judges exactly these changes from raw
-  evidence (C1: the CLI's argv; C13′: the carrier refusal; CT: the new tests). Commit (x2-20); seatrec-run moved; run 4 (runner); its witness. On the candidate: read its
-  note and verify result, fill the known limits from the witness rows. Then the gate: the auditor request through the
-  manager (e57), the gate note, Majkee's GO or STOP.
+  Majkee's GO or STOP (and A or B) → raw/decision.majkee.gate.2026-12-08.md in his words. Then closing: on GO,
+  supervisor-sync applies the patch to ia-sync as a reviewed merge (deploy stays his); supervisor-nabl merges branch
+  seatrec into core; ledger rows (the Codex increment; the trust entry; the run folders after the audit); the head's
+  cold-start card through its own delta (e63); the closing snapshot of STATUS; the row off pulse.md; the bed stays.
 expected: >-
-  raw/ACCOUNT.run-1.md and the evidence folder per check; the test server torn down to C0's listing, the Codex sample
-  left running for Majkee.
+  His words in a decision file; the shared auditor's findings arrive through the manager on their own time.

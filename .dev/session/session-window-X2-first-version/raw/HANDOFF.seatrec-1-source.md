@@ -309,3 +309,80 @@ Ran 76 tests in 46.359s
 
 OK
 ```
+
+## Revision 5 (2026-12-08, from the ia-sync candidate's builder: a nested CLI latched the parent seat)
+
+The fix, in `seatrec_write.py` only (plus tests and the README's glue section):
+- `publish` checks generation and ancestry as before.
+- Then `nested_cli(chain, pane_pid, cli)` walks up from the publisher. It looks at each ancestor's argv[0] basename,
+  read from `/proc/<pid>/cmdline` by the new helper `argv0_name`.
+- If a process named the recorded `cli` comes **before** the bound `pane_pid`, the first named ancestor is not the
+  pane's own process. The publication is then rejected **quietly**: no write, no latch. `--verbose` says
+  `nested CLI <pid>, not the pane's`.
+- This runs before the session-id pin check, so a nested CLI never latches.
+- The pane's own CLI with a new id (a `/clear` or a resume in place: same pid, new session) still latches, as before.
+
+**One stated choice.** The rule only bites when a process named the CLI appears *below* `pane_pid`. If no ancestor
+carries the name, the plain ancestry rule decides. Rejecting in that case would break the writer-level tests and
+piece 2's `test_relay.py`, which publish in-process with the test runner as the bound `pane_pid`.
+- In production this case does not arise. Bind refuses a pane that already runs the CLI, and the launcher then
+  `exec`s it, so the pane's own process always carries the CLI name.
+- Residual: a nested CLI started under another argv[0] (for example `node …/cli.js`) is not recognised. Walking up,
+  the first named match is then the pane's own CLI, so the publication is accepted and can latch.
+
+Test: `PrivateServer.test_a_nested_cli_in_the_seat_publishes_nothing_and_latches_nothing`.
+- The pane's stand-in CLI publishes and pins `SID_A`.
+- A nested stand-in (`exec -a claude bash -c …`, started from the pane CLI, the glue as its child) then publishes
+  three times: a statusline with `SID_B`, a hook with `SID_B`, and a hook with the original `SID_A`. Each is rejected
+  with `nested CLI <pid>, not the pane's`, and the runtime part stays byte-identical, with no latch.
+- The reader still shows no unknown.
+- Then the pane's own CLI publishes `SID_B` and the latch is set (`identity unconfirmed`).
+- The existing ancestry, generation, old-producer and race tests pass unchanged.
+
+`seatrec_write.py` sha256: `c3c70f24a549993fa88761a8c1d25a4efd9166e3f68e211f05460f929a43f501`
+
+Command: `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover toolbox/seatrec/tests` (from the worktree root,
+piece 2's tests included). Last lines:
+
+```
+[seatrec] glue statusline, accepted path, n=40: median 46.2 ms, max 55.3 ms
+................................
+----------------------------------------------------------------------
+Ran 80 tests in 49.789s
+
+OK
+```
+
+## Revision 6 (2026-12-08, subagent hook events; raw/RESEARCH.subagent-hook-session-id.2026-12-08.md)
+
+The change, in `seatrec_write.py` (plus the test and the README's glue section):
+- The `hook` entry point now refuses an input whose `agent_id` is present and not empty (`None` and `""` count as
+  absent).
+- The refusal comes right after the JSON parse, before `publish`: no change, no pin, no latch, exit 0. `--verbose`
+  says `subagent event, not the seat's`.
+- The `statusline` entry point and the seat's own main-thread hooks are unchanged.
+
+Test: `Glue.test_a_subagent_hook_writes_nothing_and_latches_nothing`.
+- Pinned `SID_A`, then hooks carrying `agent_id`, with `SID_B` and with `SID_A`, across all three states, run both
+  with and without `--verbose`. Both parts stay byte-identical, there is no latch, and stdout and stderr are empty
+  without `--verbose`.
+- Then, with no `agent_id`: the hook publishes `idle`; an empty `agent_id` publishes `working`; and a new session id
+  (a `/clear`) still latches.
+
+Note: this trusts the docs' statement that subagent tool events carry `agent_id`. If a future CLI sends a subagent
+event without it, Revision 5's rule cannot catch an in-process subagent, and a differing id would latch the seat.
+That is visible as `identity unconfirmed`, never as a silent wrong state.
+
+`seatrec_write.py` sha256: `8dc07f7d2dc1c2f52d3496bb7774b6e8ba80678292807877847855ba7edfbc60`
+
+Command: `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover toolbox/seatrec/tests` (from the worktree root,
+piece 2's tests included). Last lines:
+
+```
+[seatrec] glue statusline, accepted path, n=40: median 49.8 ms, max 57.1 ms
+................................
+----------------------------------------------------------------------
+Ran 81 tests in 51.149s
+
+OK
+```
