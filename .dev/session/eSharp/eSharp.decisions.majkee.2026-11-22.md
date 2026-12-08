@@ -694,6 +694,30 @@ as unbound; I read his line as: the pair is the group, and nothing waits for a t
 context (24% at 10:03 UTC by the lead's own reading) carries it through the contract and beyond is the lead's to watch
 and to say. Passed to the lead verbatim: `eSharp/_bus/48.manager.notice.md`.
 
+## 27. Groupless seats are the manager's to keep; the manager releases audits, one team at a time
+
+Written by Majkee into hemisphere-c's pane on 2026-12-08 at about 11:03 UTC, in answer to its gap of RETURN e50, and relayed
+to me by file: `team-X2-roster/raw/NOTE.majkee-relay.audit-queue.for-eSharp.2026-12-08.md`. Copied by script from that
+file, not from my own transcript.
+
+**Majkee:**
+> mostly `eSharp`. but `guide` branch is one-man show team as you and `heml` are in pair. global auditor: `auditor @64 | %66` is shared, not sure of I can directly to have heads to release audit themselves, because can be disturbed any other audit in same time, so for now i'd like to pass to `eSharp` duty to release audit per team, so `eSharp` orchestrator can have queue in own team cache to instruct auditor which team is checked. auditor can send response to team (we have two with shared pen -> to that agent who asked for audit `eSharp`). Audit is not per loop or few steps, but some build or logic rail creation. Not bureaucratic ceremonies, closing work, or process logic max.
+
+**My reading — mine, not his words.**
+- **A seat that belongs to no group:** its record is "mostly" the manager's to keep — the manager itself, the supervisors,
+  the global auditor. The guides seat is not groupless: it is a team of one, as hemisphere-c and Hemisphere are a team of
+  two. This answers the gap the seat-record contract names as open (its §6b).
+- **The global auditor is shared, so its work is released by one hand.** He does not want heads to release audits
+  themselves, because two audits could disturb each other. For now the manager releases an audit per team and keeps the
+  queue in its own team cache, to tell the auditor which team is being checked.
+- **Where the auditor answers:** to the team — where a team has two seats with a shared pen, to the agent that asked.
+  I add one pointer line to the manager, so that the queue moves; that addition is mine.
+- **What an audit is for:** a build, or the making of a logic rail. Not a loop, not a few steps, not a ceremony, closing
+  work, or process logic.
+- **What I did with it:** the cache `~/.cache/nablarva/eSharp/CACHE.team.md` (private, host-local; entry card
+  `eSharp/CACHE.team.pointer.md`) holds the queue; notice `eSharp/_bus/57.manager.notice.md` tells the auditor and the
+  heads how an audit is asked for.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.

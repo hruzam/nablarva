@@ -1,18 +1,17 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 10:44 UTC
+as_of: 2026-12-08 11:05 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 10:44 UTC
+# Last state per working group — 2026-12-08 11:05 UTC
 
 ## For Majkee first — what only he can move
 
 - [ ] **Fresh minds for the window pair — you said you give them; not done yet at 10:44 UTC.** Same roster (`%80` lead, `%81` audit). The hand-over is ready: a cold-start card, a team cache, STATUS; next is step 2, the build. The pair stood at 30% and 22% context.
 - [ ] **Who commits in `~/reposoma`?** You named a supervisor per working directory (nablarva → `supervisor-nabl`, ia-sync → `supervisor-sync`); reposoma has none. Today's cold-start card for X2 sits there uncommitted, beside the manager's own from November. Home has them on disk; office and monitor do not.
-- [ ] **Who keeps the record of a seat that belongs to no group** (the manager, a supervisor, the guides seat, the auditor)? Not needed for the first version; such a seat reads `identity unconfirmed` until you say.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `b3b4f95`, six steps): your gavel. With it: where a surviving duty goes in a project without a line ledger (proposed: `flag.md`), and whether the bus kinds `notice` / `note` / `consult` are allowed.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
@@ -63,7 +62,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor** (`auditor`, `%66`, Claude): exists since 2026-12-08, briefed by the manager, nothing assigned. Full audits of the lines' bigger work through its own children; a failed audit goes back to the team's developers; you only for a game-changer.
+- **Global auditor** (`auditor`, `%66`, Claude): shared. **Its audits are released by the manager, one team at a time** (your word of 2026-12-08, decisions §27); a head asks the manager by file; the auditor answers the agent that asked. For a build or a logic rail, not a loop, a ceremony, closing work or process wording. **The queue is empty**: nothing asked, nothing running. Expected: the window helper's first version; the Sublime surface's packet. The queue lives in the manager's private team cache (`eSharp/CACHE.team.pointer.md`).
+- **Seats that belong to no group** (the manager, the supervisors, the auditor): their records are the manager's to keep (decisions §27). The guides seat is its own team of one.
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
 - **Gone:** supervisorCli, seniorDev, the old germline-lead window.
 
