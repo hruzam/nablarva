@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-07T12:36:27Z",
+  "to": "cartan-head",
+  "thread": "01a248c9-05a0-7173-9b13-a2aa9b7a6821",
+  "line": "[NOTICE] hemisphere (Majkee roster release + no-pruning hold): preserved roster outcome and verified correction at /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X2-roster/raw/NOTICE.preserved-roster.2026-12-07.md ; informational only, no RETURN or poke; existing pens unchanged",
+  "exit": 0,
+  "stdout": "Queued message 01a25081-65fa-7013-b639-7e13ee569624 for thread 01a248c9-05a0-7173-9b13-a2aa9b7a6821.\n",
+  "stderr": "",
+  "consumption": "not claimed"
+}

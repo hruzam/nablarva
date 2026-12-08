@@ -1,0 +1,10 @@
+recorded: '2026-12-07T11:50:43Z'
+repo: /home/hruzam/reposoma
+head: 2448a079fcd7d34359690783205ddcc767cbb597
+paths:
+  raw.guides/runbook/res/roster.md: null
+  raw.guides/runbook/GUIDE.md: 42649965452af53218ebf97d1b0a0669b4f27895eb0bd5612d9136c9337c93f0
+  raw.guides/runbook/ast/RUNBOOK.template.txt: 9ecb58e16b4376692b063973036cd73bc3508b06a9fc23f202300aa71a51e8c8
+  raw.guides/bus/res/carriers.md: a1b75ffc5f149db9dfbb7e817f736c80f51894d770302e911d784f67ce2dad7e
+  raw.guides/runbook/res/token-economy.md: 52314fcf0f1c41c8f8cbf454ae6c997cbbd659b7e1547b2ab242c70891fa5237
+  raw.guides/runbook/res/csharp-head-protocol.md: bbd05d8fa6ad18039ccd3a2a4298bb4a11d5415fec1b5259a6172e8c31aa6de8

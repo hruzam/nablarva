@@ -61,3 +61,38 @@ Proposed addition to `docs/team-kit.md` §Scripts and tools, beside the "project
   `~/.wires/pins.jsonl`; install recipe `~/ia-sync/install-pkgs/editor-pin-sublime.md` still names the old factory
   path) · maintainer **open**; 2026-12-08 fix task: hemisphere-c · `before: changing, deploying or reading pins`
 ```
+
+## Deploy track (hemr, 2026-12-08; route from heml's NOTE.editor-pin-install-route and Houston's consult)
+
+| stage | what | who | state |
+|---|---|---|---|
+| 0 · source | `toolbox/editor-pin/` in nablarva: code `e3eca24`, README `9b05766` | hemr + delta; supervisor-nabl commits | **done** (pushed) |
+| 1 · receiving recipe | `~/ia-sync/install-pkgs/editor-pin-sublime.md` v1.2 (runner header, pinned sha256 of the two .py files, fail-closed install block, verify, rollback) plus the README inventory row | hemr writes; heml reviews (round 1 REVISE: install block did not fail closed → fixed; both failure paths re-tested) | in progress |
+| 2 · promote | commit **only** those two ia-sync paths through a temporary index, so other owners' staged files stay untouched; push `main` | supervisor-sync | next |
+| 3 · install (home) | `run.sh` gates on `install:check`; paste the Steps block: backups first, then copy the two files, then `mkdir ~/.wires`. The keymap is not touched (personal; optional one-line edit) | hemr, under Majkee's standing blessing | after 2 |
+| 4 · verify | installed sha256 equal to the pinned values (hemr); live bottom-to-top range pin → one-liner prints `True True` (Majkee in Sublime) | hemr · Majkee | after 3 |
+| 5 · receipt | `bash ~/ia-sync/install-pkgs/run.sh mark editor-pin-sublime` (records 1.2 on home) | after 4 passes | — |
+
+- **Rollback:** restore `Packages/User/*.bak-<stamp>`, then `run.sh unmark editor-pin-sublime`.
+- **Outside this track:** the office host (not in `hosts:`; add later if wanted); the markdown-preview and sublime-keymap recipes that still read the factory folder; the team-kit row (custodian). `deploy.sh` does not install this plugin.
+
+### Install result, home (per `docs/installation-check.md`; written 2026-12-08T05:47:29Z)
+
+| step | evidence | state |
+|---|---|---|
+| host and scope | `hostname` → hruzam; nablarva `core` `9b05766`; Sublime `Packages/User` | matched |
+| source and contract | ia-sync `4bac650` recipe v1.2, `hosts: home`, manual; source hashes match the pinned values | matched |
+| install | `install:check` → prereqs ok; Steps block → rc 0; backups `editor_pin.py.bak-20261208-064401`, `pin_core.py.bak-20261208-064401` | done |
+| installed files | `sha256sum -c` in `Packages/User` → both OK | matched |
+| receipt | `~/.local/state/ia-sync/installed.json` has no `editor-pin-sublime` entry yet | absent until the live test |
+| runtime | bottom-to-top range pin plus the one-liner (Majkee) | **unverified**, pending |
+
+- **Host journal:** `~/ia-sync/journal.host-cleanup.md` currently holds another owner's **staged** change, so the entry is written after the live test, and only once that staging has cleared or its owner agrees.
+
+### Closed (2026-12-08T11:11Z)
+
+- **1.3 installed on home.** Source nablarva `39534b2`; recipe ia-sync `2b7e3aa`.
+- **Runtime:** Majkee's two range pins, both `True True`.
+- **Receipt:** `installed.json` `editor-pin-sublime = 1.3` (11:09:54Z).
+- **Journal:** ia-sync `79956e3`.
+- **Lesson:** a plugin helper imported as a top-level module survives Sublime's reload. 1.3 reloads it itself; upgrading from 1.2 needed a restart once.
