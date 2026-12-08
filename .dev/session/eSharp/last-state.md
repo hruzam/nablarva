@@ -1,16 +1,17 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 10:18 UTC
+as_of: 2026-12-08 10:44 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 10:18 UTC
+# Last state per working group — 2026-12-08 10:44 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **Start a fresh head for the window build — the line stands still until you do.** The seat-record contract is FINAL (nablarva `13a5abd`); the frame's condition for code is met. The lead (`%80`, 34% context) and its buddy (`%81`, 23%) bound themselves only up to the contract, and that is done. A fresh Flight with prompt-0 of `session-window-X2-first-version/RUNBOOK.md`, in tmux session `seswin`.
+- [ ] **Fresh minds for the window pair — you said you give them; not done yet at 10:44 UTC.** Same roster (`%80` lead, `%81` audit). The hand-over is ready: a cold-start card, a team cache, STATUS; next is step 2, the build. The pair stood at 30% and 22% context.
+- [ ] **Who commits in `~/reposoma`?** You named a supervisor per working directory (nablarva → `supervisor-nabl`, ia-sync → `supervisor-sync`); reposoma has none. Today's cold-start card for X2 sits there uncommitted, beside the manager's own from November. Home has them on disk; office and monitor do not.
 - [ ] **Who keeps the record of a seat that belongs to no group** (the manager, a supervisor, the guides seat, the auditor)? Not needed for the first version; such a seat reads `identity unconfirmed` until you say.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `b3b4f95`, six steps): your gavel. With it: where a surviving duty goes in a project without a line ledger (proposed: `flag.md`), and whether the bus kinds `notice` / `note` / `consult` are allowed.
@@ -20,7 +21,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
 - **Now:** X2 (`session-window-X2-first-version`): step 0 done (`cacb6e3`); **step 1 done — the seat-record contract is FINAL** (`13a5abd`; `raw/contract.seat-record.2026-12-08.md`), opposed by the buddy, read by hemisphere-c, with the manager's three points taken. No code yet.
-- **Next:** the build — the source and the relay pane under Claude in `toolbox/`, from a development worktree; then a witnessed run; then the global auditor at the gate. **Needs a fresh head.**
+- **Next:** step 2, the build — the source and the relay pane under Claude in `toolbox/`, from a development worktree; then a witnessed run; then the global auditor at the gate. Waits for the pair's fresh minds. The team cache is in use here (`~/.cache/nablarva/seswin/CACHE.team.md`) — the second team to try it.
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
