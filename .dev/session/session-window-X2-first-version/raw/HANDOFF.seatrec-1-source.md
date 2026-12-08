@@ -261,3 +261,51 @@ Ran 70 tests in 42.626s
 
 OK
 ```
+
+## Revision 4 (2026-12-08, run 2's witness C13: a Codex seat is an owned part only, contract §8)
+
+What changed (piece-1 files only; piece 2's untouched):
+1. **`bind --cli codex` writes the owned part only.** That covers generation, `bound_at`, `prev_generation` and
+   `retired_at`, and `binding.*`, plus the pane options.
+   - No `<seat>.runtime` is written.
+   - A runtime part left from an earlier generation (a seat rebound from Claude to Codex) is **retired by removing
+     it**, under the seat lock, with the directory fsync'd. My call: a header marked retired would be one more shape
+     a reader could mistake for current.
+   - The generation is not lost: bind takes previous = max over both parts, and the owned part always carries the
+     latest.
+   - A later `bind --cli claude` writes a fresh runtime header at the next generation.
+   - `seatrec_write.RUNTIME_CLIS = ("claude",)` decides this.
+2. **Reader.** When the owned part's `binding.cli` has no runtime producer, any runtime file is ignored: `record` is
+   `owned`, and no runtime fields are shown. It says `runtime unavailable`, takes liveness from the process (owned
+   binding's socket, pane, `pane_pid` and CLI), and never says `glue silent`.
+3. **Glue / writer.** `publish` reads the owned part under the same lock. It refuses whenever the owned part's
+   `binding.cli` (or the runtime header's `cli`) is not a runtime CLI. The glue never creates a runtime part at all:
+   with none present it rejects ("not bound"), and with one planted it rejects ("bound to codex, which has no runtime
+   part in this version").
+
+Tests (private server; the launcher now takes the stand-in's argv[0], so a `codex` stand-in reads `codex`):
+- `test_bind_codex_writes_the_owned_part_only`: no runtime file, `binding.*` and header present, both pane options
+  set. A rebind gives generation 2, still with no runtime part.
+- `test_a_codex_seat_reads_runtime_unavailable_and_live_from_the_process`: live, `runtime unavailable`, no
+  `glue silent`. Once the pane is killed it reads `pane absent`, still with no `glue silent`.
+- `test_the_glue_never_makes_a_runtime_part_for_a_codex_seat`: both entry points run inside the codex pane, and no
+  file appears. A runtime part planted for the current generation and that very `pane_pid` is left byte-identical,
+  with the reason under `--verbose`, and the reader ignores it.
+- `test_a_seat_rebound_from_claude_to_codex_leaves_no_current_runtime_part`:
+  - The Claude seat publishes, then is rebound to Codex: the runtime file is gone, and the owned part is at
+    generation 2 with `codex`.
+  - The old Claude publishing again (even with its pane option forged to 2) brings nothing back.
+  - The reader shows a live Codex seat with no Claude fields.
+  - Rebinding to Claude gives a fresh runtime part at generation 3.
+
+Command: `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover toolbox/seatrec/tests` (from the worktree root,
+piece 2's tests included). Last lines:
+
+```
+[seatrec] glue statusline, accepted path, n=40: median 49.9 ms, max 70.8 ms
+...............................
+----------------------------------------------------------------------
+Ran 76 tests in 46.359s
+
+OK
+```

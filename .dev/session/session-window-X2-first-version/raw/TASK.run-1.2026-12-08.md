@@ -1,7 +1,7 @@
 ---
 kind: TASK — run the predeclared checks on the tmux test server; for one runner child of lead.seswin (it judges nothing)
 by: lead.seswin · 2026-12-08
-run_worktree: <RW> = /home/hruzam/unikuklatrix/nablarva.wt/seatrec-run (detached at <COMMIT>) — run from it, edit nothing in it
+run_worktree: <RW> = /home/hruzam/unikuklatrix/nablarva.wt/seatrec-run (detached at 3aa71f0) — run from it, edit nothing in it
 checks: /home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X2-first-version/raw/CHECKS.run-1.2026-12-08.md — the law of this run
 steps: /home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X2-first-version/raw/HANDOFF.seatrec-2-relay.md, its last
   section "The witnessed run, full sequence" (Revision 2) — the kit's commands, with the corrections below

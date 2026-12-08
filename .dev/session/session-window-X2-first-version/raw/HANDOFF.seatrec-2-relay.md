@@ -450,3 +450,99 @@ None of this writes the real `~/.local/state/nablarva/seats/`. Every command tha
 - **Suite:** `python3 -m unittest discover toolbox/seatrec/tests`, three runs in a row, all `Ran 72 tests in 43.630s`
   … `OK`. Afterwards every `__pycache__` folder under `toolbox/seatrec/` in the worktree was deleted, and none is
   left.
+
+---
+
+# Revision 4 (2026-12-08, from run 2's witness C14, C15 and run 1's stop)
+
+Worktree at 3aa71f0 plus piece 1's uncommitted Revision 4. I touched only my files: `relay.py` is unchanged, and the
+changes are in `kit/`, `tests/test_kit.py`, the README's piece-2 sections and one new file,
+`toolbox/seatrec/.gitignore` (`__pycache__/`).
+
+## What changed
+
+- **(a) `kit/bind.sh <seat> <pane> --cli codex|claude`.** It binds a seat the kit does not start itself. It runs from
+  the head's or the operator's shell, before that CLI starts.
+  - Checks: the named server, and the pane in the CLI's sample window of session `sandbox` (`codex-sample` for
+    codex, `claude-sample` for claude), by window id, never `sandbox-terwor`. The CLI must not be running yet. It
+    re-checks right before the change.
+  - Records: `bound <seat> <pane>` and the pane's earlier `@seat_name` / `@seat_generation` (`seatopt`) in
+    `kit.made`. Then `python3 -B seatrec.py bind`.
+  - Receipt: one `bind.sh` line (rc, generation, CLI, pane, pid, window, bind's output), or `REFUSED: bind.sh: …`.
+  - `teardown.sh` now restores `seatopt` lines in window `codex-sample` too. `kitlib`'s `window_ours` and
+    `check_pane` take the window name, defaulting to `claude-sample`; start-claude.sh, layout.sh and respawn.sh
+    still require `claude-sample`.
+  - Test: wrong window refused, writing nothing. Bind with the CLI not running → owned part only (piece 1 Rev 4),
+    receipt line, `kit.made` = bound, seatopt, seatopt → teardown → pane options equal the snapshot. Bind again
+    (generation 2) → the codex stand-in starts → a third bind.sh is refused ("already runs codex", receipt
+    `REFUSED`) → teardown → options equal the snapshot, with `codex` still running.
+- **(b) No bytecode.** `-B` is on every python call the kit makes:
+  - start-claude.sh's settings render and its bind; bind.sh's bind;
+  - layout.sh's `seatrec.py read`, its JSON parse and the relay pane's command;
+  - the rendered hook commands (`python -B seatrec_write.py hook …` or `python -B tee.py …`); `statusline.sh`
+    (`python -B tee.py`) and `tee.py`'s glue child (`sys.executable -B`).
+  - respawn.sh and teardown.sh run no python.
+
+  Test: the kit runs from a **copy** of the tool with no `__pycache__`. `PYTHONDONTWRITEBYTECODE` is removed from the
+  private server's global environment, the panes and the kit's environment, so only the kit's own `-B` can keep
+  bytecode away. The sequence is start, a status line and a hook from the rendered settings, layout with the relay
+  rendering, bind.sh on a codex pane, and teardown. After it the copy holds no `__pycache__` and no `*.pyc`. I checked
+  that the test can fail: with layout's `-B` removed it fails, listing the copy's `__pycache__`.
+- **(c) `NO_COLOR`.** start-claude.sh unsets it right before resolving the CLI and exec'ing it. The receipt gets an
+  `env` line: `NO_COLOR unset for the CLI (it was set to '<value>')` or `(it was not set)`. A block is now begin →
+  checks passed → bind → env → cli → version → exec. Test: the test panes carry `NO_COLOR=1`; the receipt says so,
+  and the stand-in CLI finds it unset.
+- **(d) Modes.** kitlib runs under `umask 077`, and `record` and the receipt `chmod 600`. Every file the kit writes in
+  the run folder is therefore 0600 and every folder 0700. start-claude.sh puts the caller's umask back before `exec
+  claude` and before a refusal's shell, so the sample itself is not affected. Test (in the sequence above): every
+  file under the run folder is 0600 (settings, receipt, `kit.made.undone.*`, tee input) and every folder 0700.
+
+## Tests
+
+`PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover toolbox/seatrec/tests` from the worktree root, three runs in a
+row, all:
+```
+Ran 78 tests in 49.257s
+
+OK
+```
+Afterwards `find toolbox/seatrec -name __pycache__ -o -name '*.pyc'` finds nothing. 52 tests are piece 1's, 14 relay
+and 12 kit.
+
+## C13 for run 3 (exact lines)
+
+The head's shell is set up as in Revision 2's step 0:
+```sh
+RUN=$HOME/.cache/nablarva/seswin/run-1
+export SEATREC_KIT_RUN=$RUN SEATREC_STATE_DIR=$RUN/state
+S=<RW>/toolbox/seatrec/seatrec.py
+K=<RW>/toolbox/seatrec/kit
+```
+(For run 3, put run 3's folder in `RUN`, if it is a new one.)
+
+1. **Bind before the Codex start.** From the head's shell, while `%0` still runs its shell:
+   ```sh
+   bash $K/bind.sh codex-sample %0 --cli codex
+   ```
+   It prints `bound codex-sample generation 1 …`. The receipt `$RUN/start-receipt.log` gets the `bind.sh` line, and
+   `$RUN/kit.made` gets `bound` and the two `seatopt` lines for `%0`.
+2. **Pane-look on `%0`, then this one line, read back exact, then one Enter:**
+   ```sh
+   cd ~/.cache/nablarva/session-window/sample-codex && stty sane && env -u NO_COLOR codex --no-daemon --disable hooks
+   ```
+   Nothing else goes into `%0` but the trust answer, if a dialog appears.
+3. **The owned part** (the head; `<id>` is read from the Codex footer):
+   ```sh
+   python3 -B $S state-set codex-sample --expect-gen 1 binding.native_id=<id> binding.checked_at=now
+   python3 -B $S state-set codex-sample --expect-gen 1 carrier.kind=<kind> carrier.target=<target> \
+     carrier.scope=sandbox-server carrier.provenance=declared carrier.evidence=<bed path> carrier.checked_at=now
+   python3 -B $S read codex-sample
+   ```
+   Expect `runtime unavailable`, live from the process (`codex`), no runtime file in `$RUN/state`, and no
+   `glue silent`.
+   - **For the head, from the witness:** contract §3 names the Codex queue as Codex's carrier
+     (`codex queue --thread <native id>`), while run 2 declared `pane-look`. Pick `<kind>`/`<target>` before the run.
+   - Run `seatrec.py` with `-B` by hand too. Otherwise the head's own reads can leave a `__pycache__` in the run
+     tree, and C15 counts it.
+4. **At teardown** (`bash $K/teardown.sh`): `%0`'s `@seat_name` / `@seat_generation` go back to what they were
+   before bind.sh, and Codex keeps running. That is C14's options-equal-C0 for `%0`.

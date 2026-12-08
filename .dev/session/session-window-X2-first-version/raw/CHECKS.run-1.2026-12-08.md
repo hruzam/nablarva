@@ -7,6 +7,9 @@ release: Majkee's standing developer loop within sheet 2's R1 (X1 raw/decision.m
 evidence: private, outside Git — ~/.cache/nablarva/seswin/run-1/ (captures, record snapshots, the producers' raw inputs,
   listings, timings); the run's state dir is ~/.cache/nablarva/seswin/run-1/state (SEATREC_STATE_DIR), never the real
   seats dir; the producers' raw inputs go to ~/.cache/nablarva/seswin/run-1/tee (the kit's tee option)
+rerun: run 1 stopped correctly at C3 (pane-look row 5 ambiguous — the test server's global env has NO_COLOR=1); run 2
+  walks the same checks unchanged with the run folder ~/.cache/nablarva/seswin/run-2 (read every `run-1` path below as
+  `run-2`) and the start line carrying `env -u NO_COLOR` (raw/decision.majkee.end-sample.2026-12-08.md, raw/TASK.run-2.2026-12-08.md)
 witness: audit.seswin (wrote none of the code under test) — judges every row from raw evidence before reading the runner's
   account; the rows that go into Git carry no ids, captures or transcripts
 numbers: R (the status line's refreshInterval) = 5 s; the declared refresh = 10 s; the relay's interval = 2 s; widths
