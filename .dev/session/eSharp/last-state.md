@@ -1,15 +1,16 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 19:15 UTC
+as_of: 2026-12-08 19:57 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 19:15 UTC
+# Last state per working group — 2026-12-08 19:57 UTC
 
 ## For Majkee first — what only he can move
 
+- [ ] **The window helper's gate — the question is open in the lead's pane (`seswin:lead`, `%80`), as a choice dialog.** GO or STOP: may the seat-status glue go into ia-sync as a reviewed merge by `supervisor-sync` (four files; inert for unbound sessions; a GO is the merge only, `deploy.sh` stays yours). Choices: GO with a 30-second refresh · GO with no refresh interval · STOP. Sheet: `session-window-X2-first-version/raw/GATE.2026-12-08.md`. **The shared auditor is reading the same build now** (released 19:56 UTC); the head says the audit does not hold the gate. The manager's view, once: the auditor was asked exactly about the writer's identity rules and the one open row (the young-record liveness check failed three times on timing) — its word costs you a short wait and nothing is live before your own deploy either way.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
@@ -17,8 +18,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
-- **Now:** X2 (`session-window-X2-first-version`), step 2, the build. The tool is named **`seatrec`** (development worktree `nablarva.wt/seatrec`). Piece 1 (the source) and piece 2 (the relay pane and launcher kit) are built and each passed its assay. **Run 2 was witnessed: 11 pass, 5 fail, 1 not run** — two code findings (a Codex bind wrote a runtime file; bytecode in the run worktree), the rest faults in the checks' own design. Fixes are in (piece 1 revision 4, 76 tests) or with their builder (piece 2 revision 4). Run 3's checks are written. (its STATUS, 19:03 UTC)
-- **Next:** an assay of the fix, the run worktree moved by `supervisor-nabl`, **run 3**, a non-author witness; then the head asks the manager for the global auditor at the gate. The lead stood at 65% context at 19:14 UTC, the buddy at 80%. Its cold-start card in reposoma may now be committed by its own `delta` (decisions §28).
+- **Now:** X2 (`session-window-X2-first-version`) is **at its gate** (`480c1c8`). The first version of the seat record, `seatrec` (branch `seatrec` @ `191487f`, local): the writer, bind, owned setter, reader and Claude glue; the relay pane and a test-server kit; 81 tests; six revisions, five assays by non-authors, all pass. Four runs on the tmux test server with the buddy as witness: run 1 stopped correctly; runs 2–4: 11·5·1, 15·1·1, 8·1·0 (pass · fail · not run). Waiting, the retirement of a generation and a Codex owned-only record are witnessed live. **Open:** the young-record liveness row failed three times on timing; Codex has no glue yet.
+- **Next:** your GO or STOP (above); the auditor's return to the lead (`_bus/audit.shared.return.md`); then closing by the six steps, with one line in the ledger's `## Carry`.
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
@@ -39,7 +40,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 5. Germline — owner the germline engineer (`ing-germline`, `%114`, Codex)
 
 - **pane-look diagnostic** (one new exit code, 5, for a failed tmux call): the owner's answer is **take**; it replayed the tests itself. **Not merged, not deployed** — the landing is its own next step.
-- **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. The contract it reads is final; it still waits for real records, so for the window build.
+- **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. The contract is final and the first version of the records is built; the POINT to the owner goes after your GO at the window gate and the audit.
 
 ## 6. Guides — the guides seat (`guides`, `%61`, Claude, an atlas-ui build), keeper of `~/reposoma/raw.guides/`
 
@@ -62,7 +63,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor** (`auditor`, `%66`, Claude): shared. **Its audits are released by the manager, one team at a time** (your word of 2026-12-08, decisions §27); a head asks the manager by file; the auditor answers the agent that asked. For a build or a logic rail, not a loop, a ceremony, closing work or process wording. **The queue is empty**: nothing asked, nothing running. Expected: the window helper's first version; the Sublime surface's packet. The queue lives in the manager's private team cache (`eSharp/CACHE.team.pointer.md`).
+- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). **Running: audit 1 — the window helper's first version** (asked by lead.seswin; released 2026-12-08 19:56 UTC, `eSharp/_bus/68.manager.point.md`). Nothing else is released until it returns. Expected after it: the Sublime surface's packet.
 - **Seats that belong to no group** (the manager, the supervisors, the auditor): their records are the manager's to keep (decisions §27). The guides seat is its own team of one.
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
 - **Gone:** supervisorCli, seniorDev, the old germline-lead window.
