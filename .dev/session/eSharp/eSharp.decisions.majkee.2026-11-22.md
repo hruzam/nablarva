@@ -718,6 +718,24 @@ file, not from my own transcript.
   `eSharp/CACHE.team.pointer.md`) holds the queue; notice `eSharp/_bus/57.manager.notice.md` tells the auditor and the
   heads how an audit is asked for.
 
+## 28. Any seat may use its delta for its own files in reposoma
+
+Typed at the computer on 2026-12-08 at 19:13 UTC (transcript stamp 2026-12-08T19:13:00.323Z), in answer to the first line of my list; one line, copied whole. (I first wrote "about 11:40 UTC" here from memory of my last turn; seven hours had passed.)
+
+**Majkee:**
+> yes, any seat may use delta for own files in reposoma
+
+**My reading — mine, not his words.** The route he gave the guides seat (decisions §27's neighbour: "delta\vector->git->push",
+because no Codex runs in that directory) holds for every seat, for its **own** files: the seat's `delta` child runs the
+committer's checklist of `~/reposoma/raw.guides/bus/res/carriers.md` §5 in `~/reposoma` and pushes; the seat checks the
+commit on the remote. It does not cover another seat's files, the operator's vault, or any other repository — in
+nablarva and ia-sync a Claude seat still hands its commit to the supervisor of that directory (§21).
+**Tried at once, and found nothing to do:** the manager sent its `delta` to commit its own cold-start card of 2026-11-26 in
+`_cold-start/archive/`; the first look of the checklist showed it tracked and unchanged — it had been committed that same day
+(reposoma `43b9ce2`, "work of several seats, committed on Majkee's word"). My statements of 2026-12-04 and 2026-12-08
+that it sat uncommitted were wrong: I had never looked, because I ran no Git in reposoma. Nothing was staged, committed or pushed.
+**Told:** the head of X2, for its card of today (`eSharp/_bus/63.manager.notice.md`).
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.

@@ -95,3 +95,7 @@ list is what a definition would be written from. One line per event; add, never 
   input row of a busy pane. I removed my own text with Ctrl-U — one press clears one visual row, so four presses for a
   four-row line, checked after each — instead of submitting a duplicate. For a head known to watch the path, write the
   file and send no line.
+- 2026-12-08: the manager told Majkee twice, and one head once, that its November cold-start card in reposoma was
+  uncommitted. It had been committed the same day by another seat. The claim rested on "it was untracked when I moved
+  it" and was never looked at again, because the manager ran no Git in reposoma. A `delta` sent to commit it found the
+  truth in its first command. A fact about a repository is checked in the repository, or stated as "not checked".

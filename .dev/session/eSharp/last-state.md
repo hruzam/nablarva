@@ -1,16 +1,15 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 11:37 UTC
+as_of: 2026-12-08 19:15 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 11:37 UTC
+# Last state per working group — 2026-12-08 19:15 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **May any seat commit its own files in `~/reposoma` through its own `delta` child?** You gave the guides seat that route ("delta\vector->git->push", since no Codex runs in that directory) for its own paths. Two cold-start cards of other seats sit there uncommitted — today's for the window build, the manager's from November. Home has them on disk; office and monitor do not.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
@@ -18,8 +17,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
-- **Now:** X2 (`session-window-X2-first-version`): steps 0 and 1 done (the seat-record contract is FINAL, `13a5abd`). **Step 2, the build, has begun**: the pair has fresh minds since 2026-12-08 about 11:25 UTC (lead `%80` at 84% context); piece 1, the source, is with a child; piece 2 is the relay pane and the launcher kit.
-- **Next:** a witnessed run from a run worktree; then the head asks the manager for the global auditor at the gate. The team cache is in use here (`~/.cache/nablarva/seswin/CACHE.team.md`) — the second team to try it.
+- **Now:** X2 (`session-window-X2-first-version`), step 2, the build. The tool is named **`seatrec`** (development worktree `nablarva.wt/seatrec`). Piece 1 (the source) and piece 2 (the relay pane and launcher kit) are built and each passed its assay. **Run 2 was witnessed: 11 pass, 5 fail, 1 not run** — two code findings (a Codex bind wrote a runtime file; bytecode in the run worktree), the rest faults in the checks' own design. Fixes are in (piece 1 revision 4, 76 tests) or with their builder (piece 2 revision 4). Run 3's checks are written. (its STATUS, 19:03 UTC)
+- **Next:** an assay of the fix, the run worktree moved by `supervisor-nabl`, **run 3**, a non-author witness; then the head asks the manager for the global auditor at the gate. The lead stood at 65% context at 19:14 UTC, the buddy at 80%. Its cold-start card in reposoma may now be committed by its own `delta` (decisions §28).
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
