@@ -21,7 +21,7 @@
   - [x] Cartan's TEACH and BUFFER merged here; carry list reconciled (below)
   - [ ] git (Codex): commit `CLAUDE.md` + this bed. Owner: Cartan.
   - [ ] Fresh Claude witness in Nablarva: startup context shows AGENTS.md via the import (folds into P1)
-- [ ] **P1 · observe native file reading** (→ 00:30) · owner: claude-seniorDev runs, Cartan checks
+- [x] **P1 · observe native file reading** (done 00:00; receipts raw/P1.*.receipt.md) (→ 00:30) · owner: claude-seniorDev runs, Cartan checks
   - [ ] Seal the answer first: kit `## Scripts and tools` → row "shell and agent configuration deployment" →
         `~/ia-sync/SYNC_DISCIPLINE.md` "Steps — deploy only" → owner: ia-sync machine seat. Pin both checkout revisions.
   - [ ] Fresh seats, cwd `nablarva`, same task and permission scope. Record vendor version, cwd and what startup loaded.
