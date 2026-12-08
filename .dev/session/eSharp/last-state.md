@@ -1,16 +1,17 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 10:05 UTC
+as_of: 2026-12-08 10:12 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 10:05 UTC
+# Last state per working group — 2026-12-08 10:12 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **The window build is started for its first two steps — yours to stop.** On the manager's go under your standing blessing, the current lead (`%80`) bound itself as head of `session-window-X2-first-version` on 2026-12-08 10:04 UTC, for step 0 and the seat-record contract only. **The build itself needs a fresh head, which is yours to start** when the contract is agreed.
+- [ ] **The window build needs a fresh head soon — yours to start.** The seat-record contract has both its reads (the group's buddy; hemisphere-c for the roster line) and the manager's three points; the lead is writing the final now. With the final, its frame allows code. The lead stood at 34% context at 10:12 UTC and bound itself only for step 0 and the contract.
+- [ ] **Who keeps the record of a seat that belongs to no group** (the manager, a supervisor, the guides seat, the auditor)? Not needed for the first version; such a seat reads `identity unconfirmed` until you say.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `b3b4f95`, six steps): your gavel. With it: where a surviving duty goes in a project without a line ledger (proposed: `flag.md`), and whether the bus kinds `notice` / `note` / `consult` are allowed.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
@@ -19,7 +20,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
-- **Now:** X2 (`session-window-X2-first-version`) is **started** (bound 2026-12-08 10:04 UTC; `_bus/04.manager.note.md`): step 0's commit is with `supervisor-nabl`; the contract draft is being written. "Opposed by seniorDev" now reads "opposed by an independent reader" in its frame.
+- **Now:** X2 (`session-window-X2-first-version`): step 0 done (`cacb6e3`). **Step 1, the seat-record contract:** draft 2 opposed by the buddy, read by hemisphere-c (three changes: "last seen" prints age and producer; a carrier says `declared` or `demonstrated`; the owned part's writer is the session's roster maintainer, not "the head"), plus three points from the manager (two words for a failed look, not three — to agree with the pane-look diagnostic; groupless seats named as an open gap; who binds a seat's name). The lead is writing the final (10:12 UTC).
 - **Next:** step 1 is the seat-record contract, one page, sent to the manager before any code; then the source and the relay pane under Claude in `toolbox/`.
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 

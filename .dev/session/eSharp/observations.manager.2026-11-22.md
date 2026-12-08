@@ -90,3 +90,8 @@ list is what a definition would be written from. One line per event; add, never 
   minutes until Majkee asked. A seat that cannot watch a file must ask for one pointer line on return.
 - 2026-12-08: the manager's reading of §21 ("agol fails every time it is called") was stronger than Majkee's sentence
   ("has some issue, every time"); two October harvests had completed. The guides seat caught it from the record.
+- 2026-12-08: a head that watches a file starts on the file, not on the pointer. lead.seswin had a watcher on its own
+  RETURN path; my return landed, its turn began, and the pointer line I had typed a moment before was left unsent in the
+  input row of a busy pane. I removed my own text with Ctrl-U — one press clears one visual row, so four presses for a
+  four-row line, checked after each — instead of submitting a duplicate. For a head known to watch the path, write the
+  file and send no line.
