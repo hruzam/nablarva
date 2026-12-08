@@ -763,6 +763,34 @@ class PrivateServer(Base):
         self.assertIn("never writes its own owned part", p.stderr)
         self.assertNotIn("task", self.part("alpha", "owned")["fields"])
 
+    def nested(self, line):
+        """The line run by a nested stand-in CLI (argv[0] 'claude') started from the pane's CLI, as a `claude -p`
+        run from the seat's Bash tool. The glue line comes first, so the nested CLI stays its parent."""
+        return "(exec -a claude bash -c %s)" % shlex.quote(line + "; rc=$?; exit $rc")
+
+    def test_a_nested_cli_in_the_seat_publishes_nothing_and_latches_nothing(self):
+        pane, go, fifo = self.launch("one")
+        self.bind("alpha", pane)
+        self.start_cli(pane, go)
+        self.assertEqual(self.in_cli(fifo, self.glue_line("statusline", "--refresh 30", status_json())), 0)
+        before = Path(w.part_path("alpha", "runtime")).read_bytes()
+        for kind, arg, data in (
+                ("statusline", "--refresh 30 --verbose", status_json(sid=SID_B, model="Nested")),
+                ("hook", "working --verbose", json.dumps({"session_id": SID_B, "hook_event_name": "UserPromptSubmit"})),
+                ("hook", "idle --verbose", json.dumps({"session_id": SID_A, "hook_event_name": "Stop"}))):
+            self.assertEqual(self.in_cli(fifo, self.nested(self.glue_line(kind, arg, data))), 0)
+            out = (self.tmp / ("out.%d" % self.n)).read_text()
+            self.assertRegex(out, r"nested CLI [0-9]+, not the pane's")
+            self.assertNotIn(" %s," % self.tmux("display-message", "-p", "-t", pane, "#{pane_pid}"), out)
+        self.assertEqual(Path(w.part_path("alpha", "runtime")).read_bytes(), before)  # no change, no latch
+        rc, r, words = self.read("alpha", "--expect-gen", "1")
+        self.assertEqual(words, [], r["unknowns"])
+        # the pane's own CLI with a new session id (a /clear or resume in place) still latches
+        self.assertEqual(self.in_cli(fifo, self.glue_line("hook", "idle", json.dumps({"session_id": SID_B}))), 0)
+        rt = self.part("alpha", "runtime")
+        self.assertEqual(rt["identity_conflict"]["value"], SID_B)
+        self.assertIn("identity unconfirmed", self.read("alpha")[2])
+
     def test_an_old_producer_after_a_rebind_is_rejected_and_does_not_pin(self):
         old, go1, fifo1 = self.launch("old")
         self.bind("alpha", old)

@@ -151,10 +151,16 @@ no name, a dead pane, or outside tmux, nothing is written.
 The writer accepts a publication only when all of these hold:
 1. Its generation is the record's current one.
 2. The publishing process has the bound `pane_pid` among its ancestors (`/proc/<pid>/stat`, depth 64).
-3. It carries a session id.
-4. That id equals the generation's pinned id. The first accepted publication pins it.
+3. The publishing CLI is the pane's own process. Walking up from the publisher, the first ancestor whose argv[0]
+   basename (`/proc/<pid>/cmdline`, the name tmux shows as `pane_current_command`) equals the recorded `cli` must be
+   the bound `pane_pid`. Any other match is a nested CLI, such as a `claude -p` run from the seat's Bash tool, which
+   fires its own user hooks with its own session id. That publication is rejected **quietly**: no change and no
+   latch. `--verbose` says `nested CLI <pid>, not the pane's`.
+4. It carries a session id.
+5. That id equals the generation's pinned id. The first accepted publication pins it.
 
-A different id is rejected whole and latches `identity_conflict`. Only the next bind clears the latch. Hook
+A different id from the pane's own CLI (a `/clear` or a resume in place: same pid, new session) is rejected whole and
+latches `identity_conflict`. Only the next bind clears the latch. Hook
 publications carry `state` with source `hook:<hook_event_name>` (the state word when the name is absent) and declare
 refresh `event`.
 

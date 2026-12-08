@@ -277,6 +277,28 @@ def ancestors(pid, depth=ANCESTRY_DEPTH):
     return seen
 
 
+def argv0_name(pid):
+    """The basename of argv[0] from /proc/<pid>/cmdline: the name tmux shows as pane_current_command."""
+    try:
+        with open("/proc/%d/cmdline" % pid, "rb") as f:
+            raw = f.read()
+    except OSError:
+        return None
+    return os.path.basename(raw.split(b"\0", 1)[0].decode("utf-8", "replace"))
+
+
+def nested_cli(chain, bound_pid, cli):
+    """The pid of a process named cli that sits between the publisher and the bound pane process, or None.
+    The first ancestor named cli is the publishing CLI; when it is not the pane's own process (pane_pid), the
+    publication comes from a nested CLI (e.g. `claude -p` run from the seat's Bash tool) and is not the seat's."""
+    for p in chain:
+        if p == bound_pid:
+            return None
+        if argv0_name(p) == cli:
+            return p
+    return None
+
+
 # ---------------------------------------------------------------- the three writes
 
 def new_part(kind, seat):
@@ -360,8 +382,12 @@ def publish(seat, generation, producer, refresh, source, observed, native_id,
         if cli not in RUNTIME_CLIS or rt.get("cli") not in RUNTIME_CLIS:
             raise Refused("seat %s is bound to %s, which has no runtime part in this version" % (seat, cli))
         bound_pid = rt.get("pane_pid")
-        if not isinstance(bound_pid, int) or bound_pid not in ancestors(os.getpid() if pid is None else pid):
+        chain = ancestors(os.getpid() if pid is None else pid)
+        if not isinstance(bound_pid, int) or bound_pid not in chain:
             raise Refused("publisher is not a descendant of the bound pane process %s" % bound_pid)
+        nested = nested_cli(chain, bound_pid, rt.get("cli"))
+        if nested is not None:  # quietly: no change, no latch; a nested CLI is not a new incarnation of the seat
+            raise Refused("nested CLI %d, not the pane's" % nested)
         pinned = rt["fields"].get("native_id")
         if pinned is not None and pinned.get("value") != native_id:
             if not rt.get("identity_conflict"):
