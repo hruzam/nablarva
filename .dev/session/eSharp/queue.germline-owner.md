@@ -1,0 +1,15 @@
+---
+kind: the manager's queue for the germline owner — work across lines that waits for that seat. One row per package. Not a plan.
+kept_by: eSharp manager (session helloWorld, window eSharp, pane %77)
+why: on 2026-12-08, until about 07:00 UTC, the germline owner's seat did not exist; since then it is window `ing-germline`, pane `%114`, codex thread `01a25465-a59c-7b82-b0cb-c1c7545ec675` (Majkee, via Cartan's POINT 12). Written when the seat did not exist ("germline owner is not available" — Majkee, team-sitting-X1-brainstorm/raw/decision.majkee.execute.2026-12-08.md). Source, stamp, commit and deploy of `~/ia-sync/germline/` are that owner's alone.
+rule: a row is handed over as ONE POINT from the manager when the seat exists again, in the order below. Nothing here is merged, run on a live pane, or deployed by anybody else.
+---
+
+# Queue for the germline owner — `pane-look`
+
+| # | Package | State | What the owner gets | What the owner decides |
+|---|---|---|---|---|
+| 1 | **Connection diagnostic**: one new exit code, 5, for a failed tmux call, with the stage named and tmux's own text kept; 3 stays "pane confirmed absent" | **offered to the owner 2026-12-08 07:08 UTC** — POINT `eSharp/_bus/36.manager.point.md`; answer at `eSharp/_bus/36.germline.return.md` (registered 06:53 UTC) | patch `team-sitting-X1-brainstorm/raw/candidate.pane-look-diagnostic.patch` (SHA-256 `8e7e1c268726644a2e01f77fe8b8fb79c1ce27f69e6313fbab4f35e45cb89b7d`; base ia-sync `4bac6501cd05469c540fac957a8b42afc33b2d35`; touches `controller.md` Stops, `scripts/look.sh`, `tests/test_look.py`) · author's run `…/raw/candidate.pane-look-diagnostic.tests.txt` · checker's returns `…/_bus/09.claude-seniorDev.return.md`, `10.claude-seniorDev.return.md` · Cartan's `…/_bus/09.head.verdict.md` · the brief `…/raw/pane-look-diagnostic.prep.md` | whether the interface is right (the checker co-wrote the test plan, so that judgement was not made); the merge; the new stamp; the deploy. Known limit: verified on tmux 3.7c only. |
+| 2 | **The readiness word** ("is it ready to talk to me": ready · busy · reactive · waiting · unknown with its age) — Majkee 2026-12-07: "readiness word in pane-look" (decisions §23) | **not started** — waits for the seat-record contract of `session-window-X2-first-version` and for real records | nothing yet | how it is built, tested and deployed; it comes after row 1, so that it is written on the program as row 1 leaves it |
+
+All paths are under `/home/hruzam/unikuklatrix/nablarva/.dev/session/`.
