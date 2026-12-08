@@ -30,10 +30,10 @@ name=$(T display-message -p -t "$pane" '#{@seat_name}') || refuse "cannot read @
 pgen=$(T display-message -p -t "$pane" '#{@seat_generation}') || refuse "cannot read @seat_generation of $pane"
 
 # The record, by name: its pane must be this pane and its generation the pane's own.
-read_json=$("$PYTHON" "$SEATREC" read "$seat" --json)
+read_json=$("$PYTHON" -B "$SEATREC" read "$seat" --json)
 rc=$?
 [ "$rc" = 0 ] || [ "$rc" = 1 ] || refuse "seatrec.py read $seat exited $rc (rebound or unreadable); not laid out"
-IFS=$US read -r rgen rpane <<< "$(printf '%s' "$read_json" | "$PYTHON" -I -c '
+IFS=$US read -r rgen rpane <<< "$(printf '%s' "$read_json" | "$PYTHON" -I -B -c '
 import json, sys
 r = json.load(sys.stdin)
 print("%s\t%s" % (r.get("generation"), (r.get("process") or {}).get("pane")))')"
@@ -65,7 +65,7 @@ T set-option -p -t "$pane" remain-on-exit on || refuse "set-option remain-on-exi
 
 env_args=()
 [ -n "${SEATREC_STATE_DIR:-}" ] && env_args=(-e "SEATREC_STATE_DIR=$SEATREC_STATE_DIR")
-cmd="exec $(printf '%q' "$PYTHON") $(printf '%q' "$RELAY") $(printf '%q' "$seat") --expect-gen $rgen </dev/null"
+cmd="exec $(printf '%q' "$PYTHON") -B $(printf '%q' "$RELAY") $(printf '%q' "$seat") --expect-gen $rgen </dev/null"
 rp=$(T split-window -v -l 3 -d -t "$pane" -c "$RUN_DIR" "${env_args[@]}" -P -F '#{pane_id}' "$cmd") \
   || refuse 'split-window failed (nothing made)'
 record pane "$rp" "$P_WIN" "$pane" "$seat"

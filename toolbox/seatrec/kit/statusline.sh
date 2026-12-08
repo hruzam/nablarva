@@ -7,5 +7,5 @@
 # own jitter (run time, Claude's 300 ms debounce); the reader keeps no grace.
 refresh=${1:-10}
 py=${2:-python3}
-"$py" "$(dirname "${BASH_SOURCE[0]}")/tee.py" statusline --display statusline --refresh "$refresh" || printf 'seatrec\n'
+"$py" -B "$(dirname "${BASH_SOURCE[0]}")/tee.py" statusline --display statusline --refresh "$refresh" || printf 'seatrec\n'
 exit 0

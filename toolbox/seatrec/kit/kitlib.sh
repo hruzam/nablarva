@@ -11,6 +11,11 @@ KIT_SERVER=sandbox-server
 KIT_SESSION=sandbox
 KIT_WINDOW=claude-sample
 KIT_FOREIGN_SESSION=sandbox-terwor
+KIT_CODEX_WINDOW=codex-sample   # bind.sh --cli codex only: the Codex sample the kit binds but never starts
+
+# Every file the kit writes is 0600 and every folder 0700 (start-claude.sh puts the caller's umask back before exec).
+KIT_CALLER_UMASK=$(umask)
+umask 077
 
 KIT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 TOOL_DIR=$(dirname "$KIT_DIR")
@@ -55,16 +60,16 @@ valid_pane() { [[ $1 =~ ^%[0-9]{1,9}$ ]]; }
 # pane_exists <pane> — list-panes, not display-message (tmux 3.7c answers display-message -t <gone> with exit 0).
 pane_exists() { T list-panes -a -F '#{pane_id}' 2>/dev/null | grep -qxF -- "$1"; }
 
-# window_ours <window_id> — the window is named claude-sample and is a window of session sandbox (by id, so a
-# grouped session's own name never matters — kit fix), and session sandbox-terwor does not hold it.
+# window_ours <window_id> [name] — the window is named <name> (default claude-sample) and is a window of session
+# sandbox (by id, so a grouped session's own name never matters — kit fix), and session sandbox-terwor does not hold it.
 window_ours() {
-  local wid=$1 name
+  local wid=$1 want=${2:-$KIT_WINDOW} name
   T list-windows -t "=$KIT_SESSION" -F '#{window_id}' 2>/dev/null | grep -qxF -- "$wid" || return 1
   if T has-session -t "=$KIT_FOREIGN_SESSION" 2>/dev/null; then
     T list-windows -t "=$KIT_FOREIGN_SESSION" -F '#{window_id}' 2>/dev/null | grep -qxF -- "$wid" && return 1
   fi
   name=$(T display-message -p -t "$wid" '#{window_name}' 2>/dev/null) || return 1
-  [ "$name" = "$KIT_WINDOW" ]
+  [ "$name" = "$want" ]
 }
 
 # pane_info <pane> — "pane_id<TAB>pane_pid<TAB>window_id<TAB>pane_current_command" or fails.
@@ -77,12 +82,13 @@ pane_info() {
   printf '%s\n' "$out"
 }
 
-# check_pane <pane> — the pane exists on the named server and sits in our window. Sets P_PID, P_WIN, P_CMD.
+# check_pane <pane> [window name] — the pane exists on the named server and sits in our window (default
+# claude-sample). Sets P_PID, P_WIN, P_CMD.
 check_pane() {
-  local info
+  local info want=${2:-$KIT_WINDOW}
   info=$(pane_info "$1") || refuse "no pane $1 on tmux $KIT_SRV_DESC"
   IFS=$US read -r _ P_PID P_WIN P_CMD <<< "$info"
-  window_ours "$P_WIN" || refuse "pane $1 is in window $P_WIN, not window $KIT_WINDOW of session $KIT_SESSION"
+  window_ours "$P_WIN" "$want" || refuse "pane $1 is in window $P_WIN, not window $want of session $KIT_SESSION"
 }
 
 # run_dir — the private run folder, made 0700, refused inside a Git work tree.
@@ -93,10 +99,23 @@ run_dir() {
   fi
 }
 
-# record <kind> <fields...> — one tab-separated line in kit.made.
+# record <kind> <fields...> — one tab-separated line in kit.made (0600).
 record() {
   local IFS=$US
-  printf '%s\n' "$*" >> "$MADE" || refuse "cannot write the record $MADE"
+  printf '%s\n' "$*" >> "$MADE" && chmod 600 "$MADE" || refuse "cannot write the record $MADE"
+}
+
+# receipt <event> <detail> — one timed line in the run folder's start-receipt.log (0600), once RECEIPT is set:
+# "<UTC, ms> <seat> <pane> pid=<pid> <event>: <detail>". start-claude.sh and bind.sh write it.
+RECEIPT=
+receipt() {
+  [ -n "$RECEIPT" ] || return 0
+  printf '%s %s %s pid=%s %s: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)" "${seat:--}" "${pane:--}" "$$" "$1" "$2" \
+    >> "$RECEIPT" 2>/dev/null
+}
+open_receipt() {
+  RECEIPT="$RUN_DIR/start-receipt.log"
+  : >> "$RECEIPT" && chmod 600 "$RECEIPT" || refuse "cannot write the receipt $RECEIPT"
 }
 
 # local_opt <flag> <target> <name> — "1<TAB>value" when the option is set at that level, "0<TAB>" when not.

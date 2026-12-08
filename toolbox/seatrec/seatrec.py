@@ -282,6 +282,8 @@ def evaluate(seat, expect_gen=None, now=None):
         unknowns.append(("unnamed", "no record named %s in %s" % (seat, w.state_dir())))
         unknowns.append(("identity unconfirmed", "no owned part (no record at all)"))
         return report
+    if rt is not None and fval(ow, "binding.cli") not in (None,) + tuple(RUNTIME_PRODUCERS):
+        rt = None  # a CLI with no runtime producer: the record is the owned part only (§8); a leftover is not current
     head = rt or ow
     gen = head.get("generation")
     report.update(generation=gen, bound_at=head.get("bound_at"), prev_generation=head.get("prev_generation"),

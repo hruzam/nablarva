@@ -2,7 +2,8 @@
 # teardown.sh — undoes exactly what the run folder's kit.made lists, last line first. Tmux test server only.
 #   pane     <relay> <window> <claude-pane> <seat>: kill-pane, only while that pane still exists, sits in the recorded
 #            window, that window is still claude-sample of session sandbox, and it was started with relay.py <seat>
-#   seatopt  <pane> <@seat_*> <had> <prev>: the pane option set back to what it was before start-claude.sh's bind,
+#   seatopt  <pane> <@seat_*> <had> <prev>: the pane option set back to what it was before the bind (start-claude.sh's,
+#            or bind.sh's in window codex-sample),
 #            or unset when the pane had none (kit fix: no @seat_* left behind)
 #   paneopt  <pane> remain-on-exit <had> <prev>: the Claude pane's own remain-on-exit set back, or unset
 #   bound    <seat> <pane>: nothing to undo (respawn.sh's record of which pane a seat was started in)
@@ -40,7 +41,9 @@ for (( i = ${#lines[@]} - 1; i >= 0; i-- )); do
         *) printf '%s %s: not an option the kit sets; left alone\n' "$kind" "$b"; fail=1; continue ;; esac
       if ! pane_exists "$a"; then printf 'pane %s %s: pane gone; nothing to undo\n' "$a" "$b"; continue; fi
       IFS=$US read -r _ _ pw _ <<< "$(pane_info "$a")"
-      if ! window_ours "$pw"; then printf 'pane %s %s: not in %s any more; left alone\n' "$a" "$b" "$KIT_WINDOW"; fail=1; continue; fi
+      if ! { window_ours "$pw" || { [ "$kind" = seatopt ] && window_ours "$pw" "$KIT_CODEX_WINDOW"; }; }; then
+        printf 'pane %s %s: not in %s or %s any more; left alone\n' "$a" "$b" "$KIT_WINDOW" "$KIT_CODEX_WINDOW"; fail=1; continue
+      fi
       if [ "$c" = 1 ]; then
         T set-option -p -t "$a" "$b" "${d-}" && printf 'pane %s %s: set back\n' "$a" "$b" \
           || { printf 'pane %s %s: set back failed\n' "$a" "$b"; fail=1; }

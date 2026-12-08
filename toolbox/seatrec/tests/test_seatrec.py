@@ -587,7 +587,7 @@ class UnreadablePart(Base):
 LAUNCHER = """#!/bin/bash
 # The group's launcher, in miniature: wait for the bind, then exec the CLI in this very process.
 while [ ! -e "$1" ]; do sleep 0.02; done
-exec -a claude bash "$3" "$2"
+exec -a "${4:-claude}" bash "$3" "$2"
 """
 FAKE_CLAUDE = """# A stand-in CLI: argv[0] is 'claude'; it runs each line it is told, as Claude runs its glue.
 while :; do
@@ -618,11 +618,12 @@ class PrivateServer(Base):
             raise AssertionError("tmux %s: %s" % (args, p.stderr))
         return p.stdout.strip()
 
-    def launch(self, name):
-        """A pane running the launcher (its command is bash), not yet the CLI. Returns (pane, go, fifo)."""
+    def launch(self, name, cli="claude"):
+        """A pane running the launcher (its command is bash), not yet the CLI. Returns (pane, go, fifo).
+        The stand-in it later execs is named cli (argv[0]), so tmux reports that name as the pane's command."""
         go, fifo = self.tmp / ("go." + name), self.tmp / ("fifo." + name)
         os.mkfifo(fifo)
-        cmd = ["bash", str(self.tmp / "launch.sh"), str(go), str(fifo), str(self.tmp / "claude.sh")]
+        cmd = ["bash", str(self.tmp / "launch.sh"), str(go), str(fifo), str(self.tmp / "claude.sh"), cli]
         if not Path(self.socket).exists():
             self.tmux("-f", "/dev/null", "new-session", "-d", "-x", "80", "-y", "12", "-s", "t", "-n", name, *cmd)
             pane = self.tmux("display-message", "-p", "-t", "t:" + name, "#{pane_id}")
@@ -631,9 +632,9 @@ class PrivateServer(Base):
         self.wait(lambda: self.command(pane) == "bash", "the launcher")
         return pane, go, fifo
 
-    def start_cli(self, pane, go):
+    def start_cli(self, pane, go, cli="claude"):
         go.touch()
-        self.wait(lambda: self.command(pane) == "claude", "the stand-in CLI")
+        self.wait(lambda: self.command(pane) == cli, "the stand-in CLI")
 
     def command(self, pane):
         return self.tmux("display-message", "-p", "-t", pane, "#{pane_current_command}", check=False)
@@ -849,6 +850,97 @@ class PrivateServer(Base):
                                   "binding.checked_at=now").returncode, 0)
         p = self.cli("read", "beta")
         self.assertNotIn("identity unconfirmed", p.stdout)
+
+    # -- a Codex seat is an owned part only (contract §8)
+
+    def test_bind_codex_writes_the_owned_part_only(self):
+        pane, _, _ = self.launch("one", cli="codex")
+        p = self.bind("beta", pane, cli="codex")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertFalse((self.state / "beta.runtime").exists())
+        ow = self.part("beta", "owned")
+        self.assertEqual((ow["generation"], ow["prev_generation"], ow["retired_at"]), (1, None, None))
+        self.assertIsNotNone(ow["bound_at"])
+        self.assertEqual({k: ow["fields"]["binding." + k]["value"] for k in ("socket", "pane", "cli")},
+                         {"socket": self.socket, "pane": pane, "cli": "codex"})
+        self.assertIn("binding.pane_pid", ow["fields"])
+        self.assertIn("binding.host", ow["fields"])
+        self.assertEqual(self.tmux("display-message", "-p", "-t", pane, "#{@seat_name} #{@seat_generation}"),
+                         "beta 1")
+        self.assertEqual(self.bind("beta", pane, cli="codex").returncode, 0)  # a rebind: still no runtime part
+        self.assertFalse((self.state / "beta.runtime").exists())
+        self.assertEqual((self.part("beta", "owned")["generation"], self.part("beta", "owned")["prev_generation"]),
+                         (2, 1))
+
+    def test_a_codex_seat_reads_runtime_unavailable_and_live_from_the_process(self):
+        pane, go, _ = self.launch("one", cli="codex")
+        self.bind("beta", pane, cli="codex")
+        self.start_cli(pane, go, cli="codex")
+        rc, r, words = self.read("beta", "--expect-gen", "1")
+        self.assertTrue(r["process"]["live"], r["unknowns"])
+        self.assertEqual(r["record"], "owned")
+        self.assertIn("runtime unavailable", words)
+        self.assertNotIn("glue silent", words)
+        self.assertNotIn("pane absent", words)
+        self.launch("keep")  # keeps the server alive when the seat's pane goes
+        self.tmux("kill-pane", "-t", pane)
+        rc, r, words = self.read("beta")
+        self.assertFalse(r["process"]["live"])
+        self.assertIn("pane absent", words)
+        self.assertNotIn("glue silent", words)
+
+    def test_the_glue_never_makes_a_runtime_part_for_a_codex_seat(self):
+        pane, go, fifo = self.launch("one", cli="codex")
+        self.bind("beta", pane, cli="codex")
+        self.start_cli(pane, go, cli="codex")
+        for kind, arg, data in (("statusline", "--refresh 30", status_json()),
+                                ("hook", "working", json.dumps({"session_id": SID_A}))):
+            self.assertEqual(self.in_cli(fifo, self.glue_line(kind, arg, data)), 0)
+            self.assertFalse((self.state / "beta.runtime").exists())
+        # even a runtime part planted for the current generation and this very process is refused
+        planted = w.new_part("runtime", "beta")
+        planted.update(generation=1, pane_pid=int(self.tmux("display-message", "-p", "-t", pane, "#{pane_pid}")),
+                       cli="claude", producers={}, identity_conflict=None)
+        w.write_part(w.part_path("beta", "runtime"), planted)
+        before = Path(w.part_path("beta", "runtime")).read_bytes()
+        self.assertEqual(self.in_cli(fifo, self.glue_line("statusline", "--refresh 30 --verbose", status_json())), 0)
+        self.assertEqual(Path(w.part_path("beta", "runtime")).read_bytes(), before)
+        self.assertIn("no runtime part in this version", (self.tmp / ("out.%d" % self.n)).read_text())
+        # and the reader does not take it for current
+        rc, r, words = self.read("beta")
+        self.assertEqual(r["record"], "owned")
+        self.assertEqual([k for k, f in r["fields"].items() if f["part"] == "runtime"], [])
+        self.assertIn("runtime unavailable", words)
+
+    def test_a_seat_rebound_from_claude_to_codex_leaves_no_current_runtime_part(self):
+        old, go1, fifo1 = self.launch("old")
+        self.bind("alpha", old)
+        self.start_cli(old, go1)
+        self.assertEqual(self.in_cli(fifo1, self.glue_line("statusline", "--refresh 30", status_json())), 0)
+        self.assertEqual(self.part("alpha", "runtime")["fields"]["model"]["value"], "Synthetic Model")
+        new, go2, _ = self.launch("new", cli="codex")
+        p = self.bind("alpha", new, cli="codex")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertFalse((self.state / "alpha.runtime").exists())  # retired by removal
+        ow = self.part("alpha", "owned")
+        self.assertEqual((ow["generation"], ow["prev_generation"], ow["fields"]["binding.cli"]["value"]),
+                         (2, 1, "codex"))
+        # the old Claude keeps publishing: nothing comes back
+        self.tmux("set-option", "-p", "-t", old, "@seat_generation", "2")
+        self.assertEqual(self.in_cli(fifo1, self.glue_line("statusline", "--refresh 30", status_json())), 0)
+        self.assertFalse((self.state / "alpha.runtime").exists())
+        self.start_cli(new, go2, cli="codex")
+        rc, r, words = self.read("alpha", "--expect-gen", "2")
+        self.assertEqual(r["record"], "owned")
+        self.assertTrue(r["process"]["live"], r["unknowns"])
+        self.assertNotIn("model", r["fields"])
+        self.assertIn("runtime unavailable", words)
+        self.assertNotIn("glue silent", words)
+        # and back to Claude: a fresh runtime part at generation 3
+        third, _, _ = self.launch("third")
+        self.assertEqual(self.bind("alpha", third).returncode, 0)
+        rt = self.part("alpha", "runtime")
+        self.assertEqual((rt["generation"], rt["prev_generation"], rt["fields"]), (3, 2, {}))
 
     def test_all_seven_unknown_words_print_exactly(self):
         pane, go, fifo = self.launch("one")

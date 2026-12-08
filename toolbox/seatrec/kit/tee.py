@@ -5,7 +5,7 @@
 2. When $SEATREC_TEE_DIR is set: appends one JSON line to $SEATREC_TEE_DIR/inputs.jsonl (directory 0700, file 0600):
        {"at": "<UTC, ms>Z", "producer": "<producer>", "args": [<glue args>], "raw": "<the bytes, as text>"}
    under an exclusive flock, so concurrent producers never interleave. Unset: no tee, nothing written.
-3. Runs seatrec_write.py <glue args> in the FOREGROUND (this process waits for it) with the same bytes on stdin. The
+3. Runs python -B seatrec_write.py <glue args> in the FOREGROUND (this process waits for it) with the same bytes on stdin. The
    glue is then a descendant of the CLI, as the writer's ancestry check requires.
 4. With --display: prints one short line, model · effort · ctx N% · id (the status line's display).
 Always exits 0 and is silent apart from the display line: a producer must never fail its CLI.
@@ -98,7 +98,7 @@ def main(argv):
         pass
     if glue_args:
         try:
-            subprocess.run([sys.executable, WRITER] + glue_args, input=raw, stdout=subprocess.DEVNULL,
+            subprocess.run([sys.executable, "-B", WRITER] + glue_args, input=raw, stdout=subprocess.DEVNULL,
                            stderr=subprocess.DEVNULL, timeout=GLUE_TIMEOUT)
         except Exception:
             pass

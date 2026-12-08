@@ -33,6 +33,7 @@ NAME_RE = re.compile(r"[a-z0-9][a-z0-9.-]{0,63}\Z")
 PANE_RE = re.compile(r"%[0-9]{1,9}\Z")
 NATIVE_ID_RE = re.compile(r"[0-9A-Za-z._:-]{1,128}\Z")
 CLIS = ("claude", "codex")
+RUNTIME_CLIS = ("claude",)  # CLIs with a runtime producer in this version; a Codex seat is an owned part only (§8)
 STATES = ("working", "idle", "waiting")
 
 GLUE_LOCK_WAIT = 0.2      # seconds; then the glue gives up silently
@@ -175,6 +176,10 @@ def write_part(path, data):
         except OSError:
             pass
         raise
+    fsync_dir(d)
+
+
+def fsync_dir(d):
     dfd = os.open(d, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
     try:
         os.fsync(dfd)
@@ -279,8 +284,10 @@ def new_part(kind, seat):
 
 
 def bind_parts(seat, binding, now=None):
-    """The maintainer's act; call it holding SeatLock(seat, create=True). Starts generation previous + 1 in both
-    parts. binding = {host, socket, pane, pane_pid, cli}. Returns the new generation."""
+    """The maintainer's act; call it holding SeatLock(seat, create=True). Starts generation previous + 1.
+    binding = {host, socket, pane, pane_pid, cli}. Returns the new generation.
+    A CLI with a runtime producer (Claude) gets both parts. Any other CLI (Codex) gets the owned part only: a runtime
+    part left from an earlier generation is retired by removing it, so nothing of it can look current."""
     now = time.time() if now is None else now
     rt_path, ow_path = part_path(seat, "runtime"), part_path(seat, "owned")
     rt, ow = read_part(rt_path), read_part(ow_path)
@@ -298,14 +305,21 @@ def bind_parts(seat, binding, now=None):
     ow["fields"] = kept
     ow["seat"] = seat
 
+    write_part(ow_path, ow)
+    if binding["cli"] not in RUNTIME_CLIS:
+        try:
+            os.unlink(rt_path)
+        except FileNotFoundError:
+            return gen
+        fsync_dir(os.path.dirname(rt_path))
+        return gen
+
     rt = new_part("runtime", seat)  # nothing of the retired generation survives
     rt.update(header)
     rt["pane_pid"] = binding["pane_pid"]
     rt["cli"] = binding["cli"]
     rt["producers"] = {}
     rt["identity_conflict"] = None
-
-    write_part(ow_path, ow)
     write_part(rt_path, rt)
     return gen
 
@@ -341,6 +355,10 @@ def publish(seat, generation, producer, refresh, source, observed, native_id,
             raise Refused("no runtime part (seat not bound)")
         if rt.get("generation") != generation:
             raise Refused("generation %s is not the current %s" % (generation, rt.get("generation")))
+        ow = read_part(part_path(seat, "owned"))
+        cli = (((ow or {}).get("fields") or {}).get("binding.cli") or {}).get("value", rt.get("cli"))
+        if cli not in RUNTIME_CLIS or rt.get("cli") not in RUNTIME_CLIS:
+            raise Refused("seat %s is bound to %s, which has no runtime part in this version" % (seat, cli))
         bound_pid = rt.get("pane_pid")
         if not isinstance(bound_pid, int) or bound_pid not in ancestors(os.getpid() if pid is None else pid):
             raise Refused("publisher is not a descendant of the bound pane process %s" % bound_pid)

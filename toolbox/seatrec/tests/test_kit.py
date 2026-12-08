@@ -9,6 +9,7 @@ import os
 import re
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -41,6 +42,7 @@ if [ "${1-}" = --version ]; then
 fi
 if [ "${STANDIN_ARGV0-}" != claude ]; then export STANDIN_ARGV0=claude; exec -a claude /bin/bash "$0" "$@"; fi
 printf '%s\\n' "$@" > "$STANDIN_DIR/args"
+printf '%s' "${NO_COLOR-<unset>}" > "$STANDIN_DIR/no_color"
 stty -a > "$STANDIN_DIR/stty" 2>&1
 tmux -S "${TMUX%%,*}" display-message -p -t "$TMUX_PANE" '#{@seat_name} #{@seat_generation}' > "$STANDIN_DIR/seat_at_start"
 echo $$ > "$STANDIN_DIR/pid"
@@ -48,6 +50,13 @@ while :; do
   IFS= read -r line < "$STANDIN_FIFO" || continue
   eval "$line"
 done
+"""
+
+
+# The Codex sample's pane until its go-file, then a stand-in whose argv[0] is codex. The kit never starts it.
+CODEX_LAUNCHER = """#!/bin/bash
+while [ ! -e "$1" ]; do sleep 0.02; done
+exec -a codex bash -c 'while :; do sleep 1; done'
 """
 
 
@@ -74,14 +83,20 @@ class Kit(pt.Server):
 
     def pane_env(self, **extra):
         e = dict(PATH=self.path, SEATREC_TMUX_SOCKET=self.socket, SEATREC_KIT_RUN=str(self.run_dir),
-                 STANDIN_DIR=str(self.standin), STANDIN_FIFO=str(self.fifo), SEATREC_KIT_REFRESH="30")
+                 STANDIN_DIR=str(self.standin), STANDIN_FIFO=str(self.fifo), SEATREC_KIT_REFRESH="30",
+                 NO_COLOR="1")  # as a server's inherited environment may carry it (run 1)
         e.update(extra)
         return e
 
-    def make_window(self, name, **extra):
+    def make_window(self, name, kit_dir=None, bytecode_env=False, launcher=None, **extra):
+        """A window of session sandbox whose pane runs a launcher until its go-file. bytecode_env drops
+        PYTHONDONTWRITEBYTECODE from the pane, so only the kit's own -B can keep bytecode away."""
         go = self.tmp / ("go.%s.%d" % (name, len(self.panes) + int(time.monotonic() * 1000)))
         cmd = self.env_cmd(self.pane_env(**extra))
-        cmd += ["bash", str(self.tmp / "launch.sh"), str(go), str(pt.KIT_DIR / "start-claude.sh")]
+        if bytecode_env:
+            cmd = ["env", "-u", "PYTHONDONTWRITEBYTECODE"] + cmd[1:]
+        cmd += ["bash", str(launcher or self.tmp / "launch.sh"), str(go),
+                str((kit_dir or pt.KIT_DIR) / "start-claude.sh")]
         if not Path(self.socket).exists():
             self.tmux("-f", "/dev/null", "new-session", "-d", "-x", "100", "-y", "20", "-s", "sandbox",
                       "-n", name, *cmd)
@@ -92,9 +107,16 @@ class Kit(pt.Server):
         self.panes[name] = (pane, go)
         return pane
 
-    def kit(self, script, *args, env=None):
-        return subprocess.run(["bash", str(pt.KIT_DIR / script), *args], env=env or self.kenv, capture_output=True,
-                              text=True, timeout=60)
+    def kit(self, script, *args, env=None, kit_dir=None):
+        return subprocess.run(["bash", str((kit_dir or pt.KIT_DIR) / script), *args], env=env or self.kenv,
+                              capture_output=True, text=True, timeout=60)
+
+    def codex_window(self, **kw):
+        """Window codex-sample: a pane whose launcher, on its go-file, becomes a stand-in named codex."""
+        launcher = self.tmp / "codex-launch.sh"
+        launcher.write_text(CODEX_LAUNCHER)
+        pane = self.make_window("codex-sample", launcher=launcher, **kw)
+        return pane, self.panes["codex-sample"][1]
 
     def tell(self, line, timeout=10):
         """One line to the stand-in, without waiting for it (for a line that ends the CLI)."""
@@ -199,6 +221,8 @@ class Kit(pt.Server):
             hv = shlex.split(cmd)
             self.assertEqual(hv[:2], ["env", "SEATREC_STATE_DIR=%s" % self.state])
             hv = hv[2:]
+            self.assertEqual(hv[1], "-B", cmd)  # no bytecode where the kit runs
+            hv = hv[:1] + hv[2:]
             self.assertTrue(os.path.isabs(hv[0]) and os.path.isabs(hv[1]), cmd)
             self.assertEqual((Path(hv[1]), hv[2:]), (pt.TOOL_DIR / "seatrec_write.py", ["hook", want]))
             hooks[event] = cmd
@@ -307,14 +331,16 @@ class Kit(pt.Server):
     def test_the_start_receipt_orders_checks_bind_exec(self):
         pane = self.start()
         events = self.receipt()
-        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "cli", "version", "exec"])
+        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "env", "cli", "version", "exec"])
         self.assertTrue(all(e[1:3] == ("alpha", pane) for e in events))
         self.assertIn("pane %s pid %s" % (pane, self.fmt(pane, "#{pane_pid}")), events[1][4])
         self.assertIn("R 30s, declared 60s", events[1][4])
         self.assertTrue(events[2][4].startswith("rc 0, generation 1: bound alpha generation 1 to pane %s" % pane))
-        self.assertEqual(events[3][4], str(self.tmp / "bin" / "claude"))  # the stand-in's absolute path
-        self.assertEqual(events[4][4], "0.0.0 (stand-in)")
-        self.assertEqual(events[5][4], "exec claude --settings %s --model sonnet --effort low"
+        self.assertEqual(events[3][4], "NO_COLOR unset for the CLI (it was set to '1')")
+        self.assertEqual((self.standin / "no_color").read_text(), "<unset>")  # the CLI did not inherit it
+        self.assertEqual(events[4][4], str(self.tmp / "bin" / "claude"))  # the stand-in's absolute path
+        self.assertEqual(events[5][4], "0.0.0 (stand-in)")
+        self.assertEqual(events[6][4], "exec claude --settings %s --model sonnet --effort low"
                          % (self.run_dir / "alpha.settings.json"))
         self.assertEqual((self.run_dir / "start-receipt.log").stat().st_mode & 0o777, 0o600)
         # the receipt's bind line comes before the CLI ran: the stand-in found the pane already bound
@@ -325,8 +351,8 @@ class Kit(pt.Server):
         self.make_window("claude-sample", STANDIN_VERSION_RC="3")
         self.start()
         events = self.receipt()
-        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "cli", "version", "exec"])
-        self.assertEqual(events[4][4], "failed (rc 3): synthetic version failure")
+        self.assertEqual([e[3] for e in events], ["begin", "checks passed", "bind", "env", "cli", "version", "exec"])
+        self.assertEqual(events[5][4], "failed (rc 3): synthetic version failure")
 
     def test_the_tee_keeps_every_producer_input_whole_and_in_order(self):
         tee_dir = self.tmp / "tee"
@@ -338,7 +364,7 @@ class Kit(pt.Server):
         hook = s["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"]
         hv = shlex.split(hook)
         self.assertEqual(hv[:3], ["env", "SEATREC_STATE_DIR=%s" % self.state, "SEATREC_TEE_DIR=%s" % tee_dir])
-        self.assertEqual((Path(hv[4]), hv[5:]), (pt.KIT_DIR / "tee.py", ["hook", "hook", "working"]))
+        self.assertEqual((hv[4], Path(hv[5]), hv[6:]), ("-B", pt.KIT_DIR / "tee.py", ["hook", "hook", "working"]))
         inputs = [("statusline", t1.status_json(model="First")),
                   ("hook", json.dumps({"session_id": t1.SID_A, "hook_event_name": "UserPromptSubmit"},
                                       indent=1) + "\n"),  # several lines and a final newline: kept byte for byte
@@ -403,8 +429,8 @@ class Kit(pt.Server):
         self.tmux("send-keys", "-t", pane, "-l", "exec " + typed)
         self.tmux("send-keys", "-t", pane, "Enter")
         self.wait(lambda: (self.standin / "seat_at_start").read_text().strip() == "alpha 2", "the second start")
-        self.assertEqual([e[3] for e in self.receipt()], ["begin", "checks passed", "bind", "cli", "version", "exec"] * 2)
-        self.assertIn("generation 2", self.receipt()[-4][4])
+        self.assertEqual([e[3] for e in self.receipt()], ["begin", "checks passed", "bind", "env", "cli", "version", "exec"] * 2)
+        self.assertIn("generation 2", self.receipt()[-5][4])
         self.assertEqual(self.command(pane), "claude")
         self.assertEqual(self.part("alpha", "runtime")["prev_generation"], 1)
         p = self.cli("read", "alpha", "--expect-gen", "1", "--json")
@@ -451,6 +477,81 @@ class Kit(pt.Server):
         self.wait(lambda: "alpha gen 1" in self.screen(rp), "the relay reading the given directory")
         self.assertFalse(self.state.exists())
         self.assertEqual(self.kit("teardown.sh", env=env).returncode, 0)
+
+    def test_bind_sh_binds_a_codex_seat_and_teardown_restores_its_options(self):
+        pane, go = self.codex_window()
+        before = self.pane_opts(pane)
+        p = self.kit("bind.sh", "codex-sample", self.panes["claude-sample"][0], "--cli", "codex")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("not window codex-sample", p.stderr)
+        self.assertFalse(self.state.exists() and any(self.state.iterdir()))
+        # bound while its CLI is not running; teardown restores the pane's options
+        p = self.kit("bind.sh", "codex-sample", pane, "--cli", "codex")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("@seat_name codex-sample", self.pane_opts(pane))
+        self.assertIsNotNone(self.part("codex-sample", "owned"))
+        self.assertIsNone(self.part("codex-sample", "runtime"))  # piece 1: a Codex seat is an owned part only
+        last = self.receipt()[-1]
+        self.assertEqual((last[1], last[2], last[3]), ("codex-sample", pane, "bind.sh"))
+        self.assertTrue(last[4].startswith("rc 0, generation 1, cli codex, pane %s" % pane), last[4])
+        self.assertEqual([l.split("\t")[0] for l in (self.run_dir / "kit.made").read_text().splitlines()],
+                         ["bound", "seatopt", "seatopt"])
+        p = self.kit("teardown.sh")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(self.pane_opts(pane), before)
+        # bound, then its CLI started (as the operator types it), then teardown: the CLI keeps running
+        p = self.kit("bind.sh", "codex-sample", pane, "--cli", "codex")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("generation 2", self.receipt()[-1][4])
+        go.touch()
+        self.wait(lambda: self.command(pane) == "codex", "the codex stand-in")
+        p = self.kit("bind.sh", "codex-sample", pane, "--cli", "codex")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("already runs codex", p.stderr)
+        self.assertEqual(self.receipt()[-1][3], "REFUSED")
+        p = self.kit("teardown.sh")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(self.pane_opts(pane), before)
+        self.assertEqual(self.command(pane), "codex")
+
+    def test_a_kit_sequence_leaves_no_bytecode_and_private_files(self):
+        """The kit run from a copy of the tool without __pycache__, with PYTHONDONTWRITEBYTECODE removed from the
+        panes, the server and the kit's own environment: any __pycache__ in the copy is the kit's."""
+        tool = self.tmp / "tool"
+        shutil.copytree(pt.TOOL_DIR, tool, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "tests"))
+        kit_dir = tool / "kit"
+        self.tmux("set-environment", "-g", "-u", "PYTHONDONTWRITEBYTECODE", check=False)
+        env = {k: v for k, v in self.kenv.items() if k != "PYTHONDONTWRITEBYTECODE"}
+        tee_dir = self.run_dir / "tee"
+        self.tmux("kill-window", "-t", self.panes["claude-sample"][0])
+        pane = self.make_window("claude-sample", kit_dir=kit_dir, bytecode_env=True, SEATREC_TEE_DIR=str(tee_dir))
+        self.start()
+        s = json.loads((self.run_dir / "alpha.settings.json").read_text())
+        self.assertIn(str(kit_dir), s["statusLine"]["command"])
+        data = self.tmp / "status.json"
+        data.write_text(t1.status_json())
+        hook_in = self.tmp / "hook.json"
+        hook_in.write_text(json.dumps({"session_id": t1.SID_A, "hook_event_name": "Stop"}))
+        self.assertEqual(self.in_cli(self.fifo, "%s < %s > /dev/null" % (s["statusLine"]["command"], data)), 0)
+        self.assertEqual(self.in_cli(self.fifo, "%s < %s" % (s["hooks"]["Stop"][0]["hooks"][0]["command"], hook_in)), 0)
+        self.assertEqual(self.part("alpha", "runtime")["fields"]["state"]["value"], "idle")
+        p = self.kit("layout.sh", "alpha", pane, env=env, kit_dir=kit_dir)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        rp = self.relay_pane(pane)
+        self.wait(lambda: "alpha gen 1" in self.screen(rp), "the relay's render")
+        cpane, _ = self.codex_window(kit_dir=kit_dir, bytecode_env=True)
+        p = self.kit("bind.sh", "codex-sample", cpane, "--cli", "codex", env=env, kit_dir=kit_dir)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        p = self.kit("teardown.sh", env=env, kit_dir=kit_dir)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual([str(x) for x in tool.rglob("__pycache__")] + [str(x) for x in tool.rglob("*.pyc")], [])
+        # every file the kit wrote in the run folder is 0600, every folder 0700
+        files = [f for f in self.run_dir.rglob("*") if f.is_file()]
+        self.assertGreaterEqual(len(files), 4)  # settings, receipt, kit.made.undone.*, tee inputs
+        for f in files:
+            self.assertEqual(f.stat().st_mode & 0o777, 0o600, f)
+        for d in [self.run_dir] + [d for d in self.run_dir.rglob("*") if d.is_dir()]:
+            self.assertEqual(d.stat().st_mode & 0o777, 0o700, d)
 
     def test_the_kit_never_acts_without_its_session(self):
         env = dict(self.kenv, SEATREC_TMUX_SOCKET=str(self.tmp / "nothing-here"))

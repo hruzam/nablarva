@@ -6,7 +6,7 @@
 # In order:
 #   1. stty sane (kit fix: a CLI ended by a signal leaves the terminal broken). Then the run folder, and the start
 #      receipt in it: start-receipt.log, ordered lines "<UTC, ms> <seat> <pane> pid=<pid> <event>": begin → checks
-#      passed → bind (its output, with the generation) → cli (the absolute path `command -v claude` resolves) →
+#      passed → bind (its output, with the generation) → env (NO_COLOR unset for the CLI) → cli (the absolute path `command -v claude` resolves) →
 #      version (that path's --version, at most 5 s; a failure is written, not fatal) → exec (the exact line). A
 #      refusal is the block's last line.
 #   2. Refuses unless $TMUX_PANE is <pane>, the pane is on the named server (-L sandbox-server, or
@@ -31,17 +31,12 @@ set -u
 # The pane's own process (parent: the tmux server)? Then a refusal hands the pane back to a shell, never closes it.
 own_process=0
 case "$(cat "/proc/$PPID/comm" 2>/dev/null)" in tmux*) own_process=1 ;; esac
-RECEIPT=
-receipt() {  # receipt <event> <detail> — one timed line in the run folder's start-receipt.log
-  [ -n "$RECEIPT" ] || return 0
-  printf '%s %s %s pid=%s %s: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)" "${seat:--}" "${pane:--}" "$$" "$1" "$2" \
-    >> "$RECEIPT" 2>/dev/null
-}
 refuse() {
   receipt REFUSED "$1"
   printf 'start-claude: REFUSED: %s\n' "$1" >&2
   if [ "$own_process" = 1 ]; then
     printf 'start-claude: nothing started; this pane now runs %s\n' "${SHELL:-/bin/sh}" >&2
+    umask "$KIT_CALLER_UMASK"
     exec "${SHELL:-/bin/sh}"
   fi
   exit 1
@@ -49,8 +44,7 @@ refuse() {
 
 seat=${1-} pane=${2-}
 run_dir
-RECEIPT="$RUN_DIR/start-receipt.log"
-( umask 077; : >> "$RECEIPT" ) && chmod 600 "$RECEIPT" || refuse "cannot write the receipt $RECEIPT"
+open_receipt
 receipt begin "start-claude.sh $(printf '%q ' "$@")"
 [ $# -eq 2 ] || refuse 'usage: start-claude.sh <seat> <pane>'
 valid_seat "$seat" || refuse "bad seat name '$seat' (a-z 0-9 . -)"
@@ -86,7 +80,7 @@ fi
 receipt "checks passed" "server $SERVER_SOCKET, pane $pane pid $P_PID in window $P_WIN ($KIT_WINDOW of $KIT_SESSION), command $P_CMD; R ${refresh}s, declared $((2 * refresh))s; state dir ${state_dir:-(default)}; tee dir ${tee_dir:-(none)}"
 
 settings="$RUN_DIR/$seat.settings.json"
-"$PYTHON" -I - "$KIT_DIR/claude.settings.template.json" "$settings.tmp" "$refresh" "$PYTHON" "$WRITER" \
+"$PYTHON" -I -B - "$KIT_DIR/claude.settings.template.json" "$settings.tmp" "$refresh" "$PYTHON" "$WRITER" \
   "$KIT_DIR/statusline.sh" "$state_dir" "$tee_dir" "$KIT_DIR/tee.py" <<'PY' || refuse "cannot render $settings"
 import json, os, shlex, sys
 tpl, out, refresh, python, writer, statusline, state_dir, tee_dir, tee = sys.argv[1:10]
@@ -95,7 +89,7 @@ env = "".join("%s=%s " % (k, q(v)) for k, v in (("SEATREC_STATE_DIR", state_dir)
 subs = {"@PYTHON@": q(python), "@WRITER@": q(writer),
         "@STATUSLINE@": q(statusline), "@DECLARED@": str(2 * int(refresh)),
         "@ENV@": ("env " + env) if env else "",
-        "@HOOK@": ("%s %s hook hook" % (q(python), q(tee))) if tee_dir else ("%s %s hook" % (q(python), q(writer))),
+        "@HOOK@": ("%s -B %s hook hook" % (q(python), q(tee))) if tee_dir else ("%s -B %s hook" % (q(python), q(writer))),
         "@REFRESH@": refresh}
 
 def fill(v):
@@ -132,7 +126,7 @@ check_server
 check_pane "$pane"
 [ "$P_PID" = "$$" ] || refuse "pane $pane changed its process"
 
-bind_out=$("$PYTHON" "$SEATREC" bind "$seat" --socket "$SERVER_SOCKET" --pane "$pane" --cli claude 2>&1)
+bind_out=$("$PYTHON" -B "$SEATREC" bind "$seat" --socket "$SERVER_SOCKET" --pane "$pane" --cli claude 2>&1)
 bind_rc=$?
 printf '%s\n' "$bind_out"
 bind_line=$(printf '%s' "$bind_out" | tr '\n' ' ')
@@ -141,6 +135,16 @@ gen=$(printf '%s' "$bind_out" | sed -n 's/^bound .* generation \([0-9][0-9]*\) t
 receipt bind "rc 0, generation ${gen:-?}: $bind_line"
 
 printf 'start-claude: seat %s bound to pane %s on %s; starting claude with %s\n' "$seat" "$pane" "$SERVER_SOCKET" "$settings"
+# The CLI's environment: NO_COLOR, if a server's inherited environment carries it, would strip the CLI's colours and
+# blind pane-look (run 1). Unset for the CLI, said in the receipt. The caller's umask comes back too.
+if [ -n "${NO_COLOR+x}" ]; then
+  receipt env "NO_COLOR unset for the CLI (it was set to '$(printf '%s' "$NO_COLOR" | LC_ALL=C tr -cd '[:print:]' | cut -c1-40)')"
+  unset NO_COLOR
+else
+  receipt env "NO_COLOR unset for the CLI (it was not set)"
+fi
+umask "$KIT_CALLER_UMASK"
+
 # The CLI this exec will run, by path and version (a pane's rc can rewrite PATH). A failed look is written, not fatal.
 cli_path=$(command -v claude)
 receipt cli "${cli_path:-(not found)}"

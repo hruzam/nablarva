@@ -19,7 +19,8 @@ Python 3 standard library only, plus the `tmux` binary.
 The record lives in `~/.local/state/nablarva/seats/`. `SEATREC_STATE_DIR` overrides it, and the tests always set
 it. The directory is mode 0700 and every file 0600. None of it is ever in Git.
 
-- `<seat>.runtime`: written by the seat's own CLI glue.
+- `<seat>.runtime`: written by the seat's own CLI glue. Only a Claude seat has one. A Codex seat is an owned part
+  only (contract §8).
 - `<seat>.owned`: written by the roster maintainer through `bind` and `state-set`.
 - `<seat>.lock`: the seat's one lock. Only `bind` creates it.
 
@@ -61,11 +62,15 @@ seatrec.py read <seat> [--expect-gen N] [--json]
   - **Refuses** when the pane's current command already is that CLI. Bind first, then `exec` the CLI in that pane,
     so the CLI's pid is the pane's `pane_pid`.
   - **Refuses** a dead pane (`#{pane_dead}`, kept by `remain-on-exit`). Respawn it first, then bind.
-  - Starts generation previous + 1 in both parts. It records `bound_at`, plus `prev_generation` and `retired_at`
-    when a previous generation exists.
+  - Starts generation previous + 1. It records `bound_at`, plus `prev_generation` and `retired_at` when a previous
+    generation exists.
   - Writes the owned part's checked binding `binding.{host,socket,pane,pane_pid,cli}`. It creates the owned part if
     it is absent.
-  - The runtime part is replaced by a bare header. Nothing of the retired generation survives, the latch included.
+  - `--cli claude`: the runtime part is replaced by a bare header. Nothing of the retired generation survives, the
+    latch included.
+  - `--cli codex`: no runtime part is written. One left from an earlier generation (for example a seat rebound from
+    Claude to Codex) is retired by **removing** it, so nothing of it can look current. Its generation lives on in
+    the owned part.
   - In the owned part, `carrier.*`, `binding.native_id` and `binding.checked_at` are cleared. `caption.*`, `task`,
     `msg_state`, `wake_mode`, `timer_*` and `deferral` stay, with their original times.
   - Sets `@seat_name` and `@seat_generation` on the pane. Everything runs under the seat lock, so a reader never
@@ -109,7 +114,7 @@ seatrec.py read <seat> [--expect-gen N] [--json]
 | `pane absent` | The tmux lookup succeeded, but it did not resolve to the seat's pane. Either the pane is gone, or it is dead and kept by `remain-on-exit` (detail `pane dead: …`), or it has another `pane_pid` (respawned), or it runs another command than the CLI, or it carries another seat's name. |
 | `tmux call failed` | The tmux call failed. The detail gives the stage (`list-panes`) and tmux's own text, unparsed. |
 | `glue silent` | A runtime field is older than its own producer's declared refresh (strictly past it, with no grace). A hook (`refresh: event`) never goes silent by age. A fresh hook never refreshes status-line fields. Also used for a Claude seat with no publication yet in this generation. |
-| `runtime unavailable` | No runtime producer exists for the CLI. That means Codex in this version. |
+| `runtime unavailable` | No runtime producer exists for the CLI. That means Codex in this version. Such a seat is read from its owned part alone, so any runtime file is ignored, and it never reads `glue silent`. Its liveness still comes from the process. |
 | `identity unconfirmed` | No record at all, no owned part, no checked binding, a latched `identity_conflict`, neither a pinned nor a checked native id, or the two disagree. |
 | `unnamed` | No record has this name, or the recorded pane carries no `@seat_name`. |
 | `rebound` | `--expect-gen` differs from the current generation, or the pane carries another `@seat_generation`. |
@@ -200,6 +205,8 @@ roster maintainer:
   with its age.
 - The own-seat refusal in `state-set` is a guard on `$TMUX`/`$TMUX_PANE`, not a security boundary.
 - Codex has no runtime producer in this version: its record is the owned part only, read as `runtime unavailable`.
+  The writer refuses every runtime publication for a seat whose owned part says `binding.cli` = codex. The glue
+  never creates a runtime part in any case; only `bind --cli claude` does.
 - One host. Cross-host lookup is later.
 
 ## Relay pane (piece 2)
@@ -259,9 +266,16 @@ server-wide.
 | `kit/tee.py <producer> [--display] <glue args…>` | The producers' wrapper. It reads stdin whole. When `$SEATREC_TEE_DIR` is set, it appends one JSON line `{"at": "<UTC, ms>Z", "producer", "args", "raw"}` to `$SEATREC_TEE_DIR/inputs.jsonl` (directory 0700, file 0600, under `flock`). Then it runs the glue as a foreground child with the same bytes. Unset: no tee, nothing written. Always exits 0. |
 | `kit/layout.sh <seat> <claude-pane>` | Splits a 3-row relay pane under the Claude pane (`split-window -v -l 3 -d`, so the CLI keeps focus). The pane runs `relay.py <seat> --expect-gen <current>`. Refuses unless the pane runs `claude`, carries `@seat_name <seat>`, and the reader finds `<seat>` on that pane at the pane's own `@seat_generation`. Sets the Claude pane's own `remain-on-exit on`, so an `/exit` leaves the pane dead and kept for respawn.sh. It resizes no window and does not touch `window-size`. |
 | `kit/respawn.sh <seat> <pane>` | For a restart in the same pane. Refuses unless the pane is on the named server in window `claude-sample` of session `sandbox`, `kit.made` holds `bound <seat> <pane>`, and the pane is dead (`pane_dead` = 1). Then `respawn-pane -t <pane>` with the shell and nothing else: no bind and no CLI. The shell is the pane's own when it was made with no command, else the server's `default-shell`. The start is typed again after it. |
+| `kit/bind.sh <seat> <pane> --cli codex\|claude` | For a seat the kit does not start itself (the Codex sample), run from the operator's or the head's shell **before** that CLI starts. It makes the same target checks: the named server, the pane in the CLI's sample window of session `sandbox` (`codex-sample` for codex, `claude-sample` for claude) by window id, and the CLI not yet running. It records `bound` and the pane's earlier `@seat_*` in `kit.made`, runs `seatrec.py bind`, and writes one `bind.sh` receipt line (or `REFUSED`). It starts nothing. |
 | `kit/teardown.sh` | Undoes exactly what `kit.made` lists, last line first. See below. |
 | `kit/kitlib.sh` | Shared checks, sourced by the kit's scripts. |
 
+- **No bytecode:** every python call the kit makes runs with `-B`: the bind, the reader in layout.sh, the relay pane,
+  the settings render, the rendered glue commands, and `tee.py`'s glue. `toolbox/seatrec/.gitignore` keeps
+  `__pycache__/` out of Git in any case.
+- **Modes:** the kit runs under `umask 077`, so every file it writes in the run folder (`kit.made`, the receipt, the
+  rendered settings, tee files) is 0600 and every folder 0700. start-claude.sh puts the caller's umask back before
+  `exec claude` and before a refusal's shell.
 - **Run folder:** private and outside Git: `$SEATREC_KIT_RUN`, else `${XDG_CACHE_HOME:-~/.cache}/nablarva/seatrec-kit`.
   Mode 0700. The kit refuses a run folder inside a Git work tree. It holds `<seat>.settings.json` (0600) and the
   record `kit.made`.
@@ -277,8 +291,10 @@ server-wide.
 - **Start receipt:** start-claude.sh appends to `start-receipt.log` in the run folder (0600). Each line has the form
   `<UTC, ms> <seat> <pane> pid=<pid> <event>: <detail>`, and the events come in order: `begin`, `checks passed`
   (server, pane, pid, window, R and the declared refresh, the state and tee dirs), `bind` (rc, generation, bind's own
-  line), `cli` (the absolute path `command -v claude` resolves), `version` (that path's `--version`, at most 5 s; a
-  failure is written as `failed (rc N): …` and the start goes on), `exec` (the exact line). A refusal is a block's last
+  line), `env` (`NO_COLOR` unset for the CLI, and whether it was set: a server's inherited `NO_COLOR` strips the
+  CLI's colours and blinds pane-look), `cli` (the absolute path `command -v claude` resolves), `version` (that path's `--version`, at most 5 s; a
+  failure is written as `failed (rc N): …` and the start goes on), `exec` (the exact line). bind.sh writes one `bind.sh` line (rc, generation, CLI, pane, pid, window,
+  bind's own line) or `REFUSED: bind.sh: …`. A refusal is a block's last
   line, `REFUSED: <reason>`. A restart appends a new block.
 - **`SEATREC_STATE_DIR`:** when the start has it (an absolute path), start-claude.sh exports it to the CLI and also
   writes `env SEATREC_STATE_DIR=<dir>` into every glue command of the rendered settings, so the record lands there
@@ -288,8 +304,8 @@ server-wide.
 
   | line | written by | teardown.sh does |
   |---|---|---|
-  | `bound <seat> <pane>` | start-claude.sh, before the bind | Nothing; respawn.sh reads it. |
-  | `seatopt <pane> <@seat_*> <had> <prev>` | start-claude.sh, before the bind | Puts back the pane option that was there before, or unsets it. No `@seat_*` is left behind. |
+  | `bound <seat> <pane>` | start-claude.sh or bind.sh, before the bind | Nothing; respawn.sh reads it. |
+  | `seatopt <pane> <@seat_*> <had> <prev>` | start-claude.sh or bind.sh, before the bind (a bind.sh pane may sit in `codex-sample`) | Puts back the pane option that was there before, or unsets it. No `@seat_*` is left behind. |
   | `paneopt <pane> remain-on-exit <had> <prev>` | layout.sh, before it sets the option | Puts back the Claude pane's own `remain-on-exit`, or unsets it. A pane already dead stays dead: run respawn.sh first if the pane should keep a shell. |
   | `winsize <window> <w> <h> <had> <prev>` | layout.sh, before anything changes | If the window's size changed, **first** `resize-window` back. **Then** it puts back or unsets the window's own `window-size`. Unsetting it alone does not resize a window with no client, and `resize-window` itself sets `manual`. |
   | `pane <relay> <window> <claude-pane> <seat>` | layout.sh, right after the split | Runs `kill-pane`, only while the pane is still in that window, the window is still ours, and its start command is `relay.py <seat>`. |
