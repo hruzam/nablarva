@@ -16,12 +16,15 @@ scrollback, per-CLI metadata (model/effort · CWD · context left · session nam
 transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ agent delivery.
 
 ## Open
-- [x] X1 `session-window-X1-surface` — gate met: **GO** (majkee 2026-12-07, `raw/decision.majkee.gate.2026-12-07.md`), helper code in `toolbox/`, deployed glue only through ia-sync · packet `session-window-X1-surface/packet.status-surface.2026-12-07.md` (witnessed; real audit "ready") · not pruned (decisions, section 20) · STATUS: `.dev/session/session-window-X1-surface/STATUS.md`
+- [x] X1 `session-window-X1-surface` — gate met: **GO** (majkee 2026-12-07, `raw/decision.majkee.gate.2026-12-07.md`), helper code in `toolbox/`, deployed glue only through ia-sync · off the router 2026-12-08 (guides `0a5a126`: closed = off `pulse.md`; closed before the closing-snapshot rule, so none owed) · packet `session-window-X1-surface/packet.status-surface.2026-12-07.md` (witnessed; real audit "ready") · not pruned (decisions, section 20) · STATUS: `.dev/session/session-window-X1-surface/STATUS.md`
+- [ ] Holder **majkee**: keep or remove the X1 Claude sample's trust entry in `~/.claude.json` (X1 packet, "For Majkee")
+- [ ] Holder **the X2 head** (kit fix in its build) — or **majkee** typing `stty sane` there: the test server's `%0`
+  (window `codex-sample`) has a broken terminal (`-opost -isig`, read 2026-12-07 12:56 UTC) after a signal-ended Codex
 - [ ] Next, a new session: the build — first the seat-record contract (eSharp seam page, sections 3 and 6), then the source and the relay pane under Claude; Codex's relay after its own check; title and notice row later, compact
 - [x] The sandbox release for X1 — given 2026-12-07 as a standing developer loop (`session-window-X1-surface/raw/decision.majkee.release.2026-12-07.md`)
 - [x] First probe, carried into X1: done — multiline is real; the deployed script prints one line and the cut is per line at the width (packet C1, C2, C5)
 - [ ] Organ seam with ovitmugen: which part extends ovitmugen (`~/ia-sync/zsh/session/ovitmugen.*`, bed `ovitmugen-01-basement`) and which stays a separate helper — the X0 substrate names ovitmugen's fixed panes as the "cage" complaint
-- [ ] Home of the helper — code: `toolbox/` (majkee 2026-12-07); its `scheme-*.json` files and the readiness reader's home (pane-look) still open
+- [x] Home of the helper — code: `toolbox/`; the readiness word: `pane-look` (majkee 2026-12-07, "GO, helper in toolbox, readiness word in pane-look" — eSharp decisions, section 23; notice e28). Its `scheme-*.json` files: open, if ever needed
 - [ ] Other hosts: office/monitor not probed; home tmux comfort profile never loaded on office
 - [ ] Deferred here from the relay line (Majkee 2026-11-21 and 2026-11-22): the friendly reminder — a chess clock the operator can inspect, extend, pause and reset, with the helper window as its surface and workflow state shown apart from terminal output. Not built, not released, no owner until this line's group has its own lead. Definition and his words: `relay-X0-carryover/goals/G10.friendly-reminder.md` · `relay-X0-carryover/raw/decision.majkee.walkthrough.2026-11-21.md` (T6, T11) · `relay-X0-carryover/raw/decision.majkee.walkthrough-2.2026-11-22.md` (S5)
 - [ ] Parked: zero-pane read mode (transcripts + `capture-pane`) · vendor adapters for Codex metadata. (The second tmux status row is no longer parked: it is one of the three routes X1 tries.)

@@ -88,11 +88,6 @@
     obligations of one recommended next experiment.
   - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/terminal-workspace-X0-approaches/STATUS.md`
 
-- `session-window-X1-surface`
-  - gate: **met — GO** (majkee 2026-12-07; `raw/decision.majkee.gate.2026-12-07.md`) on the witnessed status-surface packet
-    `packet.status-surface.2026-12-07.md`. The build is a new session; the bed stays (no pruning).
-  - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X1-surface/STATUS.md`
-
 - `architecture-X2-goal-plan`
   - gate: Majkee records his countersignatures or STOP on one fixed GOAL plan in this bed. The plan says, for every bed
     open in pulse.md on 2026-11-27, whether it is entered, merged or proposed for his STOP; and for relay tests, the
