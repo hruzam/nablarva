@@ -48,3 +48,7 @@
 ## Suggested route
 
 Recommend it as an **optional** practice now. Put it in `docs/team-kit.md` only after a second team has used it and answered the end question; one instance is not a pattern.
+
+## Addendum — Majkee, 2026-12-08 (after the bed commit)
+
+The cache and its entry card are **working files**, local to one computer; `.gitignore` excludes `CACHE.*.md` on purpose. Anything still open in a cache when a session closes, hands over or is reincarnated goes **into the line ledger as unfinished business**. The ledger is the durable carrier; the cache is not.

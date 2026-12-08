@@ -24,9 +24,11 @@ start with `~`.
 - **decide and do** — a reversible fix inside your own assigned scope: do it, verify it, report the diff or commit to
   your head. No consult chain for it. Ownership changes and cross-track work still go through their owners · Majkee
   2026-12-08 ("we are developers, not bureaucrats"), `.dev/session/team-sitting-X1-brainstorm/SITTING.md` §C rank 0 · `wake`
-- **git operations** — a seat that cannot commit hands the exact paths and the commit message to the team's git holder:
-  the seat named for git in the bed's `RUNBOOK.md` (any runtime; Team-X today: `cartan-head`). None named: ask your head ·
-  Majkee 2026-12-08, same source · `wake`
+- **git operations** — a seat that cannot commit hands the exact paths and the commit message to the supervisor of the
+  repository it works in, chosen by working directory: nablarva → `supervisor-nabl`; `~/ia-sync` (any bash, git, push)
+  → `supervisor-sync`. Any agent may ask them directly. A bed's `RUNBOOK.md` may name another git seat for its own work ·
+  Majkee 2026-12-08 in hemisphere-c's pane ("supervisors are asked freely by agents"; "What ever is bash, git->push,
+  should go to %60"), superseding "Team-X today: `cartan-head`" from the sitting · `wake`
 
 ## Scripts and tools
 
@@ -56,6 +58,10 @@ pointer (relay ledger, Standing) · `before: running, moving or retiring a scrip
   custody, relay head pointers · `on-order`
 - **retired or lost** (#1–#2, #45–#48, #50–#51) — the register's rows · relay head · `on-order`
 - **`sbx`** (#49) — see Test places and second logins.
+- **editor-pin** — Sublime line and range pins for agents, `toolbox/editor-pin/` (README first; live store
+  `~/.wires/pins.jsonl`; host install by ia-sync recipe `install-pkgs/editor-pin-sublime.md`, 1.3 on home) · built
+  2026-12-08 by hemisphere-c's side task (`.dev/session/team-X2-roster/raw/TASK.editor-pin-range-and-path.2026-12-08.md`);
+  maintainer **open** · `before: changing, deploying or reading pins`
 - **project organs in `toolbox/`** (not team kit): `toolbox/termbrana/`, `toolbox/sublime-observer/` (READMEs) ·
   **open** (sublime-observer: its line ledger names no owner) · `before: working on that organ`
 - **Nablarva installation check** — [docs/installation-check.md](installation-check.md) · team-X head custodian ·

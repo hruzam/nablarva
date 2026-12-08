@@ -96,3 +96,9 @@ Proposed addition to `docs/team-kit.md` §Scripts and tools, beside the "project
 - **Receipt:** `installed.json` `editor-pin-sublime = 1.3` (11:09:54Z).
 - **Journal:** ia-sync `79956e3`.
 - **Lesson:** a plugin helper imported as a top-level module survives Sublime's reload. 1.3 reloads it itself; upgrading from 1.2 needed a restart once.
+
+### Unfinished business (for the ledger)
+
+- **Do not repoint yet:** `~/ia-sync/install-pkgs/sublime-keymap.md` and `markdown-preview-settings.md` still read `applications-in-common/experiments/editor-pin-sublime/`, and both have `hosts: home office`.
+  - The office's nablarva checkout has **no** `toolbox/editor-pin/` yet (checked over ssh on 2026-12-08), so repointing now would break office installs.
+  - **Order:** office pulls nablarva (≥ `3ffcecf`) → repoint `src-root` and paths in both recipes (the toolbox copies are identical, except keymap L140 `~/.wires`) → bump versions → only then may the factory folder be retired.
