@@ -21,6 +21,13 @@ One line per asset: **what it is** — home · owner (or **open**) · read tag. 
 applies; the rules live in the homes, not here. Paths start at the repo root `~/unikuklatrix/nablarva/` unless they
 start with `~`.
 
+- **decide and do** — a reversible fix inside your own assigned scope: do it, verify it, report the diff or commit to
+  your head. No consult chain for it. Ownership changes and cross-track work still go through their owners · Majkee
+  2026-12-08 ("we are developers, not bureaucrats"), `.dev/session/team-sitting-X1-brainstorm/SITTING.md` §C rank 0 · `wake`
+- **git operations** — a seat that cannot commit hands the exact paths and the commit message to the team's git holder:
+  the seat named for git in the bed's `RUNBOOK.md` (any runtime; Team-X today: `cartan-head`). None named: ask your head ·
+  Majkee 2026-12-08, same source · `wake`
+
 ## Scripts and tools
 
 The numbered register is the home of every script: `.dev/session/relay-X.scripts.md` · the relay head maintains the
