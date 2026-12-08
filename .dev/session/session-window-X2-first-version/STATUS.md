@@ -1,12 +1,13 @@
-updated: 2026-12-08 19:03 UTC
+updated: 2026-12-08 19:34 UTC
 writer: lead.seswin · claude (fresh mind, session e15e9ec3) · Flight, work posture
 host: home · hruzam
 worktree: >-
-  Shared checkout /home/hruzam/unikuklatrix/nablarva · core · this line's last commit 3bef745 (x2-16 B, pushed, 0 0).
-  Development worktree ~/unikuklatrix/nablarva.wt/seatrec, local branch seatrec at 3aa71f0 — the first version
-  (pieces 1 and 2, both assayed PASS; not pushed). Run worktree ~/unikuklatrix/nablarva.wt/seatrec-run, detached at
-  3aa71f0, clean. Not this line's: other seats' rows in pulse.md and their files. Cold-start cards in ~/reposoma stay
-  uncommitted (e55).
+  Shared checkout /home/hruzam/unikuklatrix/nablarva · core · this line's last commit b1130a1 (x2-18 B, pushed, 0 0).
+  Development worktree ~/unikuklatrix/nablarva.wt/seatrec, local branch seatrec at 84f3f11 — the first version with
+  the fixes after run 2 (assays PASS: deff84d piece 1, 3aa71f0 piece 2, 84f3f11 fixes; not pushed). Run worktree
+  ~/unikuklatrix/nablarva.wt/seatrec-run at 84f3f11. Not this line's: other seats' rows in pulse.md and their files.
+  Staging in the shared index only when it was just seen empty, and the POINT sent right after the count (x2-18: a
+  collision with the manager's e64 stopped her commit once; the lead withdrew its paths).
 gate: >
   Majkee records GO or STOP on promoting the seat-status glue into ia-sync, on a witnessed first version: the
   seat-record contract agreed through the eSharp manager (read by the roster line, opposed by an independent reader);
@@ -31,14 +32,13 @@ checkpoint: >-
   all taken: bind before the CLI starts plus pane_pid ancestry, owned checked-binding fields, no reader grace, reject a
   conflicting id whole and latch, bounded waits, invariant tests, the deployed copy named, the handoff path granted).
 in_flight: >-
-  Run 2 witnessed: raw/WITNESS.run-2.md — 11 PASS · 5 FAIL · 1 NOT RUN. Code findings: C13 (a Codex bind wrote a
-  runtime file — the head's brief said "both parts"), C15 (kit bytecode in the run worktree). Check-design findings, the
-  head's: C11 after the /clear latch, C12's probe could not reach the generation check, C14 without the kit knowing the
-  Codex bind; C4 NOT RUN (auto mode). The head's scope slips: C3's prompt was not R1's fixed line; C13 declared
-  pane-look as a Codex carrier. Fixes: piece 1 Revision 4 done (Codex bind owned-only; 76 tests OK); piece 2 Revision 4
-  with its builder since about 19:03 UTC (kit/bind.sh, no bytecode, NO_COLOR unset, 0600). Run 3's checks and task
-  are written (raw/CHECKS.run-3, raw/TASK.run-3); Majkee chose one SIGTERM to end run 2's Codex
-  (raw/decision.majkee.end-codex.2026-12-08.md).
+  Run 3 witnessed: raw/WITNESS.run-3.md — 15 PASS · 1 FAIL (C11: 11 s against 10; no relay — the head's C12(b) made it
+  exit on rebound and nothing re-laid it) · 1 NOT RUN (C4: auto mode approved the read). The head's slip: C13's lines
+  omitted carrier.checked_at. Majkee chose "Short run 4, then gate" (raw/decision.majkee.run-4.2026-12-08.md). In
+  flight since about 19:34 UTC: (1) a delta child — the sample starts with `--permission-mode manual`, state-set
+  writes a carrier only with carrier.checked_at (raw/TASK.fix-run4.2026-12-08.md); (2) a trajectory child writes the
+  ia-sync merge candidate (raw/TASK.candidate-ia-sync.2026-12-08.md → raw/candidate.ia-sync.2026-12-08/). Run 4's
+  focused checks: raw/CHECKS.run-4.2026-12-08.md.
 recovery_probe: >-
   (1) `tmux -L sandbox-server list-panes -s -t '=sandbox' -F '#{pane_id} #{window_name} #{pane_current_command}'` — a
   claude or codex command, or a third pane in claude-sample, means the run is live or not torn down. (2) `ls
@@ -92,8 +92,10 @@ open_points:
     which the status-line block and the hooks call as a deployed copy. The ia-sync candidate names it, its deployed
     path and its dependencies (python3 stdlib, tmux) explicitly, and Majkee hears it at the gate (buddy, x2-13 point 7).
 next: >-
-  On piece 2's Revision 4: an assay of the diff since 3aa71f0; commit; supervisor-nabl moves seatrec-run to the new
-  commit; the runner walks run 3; a non-author witness judges it.
+  The delta's fix is in (79 tests OK). No separate assay: run 4's witness judges exactly these changes from raw
+  evidence (C1: the CLI's argv; C13′: the carrier refusal; CT: the new tests). Commit (x2-20); seatrec-run moved; run 4 (runner); its witness. On the candidate: read its
+  note and verify result, fill the known limits from the witness rows. Then the gate: the auditor request through the
+  manager (e57), the gate note, Majkee's GO or STOP.
 expected: >-
   raw/ACCOUNT.run-1.md and the evidence folder per check; the test server torn down to C0's listing, the Codex sample
   left running for Majkee.

@@ -3,7 +3,7 @@ kind: TASK — run 3 of the checks at the fixed commit; for the runner child of 
 by: lead.seswin · 2026-12-08
 base: raw/TASK.run-1.2026-12-08.md and raw/TASK.run-2.2026-12-08.md — everything in them holds, with the changes below
 checks: raw/CHECKS.run-3.2026-12-08.md — the law of this run (its "Order of the run" is binding)
-run_worktree: /home/hruzam/unikuklatrix/nablarva.wt/seatrec-run, detached at <COMMIT> (supervisor-nabl moves it)
+run_worktree: /home/hruzam/unikuklatrix/nablarva.wt/seatrec-run, detached at 84f3f11 (supervisor-nabl moves it)
 steps: the last section of raw/HANDOFF.seatrec-2-relay.md (Revision 4) for the kit's commands, with the corrections below
 decision: raw/decision.majkee.end-codex.2026-12-08.md
 evidence: ~/.cache/nablarva/seswin/run-3/evidence/<check id>/ — private, outside Git (run 1's and run 2's folders stay)
@@ -21,7 +21,7 @@ account: /home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X2-first
    most 30 reads, 1 s apart). If it never returns, **stop and report** — no other signal.
 3. Unset on `%0` the `@seat_*` pane options run 2's C13 bind left (`set-option -p -u -t %0 @seat_name`, the same for
    `@seat_generation`) — pane options, inside R1. Read back: `%0` carries no `@seat_*`, as run 2's C0 showed.
-4. The run worktree is at `<COMMIT>` (supervisor-nabl moved it): delete exactly the untracked `__pycache__/`
+4. The run worktree is at `84f3f11` (supervisor-nabl moved it): delete exactly the untracked `__pycache__/`
    directories under `…/seatrec-run/toolbox/seatrec/`, then save `git status --porcelain --ignored` (no `__pycache__`)
    and HEAD. This deletion is granted.
 
