@@ -34,6 +34,10 @@ _here = _os.path.dirname(_os.path.abspath(__file__))
 if _here not in _sys.path:
     _sys.path.insert(0, _here)
 import pin_core
+# pin_core is imported as a top-level module, so Sublime's own plugin reload never refreshes it.
+# Reload it here so an updated pin_core.py takes effect without restarting Sublime.
+import importlib as _importlib
+pin_core = _importlib.reload(pin_core)
 
 
 # ── plugin-level state ─────────────────────────────────────────────────────────
