@@ -1,18 +1,18 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 11:31 UTC
+as_of: 2026-12-08 11:37 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 11:31 UTC
+# Last state per working group — 2026-12-08 11:37 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **Who commits in `~/reposoma`?** You named a supervisor per working directory (nablarva → `supervisor-nabl`, ia-sync → `supervisor-sync`); reposoma has none. Today's cold-start card for X2 sits there uncommitted, beside the manager's own from November. Home has them on disk; office and monitor do not.
+- [ ] **May any seat commit its own files in `~/reposoma` through its own `delta` child?** You gave the guides seat that route ("delta\vector->git->push", since no Codex runs in that directory) for its own paths. Two cold-start cards of other seats sit there uncommitted — today's for the window build, the manager's from November. Home has them on disk; office and monitor do not.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
-- [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. Already yours and in: `flag.md` as the fallback where a project has no line ledger; the light harvest. Still open with it: whether the bus kinds `notice` / `note` / `consult` are allowed.
+- [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
@@ -47,6 +47,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **Done:** the no-pruning rule is in the guides (reposoma `0a5a126`). The agol harvest is taken out of the closing rule, quoting your own sentence (working tree, not committed yet).
 - **Done 2026-12-08:** the **provisional last phase** is published (reposoma `b3b4f95`, then `33cb75a` + `0a8f513`): 1 promote the results · 2 promote the observations · 3 clean the ledger — a surviving duty gets a row with a named holder; **the light harvest: one line per closed session in the ledger's `## Carry` section**; no line ledger → `flag.md` · 4 close the STATUS, `checkpoint: concluded — <sentence> · <pointer>` · 5 off the router · 6 the closing commit through a committer (now `git fetch` + `merge --ff-only`). No agol harvest, no prune.
 - **The manager is a coordinating reader of the `## Carry` sections**; no ledger on its lines has one yet.
+- **Keeps a team cache** on your word (`~/.cache/nablarva/guides/CACHE.team.md`); its entry card borrows space in the manager's folder (`eSharp/CACHE.guides.pointer.md`), since reposoma has no bed for it.
 - **Told once** (`eSharp/_bus/44.manager.notice.md`): lead.seswin (X1's router row and a late snapshot are its choice), Cartan, Hemisphere.
 - **Agreed as the manager's own experiment (your "1. agree", 2026-12-08):** no orchestrator agent definition yet; a brief for the seat at its next clear, and a data list in `eSharp/observations.manager.2026-11-22.md`.
 
