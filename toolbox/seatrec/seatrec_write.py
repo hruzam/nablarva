@@ -231,15 +231,18 @@ def tmux_env():
 
 
 def pane_seat(socket_path, pane, timeout):
-    """(name, generation) from the pane's own options; name '' when the pane carries none."""
+    """(name, generation) from the pane's own options; name '' when the pane carries none. A dead pane (kept by
+    remain-on-exit) is refused: nothing should publish from it, so fail closed."""
     ok, out, text = tmux(socket_path, ["display-message", "-p", "-t", pane,
-                                       "#{pane_id}\t#{@seat_name}\t#{@seat_generation}"], timeout)
+                                       "#{pane_id}\t#{pane_dead}\t#{@seat_name}\t#{@seat_generation}"], timeout)
     if not ok:
         raise Refused("tmux display-message failed: %s" % text)
     parts = out.rstrip("\n").split("\t")
-    if len(parts) != 3 or parts[0] != pane:  # tmux answers for another pane when the target is gone
+    if len(parts) != 4 or parts[0] != pane:  # tmux answers for another pane when the target is gone
         raise Refused("tmux did not resolve pane %s" % pane)
-    name, gen = parts[1], parts[2]
+    if parts[1] != "0":
+        raise Refused("pane dead: %s" % pane)
+    name, gen = parts[2], parts[3]
     if not name:
         return "", None
     if not NAME_RE.match(name):

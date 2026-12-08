@@ -1,0 +1,40 @@
+{
+  "// template": "seatrec kit. start-claude.sh renders it into the private run folder: PYTHON, WRITER, STATUSLINE become this worktree's absolute paths (shell-quoted); REFRESH is refreshInterval R in seconds; DECLARED is the refresh the status line declares to the record, 2R (it includes the producer's own jitter: wrapper run time, Claude's debounce; the reader keeps no grace, contract 5); ENV is 'env SEATREC_STATE_DIR=<dir> SEATREC_TEE_DIR=<dir> ' with whichever of the two the start had, else empty; HOOK is 'PYTHON WRITER hook', or with a tee dir 'PYTHON TEE hook hook' (tee.py tees the raw input, then runs the same glue in the foreground). Keys starting with // are dropped.",
+  "statusLine": {
+    "type": "command",
+    "command": "@ENV@bash @STATUSLINE@ @DECLARED@ @PYTHON@",
+    "refreshInterval": "@REFRESH@"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "@ENV@@HOOK@ working", "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "@ENV@@HOOK@ idle", "timeout": 5 }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "@ENV@@HOOK@ waiting", "timeout": 5 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "@ENV@@HOOK@ working", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

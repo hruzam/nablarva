@@ -44,12 +44,16 @@ def cmd_bind(a):
         return die(EXIT_USAGE, "--pane must be a pane id like %%12, got %r" % a.pane)
     sock = os.path.abspath(a.socket)
     ok, out, text = w.tmux(sock, ["display-message", "-p", "-t", a.pane,
-                                  "#{pane_id}\t#{pane_pid}\t#{pane_current_command}"], w.CLI_TMUX_TIMEOUT)
+                                  "#{pane_id}\t#{pane_pid}\t#{pane_current_command}\t#{pane_dead}"],
+                           w.CLI_TMUX_TIMEOUT)
     if not ok:
         return die(EXIT_UNKNOWN, "refused: tmux call failed at display-message: %s" % text)
     parts = out.rstrip("\n").split("\t")
-    if len(parts) != 3 or parts[0] != a.pane:
+    if len(parts) != 4 or parts[0] != a.pane:
         return die(EXIT_UNKNOWN, "refused: no pane %s on %s" % (a.pane, sock))
+    if parts[3] != "0":
+        return die(EXIT_UNKNOWN, "refused: pane dead: pane %s is kept by remain-on-exit; respawn it first"
+                   % a.pane)
     try:
         pane_pid = int(parts[1])
     except ValueError:
@@ -232,7 +236,7 @@ def check_process(seat, gen, sock, pane, pane_pid, cli, unknowns):
         return proc
     ok, out, text = w.tmux(sock, ["list-panes", "-a", "-F",
                                   "#{pane_id}\t#{pane_pid}\t#{pane_current_command}\t#{@seat_name}\t"
-                                  "#{@seat_generation}"], w.CLI_TMUX_TIMEOUT)
+                                  "#{@seat_generation}\t#{pane_dead}"], w.CLI_TMUX_TIMEOUT)
     if not ok:
         unknowns.append(("tmux call failed", "stage list-panes on %s: %s" % (sock, text)))
         proc["failed"] = {"stage": "list-panes", "text": text}
@@ -240,12 +244,17 @@ def check_process(seat, gen, sock, pane, pane_pid, cli, unknowns):
     row = None
     for line in out.splitlines():
         cols = line.split("\t")
-        if len(cols) == 5 and cols[0] == pane:
+        # Real tmux gives 6 columns (the last is pane_dead); any other row is not this pane.
+        if len(cols) == 6 and cols[0] == pane:
             row = cols
     if row is None:
         unknowns.append(("pane absent", "no pane %s on %s" % (pane, sock)))
         return proc
     proc.update(pid=row[1], command=row[2], seat_name=row[3], seat_generation=row[4])
+    if len(row) == 6 and row[5] != "0":
+        proc["dead"] = True
+        unknowns.append(("pane absent", "pane dead: pane %s on %s is kept by remain-on-exit" % (pane, sock)))
+        return proc
     if pane_pid is not None and row[1] != str(pane_pid):
         unknowns.append(("pane absent", "pane %s now has pid %s, bound pid %s" % (pane, row[1], pane_pid)))
         return proc

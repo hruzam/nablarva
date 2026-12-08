@@ -265,7 +265,7 @@ class Glue(Base):
         self.bind_direct()
         before = w.part_path("alpha", "runtime")
         before_bytes = Path(before).read_bytes()
-        env = self.env_in("%0\talpha\t1\n")
+        env = self.env_in("%0\t0\talpha\t1\n")
         fd = os.open(w.part_path("alpha", "lock"), os.O_RDWR)
         fcntl.flock(fd, fcntl.LOCK_EX)
         try:
@@ -288,7 +288,7 @@ class Glue(Base):
 
     def test_a_hung_stdin_returns_zero_within_the_bound(self):
         self.bind_direct()
-        env = self.env_in("%0\talpha\t1\n")
+        env = self.env_in("%0\t0\talpha\t1\n")
         t0 = time.monotonic()
         p = subprocess.Popen([sys.executable, str(WRITER), "hook", "idle"], stdin=subprocess.PIPE,
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
@@ -302,35 +302,45 @@ class Glue(Base):
         self.assertLess(took, 1.5)
 
     def test_no_seat_name_writes_no_file(self):
-        env = self.env_in("%0\t\t\n")
+        env = self.env_in("%0\t0\t\t\n")
         for args in (["statusline", "--refresh", "5"], ["hook", "waiting"]):
             p, _ = self.glue(args, status_json(), env)
             self.assertEqual((p.returncode, p.stdout, p.stderr), (0, "", ""))
         self.assertFalse(self.state.exists())
 
     def test_outside_tmux_writes_no_file(self):
-        env = self.fake_tmux('echo "%0\talpha\t1"')
+        env = self.fake_tmux('echo "%0\t0\talpha\t1"')
         p, _ = self.glue(["hook", "idle"], status_json(), env)
         self.assertEqual((p.returncode, p.stdout, p.stderr), (0, "", ""))
         self.assertFalse(self.state.exists())
 
     def test_a_name_without_a_record_writes_no_file(self):
-        env = self.env_in("%0\talpha\t1\n")
+        env = self.env_in("%0\t0\talpha\t1\n")
         p, _ = self.glue(["statusline", "--refresh", "5", "--verbose"], status_json(), env)
         self.assertEqual((p.returncode, p.stdout), (0, ""))
         self.assertIn("not bound", p.stderr)  # the reason, only with --verbose
         self.assertFalse(self.state.exists())
 
+    def test_a_dead_own_pane_writes_nothing(self):
+        self.bind_direct()
+        before = Path(w.part_path("alpha", "runtime")).read_bytes()
+        env = self.env_in("%0\t1\talpha\t1\n")  # pane_dead = 1: kept by remain-on-exit
+        for args in (["statusline", "--refresh", "5"], ["hook", "idle"]):
+            p, _ = self.glue(args + ["--verbose"], status_json(), env)
+            self.assertEqual((p.returncode, p.stdout), (0, ""))
+            self.assertIn("pane dead", p.stderr)
+        self.assertEqual(Path(w.part_path("alpha", "runtime")).read_bytes(), before)
+
     def test_tmux_answering_for_another_pane_is_no_name(self):
         self.bind_direct()
-        env = self.env_in("%7\talpha\t1\n")  # tmux falls back to another pane when the target is gone
+        env = self.env_in("%7\t0\talpha\t1\n")  # tmux falls back to another pane when the target is gone
         p, _ = self.glue(["hook", "idle"], status_json(), env)
         self.assertEqual((p.returncode, p.stdout, p.stderr), (0, "", ""))
         self.assertEqual(self.part("alpha", "runtime")["fields"], {})
 
     def test_bad_input_is_silent(self):
         self.bind_direct()
-        env = self.env_in("%0\talpha\t1\n")
+        env = self.env_in("%0\t0\talpha\t1\n")
         for args, data in ((["statusline", "--refresh", "x"], status_json()), (["statusline"], status_json()),
                            (["hook", "sleeping"], status_json()), (["hook", "idle"], "{not json"),
                            (["nonsense"], "")):
@@ -343,7 +353,7 @@ class Glue(Base):
         alone.mkdir()
         shutil.copy2(WRITER, alone / "seatrec_write.py")
         self.bind_direct()
-        env = self.env_in("%0\talpha\t1\n")
+        env = self.env_in("%0\t0\talpha\t1\n")
         p, _ = subprocess.run([sys.executable, "-I", str(alone / "seatrec_write.py"), "statusline", "--refresh",
                                "5"], input=status_json(), env=env, capture_output=True, text=True,
                               cwd=str(alone)), None
@@ -555,7 +565,7 @@ class UnreadablePart(Base):
     def test_the_glue_stays_silent_on_a_damaged_runtime_part(self):
         for kind in BAD_PARTS:
             path, snap = self.damaged(kind, "runtime")
-            (self.tmp / "tmux.out").write_text("%0\talpha\t1\n")
+            (self.tmp / "tmux.out").write_text("%0\t0\talpha\t1\n")
             env = self.fake_tmux('cat "%s"' % (self.tmp / "tmux.out"))
             env.update(TMUX="/nonexistent/seatrec-test/s,1,0", TMUX_PANE="%0")
             p, _ = self.glue(["statusline", "--refresh", "5"], status_json(), env)
@@ -757,6 +767,56 @@ class PrivateServer(Base):
         rc, r, words = self.read("alpha", "--expect-gen", "1")
         self.assertEqual(rc, 3)
         self.assertIn("rebound", words)
+
+    def test_a_dead_pane_kept_by_remain_on_exit_is_pane_absent_and_refused(self):
+        # the stand-in CLI as the pane's own command: a 'claude' that is bash under another name
+        os.symlink(shutil.which("bash"), self.tmp / "claude")
+        fifo = self.tmp / "fifo.dead"
+        os.mkfifo(fifo)
+        self.launch("keep")  # the server lives on when the CLI exits
+        pane = self.tmux("new-window", "-d", "-P", "-F", "#{pane_id}", "-t", "t:", "-n", "cli",
+                         str(self.tmp / "claude"), str(self.tmp / "claude.sh"), str(fifo))
+        self.tmux("set-option", "-w", "-t", pane, "remain-on-exit", "on")
+        self.wait(lambda: self.command(pane) == "claude", "the stand-in CLI")
+        old_pid = int(self.tmux("display-message", "-p", "-t", pane, "#{pane_pid}"))
+        gen = self.bind_direct(socket=self.socket, pane=pane, pane_pid=old_pid)  # its record from before
+        self.tmux("set-option", "-p", "-t", pane, "@seat_name", "alpha", ";",
+                  "set-option", "-p", "-t", pane, "@seat_generation", str(gen))
+        rc, r, words = self.read("alpha")
+        self.assertTrue(r["process"]["live"], r["unknowns"])
+        self.assertNotIn("pane absent", words)
+        # the CLI exits; tmux keeps the pane, its old pane_pid and its command name
+        fd = os.open(fifo, os.O_WRONLY)
+        os.write(fd, b"exit 0\n")
+        os.close(fd)
+        self.wait(lambda: self.tmux("display-message", "-p", "-t", pane, "#{pane_dead}") == "1", "the pane to die")
+        self.assertEqual(self.tmux("display-message", "-p", "-t", pane, "#{pane_pid} #{pane_current_command}"),
+                         "%d claude" % old_pid)  # what made it read live before this fix
+        rc, r, words = self.read("alpha")
+        self.assertEqual(rc, 1)
+        self.assertFalse(r["process"]["live"])
+        self.assertIn("pane absent", words)
+        p = self.cli("read", "alpha")
+        self.assertIn("unknown   pane absent: pane dead: pane %s" % pane, p.stdout)
+        p = self.bind("alpha", pane)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("pane dead", p.stderr)
+        self.assertIn("respawn it first", p.stderr)
+        self.assertEqual(self.part("alpha", "runtime")["generation"], gen)  # nothing written
+        # respawn (as the launcher would), bind, start the CLI: live again with a new pane_pid
+        go = self.tmp / "go.respawn"
+        self.tmux("respawn-pane", "-t", pane, "bash", str(self.tmp / "launch.sh"), str(go), str(fifo),
+                  str(self.tmp / "claude.sh"))
+        self.wait(lambda: self.command(pane) == "bash", "the respawned launcher")
+        self.assertEqual(self.tmux("display-message", "-p", "-t", pane, "#{pane_dead}"), "0")
+        new_pid = int(self.tmux("display-message", "-p", "-t", pane, "#{pane_pid}"))
+        self.assertNotEqual(new_pid, old_pid)
+        self.assertEqual(self.bind("alpha", pane).returncode, 0)
+        self.start_cli(pane, go)
+        rc, r, words = self.read("alpha", "--expect-gen", str(gen + 1))
+        self.assertTrue(r["process"]["live"], r["unknowns"])
+        self.assertEqual(r["process"]["pid"], str(new_pid))
+        self.assertNotIn("pane absent", words)
 
     def test_liveness_comes_from_the_process(self):
         pane, go, fifo = self.launch("one")
