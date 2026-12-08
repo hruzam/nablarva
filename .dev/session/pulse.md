@@ -88,15 +88,6 @@
     obligations of one recommended next experiment.
   - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/terminal-workspace-X0-approaches/STATUS.md`
 
-- `session-window-X2-first-version`
-  - gate: Majkee records GO or STOP on promoting the seat-status glue into ia-sync, on a witnessed first version: the
-    seat-record contract agreed through the eSharp manager (read by the roster line, opposed by an independent
-    reader); the source and the relay pane under Claude built in nablarva's toolbox/ against it, with tests, from a
-    development worktree; a run from a run worktree on the tmux test server whose every check a non-author witness
-    judged from raw evidence; the glue (the pane-field block of the status-line script and the state hooks) written
-    as an ia-sync merge candidate, not deployed.
-  - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/session-window-X2-first-version/STATUS.md`
-
 - `architecture-X2-goal-plan`
   - gate: Majkee records his countersignatures or STOP on one fixed GOAL plan in this bed. The plan says, for every bed
     open in pulse.md on 2026-11-27, whether it is entered, merged or proposed for his STOP; and for relay tests, the

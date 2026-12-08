@@ -1,4 +1,4 @@
-updated: 2026-12-08 19:53 UTC
+updated: 2026-12-08 20:18 UTC — closing snapshot
 writer: lead.seswin · claude (fresh mind, session e15e9ec3) · Flight, work posture
 host: home · hruzam
 worktree: >-
@@ -24,15 +24,17 @@ bindings: >-
   Test server `tmux -L sandbox-server`: sandbox %0 codex-sample, %1 claude-sample, %2 session (plain zsh, 80x24);
   sandbox-terwor %4 is group 2's. Versions today: Claude Code 2.1.339, codex-cli 0.174.0, tmux 3.7c.
 checkpoint: >-
-  At the gate (19:53 UTC). The first version stands on branch seatrec (local) at 191487f: two pieces, six revisions,
-  five assays PASS (raw/ASSAY.*), 81 tests. Four runs on the tmux test server, witnessed by audit.seswin from raw
-  evidence (raw/WITNESS.run-2|3|4.md): run 1 stopped correctly; 11·5·1; 15·1·1; 8·1·0 — the one open row is C11 (the
-  toolbox reader's young-record liveness, three times on timing). The ia-sync merge candidate
-  raw/candidate.ia-sync.2026-12-08/ (glue.patch against ia-sync 07af74b, NOTE.md with known limits and a Codex section,
-  verify.sh all PASS) — never applied. The gate sheet raw/GATE.2026-12-08.md; the audit request
-  raw/REQUEST.audit.2026-12-08.md (to the manager, e57); the note to the manager _bus/25.
+  CLOSED at the gate, 20:18 UTC. Majkee: "GO, refresh A" (raw/decision.majkee.gate.2026-12-08.md). The seat record's
+  first version: toolbox/seatrec/ on branch seatrec at 191487f (two pieces, six revisions, five assays PASS, 81 tests),
+  merged into core at closing (x2-28). Four runs witnessed by audit.seswin from raw evidence (raw/WITNESS.run-2|3|4.md).
+  The glue in ia-sync: d9fb725 (the merge) and 4ef69cd (the shared audit's F1/F3 fix), both pushed by supervisor-sync,
+  **not deployed**. The review behind the "reviewed merge" (L6, no reviewer named anywhere): this line's assays, witness
+  and the shared audit (e68, narrow fail, answered), then supervisor-sync's commit. The gate sheet carries a dated
+  correction (F4, F5). Deploy, the Codex side, the runs' open rows and the clean-up are ledger rows
+  (.dev/session/session-window-X.ledger.md). The process record: .dev/observations/session-window-X2-first-version.flight.2026-12-08.md.
 in_flight: >-
-  x2-24 (the gate commit of this bed, core, pushed); then x2-25's pointer to the manager; then the question to Majkee.
+  None for this bed. Outside it: the shared auditor's second look (raw/REQUEST.audit-2.2026-12-08.md, through the
+  manager, x2-29) answers the line's next head.
 recovery_probe: >-
   (1) `tmux -L sandbox-server list-panes -s -t '=sandbox' -F '#{pane_id} #{window_name} #{pane_current_command}'` — a
   claude or codex command, or a third pane in claude-sample, means the run is live or not torn down. (2) `ls
@@ -47,6 +49,17 @@ holds:
   - The shared auditor %66 is asked for only through the manager, one file in this bed and one pointer line (e57).
   - The test server's session `sandbox` stays a group of one (X1 packet, "Not restored").
 open_points:
+  - **The shared audit (20:08 UTC, _bus/audit.shared.return.md): fail, narrow.** The record's code passes. Before any
+    deploy: F1 the gate's tmux bound is not a bound (a hung server blocks every hook in every tmux session); F2 deploy.sh
+    would drop the live `autoMode` block that ia-sync's settings.json lacks (Majkee's call: carry it in, or accept and
+    re-add); F3 the gate can exit non-zero (blocking for prompt, stop, permission). Fix-1 ready (20:15 UTC): raw/candidate.ia-sync.2026-12-08/glue-fix-1.patch against ia-sync
+    d9fb725, seatrec-glue.sh only (bounded by read -t 1; exit 0 always); verify.sh 29 PASS twice incl. a paused server and
+    an unreadable writer; NOTE.md "Fix 1" gives F2's two routes (autoMode: live true, ia-sync false — keys only; deploy.sh
+    keeps a same-day .bak, so the backup can predate his last edit). Waits for the hold; then supervisor-sync, and the
+    auditor's second look through the manager (e57). F4: the head's gate-sheet sentence on C11 was wrong — corrected beside it (dated);
+    F5: 191487f never run live. For the ledger: one live run on the final revision with refreshInterval 30; the
+    interrupt and crash rows; the /clear cost (quit and relaunch to rebind); the §5 word for an existing pane that is not
+    the seat's; binding.native_id without binding.checked_at is not refused.
   - Launcher rule, from the Revision 5 assay (raw/ASSAY.seatrec-4-nested.md): a seat is bound only when its launcher
     execs the CLI as the pane's own process (the kit does); a bound CLI started as a shell's child publishes nothing and
     reads `glue silent` — fail-safe, stated at the gate and in the candidate's NOTE, not changed in code. Residual: a
@@ -97,9 +110,6 @@ open_points:
     which the status-line block and the hooks call as a deployed copy. The ia-sync candidate names it, its deployed
     path and its dependencies (python3 stdlib, tmux) explicitly, and Majkee hears it at the gate (buddy, x2-13 point 7).
 next: >-
-  Majkee's GO or STOP (and A or B) → raw/decision.majkee.gate.2026-12-08.md in his words. Then closing: on GO,
-  supervisor-sync applies the patch to ia-sync as a reviewed merge (deploy stays his); supervisor-nabl merges branch
-  seatrec into core; ledger rows (the Codex increment; the trust entry; the run folders after the audit); the head's
-  cold-start card through its own delta (e63); the closing snapshot of STATUS; the row off pulse.md; the bed stays.
+  Nothing in this bed. The line's next work is in the ledger's "Open" rows.
 expected: >-
-  His words in a decision file; the shared auditor's findings arrive through the manager on their own time.
+  The bed stays; its row is off pulse.md.

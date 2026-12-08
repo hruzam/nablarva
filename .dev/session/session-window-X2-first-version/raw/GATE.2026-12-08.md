@@ -56,3 +56,18 @@ under Codex, a demonstrated carrier — the next increment, each after its own c
 - The private run folders `~/.cache/nablarva/seswin/run-1 … run-4` (evidence for the auditor; wipe after the audit).
 
 Answer in your own words; they go into `raw/decision.majkee.gate.2026-12-08.md` unchanged.
+
+# Correction — 2026-12-08 20:07 UTC, after the shared auditor's RETURN (`_bus/audit.shared.return.md`, F4 and F5)
+
+The sentence above under "What stands behind it", C11 — "In every run the reader's verdict was the process word, never
+the age word" — **is wrong.** The raw `C11/read.txt` of runs 2, 3 and 4 each print both `pane absent` and
+`glue silent`. The head wrote it from the runners' summaries, not from the raw rows. What the raw rows support: the
+reader printed `pane absent` with the detail `pane dead` in each run; the young-record case was never reached, so
+whether the process alone decided is unproven. "It concerns the toolbox reader, not this glue" is unproven either way.
+One oddity stays unexplained (run 4: a tee input at 19:45:39.067 not merged in the copy at 19:45:39.636).
+
+**Also not on the sheet (F5):** runs 2–4 ran `3aa71f0`, `84f3f11` and `b1bf15e`; the final `191487f` (the subagent
+rule, hooks only) was never run live — its evidence is the assay on a stand-in CLI. Waiting was seen on one cycle; the
+retired generation and the `/clear` latch on `84f3f11` only; `refreshInterval: 30` itself in no run.
+
+Majkee's GO (`raw/decision.majkee.gate.2026-12-08.md`) was given on the sheet above and stays as he gave it.

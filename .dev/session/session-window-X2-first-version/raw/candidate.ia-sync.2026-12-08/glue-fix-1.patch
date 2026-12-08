@@ -1,0 +1,33 @@
+glue-fix-1.patch: fix 1 to the seat-record gate, after the shared audit (F1: a truly bounded tmux lookup; F3: always exit 0).
+Against ia-sync d9fb7258f1f486d896666420fef41b2a3bd5ff1e (glue.patch as merged). Touches claude/hooks/seatrec-glue.sh only.
+Apply from the ia-sync root: git apply --check glue-fix-1.patch. See NOTE.md, "Fix 1 (after the shared audit)".
+
+diff --git a/claude/hooks/seatrec-glue.sh b/claude/hooks/seatrec-glue.sh
+index 902a131ad59539bcdecaea8fb92f7cee83c1deb1..08526df8a0df8c50fc6c9233f497c8d0d58e10da 100644
+--- a/claude/hooks/seatrec-glue.sh
++++ b/claude/hooks/seatrec-glue.sh
+@@ -2,16 +2,18 @@
+ # seatrec-glue.sh — the gate in front of the seat-record writer (nablarva seatrec; the seat record contract, §2).
+ #   seatrec-glue.sh statusline --refresh <seconds>   < the status-line JSON   (called by statusline.sh)
+ #   seatrec-glue.sh hook <working|idle|waiting>      < the hook JSON          (called by the hooks in settings.json)
+-# Exits 0 at once unless $TMUX and $TMUX_PANE are set and this pane carries a non-empty @seat_name: one tmux call,
+-# at most 0.5 s, on the server named by $TMUX. Only then it execs the writer, in the foreground, with the same stdin.
+-# The name is set by the seat's group launcher (seatrec.py bind), never by this file. Silent; always exits 0.
++# Exits 0 at once unless $TMUX and $TMUX_PANE are set and this pane carries a non-empty @seat_name: one tmux call on
++# the server named by $TMUX, waited for at most 1 s. Only then it runs the writer, in the foreground, with the same
++# stdin. The name is set by the seat's group launcher (seatrec.py bind), never by this file. Silent; always exits 0.
+ [ -n "${TMUX-}" ] && [ -n "${TMUX_PANE-}" ] || exit 0
+ sock=${TMUX%%,*}
+ [ -S "$sock" ] || exit 0
+-got=$(timeout 0.5 tmux -S "$sock" display-message -p -t "$TMUX_PANE" '#{pane_id} #{@seat_name}' </dev/null 2>/dev/null) || exit 0
++# The bound is `read -t`, not `timeout`: the tmux client hands its stdout to the server, so a paused server holds the
++# pipe open after the client is killed, and a $( ) would wait for that pipe without end. `timeout -k` only makes sure
++# the client itself is gone within 0.7 s.
++IFS= read -r -t 1 got < <(timeout -k 0.2 0.5 tmux -S "$sock" display-message -p -t "$TMUX_PANE" '#{pane_id} #{@seat_name}' </dev/null 2>/dev/null) || exit 0
+ case $got in "$TMUX_PANE "?*) ;; *) exit 0 ;; esac
+ writer=~/.claude/hooks/seatrec_write.py
+ [ -f "$writer" ] || exit 0
+-shopt -s execfail
+-exec python3 -B "$writer" "$@" >/dev/null 2>&1
++python3 -B "$writer" "$@" >/dev/null 2>&1
+ exit 0

@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
-# verify.sh — proves glue.patch on copies, in a temp dir only; prints PASS/FAIL per item; exit 0 only when all pass.
+# verify.sh — proves glue.patch and glue-fix-1.patch on copies, in a temp dir only; prints PASS/FAIL per item; exit 0
+# only when all pass.
 #
 # It reads (never writes) ia-sync and nablarva through `git show`. Everything else happens in one mktemp dir that it
 # removes at the end (KEEP=1 keeps it): a throwaway Git repo with ia-sync's statusline.sh and settings.json, the
-# patch applied there, a fake HOME whose .claude/ holds the patched files, SEATREC_STATE_DIR inside the temp dir,
-# and one private tmux server (-S a socket in the temp dir, -f /dev/null, started under env -i). The pane's CLI is a
-# stand-in named claude (absolute path, and first on PATH); no real claude or codex ever runs.
+# patches applied there (glue.patch, then glue-fix-1.patch on top), a fake HOME whose .claude/ holds the patched
+# files, SEATREC_STATE_DIR inside the temp dir, and private tmux servers (-S a socket in a temp dir, -f /dev/null,
+# started under env -i; one of them paused with SIGSTOP for item h). The pane's CLI is a stand-in named claude
+# (absolute path, and first on PATH); no real claude or codex ever runs.
 #
-#   bash verify.sh            env: IA_SYNC (default ~/ia-sync)  IA_REV (default HEAD)  SEATREC_REV (default 191487f)
-#                                  NABLARVA (default: this file's repo)  VERIFY_N (timing runs, default 15)  KEEP=1
+#   bash verify.sh   env: IA_SYNC (default ~/ia-sync)  IA_REV (glue.patch's base, default 07af74b)
+#                         MERGE_REV (glue.patch as merged, default d9fb725)  SEATREC_REV (default 191487f)
+#                         NABLARVA (default: this file's repo)  VERIFY_N (timing runs, default 15)  KEEP=1
 #
-# Items: patch (applies; four paths; writer sha; settings and status line change nothing else)
+# Items: patch (applies; four paths; writer sha; settings and status line change nothing else; glue.patch gives
+#        exactly the merge MERGE_REV; glue-fix-1.patch applies on top and touches only seatrec-glue.sh)
 #        (a) outside tmux · (b) private pane, no @seat_name · (c) private pane, bound, stand-in CLI
 #        (d) the four hooks in (a) (b) (c) · (e) the times of (a)-(c)
 #        (f) a nested stand-in CLI (argv[0] claude) under the bound pane's stand-in fires a hook with another session id:
@@ -18,12 +22,19 @@
 #            the plain ancestry rule judges: it latches identity_conflict (the stated residual; run after the timings)
 #        (g) a hook input carrying agent_id (a subagent's event) and another session id, from the bound pane's own
 #            stand-in CLI: nothing written, no latch
+#        (h) a paused tmux server (SIGSTOP) named by $TMUX: the status line and a hook each return 0 within about 1 s,
+#            print nothing new, write nothing, leave no tmux client; control: the gate as merged blocks (killed at 3 s)
+#        (i) the writer present but unreadable, in the bound pane: a hook and the status line exit 0 and print nothing
+#            new; control: the gate as merged returns non-zero
 set -u
+# EPOCHREALTIME carries the locale's decimal separator (a comma in some); every time strips both . and ,
 umask 077
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PATCH=$HERE/glue.patch
+FIX=$HERE/glue-fix-1.patch
 IA_SYNC=${IA_SYNC:-$HOME/ia-sync}
-IA_REV=${IA_REV:-HEAD}
+IA_REV=${IA_REV:-07af74b}
+MERGE_REV=${MERGE_REV:-d9fb725}
 SEATREC_REV=${SEATREC_REV:-191487f}
 NABLARVA=${NABLARVA:-$(git -C "$HERE" rev-parse --show-toplevel)}
 N=${VERIFY_N:-15}
@@ -40,6 +51,10 @@ SD=$T  # the private server's socket lives here; a unix socket path must stay un
 SOCK=$SD/tmux.sock
 cleanup() {
   [ -S "$SOCK" ] && env -i PATH=/usr/bin:/bin tmux -S "$SOCK" kill-server >/dev/null 2>&1
+  if [ -n "${PAUSED_PID-}" ]; then  # resume the paused server first, so its waiting clients finish, then end it
+    kill -CONT "$PAUSED_PID" 2>/dev/null
+    env -i PATH=/usr/bin:/bin tmux -S "$SOCK2" kill-server >/dev/null 2>&1
+  fi
   [ "$SD" != "$T" ] && rm -rf "$SD"
   if [ "${KEEP-}" = 1 ]; then echo "kept: $T"; else rm -rf "$T"; fi
 }
@@ -75,6 +90,22 @@ dels=$(g -C "$R" diff --cached --numstat claude/hooks/statusline.sh | cut -f2)
 same=$(jq -n --slurpfile a <(git -C "$IA_SYNC" show "$IA_COMMIT:claude/settings.json") --slurpfile b "$R/claude/settings.json" \
   '($b[0] | del(.hooks) | del(.statusLine.refreshInterval)) == $a[0] and ($a[0] | has("hooks") | not)')
 [ "$same" = true ]; report "settings: nothing else" $? "minus hooks and refreshInterval, equal to $IA_REV: $same"
+if MERGE_COMMIT=$(git -C "$IA_SYNC" rev-parse --verify -q "$MERGE_REV^{commit}"); then
+  bad=""
+  for f in claude/hooks/seatrec-glue.sh claude/hooks/seatrec_write.py claude/hooks/statusline.sh claude/settings.json; do
+    git -C "$IA_SYNC" show "$MERGE_COMMIT:$f" | cmp -s - "$R/$f" || bad+=" $f"
+  done
+  [ -z "$bad" ]; report "glue.patch = merge $MERGE_REV" $? "${bad:+differs:$bad}${bad:-the four files byte-equal to $MERGE_COMMIT}"
+else
+  report "glue.patch = merge $MERGE_REV" 1 "no such commit in $IA_SYNC"
+fi
+mkdir -p "$T/old"; cp -p "$R/claude/hooks/seatrec-glue.sh" "$T/old/seatrec-glue.sh"  # the gate as merged: the controls
+chk=$(g -C "$R" apply --check "$FIX" 2>&1); rc=$?
+fpaths=$(g -C "$R" apply --numstat "$FIX" 2>/dev/null | cut -f3 | tr '\n' ' ')
+[ $rc = 0 ] && [ "$fpaths" = "claude/hooks/seatrec-glue.sh " ]
+report "fix-1 applies on top" $? "${chk:-touches only: $fpaths}"
+[ $rc = 0 ] || exit 1
+g -C "$R" apply "$FIX"; g -C "$R" add -A
 
 # ------------------------------------------------------------------ fake HOME, stand-ins, samples, runner
 H=$T/home; ST=$T/state; mkdir -p "$H/.claude/hooks" "$T/base" "$T/tool" "$T/bin" "$T/s" "$T/res"
@@ -143,7 +174,7 @@ for e in UserPromptSubmit PermissionRequest PostToolUse Stop; do
   statefield > "$o/hook.$e.state"
 done
 [ -f "$SEATREC_STATE_DIR/verify-seat.runtime" ] && cp "$SEATREC_STATE_DIR/verify-seat.runtime" "$o/after-hooks.json"
-us() { local s=${EPOCHREALTIME/./} ; "$@" ; local e=${EPOCHREALTIME/./}; echo $((e - s)); }
+us() { local s=${EPOCHREALTIME//[.,]/} ; "$@" ; local e=${EPOCHREALTIME//[.,]/}; echo $((e - s)); }
 rt=$SEATREC_STATE_DIR/verify-seat.runtime
 if [ "$c" = c ]; then  # (f) a nested CLI named claude, under the bound pane's own stand-in CLI
   cp -p "$rt" "$o/before-nested.json"
@@ -154,6 +185,14 @@ if [ "$c" = c ]; then  # (f) a nested CLI named claude, under the bound pane's o
   sh -c "$(cat "$V/s/cmd.PostToolUse")" < "$V/s/hook.agent" > "$o/agent.out" 2> "$o/agent.err"
   echo $? > "$o/agent.rc"
   cp -p "$rt" "$o/after-agent.json"
+  # (i) the writer present but unreadable: the fixed gate exits 0, prints nothing; control: the gate as merged
+  w=$HOME/.claude/hooks/seatrec_write.py; chmod 000 "$w"
+  sh -c "$(cat "$V/s/cmd.UserPromptSubmit")" < "$V/s/hook.UserPromptSubmit" > "$o/unread.hook.out" 2> "$o/unread.hook.err"
+  echo $? > "$o/unread.hook.rc"
+  sh -c "$(cat "$V/s/cmd.statusline")" < "$V/s/sl.1" > "$o/unread.sl.out" 2> "$o/unread.sl.err"; echo $? > "$o/unread.sl.rc"
+  bash "$V/old/seatrec-glue.sh" hook working < "$V/s/hook.UserPromptSubmit" > /dev/null 2>&1; echo $? > "$o/unread.old.rc"
+  chmod 644 "$w"
+  cp -p "$rt" "$o/after-unread.json"
 fi
 for _ in $(seq "$VERIFY_N"); do
   us bash -c 'bash "$1/base/statusline.sh" < "$1/s/sl.1" >/dev/null 2>&1' _ "$V" >> "$o/t.base"
@@ -258,7 +297,46 @@ cmp -s "$T/res/c/after-nested.json" "$T/res/c/after-agent.json" || ab+=" record-
 lv=$(jq -r '.identity_conflict.value // "none"' "$T/res/c/after-control.json" 2>/dev/null)
 [ "$lv" = "$SID2" ] && [ "$(cat "$T/res/c/control.rc")" = 0 ]
 report "(f) control: not named claude" $? "latched identity_conflict=$lv (the plain ancestry rule; the stated residual)"
+ub=""; u=$T/res/c
+[ "$(cat "$u/unread.hook.rc" 2>/dev/null)" = 0 ] || ub+=" hook-rc"
+[ -s "$u/unread.hook.out" ] && ub+=" hook-stdout"; [ -s "$u/unread.hook.err" ] && ub+=" hook-stderr"
+[ "$(cat "$u/unread.sl.rc" 2>/dev/null)" = 0 ] || ub+=" statusline-rc"
+cmp -s "$u/base.1.out" "$u/unread.sl.out" || ub+=" statusline-stdout"; [ -s "$u/unread.sl.err" ] && ub+=" statusline-stderr"
+cmp -s "$u/after-agent.json" "$u/after-unread.json" || ub+=" record-changed"
+[ -z "$ub" ]; report "(i) writer unreadable" $? "${ub:+FAILED:$ub · }hook and status line rc 0, nothing printed beyond today's line, record unchanged"
+orc=$(cat "$u/unread.old.rc" 2>/dev/null)
+[ -n "$orc" ] && [ "$orc" != 0 ]; report "(i) control: gate as merged" $? "the merged gate (exec python3) returned $orc"
 echo "      seatrec.py read $SEAT (rc $rrc, information only; read after the control latched the seat):"; printf '%s\n' "$rd" | sed 's/^/        /'
+
+# (h) a paused private server, named by $TMUX as the pane's own: the fixed gate is bounded; the gate as merged is not
+SOCK2=$SD/paused.sock
+"${ENVI[@]}" tmux -S "$SOCK2" -f /dev/null new-session -d -s paused "sleep 300"
+PAUSED_PID=$(env -i PATH=$P tmux -S "$SOCK2" display-message -p '#{pid}')
+PANE2=$(env -i PATH=$P tmux -S "$SOCK2" display-message -p '#{pane_id}')
+kill -STOP "$PAUSED_PID"
+TENV=("${ENVI[@]}" "TMUX=$SOCK2,$PAUSED_PID,0" "TMUX_PANE=$PANE2")
+touch "$T/marker"; cp -p "$ST/$SEAT.runtime" "$T/res/before-paused.json"
+s0=${EPOCHREALTIME//[.,]/}
+timeout -s KILL 10 "${TENV[@]}" sh -c "$(cat "$T/s/cmd.statusline")" < "$T/s/sl.1" > "$T/res/paused.sl.out" 2> "$T/res/paused.sl.err"
+slrc=$?; slms=$(( (${EPOCHREALTIME//[.,]/} - s0) / 1000 ))
+s0=${EPOCHREALTIME//[.,]/}
+timeout -s KILL 10 "${TENV[@]}" sh -c "$(cat "$T/s/cmd.Stop")" < "$T/s/hook.Stop" > "$T/res/paused.hook.out" 2> "$T/res/paused.hook.err"
+hkrc=$?; hkms=$(( (${EPOCHREALTIME//[.,]/} - s0) / 1000 ))
+sleep 1
+left=$(pgrep -f "tmux -S $SOCK2 display-message" | wc -l)
+pb=""
+[ "$slrc" = 0 ] && [ "$slms" -lt 1500 ] || pb+=" statusline-rc/time"
+cmp -s "$T/res/a/base.1.out" "$T/res/paused.sl.out" || pb+=" statusline-stdout"; [ -s "$T/res/paused.sl.err" ] && pb+=" statusline-stderr"
+[ "$hkrc" = 0 ] && [ "$hkms" -lt 1500 ] || pb+=" hook-rc/time"
+[ -s "$T/res/paused.hook.out" ] && pb+=" hook-stdout"; [ -s "$T/res/paused.hook.err" ] && pb+=" hook-stderr"
+cmp -s "$T/res/before-paused.json" "$ST/$SEAT.runtime" || pb+=" record-changed"
+new=$(nothing_new); [ -z "$new" ] || pb+=" wrote:$new"
+[ "$left" = 0 ] || pb+=" clients-left:$left"
+[ -z "$pb" ]; report "(h) paused server bounded" $? "${pb:+FAILED:$pb · }status line rc $slrc in $slms ms, hook rc $hkrc in $hkms ms; nothing written; no tmux client left"
+s0=${EPOCHREALTIME//[.,]/}
+{ timeout -s KILL 3 "${TENV[@]}" bash "$T/old/seatrec-glue.sh" hook idle < "$T/s/hook.Stop" > /dev/null 2>&1; orc=$?; } 2>/dev/null
+oms=$(( (${EPOCHREALTIME//[.,]/} - s0) / 1000 ))
+[ "$orc" = 137 ]; report "(h) control: gate as merged" $? "rc $orc after $oms ms (137 = still blocked, killed at 3 s)"
 touch "$T/stop"
 
 # (e) times: median of N runs, wall clock, each call as Claude makes it (bash, the status line or the hook)

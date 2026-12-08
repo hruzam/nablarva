@@ -6,8 +6,9 @@ task: ../TASK.candidate-ia-sync.2026-12-08.md
 against: ia-sync 07af74b162eed0b362676a247dacbe54d7597f82 (its HEAD on 2026-12-08)
 source: nablarva 191487f (branch seatrec), toolbox/seatrec/seatrec_write.py; the kit shape proven in run 3 (84f3f11)
 refreshed: 2026-12-08, the writer copy moved 84f3f11 → b1bf15e (the nested-CLI rule, verify.sh item f) → 191487f
-  (the agent_id rule, verify.sh item g)
-files: glue.patch · verify.sh · this NOTE
+  (the agent_id rule, verify.sh item g); merged as ia-sync d9fb725 (not deployed); then glue-fix-1.patch against
+  d9fb725 after the shared audit (_bus/audit.shared.return.md: F1, F3; F2 and F5 below; verify.sh items h, i)
+files: glue.patch · glue-fix-1.patch · verify.sh · this NOTE
 ---
 
 # The seat-record glue for his everyday Claude
@@ -30,7 +31,7 @@ nothing.
 | in ia-sync | deployed to (deploy.sh) | what it is |
 |---|---|---|
 | `claude/hooks/seatrec_write.py` (new) | `~/.claude/hooks/seatrec_write.py` (rsync `-a`, hooks leg) | A byte copy of `toolbox/seatrec/seatrec_write.py` at 191487f, sha256 `8dc07f7d2dc1c2f52d3496bb7774b6e8ba80678292807877847855ba7edfbc60`. It is the one serialized writer, and its `statusline` and `hook` entry points are silent and always exit 0. |
-| `claude/hooks/seatrec-glue.sh` (new) | `~/.claude/hooks/seatrec-glue.sh` (same leg) | The gate, 17 lines. It exits 0 at once unless `$TMUX` and `$TMUX_PANE` are set, the socket from `$TMUX` exists, and one `timeout 0.5 tmux -S <socket> display-message -p -t $TMUX_PANE '#{pane_id} #{@seat_name}'` returns this same pane with a non-empty name. Only then does it run `exec python3 -B ~/.claude/hooks/seatrec_write.py "$@"` with the same stdin, sending stdout and stderr to `/dev/null`. It always exits 0: `execfail` is set, and the script exits 0 when the writer file is missing. |
+| `claude/hooks/seatrec-glue.sh` (new) | `~/.claude/hooks/seatrec-glue.sh` (same leg) | The gate, 17 lines. It exits 0 at once unless `$TMUX` and `$TMUX_PANE` are set, the socket from `$TMUX` exists, and one `timeout 0.5 tmux -S <socket> display-message -p -t $TMUX_PANE '#{pane_id} #{@seat_name}'` returns this same pane with a non-empty name. Only then does it run `exec python3 -B ~/.claude/hooks/seatrec_write.py "$@"` with the same stdin, sending stdout and stderr to `/dev/null`. It always exits 0: `execfail` is set, and the script exits 0 when the writer file is missing. **As merged in d9fb725; glue-fix-1.patch corrects the bound and the exit code (see "Fix 1").** |
 | `claude/hooks/statusline.sh` (one block added, nothing removed) | `~/.claude/hooks/statusline.sh` | Right after the existing `input=$(cat)`, one line sends the same bytes to `seatrec-glue.sh statusline --refresh 60` in the **foreground**, with all of its output going to `/dev/null`. The existing logic then runs unchanged on the same `$input`. |
 | `claude/settings.json` | `~/.claude/settings.json` (copy_file) | `statusLine` gains `"refreshInterval": 30` (option A). A new `hooks` key holds `UserPromptSubmit`→`hook working`, `Stop`→`hook idle`, `PermissionRequest` (matcher `*`)→`hook waiting` and `PostToolUse` (matcher `*`)→`hook working`. Each runs `bash ~/.claude/hooks/seatrec-glue.sh hook <state>` with `"timeout": 5`. Nothing else in the file changes, and verify.sh checks that. |
 
@@ -128,8 +129,8 @@ a launcher binds them.
 
 ## How to verify after the merge and deploy
 
-1. Before the merge: `bash verify.sh` in this folder. It must end with `verify: ALL PASS`. After the merge, ia-sync's
-   HEAD already contains the patch, so run it as `IA_REV=07af74b bash verify.sh` (or `IA_REV=<merge>~1`).
+1. `bash verify.sh` in this folder. It must end with `verify: ALL PASS`. It applies glue.patch to 07af74b, checks
+   that the result is byte-equal to the merge d9fb725, then applies glue-fix-1.patch on top and tests the result.
 2. `deploy.sh --dry-run`. It should show the two new hook files, `statusline.sh` and `settings.json` changing. Then
    run `deploy.sh`.
 3. Check the deployed writer: `sha256sum ~/.claude/hooks/seatrec_write.py` must give `8dc07f7d…ba7edfbc60`. Also run
@@ -144,8 +145,10 @@ a launcher binds them.
 
 ## How to roll back
 
-Revert the merge commit in ia-sync and run `deploy.sh`. `statusline.sh` and `settings.json` return to today's and the
-glue stops being called.
+Revert the merge commit (and fix 1, if merged) in ia-sync and run `deploy.sh`. `statusline.sh` and `settings.json`
+return to ia-sync's previous versions and the glue stops being called.
+- "ia-sync's previous versions" is not the same as today's live file. See F2 under "Fix 1": the live
+  `settings.json` has a key that ia-sync lacks.
 
 **One more step:** deploy.sh's hooks leg has no `--delete`, so `~/.claude/hooks/seatrec-glue.sh` and
 `~/.claude/hooks/seatrec_write.py` stay on disk. Nothing calls them any more, so they do nothing, but remove them by
@@ -210,6 +213,67 @@ Neither is in this candidate or in the toolbox at 191487f.
    line naming the two new files and the contract would help whoever finds them deployed.
 5. **The writer copy has no update path except by hand.** A later toolbox fix reaches everyday Claude only through a new
    reviewed byte copy in ia-sync. The sha256 in this note is the way to tell which copy is deployed.
+
+## Fix 1 (after the shared audit)
+
+The shared auditor's return (`../../_bus/audit.shared.return.md`) found three things in the glue as merged (d9fb725),
+before deploy. `glue-fix-1.patch` is written against ia-sync d9fb725 and touches only `claude/hooks/seatrec-glue.sh`.
+It fixes F1 and F3. F2 is Majkee's decision, and F5 is a step after deploy.
+
+**F1 · fixed: the tmux lookup now has a real bound.**
+- The problem: the merged gate ran `got=$(timeout 0.5 tmux …)`. With the tmux server paused, that never returned.
+  verify.sh's control kills it at 3 s; the auditor saw more than 120 s.
+- What I found on a private server paused with SIGSTOP: after the client was gone, no process had the substitution
+  pipe's write end open. The only holder was the waiting shell's read end. This fits the tmux client handing its
+  stdout to the server over the socket, where the paused server keeps it open in flight.
+- So `timeout` cannot be the bound: killing the client does not close that pipe. A plain `timeout` is not even enough
+  to end the client, because tmux answers SIGTERM by waiting for the server.
+- The fix: `IFS= read -r -t 1 got < <(timeout -k 0.2 0.5 tmux … </dev/null 2>/dev/null) || exit 0`.
+  - `read -t 1` is the bound: the gate stops waiting after 1 s, whoever holds the pipe, and bash does not wait for a
+    process substitution.
+  - `timeout -k 0.2 0.5` only ensures that the client itself is SIGKILLed within 0.7 s, so no client is left behind.
+  - On a healthy server, nothing changes: the answer comes back in milliseconds.
+- verify (h), on a server paused with SIGSTOP:
+
+| call | rc | time (run 1 / run 2) |
+|---|---|---|
+| status line | 0 | 1067 / 1067 ms |
+| hook | 0 | 1021 / 1019 ms |
+
+  Both printed nothing beyond today's line, wrote nothing, and left no tmux client. The gate as merged is still
+  blocked when it is killed at 3 s.
+- The writer's own tmux calls were already bounded (`communicate` with a timeout, SIGKILL to the process group, a
+  second bounded `communicate`). The writer runs only after the gate has had an answer.
+
+**F3 · fixed: the gate always exits 0.**
+- The writer now runs without `exec`, as `python3 -B "$writer" "$@" >/dev/null 2>&1`, and the script ends in `exit 0`.
+  Its stdin is still the caller's.
+- verify (i), with the writer present but unreadable in a bound pane: a hook and the status line exit 0, print nothing
+  beyond today's line, and leave the record unchanged. The gate as merged returns 2 in the same case, and 2 is the
+  blocking code for `UserPromptSubmit`, `Stop` and `PermissionRequest`.
+
+**F2 · not a code fix. Majkee's choice, before `deploy.sh`.**
+- The live `~/.claude/settings.json` has an `autoMode` key, and ia-sync's `claude/settings.json` at d9fb725 does not.
+  Checked as presence only, `jq 'has("autoMode")'`: live `true`, d9fb725 `false`. The block's content was not read
+  into or copied to this folder.
+- `deploy.sh` replaces the file whole (`copy_file`). It first takes a backup, `~/.claude/settings.json.bak-<date>`. If
+  a backup from earlier the same day already exists, that one is kept and no new one is taken, so the backup can be
+  older than the last edit of the day.
+- The drift is older than this glue, but deploying this merge triggers it.
+
+Two routes:
+1. **Carry it first.** Majkee carries his live `autoMode` block into ia-sync's `claude/settings.json` (his own commit,
+   reviewed), then deploys. Nothing is dropped.
+2. **Deploy knowing it is dropped.** Deploy as is, then re-add `autoMode` from the backup by hand. Until it is
+   re-added, the live settings have no `autoMode`, and the next deploy will drop it again unless route 1 follows.
+
+The roll-back sentence above is corrected to match: a revert brings back ia-sync's previous file, which never had
+`autoMode`.
+
+**F5 · the first thing after deploy is one live look.** The final writer, 191487f, was never run live: run 4 ran on
+b1bf15e, and every run used `refreshInterval` 5, not 30. So the first step after deploy is one live look at a bound
+sample on the final revision, with `refreshInterval` 30. That also shows whether this CLI version honours the key at
+all. If it does not, option A's "silent within a minute" does not hold.
 
 ## Known limits carried from the assays and runs
 
