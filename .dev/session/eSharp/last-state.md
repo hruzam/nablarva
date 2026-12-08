@@ -1,17 +1,17 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 20:08 UTC
+as_of: 2026-12-08 20:22 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 20:08 UTC
+# Last state per working group — 2026-12-08 20:22 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **Do not run `deploy.sh` for the seat-status glue yet.** You gave GO at the window gate (20:01 UTC) and the glue is merged in ia-sync (`d9fb725`), not deployed. The shared auditor's return (20:06 UTC, **fail — narrow**; the record's code passes) names three things to fix in the glue first: **F2 — the deploy replaces `~/.claude/settings.json` whole and would drop today's `autoMode` block**, which ia-sync's copy lacks (the auditor told you directly); F1 — the gate's "at most 0.5 s" is not a bound when the tmux server hangs, and it runs in every session in tmux; F3 — the gate script can exit non-zero, which blocks a prompt. The window line fixes them through `supervisor-sync`. Return: `session-window-X2-first-version/_bus/audit.shared.return.md`.
-- [ ] **One sentence on the gate sheet you decided on is not borne out** (the auditor's F4: the liveness row printed both words in runs 2–4, not "never the age word"), and the final revision `191487f` was never run live (F5). The auditor's judgement: neither reverses your GO.
+- [ ] **The deploy of the seat-status glue is yours — and it would drop your `autoMode` block.** The glue is in ia-sync (`d9fb725`, plus `4ef69cd`, the fix for the audit's F1 and F3), pushed, **not deployed**. `deploy.sh` replaces `~/.claude/settings.json` whole and ia-sync's copy has no `autoMode`: carry it into ia-sync first, or accept that it goes. The auditor's second look at the fix is running (released 20:21 UTC); I would wait for its word before the deploy.
+- [ ] For your knowledge, no action: one sentence on the gate sheet you decided on was not borne out by the raw evidence, and the final revision was never run live; the window line has put a dated correction beside it. The auditor's judgement: neither reverses your GO.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
@@ -19,8 +19,9 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
-- **Now:** X2 (`session-window-X2-first-version`): **gate met — your GO, 2026-12-08 20:01 UTC**; the glue is merged in ia-sync (`d9fb725`), not deployed. **Audit: fail — narrow.** The record's code (`seatrec` @ `191487f`, 81 tests, green three times from a clean copy) passes; no way was found for a stale or foreign process to publish as a seat. Owed by the line before a deploy: F1–F3 on the glue; F4, one sentence on the gate sheet. For the next increment: one live run on the final revision; the interrupt and crash rows; the cost of `/clear` (a cleared seat reads `identity unconfirmed` until its CLI is quit and relaunched); one word of the contract's §5.
-- **Next:** the fixes through `supervisor-sync`; a second look at the patched gate script by the auditor if the head asks; then closing by the six steps, with one line in the ledger's `## Carry`.
+- **Done:** X2 (`session-window-X2-first-version`) — **closed 2026-12-08 20:18 UTC at your GO, "refresh A"** (`f80d18f`). The seat record's first version, `seatrec`, is in `toolbox/seatrec/` on `core` (`33b6c30`): writer and Claude glue, CLI, relay pane, a test-server kit, 81 tests. Its glue is in ia-sync (`d9fb725`, `4ef69cd`), not deployed. The first audit: fail, narrow — answered (F1, F3 fixed; F2 carried to your deploy; F4, F5 corrected beside the sheet).
+- **Now:** no session is open on this line. The ledger's open rows carry the deploy, the Codex side (your "do not forget on codex side"), one live run on the final revision, the interrupt and crash rows, the cost of `/clear`, and one word of the contract's §5.
+- **Next:** the auditor's second look returns; your deploy; then the next session of the line, from the ledger. Two small gaps in X2's closing are with its head (no `## Carry` line; STATUS not in the closing-snapshot form).
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
@@ -64,7 +65,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). **Audit 1 returned** 2026-12-08 20:06 UTC — the window helper's first version: fail, narrow. **The queue is free.** Expected: a second look at the patched gate script; the Sublime surface's packet.
+- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). Audit 1 returned 20:06 UTC (fail, narrow). **Running: audit 2 — the second look at the patched gate script** (released 2026-12-08 20:21 UTC, `eSharp/_bus/72.manager.point.md`). Nothing else is released until it returns. Expected after it: the Sublime surface's packet.
 - **Seats that belong to no group** (the manager, the supervisors, the auditor): their records are the manager's to keep (decisions §27). The guides seat is its own team of one.
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
 - **Gone:** supervisorCli, seniorDev, the old germline-lead window.
