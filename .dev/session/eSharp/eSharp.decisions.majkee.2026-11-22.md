@@ -678,6 +678,22 @@ Typed at the computer on 2026-12-08 (transcript stamp 2026-12-08T10:01:10.760Z);
   contract page is opposed inside the team (its Codex buddy) and read by the roster line; the full audit of what is built
   on it is the global auditor's. If he meant it otherwise, he says so.
 
+## 26. The helper window is the pair in `seswin`
+
+Typed at the computer on 2026-12-08 at about 10:07 UTC, after my report that the lead had bound itself as head of X2;
+copied whole.
+
+**Majkee:**
+> helper window is this pair: `tmux list-windows -t seswin -F '#{session_id} | #{window_index} #{window_name} #{window_id} | #{pane_id}'
+> $44 | 0 lead @78 | %80
+> $44 | 1 audit @79 | %81`
+
+**My reading — mine, not his words.** The working group of the window helper is these two seats: `lead` (pane `%80`,
+Claude) and `audit` (pane `%81`, Codex). Live tmux at 10:07 UTC agrees. X2's frame names a third, a "fresh Codex buddy",
+as unbound; I read his line as: the pair is the group, and nothing waits for a third seat. Whether the buddy's remaining
+context (24% at 10:03 UTC by the lead's own reading) carries it through the contract and beyond is the lead's to watch
+and to say. Passed to the lead verbatim: `eSharp/_bus/48.manager.notice.md`.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
