@@ -652,6 +652,32 @@ Typed at the computer on 2026-12-08 (transcript stamp 2026-12-08T08:01:59.451Z);
 - **A global auditor** is being built by him. Logged as waited for; nothing is assigned to a seat that does not exist.
 - **No confirmation.** I act; he handles the results.
 
+## 25. What the global auditor is for; a coder for scripts; the team is complete
+
+Typed at the computer on 2026-12-08 (transcript stamp 2026-12-08T10:01:10.760Z); copied by script from the session transcript.
+
+**Majkee:**
+> updates:
+> ---
+> 1. gloabal auditor - bigger work from branches (teams) -> propper full audit by spawns . typicaly subagents : `assay` , `epoch` (researcher) | `zenith` (crawler) | `trajectory (in case to need do test of programmatic parts)`. If audit fails -> auditor can ask team executives (developers) repeat their work|update against buggs|... , not mine presence only if big gamechanger and this I assume you will say or team.
+>
+> 2. If need smart coder for some bashes| helper scripts simulations and vice versa, you can ask` supervisor-nabl`, or preferre separate coder for case - offering codex.
+>
+> 3. think we are compleete
+
+**My reading — mine, not his words.**
+- **The global auditor** takes the bigger work that comes out of the lines and gives it a proper, full audit through its
+  own children: `assay`, `epoch` (research), `zenith` (crawling), and `trajectory` when programmatic parts need a test.
+  When an audit fails, the auditor goes back to that team's developers itself — repeat the work, fix the bugs. He is
+  needed only for a big game-changer, and he expects the manager or the team to say when it is one.
+- **A coder for shell work, helper scripts and simulations:** the manager may ask `supervisor-nabl`, or — preferred — a
+  separate coder for the case; he offers a Codex seat for that. This is where `raw/ff-shared-checkout.sh` should have
+  gone instead of being written by the manager.
+- **"We are complete":** the roster of seats is complete as he sees it. I take the place I had listed as open — who
+  opposes the window line's seat-record contract in the old `seniorDev`'s stead — as covered: a small piece like one
+  contract page is opposed inside the team (its Codex buddy) and read by the roster line; the full audit of what is built
+  on it is the global auditor's. If he meant it otherwise, he says so.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.

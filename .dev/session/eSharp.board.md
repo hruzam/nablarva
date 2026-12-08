@@ -22,7 +22,7 @@ kept_by: the eSharp manager (session `helloWorld`, window `eSharp`, pane `%77`).
 
 ## 1. Shared seats
 
-Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33, 13:06, 20:40, 2026-12-08 06:45, 07:10 and 08:05) from live tmux and the beds' files; every row is `observed`. The rows of
+Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33, 13:06, 20:40, 2026-12-08 06:45, 07:10, 08:05 and 10:05) from live tmux and the beds' files; every row is `observed`. The rows of
 2026-11-26 are in Git (`git log -p` on this file). Pane ids are from that look: read live tmux before a send.
 
 | Seat | Where (session `helloWorld`) | Reach | Note |
@@ -32,8 +32,8 @@ Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33, 
 | ~~seniorDev~~ — **gone.** Its pane `%60` is now `supervisor-sync`. The manager has no partner of the other brand at the moment; who opposes the seat-record contract in its place is open (Majkee's). `claude-seniorDev` (pane `%123`) is a different seat, in Team-X. | — | — | Last work: the test-places names (`eSharp/_bus/14.seniorDev.return.md`). |
 | **guides** — guide master, holds the pen of the shared guides in `~/reposoma/raw.guides/` | window `guides`, pane `%61`, claude (an `atlas` build) | a file, then one pointer line after a look | Named by Majkee 2026-12-07 (decisions, section 19). Told of the roster chapter by `eSharp/_bus/18.manager.notice.md`. |
 | **germline engineer** — owner of `~/ia-sync/germline/` (source, stamp, commit, deploy) | window `ing-germline`, pane `%114`, codex thread `01a25465-a59c-7b82-b0cb-c1c7545ec675` (address from Majkee via Cartan, read by the manager 2026-12-08 07:08 UTC) | a POINT file, then `codex queue --thread` | The manager's queue for it: `eSharp/queue.germline-owner.md`. Row 1 (pane-look diagnostic) offered as `eSharp/_bus/36.manager.point.md`. |
-| **global auditor** — being built by Majkee (2026-12-08, decisions §24) | no seat yet | — | **Waited for.** Nothing is assigned to it. The open place of the contract's opposer (once `seniorDev`) may be its; Majkee's to say. |
-| **auditor** | window `auditor`, pane `%66`, codex | — | Spoken for: the real audit over group 1's whole work. Not to be borrowed. |
+| **global auditor** — full audits of the bigger work that comes out of the lines, through its own children (`assay`, `epoch`, `zenith`, `trajectory` for tests); when an audit fails it goes back to the team's developers itself (Majkee, decisions §25) | window `auditor`, pane `%66`, claude (Fable; a fresh session, seen 2026-12-08 10:02 UTC) | a POINT file, then one pointer line after a look | Briefed by `eSharp/brief.auditor.2026-12-08.md`. Nothing assigned yet. |
+| **a coder for scripts and simulations** | a separate Codex seat per case, offered by Majkee (decisions §25); or `supervisor-nabl` | ask Majkee for the seat when a case needs one | The manager writes no code. |
 
 Gone since 2026-11-26: the windows `exec` and `myShell` (pane `%61` is now `guides`), the relay beds' seats, and since 2026-12-08 `supervisorCli`, `seniorDev` and the window `germline-lead` (the germline engineer sits in `ing-germline` now).
 

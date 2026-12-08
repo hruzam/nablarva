@@ -1,18 +1,16 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 09:20 UTC
+as_of: 2026-12-08 10:03 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 09:20 UTC
+# Last state per working group — 2026-12-08 10:03 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **Start the head of the window build** (`session-window-X2-first-version`): a fresh Flight with prompt-0 of its RUNBOOK, or tell the current lead (`%80`) to continue. The whole window line waits on this.
-- [ ] **Who opposes the seat-record contract** in the place of the old seniorDev seat. If it is the global auditor you are building, say so and the contract waits for it.
-- [ ] May the contract be **drafted before** that head is started? (the group's buddy: yes · its lead: no)
+- [ ] **The window build's start — done by the manager under your standing blessing, yours to stop.** I asked the current lead (`%80`) to continue as head of `session-window-X2-first-version` for step 0 and the contract draft only (`eSharp/_bus/46.manager.notice.md`); the lead decides under its own pen whether that is enough. The build itself, with a fresh head, is still yours to start.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `b3b4f95`, six steps): your gavel. With it: where a surviving duty goes in a project without a line ledger (proposed: `flag.md`), and whether the bus kinds `notice` / `note` / `consult` are allowed.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
@@ -20,11 +18,10 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
-- **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07. Only the relay pane passed everything, for Claude; the data underneath works.
-- **Now:** X2 (`session-window-X2-first-version`) is framed and **not started** (STATUS of 05:28 UTC: `in_flight: none`). Its bed is untracked.
+- **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
+- **Now:** X2 (`session-window-X2-first-version`) is framed; the manager asked the lead on 2026-12-08 10:03 UTC to start step 0 and the contract draft. Its answer is awaited.
 - **Next:** step 1 is the seat-record contract, one page, sent to the manager before any code; then the source and the relay pane under Claude in `toolbox/`.
-- **Waits for:** you (the head); then a reviewer for the roster line (settled: hemisphere-c) and an opposer (open).
-- **Loose:** X1's row is still on the `pulse.md` router, marked "met" — under the new closing rule a routed session reads as live.
+- **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
 
@@ -63,7 +60,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor:** being built by you. **Waited for.** Nothing is assigned to it.
+- **Global auditor** (`auditor`, `%66`, Claude): exists since 2026-12-08, briefed by the manager, nothing assigned. Full audits of the lines' bigger work through its own children; a failed audit goes back to the team's developers; you only for a game-changer.
+- **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
 - **Gone:** supervisorCli, seniorDev, the old germline-lead window.
 
 ## The manager itself
