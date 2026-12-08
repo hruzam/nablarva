@@ -61,6 +61,9 @@ only through the reviewed-merge boundary.
 - `GEMINI.md` — retired Bluebottle stub (pre-project era); superseded by this file.
 - Test places — the tmux test server, the isolated test run, the test login home, the worktrees: `docs/test-places.md` (the word "sandbox" names none of them).
 - Team kit — scripts and tools, how seats talk and poke logs, roster, test places and second logins, bench and tests, germline programs, ledgers: `docs/team-kit.md` (pointers with read tags; open its sections, not the whole page).
+- Installation and deploy — one order for every seat: this file → `docs/team-kit.md`, "Scripts and tools" →
+  `docs/installation-check.md` → `~/ia-sync` (`deploy.sh` for shell, agent and germline files; `install-pkgs/run.sh`
+  recipes for the rest). Nablarva owns the source and the check; ia-sync delivers to hosts (L6: reviewed merge, never auto-deploy).
 
 ## Standing rules
 
