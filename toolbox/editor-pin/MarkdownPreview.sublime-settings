@@ -1,0 +1,22 @@
+{
+    // Disable all pymdownx extensions — they import markdown.extensions.attr_list
+    // at module load time, which does not exist in ST's bundled Python 3.3 env.
+    // Use only stdlib markdown extensions that are known-safe in this environment.
+    "markdown_extensions": [
+        "markdown.extensions.footnotes",
+        "markdown.extensions.def_list",
+        "markdown.extensions.tables",
+        "markdown.extensions.abbr",
+        "markdown.extensions.md_in_html",
+        {
+            "markdown.extensions.toc": {
+                "permalink": ""
+            }
+        },
+        "markdown.extensions.meta",
+        "markdown.extensions.sane_lists",
+        "markdown.extensions.smarty",
+        "markdown.extensions.admonition",
+        "markdown.extensions.fenced_code"
+    ]
+}
