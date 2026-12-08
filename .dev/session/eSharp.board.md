@@ -22,7 +22,7 @@ kept_by: the eSharp manager (session `helloWorld`, window `eSharp`, pane `%77`).
 
 ## 1. Shared seats
 
-Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33, 13:06, 20:40, 2026-12-08 06:45 and 07:10) from live tmux and the beds' files; every row is `observed`. The rows of
+Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33, 13:06, 20:40, 2026-12-08 06:45, 07:10 and 08:05) from live tmux and the beds' files; every row is `observed`. The rows of
 2026-11-26 are in Git (`git log -p` on this file). Pane ids are from that look: read live tmux before a send.
 
 | Seat | Where (session `helloWorld`) | Reach | Note |
@@ -32,9 +32,12 @@ Rewritten whole by the manager on 2026-12-07 12:25 UTC (touched again at 12:33, 
 | ~~seniorDev~~ — **gone.** Its pane `%60` is now `supervisor-sync`. The manager has no partner of the other brand at the moment; who opposes the seat-record contract in its place is open (Majkee's). `claude-seniorDev` (pane `%123`) is a different seat, in Team-X. | — | — | Last work: the test-places names (`eSharp/_bus/14.seniorDev.return.md`). |
 | **guides** — guide master, holds the pen of the shared guides in `~/reposoma/raw.guides/` | window `guides`, pane `%61`, claude (an `atlas` build) | a file, then one pointer line after a look | Named by Majkee 2026-12-07 (decisions, section 19). Told of the roster chapter by `eSharp/_bus/18.manager.notice.md`. |
 | **germline engineer** — owner of `~/ia-sync/germline/` (source, stamp, commit, deploy) | window `ing-germline`, pane `%114`, codex thread `01a25465-a59c-7b82-b0cb-c1c7545ec675` (address from Majkee via Cartan, read by the manager 2026-12-08 07:08 UTC) | a POINT file, then `codex queue --thread` | The manager's queue for it: `eSharp/queue.germline-owner.md`. Row 1 (pane-look diagnostic) offered as `eSharp/_bus/36.manager.point.md`. |
+| **global auditor** — being built by Majkee (2026-12-08, decisions §24) | no seat yet | — | **Waited for.** Nothing is assigned to it. The open place of the contract's opposer (once `seniorDev`) may be its; Majkee's to say. |
 | **auditor** | window `auditor`, pane `%66`, codex | — | Spoken for: the real audit over group 1's whole work. Not to be borrowed. |
 
 Gone since 2026-11-26: the windows `exec` and `myShell` (pane `%61` is now `guides`), the relay beds' seats, and since 2026-12-08 `supervisorCli`, `seniorDev` and the window `germline-lead` (the germline engineer sits in `ing-germline` now).
+
+**The last state per working group, one page, rewritten at each change:** `eSharp/last-state.md` (Majkee, decisions §24). A dated copy goes to his scratchpad each time. What is his to decide stands at its top.
 
 ## 2. Lines
 
@@ -61,6 +64,9 @@ Where things are tried, and what each place is called: `docs/test-places.md`. On
 
 ## Open
 
+- **The last phase of a session:** the agol harvest and the prune are retired (Majkee, decisions §24). The guides seat writes the cleanup and a provisional last phase; the manager navigates it: `eSharp/_bus/40.manager.point.md`.
+- **Cartan's Sublime-terminal slice** (one seat, no bed): introduced and bounded, `eSharp/_bus/38.manager.return.md`.
+- **The germline owner took the pane-look diagnostic** (`eSharp/_bus/36.germline.return.md`); not merged, not deployed.
 - **Three-group sitting, 2026-12-08** (`team-sitting-X1-brainstorm/`, head Cartan, pane `%118`): the manager's returns are `_bus/01`, `05`, `07`, `11`, `12.eSharp.return.md`. The pane-look diagnostic candidate (author Cartan, checker `claude-seniorDev`) is with the germline owner for review. **The roster line's reviewer of the contract:** `hemisphere-c` (pane `%128`) accepted (`eSharp/_bus/34.hemisphere-c.return.md`) and Hemisphere wrote the handoff (`eSharp/_bus/35.hemisphere.return.md`); it takes effect when Cartan places the line in the Team-X ledger. If hemisphere-c's session closes or restarts before the draft exists, the duty returns to the manager.
 - **Owed to the manager:** the contract draft from `lead.seswin`. **Owed by the manager then:** one read by the roster head, one opposition by `seniorDev`, and after agreement one POINT to the germline engineer for the readiness word in `pane-look`.
 - The germline engineer (window `germline-lead`, pane `%70`) has notice e28 as a file only: at 20:35 UTC its Codex client was disconnected from the pane.

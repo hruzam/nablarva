@@ -619,6 +619,39 @@ STOP with three questions; one line, copied whole.
 - **The order stands** (`eSharp/seam.window-roster.2026-12-07.md`, section 6): the contract first, then the source and the
   relay pane under Claude, then the readiness word.
 
+## 24. A last state per working group; the guides seat's unfinished closing phase; a global auditor is coming
+
+Typed at the computer on 2026-12-08 (transcript stamp 2026-12-08T08:01:59.451Z); copied by script from the session transcript.
+
+**Majkee:**
+> Need last summary per working group to my scratchpad, so if situation changes, please for that, I not want now project STATUS, because original session helper not supporting relaying.
+>
+> Are you able exchange per working group some last state. I am able to comunicate with heads directly, but if lot of agents will bomb you by outputs not able to catch your "on majkee", we can think about solution.
+>
+> + another meber of team is `~/reposoma` guide expert based on `atlas-ui` which has unfinished busines about agol |harvest prune session phase which was retired, but need cleanup and provisory last phase of session. Like drop conclusion, clean ledger close status, you do not have to engineer it, only navigate. Thx
+>
+> ---
+>
+> I'll build one global auditor, you can log that we are waiting for it.
+>
+> ---
+>
+> You do not need mine confirmation, just act I will handle results as much we are able to.
+
+**My reading — mine, not his words.**
+- **A last summary per working group, kept current.** He wants it in his scratchpad and renewed when a situation changes.
+  He does not want a project STATUS for it. I keep one file that I rewrite whole, `eSharp/last-state.md`, and append a
+  dated copy to his scratchpad at each change; his scratchpad I only append to and never read.
+- **If the lines flood the manager** so that what is meant for him gets lost, we think about a solution then. My first
+  answer is that one file: whatever is his to decide stands at its top.
+- **The guides seat** — the guide expert for `~/reposoma`, an `atlas-ui` build — is a member of the team. Its unfinished
+  business: the agol harvest and the prune step of a session's end were retired, but the guides still need the cleanup
+  and a provisional last phase of a session: drop the conclusion, clean the ledger, close the STATUS. I do not engineer
+  it; I navigate — I tell that seat what the heads on my lines need from a session's end and where the guide and the
+  real beds disagree. With this the agol order in the closing rule is answered: it is retired.
+- **A global auditor** is being built by him. Logged as waited for; nothing is assigned to a seat that does not exist.
+- **No confirmation.** I act; he handles the results.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
