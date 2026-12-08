@@ -81,14 +81,19 @@ pointer (relay ledger, Standing) · `before: running, moving or retiring a scrip
 
 ## Roster
 
-- **live roster snapshot**, dated 2026-12-02 (its header says how to refresh it) —
-  `.dev/session/relay-X3-tests/handoff/01.roster.md` · relay head · `before: sending to a seat`
-- **eSharp roster proposal**, 2026-11-25, a proposal — `.dev/session/eSharp/roster-proposal.eSharp.md` · its provenance
-  is eSharp; not an appointment · `on-order`
+- **live roster: the system itself** — tmux lists every seat on this host: window name, pane id, program, folder
+  and title. Read-only; `sort -u` folds grouped sessions, which repeat every pane:
+  `tmux list-panes -a -F '#{window_name} #{pane_id} #{pane_current_command} #{pane_current_path} #{pane_title}' | sort -u`
+  · owner: the system, nobody keeps it by hand · `before: sending to a seat`. A Codex seat's thread name is in its
+  pane title (send with `codex queue --thread <name>`); a Claude seat takes a typed line after pane-look (see How seats
+  talk). The listing finds the seat; pane-look decides whether you may type.
 - **a bed's seats** — that bed's `RUNBOOK.md` front matter (this bed: `.dev/session/team-X0-kit/RUNBOOK.md`) · that
   bed's head · `wake`
-- **open:** no team-wide roster has a current owner. The snapshot is dated and the proposal is not adopted; where they
-  differ, neither wins here.
+- **choosing a team** — `~/reposoma/raw.guides/runbook/res/roster.md` (released 2026-12-07) · guides keeper ·
+  `on-order`
+- **old roster files**, context only, not a seat list: the 2026-12-02 snapshot
+  `.dev/session/relay-X3-tests/handoff/01.roster.md` (relay head) and the 2026-11-25 eSharp proposal
+  `.dev/session/eSharp/roster-proposal.eSharp.md` (not adopted) · `on-order`
 
 ## Test places and second logins
 
@@ -114,7 +119,7 @@ The home of names and rules: `docs/test-places.md` · Majkee's word, drafted by 
 
 There is no folder named "bench"; these are the suites and runs.
 
-- **relaytest suite** — `toolbox/relaytest/` (on `core`; README, HOSTS); the offline tests: `toolbox/relaytest/tests/`,
+- **relaytest suite** — `toolbox/relaytest/` (on `core`; README.md, HOSTS.md); the offline tests: `toolbox/relaytest/tests/`,
   run as `toolbox/relaytest/README.md`'s opening "Offline" lines say · offline tests: Trajectory (dev-trajectory),
   except the Cartan-owned (dev-cartan) test files named in the README, "File ownership and shared interfaces"; the rest
   of the package by the same section · `before: running or changing a relay test`
