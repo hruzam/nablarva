@@ -1,16 +1,16 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 10:12 UTC
+as_of: 2026-12-08 10:14 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 10:12 UTC
+# Last state per working group — 2026-12-08 10:14 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **The window build needs a fresh head soon — yours to start.** The seat-record contract has both its reads (the group's buddy; hemisphere-c for the roster line) and the manager's three points; the lead is writing the final now. With the final, its frame allows code. The lead stood at 34% context at 10:12 UTC and bound itself only for step 0 and the contract.
+- [ ] **Start a fresh head for the window build — the line stands still until you do.** The seat-record contract is FINAL (nablarva `13a5abd`); the frame's condition for code is met. The lead (`%80`, 34% context) and its buddy (`%81`, 23%) bound themselves only up to the contract, and that is done. A fresh Flight with prompt-0 of `session-window-X2-first-version/RUNBOOK.md`, in tmux session `seswin`.
 - [ ] **Who keeps the record of a seat that belongs to no group** (the manager, a supervisor, the guides seat, the auditor)? Not needed for the first version; such a seat reads `identity unconfirmed` until you say.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `b3b4f95`, six steps): your gavel. With it: where a surviving duty goes in a project without a line ledger (proposed: `flag.md`), and whether the bus kinds `notice` / `note` / `consult` are allowed.
@@ -20,8 +20,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
 
 - **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
-- **Now:** X2 (`session-window-X2-first-version`): step 0 done (`cacb6e3`). **Step 1, the seat-record contract:** draft 2 opposed by the buddy, read by hemisphere-c (three changes: "last seen" prints age and producer; a carrier says `declared` or `demonstrated`; the owned part's writer is the session's roster maintainer, not "the head"), plus three points from the manager (two words for a failed look, not three — to agree with the pane-look diagnostic; groupless seats named as an open gap; who binds a seat's name). The lead is writing the final (10:12 UTC).
-- **Next:** step 1 is the seat-record contract, one page, sent to the manager before any code; then the source and the relay pane under Claude in `toolbox/`.
+- **Now:** X2 (`session-window-X2-first-version`): step 0 done (`cacb6e3`); **step 1 done — the seat-record contract is FINAL** (`13a5abd`; `raw/contract.seat-record.2026-12-08.md`), opposed by the buddy, read by hemisphere-c, with the manager's three points taken. No code yet.
+- **Next:** the build — the source and the relay pane under Claude in `toolbox/`, from a development worktree; then a witnessed run; then the global auditor at the gate. **Needs a fresh head.**
 - **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
 
 ## 2. Shared terminal — group 2 · no head
@@ -42,7 +42,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 ## 5. Germline — owner the germline engineer (`ing-germline`, `%114`, Codex)
 
 - **pane-look diagnostic** (one new exit code, 5, for a failed tmux call): the owner's answer is **take**; it replayed the tests itself. **Not merged, not deployed** — the landing is its own next step.
-- **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. Waits for the window line's contract.
+- **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. The contract it reads is final; it still waits for real records, so for the window build.
 
 ## 6. Guides — the guides seat (`guides`, `%61`, Claude, an atlas-ui build), keeper of `~/reposoma/raw.guides/`
 
