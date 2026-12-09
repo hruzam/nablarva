@@ -16,7 +16,7 @@ Hops = reads from AGENTS.md to the product. Checked by `grep -F` over those inde
 | [x] | Recipes: editor-pin-sublime 1.2→1.3, sublime-keymap 1.4, markdown-preview-settings 1.1, monitor targets | ia-sync (4bac650, 2b7e3aa, 6006336, 34e82da, 14e46aa) | ia-sync README (kit → "host installation recipes") | 3 | [ ] office checkout fast-forward (ledger row) |
 | [x] | deploy.sh ships Claude hooks: SYNC_DISCIPLINE line | ia-sync (e8d3076) | kit → SYNC_DISCIPLINE | 3 | — |
 | [x] | take-pin skill reads `~/.wires` | ia-sync claude/skills (645f1b4) | skill discovery (runtime) | 0 | — |
-| [~] | `pane-view` (office terminal viewer, office-checked 4/4) | sitting `raw/office-terminal-stream/` | ledger → sitting bed → raw | 3+ | [ ] promote to `toolbox/pane-view/` + kit row under `## Scripts and tools` (owner open). Majkee asked for a "solid way". |
+| [x] | `pane-view` (office terminal viewer, office-qualified 4/4) | `toolbox/pane-view/` (promoted 2026-12-09; 11/11 tests from there) | kit `## Scripts and tools` · row "pane-view" | 2 | — |
 | [~] | pane-look exit 5 diagnostic (accepted, 11/11) | sitting raw candidate | ledger row "Pane-look diagnostic" | 2 | [ ] ia-sync source landing (germline-lead) |
 | [~] | `receipt_evidence.py` pilot | sitting `raw/` | ledger `## Solved` → **Team-X receipt pilot and roster retrospective** → pilot note | 3+ | [ ] keep local until a second consumer (as planned) |
 | [~] | `doc-locate` program + Houston audit clause | X4 `raw/doc-locate/` (8/8 tests) | ledger row Team-X4 (added now) | 2 | [ ] germline-lead lands it → kit `## Germline programs` row |
@@ -26,23 +26,19 @@ Hops = reads from AGENTS.md to the product. Checked by `grep -F` over those inde
 
 **Reading path.** The index column names the passage to read first. Rows marked `[~]` still point into a task bed.
 
-## 2 · Your developer loop, mapped onto what exists today
+## 2 · Today's products in use along the developer loop (example calls)
 
-| # | Step | Exists today (pointer) | Gap → lean fix |
-|---|---|---|---|
-| 1 | raw substrate | `.dev/session/<bed>/raw/` | — |
-| 2 | team on its feet, state check, briefed if no cold-start card | cold-start vault (`~/reposoma/_cold-start/`), CACHE.team.md, STATUS | one wake line in the kit: "no card → read CACHE.team.md, then ask your head" |
-| 3 | head loads scars, way of thinking, tools + protocol; coder learns the protocol | head.md (`.germline/head.md`), kit `## How seats talk`, carriers.md | the protocol is read **once per wake** by locator (kit row), not whole chapters |
-| 4 | relay or borrow the pen; preflight: one member buffers or plans | TEACH/BUFFER pattern (this bed), `release` record | name it in the runbook guide as "buffer → release" (2 lines) |
-| 5 | checks: research, ledger, Houston (strategic) | Epoch, team-X.ledger, Houston consult | — |
-| 6 | Octopus → RUNBOOK (→ team caches) | Octopus planning, RUNBOOK + CACHE.team.md | — |
-| 7 | cold start possible; polyp works from team caches | CACHE + cold-start cards; doorbell wakes (own pane) | — |
-| 8 | deploy → test; not ok → 7 | ia-sync deploy.sh / run.sh; assay (independent check) | — |
-| 9–10 | finish · full audit | Houston audit (+ doc-locate clause) | — |
-| 11 | production deploy, docs written and indexed | installation-check → ia-sync; doc-locate lint | — |
-| 12 | instructions or test by the user | Majkee's witness run | — |
-| 13 | experiences for the next run, new ledger chapter | `.dev/observations/`, ledger Solved | — |
-
-**What today showed about paperwork:** the work that moved fastest was decide-and-do (fix, `cmp`, mark, one journal
-line) and file-landing doorbells. The cost sat in route questions and per-file pokes. Keep the bus for gates and
-cross-track work only.
+| Loop step | Product | The call a seat makes |
+|---|---|---|
+| 2 · team on its feet | `CLAUDE.md → @AGENTS.md` | nothing: a Claude seat started in nablarva has AGENTS.md at wake (P1 witness) |
+| 3 · load tools + protocol | doc-locate | `locate.sh 'docs/team-kit.md · ## How seats talk, and poke logs · row "carriers"'` reads one row, not the chapter |
+| 3 · find a seat | roster = the system | `tmux list-panes -a -F '#{window_name} #{pane_id} …' \| sort -u` (kit `## Roster`) |
+| 4 · borrow the pen / buffer | TEACH → BUFFER → `release` | partner writes `raw/TEACH.*`, `raw/BUFFER.*`; pen merges, writes `_bus/00.*.release.md` |
+| 4–7 · wait without poking | doorbell (own watch) | `doorbell.sh --bed <bed> --watch raw --action stdout` prints a notice when a stable file change is detected |
+| 7 · come back on time | reminder spec | `panewake.py arm --pane %<own> --at HH:MM --line "[reminder] … task: <path>"`; cancel when it lands |
+| 8 · deploy | install/deploy order | AGENTS "Installation and deploy" → kit row → `installation-check.md` → `deploy.sh --dry-run` / `run.sh` |
+| 8 · test on another host | pane-view | `toolbox/pane-view/pane-view.sh --host office %N`, watch the office pane; Ctrl-C stops |
+| 8 · find a failure cause | pane-look exit 5 (on landing) | `look.sh` prints tmux's own error and the failed stage instead of "not found" |
+| 10 · full audit | Houston audit + doc-locate clause | `locate.sh --check <doc>` and every passage locator resolves, or it is a `mech` finding |
+| 11 · docs written and indexed | locator rule (AGENTS Standing rules) | every pointer written as `path · ## H2 · row "label"` |
+| 13 · next run | ledger row + local CACHE.team.md | `team-X.ledger.md` row "Team-X4 · GEO + docs" → PLAN and this matrix. The team cache is local to the bed. |

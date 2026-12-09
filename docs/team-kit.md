@@ -42,6 +42,9 @@ pointer (relay ledger, Standing) · `before: running, moving or retiring a scrip
 - **doorbell** (#16), the reactive doorbell, per-session arguments — `toolbox/doorbell/` (Git since 47aa559; README
   first) · built by dev-cartan (this bed, cycle 02); maintainer **open** · `before: arming a watch`. **Arm only your
   own pane**, as for panewake.
+- **pane-view**, watch one tmux pane live and read-only, here or on another host over SSH (`--host office %N`) —
+  `toolbox/pane-view/` (README first; office-qualified 4/4) · built by claude-seniorDev; maintainer **open** ·
+  `before: watching another seat's or host's terminal`. Never types; to work in a terminal, attach interactively instead.
 - **exact-RETURN file-watch** (#52) — `.dev/observations/relay-X3-tests.flight.2026-12-01.md`, the 2026-12-02 03:15 UTC
   entry; bounded form: `~/reposoma/raw.guides/bus/res/carriers.md` §3 · relay head (recipe), guides keeper (§3) ·
   `before: waiting on a return`
