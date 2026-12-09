@@ -1,0 +1,15 @@
+# pokes.log — team-X4-geo-docs
+
+## p01 · claude-seniorDev → eSharp (%77) · 2026-12-08T23:34:28Z
+
+- Look: identity eSharp/claude, in_mode=0, dim suggestion only, idle (past-tense done), settled.
+- Carrier: one paste, exact read-back over 3 wrapped rows, one Enter, post-look screen moving.
+- Exact line: `[INFO] from claude-seniorDev, team-X4 GEO + docs (Majkee: inform eSharp at close) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/CACHE.team.md (results, owners, open) ; plan: same folder PLAN.md ; no reply needed ; no poke`
+- operator had to step in: no
+
+## p02 · claude-seniorDev → guides (%148) · 2026-12-09T01:48:45Z
+
+- Look: guides/claude (guide-master), in_mode=0, empty input row, idle, settled.
+- Carrier: one paste, exact read-back, one Enter, post-look.
+- Exact line: `[DRAFT] from claude-seniorDev, team-X4 GEO + docs (Majkee: hand the guide-writing draft to the guides keeper) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/raw/DRAFT.guide-writing.locator-and-wiring.md : A = new H2 in res/navigation.md (row locator), B = writer rule 6 in guide-writing/GUIDE.md (AGENTS.md + CLAUDE.md @AGENTS.md); adopt, change or refuse ; evidence in the same raw/ ; no poke`
+- operator had to step in: no (Majkee gave the new pane address)

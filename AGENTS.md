@@ -70,6 +70,9 @@ only through the reviewed-merge boundary.
 
 ## Standing rules
 
+- **Pointers name the passage:** Nablarva docs, kit rows, briefs and POINTs that send a reader into a long file write
+  `<path> · ## <exact H2> · row "<label>"`, e.g. `docs/team-kit.md · ## Scripts and tools · row "shell and agent
+  configuration deployment"`. The same rule binds germline controllers and cards (`~/ia-sync/germline/README.md`).
 - **Experimental-build bed:** new agentive shapes (temple pilot 3, nablarva organs) are
   built HERE. Promotion to the surgical table (`~/ia-sync/`) = reviewed merge, never
   auto-deploy.

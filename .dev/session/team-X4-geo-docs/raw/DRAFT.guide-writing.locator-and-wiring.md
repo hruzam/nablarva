@@ -34,3 +34,24 @@ it before opening the file:
 ```
 
 Cross-reference to consider: `project-topology/flat.md` already draws `CLAUDE.md (@AGENTS.md)` in its tree and could link rule 6.
+
+## C · `~/ia-sync/germline/README.md`: one bullet for every germline file (Majkee decision 02)
+
+Owner: germline engineer. Append after the `programs/<name>/` bullet:
+
+```markdown
+- **Pointers into other documents** (identities, bindings, cards, skills, controllers): name the passage, not just the
+  file — `<path> · ## <exact H2> · row "<bold row label>"` (the row part only where the target is a list). A bare path
+  to a long document makes every reader search it; a line number alone breaks on the next edit. Rule and evidence:
+  `raw.guides/guide-writing/res/navigation.md` · `## Pointing into a section from outside`.
+```
+
+## D · `nablarva/AGENTS.md`: Standing rules, one bullet (Majkee decision 02)
+
+Owner: Majkee (canon). Drafted for his lock; publish through the line's git holder.
+
+```markdown
+- **Pointers name the passage:** Nablarva docs, kit rows, briefs and POINTs that send a reader into a long file write
+  `<path> · ## <exact H2> · row "<label>"`, e.g. `docs/team-kit.md · ## Scripts and tools · row "shell and agent
+  configuration deployment"`. The same rule binds germline controllers and cards (`~/ia-sync/germline/README.md`).
+```

@@ -25,3 +25,10 @@
 
 **How the pen reads it.** Open team-X4. claude-seniorDev holds the plan pen. Cartan teaches and buffers in files.
 Merge, then "release", then the phases run autonomously under the install blessing. eSharp is informed at close.
+
+## 02 · 2026-12-09T01:50:17Z · the locator is a general rule
+
+> Locaor is not only guides, I assume that nablarva documentation itself can use it even can be solid ruling, when is written any germline controller, card and etcetera.
+
+**How the pen reads it.** The locator form `path · ## H2 · row "label"` becomes a writing rule in three homes: the
+raw.guides guide-writing draft (A), the germline authoring rules for controllers, cards and programs, and Nablarva's own docs.

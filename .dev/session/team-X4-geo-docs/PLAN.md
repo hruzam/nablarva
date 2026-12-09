@@ -28,21 +28,21 @@
         Ideal: 4 runs (Claude/Codex × plain/locator). If only 2 seats: one per vendor, same condition, locator effect left open.
   - [ ] Capture tool calls, ranges and bytes read, time to the row, accuracy, detours, and reads before the first safe action.
         Observed tool output is kept apart from model claims. Small receipts only, no transcripts. The test stops at route and owner.
-- [ ] **P2 · documentation work, carried forward** (→ 01:30) · owner: claude-seniorDev, Cartan challenges
-  - [ ] Inventory existing doc-building homes (guides navigation + runbook, global and project germline cards, ledgers).
-  - [ ] If they cover it: one worked example of the locator method on the documentation line. If a gap is real: name
+- [x] **P2 · documentation work, carried forward** (done ~23:35; raw/P2.crawl-slices.md, raw/DRAFT.guide-writing.locator-and-wiring.md) (→ 01:30) · owner: claude-seniorDev, Cartan challenges
+  - [x] Inventory existing doc-building homes (guides navigation + runbook, global and project germline cards, ledgers).
+  - [x] They cover it (guide-writing + navigation.md); no new card. Draft for the guides keeper is pending delivery (%61 input holds an old draft). If they cover it: one worked example of the locator method on the documentation line. If a gap is real: name
         consumer, trigger, input, output and acceptance, then draft for the germline engineer.
   - [ ] Feed the P1 result to `documentation-X1-organ-discovery` (awaits its own GO/STOP) as input or a next-bed candidate.
         The signed GOAL (`architecture-X2-goal-plan` @320165a) keeps its plan.
-  - [ ] Two disjoint read-only crawl slices (`zenith` readers): one zsh source → live wiring, one installation recipe.
+  - [x] Two disjoint read-only crawl slices (`zenith` readers): one zsh source → live wiring, one installation recipe.
         Each traces entry → source → wiring → host → check and marks every claim source-observed, installed-observed or open.
-- [ ] **P3 · reactive helpers and continuity** (→ 02:15) · owner: Cartan (doorbell qualification), claude-seniorDev (reminder spec)
+- [x] **P3 · reactive helpers and continuity** (reminder 2 of 3 acceptance cases passed; doorbell used live 3×; formal doorbell qualification: Cartan) (→ 02:15) · owner: Cartan (doorbell qualification), claude-seniorDev (reminder spec)
   - [ ] Doorbell: exact path, receiver-owned state, explicit timeout; one landing, one noise case, one timeout.
         Already used once in this bed: my own watch on `raw/` woke me at 22:54:08 for both of Cartan's files.
-  - [ ] Helper 2 `timer|reminder`, `GOAL — PHILOSOPHY`: **one wake at each phase deadline** while the owner still has an
+  - [x] Helper 2 `timer|reminder` (spec: raw/SPEC.reminder.md), `GOAL — PHILOSOPHY`: **one wake at each phase deadline** while the owner still has an
         unresolved expected result. At most one per overrun, then the head owns it. A 30-min heartbeat only if
         measured missed follow-ups justify it (Cartan's correction, accepted). Count useful and false wakes.
-  - [ ] Handoff: `CACHE.team.md` + two cold-start cards (documentation lead, execution lead). Octopus plans the next gate;
+  - [x] Handoff: `CACHE.team.md` (cold-start cards deferred: nothing to hand over yet) + two cold-start cards (documentation lead, execution lead). Octopus plans the next gate;
         Medusa runs only once that gate is released.
 - [ ] **P4 · close** (→ 02:30)
   - [ ] Result and dependencies go into this bed + `team-X.ledger.md`. Inform **eSharp** by file and line.
