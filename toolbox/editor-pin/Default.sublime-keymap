@@ -26,15 +26,9 @@
     //                           1=End   2=Down  3=PgDn
     // ─────────────────────────────────────────────────────────────────────────
 
-    // Basic movement
-    { "keys": ["keypad8"], "command": "move",    "args": {"by": "lines",      "forward": false} },
-    { "keys": ["keypad2"], "command": "move",    "args": {"by": "lines",      "forward": true}  },
-    { "keys": ["keypad4"], "command": "move",    "args": {"by": "characters", "forward": false} },
-    { "keys": ["keypad6"], "command": "move",    "args": {"by": "characters", "forward": true}  },
-    { "keys": ["keypad7"], "command": "move_to", "args": {"to": "bol"} },
-    { "keys": ["keypad1"], "command": "move_to", "args": {"to": "eol"} },
-    { "keys": ["keypad9"], "command": "move",    "args": {"by": "pages", "forward": false} },
-    { "keys": ["keypad3"], "command": "move",    "args": {"by": "pages", "forward": true}  },
+    // Plain keypad1–9 are NOT bound (removed 2026-12-09): binding them stole the digits when
+    // NumLock is on. NumLock on → the numpad types digits; NumLock off → the system already
+    // sends Home/End/arrows/PgUp/PgDn. Only the modified combos below stay bound.
 
     // Ctrl → BOF / EOF / word-jump
     { "keys": ["ctrl+keypad7"], "command": "move_to", "args": {"to": "bof"} },
