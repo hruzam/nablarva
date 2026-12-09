@@ -1,19 +1,20 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-08 23:35 UTC
+as_of: 2026-12-09 17:53 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-08 23:35 UTC
+# Last state per working group — 2026-12-09 17:53 UTC
 
 ## For Majkee first — what only he can move
 
 - [ ] **The deploy of the seat-status glue is yours. The fix passed its second look (pass, 20:23 UTC). Before you run `deploy.sh` today, save your `autoMode` block.** The deploy replaces `~/.claude/settings.json` whole and ia-sync's copy has no `autoMode`. And **today's backup already exists** (`settings.json.bak-2026-12-08`, written 07:33 UTC, before `autoMode` was added at 09:52): `deploy.sh` keeps an existing same-day backup, so a deploy today takes **no** backup of the current file. Two safe routes, the auditor's words: carry `autoMode` into ia-sync first, **or copy the live file aside by hand before the deploy**. After the deploy: one live look that `refreshInterval: 30` is honoured.
 - [ ] For your knowledge, no action: one sentence on the gate sheet you decided on was not borne out by the raw evidence, and the final revision was never run live; the window line has put a dated correction beside it. The auditor's judgement: neither reverses your GO.
 - [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
-- [ ] **The guides seat's input row (`%61`) holds an old draft of yours**; team-X4 cannot deliver its guide-writing draft there until it is cleared or sent.
+- [ ] **Yours to stop, if you see it otherwise:** I released the shared auditor for the independent audit of the **G1 delayed proof** (reposoma's cleaned public history), in place of `audit2`, which no longer runs. It is not a build, so it is outside the words you gave that seat; I released it because the audit was already your order, the germline owner may not audit itself, and no other independent seat exists.
+- [ ] **The guides seat is nearly out of context: 9% left** (pane `%148` since 2026-12-09, the same session as before in a new pane). Its input row showed text when I looked; team-X4's guide-writing draft still waits for it. A fresh mind for that seat, or a hand-over, is yours.
 - [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
 - [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
 
@@ -44,8 +45,9 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **pane-look diagnostic** (one new exit code, 5, for a failed tmux call): the owner's answer is **take**; it replayed the tests itself. **Not merged, not deployed** — the landing is its own next step.
 - **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. From the audit, its builder must know three things: `state` is a hint, not readiness; a cleared seat reads `identity unconfirmed`; the word `pane absent` is printed for more than the contract's §5 says — the contract's holder decides whether to amend §5 or add a word.
+- **G1 delayed proof** (2026-12-09): the owner ran the fresh-clone proof of reposoma's cleaned public history and reports a technical pass; its independent audit is with the shared auditor (above). Custody of the old history stays until you name its retirement.
 
-## 6. Guides — the guides seat (`guides`, `%61`, Claude, an atlas-ui build), keeper of `~/reposoma/raw.guides/`
+## 6. Guides — the guides seat (`guides`, pane `%148` since 2026-12-09 — it was `%61`; Claude, an atlas-ui build), keeper of `~/reposoma/raw.guides/`
 
 - **Done:** the no-pruning rule is in the guides (reposoma `0a5a126`). The agol harvest is taken out of the closing rule, quoting your own sentence (working tree, not committed yet).
 - **Done 2026-12-08:** the **provisional last phase** is published (reposoma `b3b4f95`, then `33cb75a` + `0a8f513`): 1 promote the results · 2 promote the observations · 3 clean the ledger — a surviving duty gets a row with a named holder; **the light harvest: one line per closed session in the ledger's `## Carry` section**; no line ledger → `flag.md` · 4 close the STATUS, `checkpoint: concluded — <sentence> · <pointer>` · 5 off the router · 6 the closing commit through a committer (now `git fetch` + `merge --ff-only`). No agol harvest, no prune.
@@ -73,7 +75,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). Audit 1 (the window helper's first version): fail, narrow, 20:06 UTC. Audit 2 (the second look at its fix): **pass**, about 20:23 UTC. **The queue is free.** Expected: the Sublime surface's packet.
+- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). Audits 1 and 2 (the window helper's first version and its fix) returned on 2026-12-08: fail-narrow, then pass. **Running: audit 3 — the G1 delayed proof**, asked by the germline owner (released 2026-12-09 17:53 UTC, `eSharp/_bus/77.manager.point.md`). Nothing else is released until it returns. Expected after it: the Sublime surface's packet.
 - **Seats that belong to no group** (the manager, the supervisors, the auditor): their records are the manager's to keep (decisions §27). The guides seat is its own team of one.
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
 - **Gone:** supervisorCli, seniorDev, the old germline-lead window.
