@@ -30,18 +30,13 @@
   Find others: kit `## Roster` command.
 - Own-pane reminders: `toolbox/panewake` (`--pane %123`).
 
-## Live state (open obligations)
+## Live state (open obligations) · cleaned 2026-12-10
 
-- [x] Cartan's consideration received: B now (CS cards), A as first preflight, Q1 assay two-phase, X4 stays in Team-X row.
-- [x] Both CS cards vaulted 2026-12-10: `~/reposoma/_cold-start/card/CS.docs-x2-normalisation-seniordev.2026-12-10.md` and `…CS.docs-x2-normalisation-cartan.2026-12-10.md`. The next incarnation reads and drains its own.
-- [ ] germline-lead → `team-X4-geo-docs/raw/doc-locate/LANDED.germline-lead.md` (GO sent 2026-12-10).
-
-- [x] Cartan's Houston ALIGN (stretches) applied 2026-12-10: runbook paragraph, kit rows, doc-locate H1 + rescoped rule, substrate, ledger.
-- [ ] germline-lead: land `doc-locate` + Houston audit clause (`team-X4-geo-docs/raw/doc-locate/`).
-- [ ] guides keeper %148: adopt guide-writing draft A/B (`team-X4-geo-docs/raw/DRAFT…`).
-- [ ] supervisor-nabl / supervisor-sync: commits queued 2026-12-10 (kit, ledger, X2 substrate; runbook GUIDE).
-- [x] Cartan's compaction rules received (`raw/AUTOCOMPACT.cartan.md`); rules 6–8 merged above.
-- [ ] supervisor-nabl + supervisor-sync: Houston-fix commits queued 2026-12-10.
+- [ ] **My ledger duty:** reminder acceptance case 3, non-idle own pane (`raw/SPEC.reminder.md`; team-X ledger row "reminder · acceptance case 3").
+- [ ] **Watching, not mine:** germline-lead lands `doc-locate` (with `--pointers`) + Houston audit clause → `raw/doc-locate/LANDED.germline-lead.md`; then kit row under `## Germline programs`.
+- [ ] **Majkee:** commit `documentation-X2-normalisation/raw/houston-addendum.fix.diff` (landed, not applied). Watching: X1 closing by its head (cartan-docs).
+- [ ] **X2 start:** head + buddy not yet launched (Majkee's last checklist item); Cartan reviewing `RUNBOOK.draft.md`.
+- [x] Done today: X4 closed; CS cards vaulted; guide text published (reposoma `8e6ef49`); roster decided; X2 released; all my commits landed.
 
 ## Scars (do not repeat)
 

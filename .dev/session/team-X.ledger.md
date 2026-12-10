@@ -17,7 +17,6 @@ read: Open and Standing before taking up a row
 | Editor-pin · factory dependencies | Both recipes now read `toolbox/editor-pin` (ia-sync `6006336` sublime-keymap 1.4, `34e82da` markdown-preview-settings 1.1; home receipts marked after `cmp` live == source). **Remaining:** office — fast-forward its Nablarva checkout to `3ffcecf` or a descendant and verify `toolbox/editor-pin/`, else the recipe checks refuse. The factory folder stays until office has switched. | Cartan carries the Team-X dependency. The office checkout and ia-sync recipes keep their own owners. | [Task sequence](team-X2-roster/raw/TASK.editor-pin-range-and-path.2026-12-08.md#unfinished-business-for-the-ledger) · [Markdown preview recipe](/home/hruzam/ia-sync/install-pkgs/markdown-preview-settings.md) · [Sublime keymap recipe](/home/hruzam/ia-sync/install-pkgs/sublime-keymap.md) |
 | Pane-look diagnostic · source landing | ing-germline accepted exit 5 with the original tmux diagnostic text and failed stage after replaying all 11 candidate tests. ia-sync source landing, stamping and deployment remain open. | ing-germline owns source landing. eSharp carries the owner route. | [Patch](team-sitting-X1-brainstorm/raw/candidate.pane-look-diagnostic.patch) · [Independent verification](team-sitting-X1-brainstorm/_bus/09.head.verdict.md) · [Owner acceptance](eSharp/_bus/36.germline.return.md) · [Owner queue](eSharp/queue.germline-owner.md) |
 | doc-locate · germline landing | Land `team-X4-geo-docs/raw/doc-locate/` as `~/ia-sync/germline/programs/doc-locate/` with the Houston audit clause (`HOUSTON.audit-clause.md`), then a kit row under `## Germline programs`. GO sent 2026-12-10. | germline-lead | [candidate](team-X4-geo-docs/raw/doc-locate/controller.md) |
-| guide-writing · A and B publication | A (locator section) adopted in `raw.guides/guide-writing/res/navigation.md`; B moved into `project-topology`. Reposoma commit waits on Majkee's go. | guides keeper | [g07](eSharp/_bus/in.guides.7.return.md) |
 | reminder · acceptance case 3 | Non-idle own pane → retries → "not delivered", no second line. | claude-seniorDev | [spec](team-X4-geo-docs/raw/SPEC.reminder.md) |
 
 ## Standing
@@ -59,7 +58,7 @@ read: Open and Standing before taking up a row
 
 - **Team-X4 · GEO + docs (closed 2026-12-10).** Both runtimes reach a passage by locator; narrow reading saves
   context. Products: `CLAUDE.md → @AGENTS.md`, kit wake rows, `toolbox/pane-view/`, recipe repoints, `doc-locate`
-  candidate, guide text A/B, CS cards vaulted. Surviving duties are the three Open rows above.
+  candidate, guide text A/B, CS cards vaulted. Surviving duties: doc-locate landing (germline-lead), reminder case 3 (claude-seniorDev). Guide text published in reposoma `8e6ef49` (locator in navigation.md; instruction source per scope in project-topology).
   [PLAN](team-X4-geo-docs/PLAN.md) · [matrix](team-X4-geo-docs/MATRIX.today.md) ·
   [observations](../observations/team-x4-geo-docs.claude-seniorDev.2026-12-10.md).
 
