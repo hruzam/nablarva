@@ -289,3 +289,12 @@ Typed delivery records; each typing seat records its own sends.
 - Carrier: one literal paste, exact read-back, one Enter, post-send look.
 - Exact line: `[info] from hemr (Majkee relay: groupless seats and shared-auditor queue go to eSharp) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X2-roster/raw/NOTE.majkee-relay.audit-queue.for-eSharp.2026-12-08.md ; no reply needed ; no poke`
 - operator had to step in: no
+
+## p29 · hemr → claude-seniorDev · 2026-12-10T08:49:06Z
+
+- Authority: Majkee in hemr's pane (roster-input; "this also can be answered by %123").
+- Fresh look: 2026-12-10T08:48:50Z, claude-seniorDev %123, claude; dead=0 in_mode=0 x=2/y=57; settled; input row held only a dim suggestion, so treated as empty.
+- Exact positional read-back: the intended line across rows 54–57, with box borders before and after.
+- Carrier: one literal paste, exact read-back, one Enter, post-send look.
+- Exact line: `[POINT 45] from hemr (Majkee: align roster-input with your listing reference and the kit) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X2-roster/_bus/45.hemisphere-c.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X2-roster/_bus/45.claude-seniorDev.return.md ; no poke`
+- operator had to step in: no

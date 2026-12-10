@@ -107,6 +107,8 @@ pointer (relay ledger, Standing) · `before: running, moving or retiring a scrip
   · owner: the system, nobody keeps it by hand · `before: sending to a seat`. A Codex seat's thread name is in its
   pane title (send with `codex queue --thread <name>`); a Claude seat takes a typed line after pane-look (see How seats
   talk). The listing finds the seat; pane-look decides whether you may type.
+- **roster-input**, the live listing as a checklist and a roster substrate — `toolbox/roster-input/` (README first;
+  HELPER to finish) · hemisphere-c; maintainer open · `before: building or refreshing a hand roster`
 - **a bed's seats** — that bed's `RUNBOOK.md` front matter (this bed: `.dev/session/team-X0-kit/RUNBOOK.md`) · that
   bed's head · `wake`
 - **choosing a team** — `~/reposoma/raw.guides/runbook/res/roster.md` (released 2026-12-07) · guides keeper ·
