@@ -1,14 +1,14 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 05:58 UTC
+as_of: 2026-12-10 06:58 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 syntax `[~]` - in process, you may close.
 ---
 
-# Last state per working group — 2026-12-10 05:58 UTC
+# Last state per working group — 2026-12-10 06:58 UTC
 
 ## For Majkee first — what only he can move
 
@@ -16,20 +16,20 @@ syntax `[~]` - in process, you may close.
 
 ### A. Blocks work — two in process, one open
 
-- [~] **A1 · Deploy the seat-status glue — prepared, and stopped one step before the real run; one word from you.** Done by `supervisor-sync`: your `autoMode` block and your 700k auto-compact window are carried into ia-sync (`df52ad7`, `8f350e2`), so a deploy keeps both; the live settings are copied aside (`~/.claude/settings.json.pre-seatrec-2026-12-10`); two dry runs, exit 0, no deletions. **The stop:** `deploy.sh` has a leg that syncs ia-sync's `majkee/` into `~/.majkee/` (lines 526–533), and no agent may look into that folder — the supervisor refused, rightly, and I do not lift that line. **Either** run `bash ~/ia-sync/deploy.sh` yourself (it is safe now), **or** write "leg ok" here and the supervisor runs it with the five checks. Report: `eSharp/_bus/95.supervisor-sync.return.md`.
+- [x] **A1 · The seat-status glue is deployed on home** — by you with the supervisor, 2026-12-10. Checked by the manager at 06:55 UTC, read-only, all five: the glue is in `~/.claude/hooks/` and its hash equals ia-sync's; `autoMode` kept; the 700k window kept; `refreshInterval: 30`; the four hook events present. Open behind it, on the window line: one live look that the refresh is honoured, and the line's next session.
 > from `majkee` to `eSharp` : work like such once confirmed and task is closed |audited |working! -> automatic chaain of process.
 
 - [~] **A2 · `push-gate` — decided: (a) protected approval receipts**, root-owned under `/etc/push-gate/approvals/` (your line below; the guides seat's POINT g12). In work with the germline engineer: your keyboard for approve / list / revoke / log. Still yours: the go for the Claude hook, and the first installation with sudo.
 > from `majkee` to `eSharp` -> decided already even thing that was within first vesion answered: `(a) protected approval receipts`
 
-- [ ] **A3 · The workflow proposal** — `eSharp/proposal.workflow.manager.2026-12-10.md`, three choices on its top: split this seat into a coordinator and an oraculum · reserve pairs (one or two) · a trial cap of three building teams. *Blocks:* how the next manager is briefed and how the new roster reports.
+- [ ] **A3 · The workflow proposal** — `eSharp/proposal.workflow.manager.2026-12-10.md`, draft 3. Three choices on its top: split this seat into a coordinator and an oraculum · reserve pairs (one or two) · a trial cap of three building teams. New in draft 3, for our walk-through: `## Tools for the seat` — what the window head and the `memory` seat said, and a build order of two small scripts.
 
 ### B. Your word, when you want — five
 
 - [ ] **B1 · Stale beds.** Twelve of sixteen beds on the router are untouched for 20 days or more (oldest: `nablarva-02-pipe-qualification` 83 days, `muticula-01-qualify` 65). Two ledgers carry ten open boxes each with no holder reporting to me (`preference-prediction-X`, `sublime-observer-X`). Say "ask them" and I ask their heads which are alive.
 - [ ] **B2 · Retire the custody of reposoma's old history.** The proof passed its independent audit (2026-12-09). A pass is a recommendation only; a later retirement needs a fresh proof.
 - [ ] **B3 · Gavel the provisional last phase of a session** (guides, reposoma `0a8f513`).
-- [ ] **B4 · Is a roster listing wanted at all?** Until you say so nobody builds `seats` or `pane-send`. The new roster you announced may answer it.
+- [ ] **B4 · Is a one-line-per-seat listing wanted?** (the old roster question, now concrete). The seat record can give alive, state and context per seat; the window head will not build a listing without your word. "Yes" puts it into that line's next session, after the binding launcher.
 - [ ] **B5 · May the shared auditor take work that is not a build?** I released one such audit (the reposoma proof).
 
 ### C. Loose ends — four; a yes or "drop" each
@@ -43,7 +43,7 @@ syntax `[~]` - in process, you may close.
 
 - **X1 closed:** `session-window-X1-surface` — GO 2026-12-07; closed 2026-12-08 (`18b8e64`). Only the relay pane passed everything, for Claude.
 - **X2 closed:** `session-window-X2-first-version` — closed 2026-12-08 at your "GO, refresh A" (`f80d18f`); its closing is complete (STATUS in snapshot form, off the router, one line in the ledger's `## Carry`). The seat record's first version, `seatrec`, is on `core` in `toolbox/seatrec/` (`33b6c30`); 81 tests. Its glue is in ia-sync, not deployed. Two audits: fail-narrow, then pass on the fix.
-- **Now:** no session is open on this line. The pair's sessions are alive (39% and 70% context).
+- **Now:** no session is open on this line. **The glue is deployed on home (2026-12-10) and is inert**: no real seat is bound to a record until a binding launcher exists — the first thing of the next session. The manager ruled on the contract's §5 word: add a word, the head picks it.
 - **Next, from the ledger's "Open"** (`session-window-X.ledger.md`): your deploy and its first live look; the Codex side (your "do not forget on codex side"); one live run on the final revision; the interrupt and crash rows; the cost of `/clear` (a cleared seat reads `identity unconfirmed` until its CLI is relaunched); one word of the contract's §5; removal of the worktrees `nablarva.wt/seatrec` and `seatrec-run` (both still exist).
 - **Team cache in use here** (`~/.cache/nablarva/seswin/CACHE.team.md`), the second team to try it; its end question is owed at the next hand-back.
 

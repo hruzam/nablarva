@@ -815,6 +815,34 @@ seat-status glue); the third under A2 (the push-gate choices).
 - The page is now a file both of us write in. His lines stay where he put them until the item closes; then they are
   kept here.
 
+## 33. "leg ok"; the deploy goes to him and the supervisor; the order of what comes next; tools for the manager
+
+Typed on 2026-12-10 (transcript stamp 2026-12-10T06:54:22.752Z), copied by script.
+
+**Majkee:**
+> leg ok, majkee operation is not harmfull never. I make it to custody with supervisor. So you can take it from focus.
+>
+> I have one idea (after last rush from now running party will calm), because I will be on portable device, can we go through all points what is in last-state (not now I will say you). After that, we can prepare teams (or I should) via cs cards, you make small brieffing how we would work - to understand your role and that there would no majkee on line untill realy needed. in other words you will be sitting on top of pyramide.
+>
+> Now you can consider with session-window `head`, `memory @76 | %78`, what tools |scripts out of scope like improvisation can be usefull for eSharp -> `eSharp/proposal.workflow.manager.2026-12-10.md`
+>
+> Than we can go through including `last_state` points and your own build. than I will go prepare beds, can with you some cs cards releasing from agents on your behalf. Than I `/clear` or you can try also (experiences collectioning).
+>
+> ---
+>
+> "RUN, baby, RUN"
+
+**My reading — mine, not his words.**
+- **The `~/.majkee` leg of `deploy.sh` is allowed** — a delivery by his own script is never harmful. He takes the deploy
+  itself into his own hands with the supervisor; **A1 leaves the manager's focus.** The manager sends no deploy order.
+- **The order he sets, each step on his word:** (1) now — with the window line's head and the `memory` seat, consider
+  which tools or scripts, improvised and outside any session's scope, would serve the manager; the result goes into
+  the workflow proposal. (2) Later, when he says so, from a portable device — go through every point of the page with
+  him, and the manager's own build. (3) Then the beds and the cold-start cards for the teams — he prepares them, and
+  the manager may release some cards on his behalf — and a short briefing from the manager on how the teams will work:
+  its role, and that he is not on the line until really needed. (4) Then a `/clear`, by him or tried by the manager.
+- "Sitting on top of the pyramid" is the role he gives the seat. "RUN, baby, RUN": go.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.

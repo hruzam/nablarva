@@ -16,3 +16,7 @@ for l in *.ledger.md; do
     "$(grep -c -i -E 'esharp|orchestrator|the manager|auditor' "$l")"
 done
 echo "== the manager's own open boxes (last-state.md)"; grep -c -E '^- \[ \]' eSharp/last-state.md
+echo "== inbox: files in the manager's bus newer than the marker (shown is not read; --ack moves the marker)"
+M="$HOME/.cache/nablarva/eSharp/inbox.marker"; [ -f "$M" ] || { mkdir -p "$(dirname "$M")"; touch -d '1 day ago' "$M"; }
+find eSharp/_bus -type f -newer "$M" -printf '%TH:%TM  %f\n' | sort
+[ "${1:-}" = "--ack" ] && { touch "$M"; echo "(marker moved to now)"; }
