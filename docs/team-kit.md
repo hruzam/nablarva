@@ -109,6 +109,9 @@ pointer (relay ledger, Standing) · `before: running, moving or retiring a scrip
   talk). The listing finds the seat; pane-look decides whether you may type.
 - **roster-input**, the live listing as a checklist and a roster substrate — `toolbox/roster-input/` (README first;
   HELPER to finish) · hemisphere-c; maintainer open · `before: building or refreshing a hand roster`
+- **roster** (terminal command) and **tmux-plan**: the live tree, roster-input's checklist, and a checked
+  `tmux-plan` block applied to tmux — `toolbox/roster/` (README first; `roster help`), `toolbox/tmux-plan/` · hemisphere-c;
+  maintainer open · `before: creating, renaming or killing tmux windows or sessions by plan`
 - **a bed's seats** — that bed's `RUNBOOK.md` front matter (this bed: `.dev/session/team-X0-kit/RUNBOOK.md`) · that
   bed's head · `wake`
 - **choosing a team** — `~/reposoma/raw.guides/runbook/res/roster.md` (released 2026-12-07) · guides keeper ·

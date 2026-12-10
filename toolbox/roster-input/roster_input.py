@@ -334,6 +334,30 @@ def render_checklist(servers, host, stamp):
     return "\n".join(out)
 
 
+def render_terminal(servers):
+    """A compact live table for the terminal: servers, then one row per pane, agents first."""
+    out = []
+    for s in servers:
+        state = "ok" if s["alive"] is True else ("no answer" if not s["alive"] else s["alive"])
+        out.append("== server %s (%s) · %s · %d sessions · %d panes" % (
+            s["name"], s["path"], state, len(s.get("sessions", [])), len(s.get("panes", []))))
+        rows = sorted(s.get("panes", []), key=lambda r: (r["cli"] not in AGENT_CLIS, int(r["pane_id"].lstrip("%") or 0)))
+        for r in rows:
+            out.append("  %-5s %-7s %-22s %-24s %-18s %s" % (
+                r["pane_id"], r["cli"], clip(r["session_name"], 22),
+                clip("%s %s" % (r["window_index"], r["window_name"]), 24),
+                clip(r.get("name", ""), 18), r.get("native", "")))
+    return "\n".join(out)
+
+
+AGENT_CLIS = ("claude", "codex")
+
+
+def clip(v, n):
+    v = str(v)
+    return v if len(v) <= n else v[: n - 1] + "…"
+
+
 # ── export ─────────────────────────────────────────────────────────────────────
 
 LINE = re.compile(r"^- \[([ xX])\] (%\d+) \| (.*)$")
@@ -443,6 +467,8 @@ def main(argv=None):
     lp.add_argument("--out", help="output folder (default: private ~/.cache/nablarva/roster-input)")
     lp.add_argument("--bed", action="store_true", help="write into the current bed's raw/ (public repo!), else the private default")
     lp.add_argument("--socket", action="append", help="list only this tmux socket (repeatable)")
+    lp.add_argument("--print", action="store_true", help="print the whole checklist to the terminal, write no file")
+    lp.add_argument("--quiet", action="store_true", help="no live table, only the file path")
     ep = sub.add_parser("export", help="export the ticked panes as a roster substrate")
     ep.add_argument("checklist")
     ep.add_argument("--out", help="output folder (default: the checklist's folder)")
@@ -457,6 +483,11 @@ def main(argv=None):
             return 3
         servers = collect(sockets)
         text = render_checklist(servers, host, now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"))
+        if a.print:
+            print(text)
+            return 5 if any(s["alive"] is not True for s in servers) else 0
+        if not a.quiet:
+            print(render_terminal(servers), file=sys.stderr)   # live view to the terminal; stdout keeps the path
         path = write(resolve_out(a.out, bed=a.bed), "ROSTER-INPUT.%s.%s.md" % (host, stamp), text)
         if any(s["alive"] is not True for s in servers):
             print(path)

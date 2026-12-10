@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# roster — one terminal command for the roster tools (roster-input, tmux-plan). Read README.md first.
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+TOOLBOX="$(dirname "$HERE")"
+RI="$TOOLBOX/roster-input/roster_input.py"
+TP="$TOOLBOX/tmux-plan/tmux_plan.py"
+export PYTHONDONTWRITEBYTECODE=1
+
+help() {
+  cat <<'EOF'
+roster — see who runs where, write a layout, apply it
+
+  roster                     the live tree: server → session → window (grouped views folded)
+  roster tree [SERVER…]      same, for named servers only
+  roster list                live table of every pane + a checklist file (private ~/.cache/nablarva/roster-input/)
+  roster list --print        the whole checklist on the terminal, no file
+  roster open                list, then open the checklist in Sublime
+  roster export CHECKLIST    the ticked [x] panes → a roster substrate next to it
+  roster check PLAN.md       dry run of a ```tmux-plan block: commands + the tree it will make (+ = new)
+  roster apply PLAN.md       run it: [i/N] ok|FAIL live, then the live tree and a receipt
+  roster new                 start a PLAN.md from the template (private folder) and print its path
+  roster help                this page
+
+plan lines (inside ```tmux-plan … ```):
+  server NAME | server new NAME            session NAME | session new [NAME] [dir PATH]
+  window new [NAME|N|-] [dir PATH]         window rename NAME|@id NEW      window kill NAME|@id
+  view WINDOW [as NAME]                    (last line only: attaches this terminal; the view goes when it detaches)
+
+guards: no dot/colon/space in names · a window running claude/codex is not renamed or killed without --force
+        · never kills a session's last window · never types into a pane or starts an agent
+EOF
+}
+
+case "${1:-tree}" in
+  tree)    shift || true; exec python3 "$TP" tree "$@" ;;
+  list)    shift; exec python3 "$RI" list "$@" ;;
+  open)    shift; f="$(python3 "$RI" list --quiet "$@")"; echo "$f"; exec subl "$f" ;;
+  export)  shift; exec python3 "$RI" export "$@" ;;
+  check)   shift; exec python3 "$TP" check "$@" ;;
+  apply)   shift; exec python3 "$TP" apply "$@" ;;
+  new)     d="$HOME/.cache/nablarva/tmux-plan"; mkdir -p -m 700 "$d"
+           base="$d/PLAN.$(date -u +%Y%m%dT%H%M%SZ)"; f="$base.md"; k=1
+           set -C                                   # noclobber: exclusive create, never replace or follow
+           until { cat "$HERE/PLAN.template.md" > "$f"; } 2>/dev/null; do
+             k=$((k + 1)); f="$base-$k.md"
+             [ "$k" -gt 50 ] && { echo "roster: cannot create a new plan in $d" >&2; exit 1; }
+           done
+           set +C; echo "$f" ;;
+  help|-h|--help) help ;;
+  *)       echo "roster: unknown command '$1' (roster help)" >&2; exit 2 ;;
+esac

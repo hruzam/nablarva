@@ -17,9 +17,14 @@ Making a roster by hand starts with "who is where". This tool answers that from 
 
 ```sh
 T=~/unikuklatrix/nablarva/toolbox/roster-input/roster_input.py
-python3 $T list                              # prints the checklist path
+python3 $T list                              # live table on the terminal, then the checklist path
+python3 $T list --print                      # the whole checklist on the terminal, no file
+python3 $T list --quiet                      # only the path (for scripts: subl "$(python3 $T list --quiet)")
 python3 $T export <that checklist>           # prints the substrate path
 ```
+
+The live table goes to the terminal (stderr): each server, then one row per pane, agents first, showing pane,
+CLI, session, window, name and id. Stdout carries only the file path.
 
 ## Where the files go (runner)
 
@@ -73,7 +78,7 @@ observes nothing new.
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover toolbox/roster-input/tests   # from the repo root
 ```
 
-26 tests cover:
+27 tests cover:
 - footer parsing: Claude full and truncated, Codex wrapped; draft, moved-caret, multi-paragraph, fake-border and labelled-border
   cases → unknown; conflicting full or truncated ids → unknown;
 - the grouped-session fold;

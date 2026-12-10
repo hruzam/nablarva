@@ -177,6 +177,17 @@ class Checklist(unittest.TestCase):
         self.assertIn("observed 2026-12-10T00:00:00Z", sub)
 
 
+class Terminal(unittest.TestCase):
+    def test_live_table_lists_agents_first(self):
+        r1 = row("%1", "$0", "s", ""); r1.update(cli="shell", views=1)
+        r2 = row("%9", "$0", "s", ""); r2.update(cli="codex", views=1, name="heml", native="abc")
+        text = ri.render_terminal([{"name": "default", "path": "/tmp/x", "alive": True, "sessions": [{}], "panes": [r1, r2]}])
+        lines = text.splitlines()
+        self.assertIn("server default", lines[0])
+        self.assertIn("%9", lines[1])
+        self.assertIn("heml", lines[1])
+
+
 class OutFolder(unittest.TestCase):
     def test_private_by_default_bed_only_on_request(self):
         d = tempfile.mkdtemp()
