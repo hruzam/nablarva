@@ -13,6 +13,7 @@ roster                       # live tree: server → session → window
 roster list                  # live pane table + checklist
 roster open                  # the same, then open the checklist in Sublime
 roster export CHECKLIST      # ticked panes → roster substrate
+roster view WINDOW [SESSION] # this terminal on one window (default session helloWorld); the view goes when it closes
 roster new                   # a PLAN.md from PLAN.template.md (private folder), prints its path
 roster check PLAN.md         # dry run: commands + the tree it will make (+ = new)
 roster apply PLAN.md         # [i/N] ok|FAIL live, then the live tree and a receipt

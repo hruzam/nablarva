@@ -19,6 +19,8 @@ roster — see who runs where, write a layout, apply it
   roster export CHECKLIST    the ticked [x] panes → a roster substrate next to it
   roster check PLAN.md       dry run of a ```tmux-plan block: commands + the tree it will make (+ = new)
   roster apply PLAN.md       run it: [i/N] ok|FAIL live, then the live tree and a receipt
+  roster view WINDOW [SESS]  this terminal on WINDOW of SESS (default helloWorld) as a grouped view that
+                             removes itself when the terminal closes — replaces `tmux new-session -t … \; select-window`
   roster new                 start a PLAN.md from the template (private folder) and print its path
   roster help                this page
 
@@ -47,6 +49,11 @@ case "${1:-tree}" in
              [ "$k" -gt 50 ] && { echo "roster: cannot create a new plan in $d" >&2; exit 1; }
            done
            set +C; echo "$f" ;;
+  view)    shift; [ $# -ge 1 ] && [ $# -le 2 ] || { echo "usage: roster view WINDOW [SESSION]" >&2; exit 2; }
+           d="$HOME/.cache/nablarva/tmux-plan"; mkdir -p -m 700 "$d"
+           f="$(mktemp "$d/VIEW.XXXXXX.md")"           # exclusive, never replaces a file
+           printf 'session %s\nview %s\n' "${2:-helloWorld}" "$1" > "$f"
+           exec python3 "$TP" apply "$f" ;;
   help|-h|--help) help ;;
   *)       echo "roster: unknown command '$1' (roster help)" >&2; exit 2 ;;
 esac
