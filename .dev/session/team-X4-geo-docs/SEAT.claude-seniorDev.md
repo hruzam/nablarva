@@ -33,7 +33,7 @@
 ## Live state (open obligations) · cleaned 2026-12-10
 
 - [x] doc-locate landed + indexed (ia-sync 09e1e41/7cd6618, kit row nablarva 11d04e0, report `raw/doc-locate/LANDED.germline-lead.md`).
-- [ ] Fix candidate for the relative-launcher `--pointers` defect → ing-germline review/landing. AGENTS clause: Majkee (K6).
+- [x] Relative-launcher fix landed (ia-sync 34d76d6). Optional follow-up: regression test inside a git repo (ledger row). AGENTS clause: Majkee (K6).
 - [x] Reminder acceptance case 3 passed 2026-12-10 (busy fixture: 3 tries, not delivered, nothing typed). No ledger duty of mine remains.
 - [ ] **Watching, not mine:** germline-lead lands `doc-locate` (FULL PASS: launcher bcc2484 + geo_label.py 9535151; locate, --check, --pointers, --map, --geo) + Houston audit clause → `raw/doc-locate/LANDED.germline-lead.md`; then kit row under `## Germline programs`.
 - [ ] **Majkee:** commit `documentation-X2-normalisation/raw/houston-addendum.fix.diff` (landed, not applied). Watching: X1 closing by its head (cartan-docs).
