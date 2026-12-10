@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -35,7 +35,7 @@ Locators:
 - F6 · `.dev/session/pulse.md` (the sixteen `gate:` lines)
 - F6 · `~/reposoma/raw.guides/runbook/GUIDE.md · ## On gate closure`
 
-## 1 · Loose ends (C) — walked 2026-12-10
+## 1 · Loose ends (C) — walked 2026-12-10; waits for his word
 
 | ✓ | Box | Kind | Recommended | Why | His word | Then |
 |---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Locators:
 - C4 · `.dev/session/relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md · ## 25 · 2026-12-02 02:56 UTC (his message to the head) — add Q10–Q13; "my half" is in his notes; his answer to the eSharp manager; audit2's undelivered pointer`
 - C3, C4 · `.dev/session/architecture-X2-goal-plan/raw/draft.flag-lines.nabla.2026-11-28.md` (the four drafts that wait for the same commit)
 
-## 2 · His word (B) — next chapter
+## 2 · His word (B) — not walked
 
 | ✓ | Box | Kind | Recommended | His word |
 |---|---|---|---|---|
@@ -72,32 +72,50 @@ Locators:
 |---|---|---|---|---|
 | [x] | **A1** the seat-status glue is deployed on home | — | closed by him, 2026-12-10 | "work like such once confirmed and task is closed \|audited \|working! -> automatic chaain of process." |
 | [ ] | **A2** push-gate: the first installation with sudo; the go for the Claude hook | hands + one go | at the walk | |
-| [ ] | **A3** the workflow proposal — three choices | decision | chapter 4 | |
+| [x] | **A3** the workflow proposal — the shape as a whole | decision | section 4 | "I agree. with the shape … and we can close this part." (voice, 23:42) |
+| [x] | **A3 · choice 1** split the seat into a coordinator and an oraculum | decision | **bend**: no model in the middle to start; scripts first; a cheap navigator only if a number asks for it | "the head or brain, let's say, is … the composite of … Challenger and … the first one … who is … on the top of the pyramid. And eventually, Navigator can be the cheaper model. But I'm not still insisting on … it. Maybe we can cover the most of function by hard-coded part so the more expensive token can be … saved by this way." (voice) |
+| [x] | **A3 · choice 2** reserve pairs | decision | one pair of two brands, launched and not briefed; its other-brand half is the challenger | none of its own: it stood without a bend and was closed with the part |
+| [x] | **A3 · choice 3** a cap of three building teams | decision | yes as a trial; count open gates per head, not teams; the shared backlogs move it | none of its own: it stood without a bend and was closed with the part |
 
-## 4 · The shape — my own, from scratch; revision 2 after one challenge (to be walked; kick it there)
+## 4 · The shape — walked by voice, closed on his word (2026-12-10, 23:42 Prague)
 
-Close to the first agreement of 2026-11-22: **a manager that holds no state.** What stood in the challenge: the scripts, one accountable seat, a challenger on demand. What changed is marked *(new)* or *(changed)*.
+Agreed as the shape of a proposal. It is not canon: each piece that changes a guide, a lock or the wording of a gate still comes to him as a drafted line (section 6). It began close to the first agreement of 2026-11-22 — **a manager that holds no state** — took one challenge from the other vendor, and then his own ideas in the walk.
 
-- **The machine is scripts, not a model.** It prints what each team *declares* — the fields every STATUS carries, the ledgers' "Open", the queues — each with its source and its age. *(new)* A missing field prints as unknown. A declared line is not a checked line; the two stay apart. Obligations without a live STATUS — the orchestrator's own, the services' — stand on one list.
-- **One brain holds the pen.** It wakes on exceptions — *(new)* **and it cross-reads at milestones**: when a session opens, when a gate is met, before a walk with him. An event says what changed. Only a cross-read says what is, and finds what nobody has flagged. Its page holds what no file says.
-- *(changed)* **The other brand is a standing seat with no standing duty.** Launched and idle, because only he can launch a seat. It is the challenger, the cross-reader with fresh eyes, and the orchestrator's second. It is given the original question, the limits and the sources — never only the brain's summary.
-- *(changed)* **Delivery never depends on an input row.** A request is a file in one inbox and stays unread until it is receipted; the typed line is a doorbell and nothing more. After a restart the inbox is the truth. His conversation is welcome in any pane; a long one sits better in a separate seat, which writes his decisions into the one record itself, so that he carries nothing between agents.
-- *(new)* **A shared resource is claimed by an atomic act,** not by reading a table: one file per request, one consumer that moves it. A VERDICT names the snapshot it judged and closes a gate for that snapshot only.
+- **The machine is scripts, not a model.** It prints what each team *declares* — the fields every STATUS carries, the ledgers' "Open", the queues — each with its source and its age. A missing field prints as unknown. A declared line is not a checked line. Obligations without a live STATUS stand on one list.
+- **The brain is the top seat plus its challenger: two brands, one pen** (his wording). The second seat is launched and idle, because only he can launch one. It challenges, cross-reads with fresh eyes, and is the orchestrator's second. It is given the original question, the limits and the sources — never only a summary.
+- **No model sits in the middle as navigator, to start.** Hard-coded first. A cheap navigator is the next step only when a number asks for it: how many of the brain's turns go to routine acting, how many obligations are overdue, how long a request waits for its resolution.
+- **The brain wakes on exceptions and cross-reads at milestones** — when a session opens, when a gate is met, before a walk with him. An event says what changed; only a cross-read says what is.
+- **Two doors into the brain** (his): a line in a team's own STATUS that names the orchestrator — a script sees it and rings the brain's pane; or a file written straight into the brain's bus.
+- **A status log** (his): one line for each observed change of a STATUS — time, team, checkpoint, next. The brain reads it when it wakes. A status that keeps changing over an unchanged checkpoint shows a loop, and no script has to judge it.
+- **Silence past a time the team itself stated** rings the brain (his signal, my clock). A team that stated nothing shows as unknown.
+- **Delivery never depends on an input row.** A request is a file and stays unread until it is receipted; the typed line is a doorbell and nothing more. His conversation is welcome in any pane; a long one sits better in a separate seat, which writes his decisions into the one record itself.
+- **A shared resource is claimed by an atomic act,** not by reading a table. A VERDICT names the snapshot it judged and closes a gate for that snapshot only.
 - **Gates close on an independent VERDICT** unless the class is his by lock (L16, clause 6) or by the guard card.
-- *(changed)* **The breath ends in a check.** At a repeated failure, at contradicting evidence, before a consequential escalation: look at the disputed source, test the assumption, or get one independent objection — and say in one line which. Routine steps run on the grants he already gave. Something urgent goes to him at once, with the uncertainty stated; review follows, and the notice is not an approval.
-- **A second breath is an invitation, not a rule** — mine, kept against the challenge: at a milestone he, or the challenger, asks the open question ("what would you do if nothing here were fixed"). It cannot be a standing form; it works only when the answer is allowed to change something.
-- **Protocol, not method.** A handful of invariants; everything else is a trial with one number, deletable. *(new)* The numbers come from the one list: obligations overdue, and time from request to resolution.
+- **The breath ends in a check** — look at the disputed source, test the assumption, or get one independent objection — and says in one line which. Something urgent goes to him at once, with the uncertainty stated; the notice is not an approval. A second breath, the open question at a milestone, stays an invitation and never a standing form.
+- **Protocol, not method — and what a script can do never becomes a rule for a seat.** A habit that is forgotten must show as unknown, not as silence.
+
+### His ideas in the walk, and my bends
+
+| # | Idea | Whose | Bend | Stands as |
+|---|---|---|---|---|
+| 1 | A mid-capable model as navigator: cheap control of the routine exchange and of the statuses, "if it's not frozen", a report; only what is wrong passes to the high-thinking model | his — "not insisting", asked "on opinion" | mine: a filter in the middle decides what the brain gets to see, and it is one more place where the stream can stall (his own words: "one additional … source of … stream block") | scripts first; the navigator later, on a number |
+| 2 | What a team's STATUS says to the orchestrator must reach the brain; an automatic script rings its pane | his | mine: the script must remember which lines it already rang for, or every edit of a STATUS wakes the brain | door one |
+| 3 | Or the team's head writes straight into the brain's bus, which wakes it as well | his | — | door two |
+| 4 | A status log the brain can read, to see where a team is stuck | his | mine: one line per change — time, team, checkpoint, next | as said |
+| 5 | A STATUS changed and no new bus file from the head within, say, fifteen minutes: a signal | his | mine: no fixed number. His own rule of 2026-12-07 has a head report the full sequence once, at a natural end, so a healthy team is often quiet for an hour. The head states when it expects its next result | the stated time; false wakes counted for a week |
+| 6 | More rules means some are forgotten in time; no discipline works fully | his | mine: therefore hard-code. A head keeps one habit — to state its next expected time — and a forgotten habit shows as unknown | the last point of the shape |
+| 7 | A special eSharp tool that makes a reactive space for each team's bed; the bus and the STATUS may be enough | his | mine: one script started once per bed, not a group of scripts per team | section 5 |
 
 ### The challenge — Wave (ChatGPT), one round, verdict: revise
 
 | Finding | Disposition | Where it landed |
 |---|---|---|
 | Weakest assumption: waking on exceptions presumes the records show every problem, also those nobody has recognized | taken | the cross-read at milestones |
-| 1 · Project the facts, keep the judgment; unknowns stay unknown; a reported state and its evidence stay apart; services' obligations belong in | taken | first and second point. A check time is an obligation a head declares on the one list — not a new STATUS field (STATUS has none) |
-| 2 · The challenger must be informed independently; "on call" needs a seat that already runs; measure before adding a coordinator | taken — it corrects my "not a second seat" | third point; the two numbers |
-| 3 · Keep his conversation; separate it from delivery; receipts; reconcile after a restart | taken — it replaces my "he does not type into that pane" | fourth point |
+| 1 · Project the facts, keep the judgment; unknowns stay unknown; a reported state and its evidence stay apart; services' obligations belong in | taken | the first point. A time a team expects its result is something the team states — STATUS has no field for it |
+| 2 · The challenger must be informed independently; "on call" needs a seat that already runs; measure before adding a coordinator | taken — it corrected my "not a second seat" | the second and third point |
+| 3 · Keep his conversation; separate it from delivery; receipts; reconcile after a restart | taken — it replaced my "he does not type into that pane" | delivery |
 | 4 · Standing questions turn into ritual; a mandatory challenge rebuilds the queue; name the urgent path | taken, one bend | the breath ends in a check; the open question stays an invitation |
-| 5 · Two heads can both read "free" in the audit queue; a verdict must bind to what was reviewed | taken | fifth point |
+| 5 · Two heads can both read "free" in the audit queue; a verdict must bind to what was reviewed | taken | the atomic claim; the snapshot |
 
 Checked by me before taking it: the doorbell does save its state before the hand-off to the wake timer, so a watch proves a change and never a receipt; STATUS has no check-time field; the audit queue's three steps are read, append, send.
 
@@ -105,7 +123,7 @@ Checked by me before taking it: the doorbell does save its state before the hand
 
 | Case | What happens | What stays open |
 |---|---|---|
-| His draft sits in the orchestrator's input row; a head's request arrives | The request is a file in the inbox: nothing is lost. The doorbell refuses to type. It is handled at his next Enter. If the draft is abandoned, the head's own timeout takes the request to the orchestrator's second. | Until a status row shows the count of unread requests, he cannot see what waits behind his draft — the window line's surface |
+| His draft sits in the orchestrator's input row; a head's request arrives | The request is a file: nothing is lost. The doorbell refuses to type. It is handled at his next Enter. If the draft is abandoned, the head's own timeout takes the request to the orchestrator's second. | Until a status row shows the count of unread requests, he cannot see what waits behind his draft — the window line's surface |
 | A real decision is due and the challenger seat is down | The brain makes one of the other two checks and marks the key "not challenged", with the reason. Nothing blocks. Restoring the seat is one line under his hands. | A same-brand child is a weaker objection; say so when it is used |
 | Two heads ask for the auditor in the same minute | Two request files; the auditor is the one consumer and its move is the grant; the second is taken when the first is done. Each VERDICT names its snapshot. | The claim is local to one host; a seat on another host does not see it |
 
@@ -114,16 +132,53 @@ Triangulation papers: the POINT for the other vendor and Wave's RETURN exist in 
 Locators:
 - `.dev/session/eSharp/eSharp.decisions.majkee.2026-11-22.md · ## 2. My answer — yes, if the manager holds no state`
 - `.dev/session/eSharp/BUFFER.manager.2026-12-10.md · ## Majkee's words` (his four questions)
+- `.dev/session/eSharp/README.md · ## How to report to the manager — the bus rule (2026-12-08)` (rule 4: the full sequence once, at a natural end)
 - `toolbox/doorbell/README.md · ## Actions and limits`
 - `toolbox/panewake/README.md · ## Guards: look first, send once`
 - `.dev/session/eSharp/audit-queue.md · ## How to release (a head, or the manager)`
 - `~/reposoma/raw.guides/status/GUIDE.md · ## Anatomy — fixed fields`
 
-## 5 · The contract and the tools — after the shape
+## 5 · The contract and the tools — the watch is entered; the rest is not walked
+
+### Tools needed
+
+| ✓ | Tool | What it does | New code | Who builds | His word |
+|---|---|---|---|---|---|
+| [~] | **The watch for eSharp, one run per bed.** No name yet: the naming law asks for a sweep before a name lands. | Started once for each routed bed, each run with its own bed path and its own state file. It watches that bed's `_bus/` and `STATUS.md`. It appends the line to the status log. It rings the brain's own pane on three things only: a new line in a STATUS that names the orchestrator, a new file in the brain's bus, a stated time that passed without its result on file. | Three small parts beside the doorbell and the wake timer that exist: the check for the naming line with a memory of what it already rang for; the status-log line; the clock on the stated time. | A coder, on a brief. Not the brain. | The need is his: "so you can add to the metrics that we need … this kind of tool" (voice, 23:42; "metrics" is the matrix). The brief, a live run and the build are not released. |
+
+**Where it was touched before** — his question at the close: "it can be mentioned in … the first files … but maybe not. There can be only the … line in the ruling". Both. The ruling holds his own line; the first files touch it in three places; none of them joins the three parts or rings the brain. The decision of this walk does.
+
+- His line in the ruling, point 3 of that message: a script that controls the status on tags such as orchestrator, manager, eSharp, audit, auditor — invited as a hotfix that may prove itself or not. `.dev/session/eSharp/eSharp.decisions.majkee.2026-11-22.md · ## 30. After the compaction: who releases an audit, a status crawl as a hotfix, the next manager, a new roster`
+- The hotfix that came of it, `.dev/session/eSharp/raw/crawl.sh`: for each ledger it counts the lines that name the manager or the auditor. It reads ledgers, not STATUS files, and it wakes nobody.
+- The proposal, tagged lines a head would owe — "where these lines live is not decided here": `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## What a head owes the manager`
+- The proposal, a file watch on the bus named as "a build for a coder": `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## Two cases walked through`
+- The proposal, the line between a tool and a cage: `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## Tools for the seat — after two independent consults (2026-12-10 06:58 UTC)`
+- The manager's buffer, a reader that pulls one tagged section from each bed: `.dev/session/eSharp/BUFFER.manager.2026-12-10.md · ## Q3 — a description of the work; what is good, bad, wanted, confusing`
+
+**By the two consults' own line this is a tool and not a cage:** it causes a model turn only on a changed obligation or a due time. The line in the status log costs no turn.
+
+**Read first — its neighbours, for whoever writes the brief:**
+
+- `toolbox/doorbell/README.md · # doorbell: one session, one configured watch` — configure the invocation, never copy the script per bed. It sees size and time, not content. It ends after one change: a standing watch must come back by itself, never by a seat's habit.
+- `toolbox/panewake/README.md · ## Guards: look first, send once` — the caller's own pane only. It refuses a row that holds text. "Not delivered" is an outcome to keep, not to repeat blindly.
+- `.dev/session/team-X4-geo-docs/raw/SPEC.reminder.md` — one wake per deadline, not a heartbeat; count useful and false wakes before adding anything.
+- `.dev/session/relay-X0-carryover/goals/G10.friendly-reminder.md · # G10 — a vendor-neutral "friendly reminder" when a seat is asleep` — his own deferred goal for this very check. Silence proves nothing about a seat's health: a timeout means only that the obligation was outstanding when checked. A cycle closed by STOP or BLOCKED is not late. So the line that wakes the brain says "the expected result is not on file", never "the team is stuck". Its header names what needs his word: the implementation, a live run, the output channel, the home.
+- `.dev/session/relay-X2-research/research-verdict.md` — the relay line refused a tracker of its own on 2026-11-27 and keeps counting toward its falsifier. My reading: this watch is the orchestrator's tooling for its own pane, under the hotfix invitation of decisions §30; it carries nothing between seats. If it ever does, it is the part in the middle and needs that line's word. His to confirm.
+
+**Open for the brief:**
+
+1. The naming line: one exact token, and where in a STATUS it may stand. A candidate for the guides seat, which keeps the status guide; a trial until then.
+2. The stated time: in that same line, so that a head keeps one habit — or in the head's pointer.
+3. Who brings a watch back after it ends, and who starts one for a new bed. Not a seat's habit.
+4. Where the status log lives, and whether it goes into Git.
+5. From G10's header: his word for a live run, for the output channel, for the home.
+6. The numbers for one week: useful wakes, false wakes, missed items.
 
 ## 6 · Release — the workflow file, his answers as a decision file, a short briefing for the teams
 
-## His words in this walk (the chat, 2026-12-10, Prague time; spelling kept)
+## His words in this walk (2026-12-10, Prague time; spelling kept)
+
+Typed in the chat:
 
 - 22:03 — "Need answer checkboxes and create optima eSharp workflow." · "We can take it sequentialy."
 - 22:05 — "I mean grouped scope or (sub)chapter one by one when one is finished, than jump on another, you can record to file(s) going alongside with us like this matrix"
@@ -131,3 +186,16 @@ Locators:
 - 22:20 — "when need pass something to another vendor, you can give me separate artifact for chatGPT astra for triangulation"
 - 22:33 — "Yes , push please." (the branch named above)
 - 23:00 — "Wave astra replying back," (with Wave's RETURN attached)
+
+Spoken, between 23:00 and 23:42 — as the speech-to-text delivered it; "…" marks dropped fillers. In it "taught" is thought, "MIT" is mid, "pen" is pane, "bet" is bed, "bust" is bus and "metrics" is the matrix.
+
+- "Shape now, please."
+- "I taught the … MIT … capable model as a navigator." · "… to the control about the standard machinery exchange and … checking … the states or statuses and … if it's not frozen and report. So … this can be quite cheap … observations … only in a case there is something wrong is passed to the … high thinking model." · "But … not insisting on it. … that's why I asked." · "on opinion."
+- "the head or brain, let's say, is … the composite of … Challenger and … the first one … who is … on the top of the pyramid. And eventually, Navigator can be the cheaper model. But I'm not still insisting on … it. Maybe we can cover the most of function by hard-coded part so the more expensive token can be … saved by this way."
+- "when … in the status is … explicitly written, it should be read by … the brain" · "the … automatic script, which is … controlling status, is … doorbelling on the pen of the … brain." · "the team leader can … directly write to the … brain's bus, which is also awake. … the brain."
+- "we can have also the status log, which can be read by, by brain."
+- "consider, I'm not saying that must be. … Are plainly ideas. So not … the cage. You can challenge it or you can push back it. Yes, I'm still asking for an opinion."
+- "when the team status has been changed … And within for example, 15 minutes, … no new bus file is added … from the team head so it means there is something … blocking situation … it can be the … right signal for the brain"
+- "if we have … more rules, some of them can be forgotten in … the time. I saw it many times, and there is no … 100% working … discipline."
+- "this is a special eSharp tool. Which can … create … a reactive … space for … each team … bet … I think … the bust can be enough and status"
+- 23:42 — "so you can add to the metrics that we need … this kind of tool I suppose … it can be mentioned in … the first files … what I mentioned when we started. but maybe not. There can be only the … line in the ruling … this decision is … the exact mechanism which … maybe was … just only bite a little bit. … I agree. with the shape … and we can close this part."
