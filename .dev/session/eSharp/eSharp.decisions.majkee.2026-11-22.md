@@ -775,6 +775,25 @@ Typed at the computer on 2026-12-10 (transcript stamp 2026-12-10T05:00:00.761Z),
 6. The next holder of this seat may be `oraculum`, working through subagents; he makes the windows himself.
 7. A new roster is coming; the board's seat table is not refreshed until it arrives.
 
+## 31. The manager is the architect of the workflow; one responsible agent per team; important things in files
+
+Typed at the computer on 2026-12-10 (transcript stamp 2026-12-10T05:22:10.070Z), copied by script.
+
+**Majkee:**
+> Any of mine points can be challenged, you are architect of workflow. You should ask yourself how navigate window team, guide/harness agent, team which will be working on`/home/hruzam/unikuklatrix/nablarva/.dev/session/documentation-X2-normalisation`, possibly might came `shared terminal team` + 2x `supevisor`s, one `germline agent`, and can even left two clean pair as `team : without portfolio` for case... stop me if enought. but only one responsible agent to you at time.
+> Strategic decissions, or important to me outputs should be regualry exchanged in file, because drift in your UI, when have contact with agents can take out important data or your output. Or rather to be only coordinating 'noncomunicative with me' machine with coordination responsibility and 'philosophic' part we can move to any oraculum, so in such case `trajectory` af first cals coordination machine (still fable because still need handle lobger line with much data, but mid effort f.e.)
+>
+> All this things are going to you to consider, if need second brain, ask f.e. for challenge: `$36 | 9 memory @76 | %78`
+
+**My reading — mine, not his words.** Any of his points may be challenged; the workflow's shape is the manager's to
+propose. The teams to navigate: the window team, the guides seat, the team of `documentation-X2-normalisation`, perhaps
+a shared-terminal team, two supervisors, one germline agent, and perhaps two clean pairs held in reserve. **One
+responsible agent per team reports to the manager.** Strategic decisions and outputs that matter to him go into a
+file, because the chat drifts. An alternative he offers: the manager becomes a coordinating machine that does not
+discuss with him (trajectory, still Fable for the long line, middle effort), and the reflective part moves to an
+oraculum. All of it is for the manager to consider; a second brain for a challenge is the `memory` seat (`%78`).
+The answer is a proposal, `eSharp/proposal.workflow.manager.2026-12-10.md` — not canon until he says so.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.

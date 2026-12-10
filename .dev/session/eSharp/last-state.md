@@ -1,16 +1,17 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 05:01 UTC
+as_of: 2026-12-10 05:25 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-10 05:01 UTC
+# Last state per working group — 2026-12-10 05:25 UTC
 
 ## For Majkee first — what only he can move
 
+- [ ] **The workflow proposal you asked for** — `eSharp/proposal.workflow.manager.2026-12-10.md`, draft 2, challenged once by the `memory` seat (verdict: revise; all five findings taken). Three choices on its top are yours: split the seat into a coordinator and an oraculum; reserve pairs; a trial cap of three building teams.
 - [ ] **The deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd`, pushed, **not deployed** (checked: no `seatrec-glue.sh` in `~/.claude/hooks/`). `deploy.sh` replaces `~/.claude/settings.json` whole; the live file has an `autoMode` block and ia-sync's copy has none (checked: 1 and 0). Carry `autoMode` into ia-sync first, or copy the live file aside before the deploy. The newest backup is still `settings.json.bak-2026-12-08`, older than `autoMode`; a deploy on a later day writes a new one first. After the deploy: one live look that the 30-second refresh is honoured.
 - [ ] **Two policy choices of the `push-gate` build wait for you**, as its owner says (`eSharp/_bus/in.germline.2.point.md`): protected approval receipts or an initial single-commit restriction; a root-owned policy and log or, later, a native deny rule only. The audit running now chooses neither.
 - [ ] **Twelve of the sixteen beds on the router have not been touched for 20 days or more** (found by a first crawl, 2026-12-10; three are older than 60 days: `nablarva-02-pipe-qualification` 83, `muticula-01-qualify` 65). None is on a line the manager coordinates. Say whether the manager should ask their heads — or you — which are alive, and close the rest by the last phase.
