@@ -22,8 +22,7 @@ read: Open and Standing before taking up a row
 - **Ledger pen.** hemisphere-c holds it since 2026-12-10, on Majkee's word, after cartan-head's seat closed.
 - **Roster tools.** `roster` in any terminal (zsh function on home, office and monitor; Alt-k): the live tree,
   roster-input's checklist and substrate, checked `tmux-plan` blocks, and `roster view` for one window without the
-  twin display. Homes: `toolbox/roster/`, `toolbox/tmux-plan/`, `toolbox/roster-input/` (README first).
-  [Roster tools note](team-X2-roster/raw/NOTE.roster-tools.hemisphere-c.2026-12-10.md) · [Team kit](../../docs/team-kit.md).
+  twin display. Full record: [Roster tools](#roster-tools) below · [Team kit](../../docs/team-kit.md).
 
 - **Three-group preparation.** Cartan and claude-seniorDev co-wrote the plan
   with the helper-window and roster groups under eSharp's process review.
@@ -62,8 +61,7 @@ read: Open and Standing before taking up a row
 
 - **Roster tools built, reviewed, deployed.** roster-input, tmux-plan and `roster`: heml PASS (cycles 44–53),
   assay PASS, nablarva `e83cc4b`, ia-sync `f5b510f`. Stale tmux sessions cleaned on home and office;
-  `seswin-B` and `terwor` were kept for planned work.
-  [Roster tools note](team-X2-roster/raw/NOTE.roster-tools.hemisphere-c.2026-12-10.md).
+  `seswin-B` and `terwor` were kept for planned work. [Roster tools](#roster-tools).
 
 - **Team-X4 · GEO + docs (closed 2026-12-10).** Both runtimes reach a passage by locator; narrow reading saves
   context. Products: `CLAUDE.md → @AGENTS.md`, kit wake rows, `toolbox/pane-view/`, recipe repoints, `doc-locate`
@@ -164,6 +162,38 @@ read: Open and Standing before taking up a row
   [RETURN 27 §5](team-X2-roster/_bus/27.hemisphere.return.md#5-recommended-next-task) ·
   [Parked agreement](team-X2-roster/_bus/41.hemisphere.return.md) ·
   [Publication disposition](team-X2-roster/raw/REVIEW.token-report-publication.2026-12-10.md).
+
+## Roster tools
+
+Self-contained record. It holds the facts even if a bed's raw notes are gone. Owner of this division: the ledger pen
+(hemisphere-c since 2026-12-10).
+
+| tool | home (README first) | use |
+|---|---|---|
+| `roster` | `toolbox/roster/` | terminal front door; zsh function on home, office and monitor (ia-sync `zsh/ai/temple-roster.zsh`, `f5b510f`; Alt-k). `roster` = live tree · `roster help` · `roster view WINDOW [SESSION]` = own terminal on one window that removes itself when closed |
+| roster-input | `toolbox/roster-input/` | `roster list` → checklist of every tmux server/session/pane (private `~/.cache/nablarva/roster-input/`) → tick `[x]` → `roster export` → roster substrate; `HELPER.md` finishes a roster by hand |
+| tmux-plan | `toolbox/tmux-plan/` | `roster new` → a ```tmux-plan block → `roster check` (dry run, planned tree) → `roster apply` (live `[i/N]`, receipt, live tree) |
+
+- **Guards.** No dot, colon or space in names. A window running claude or codex is not renamed or killed without
+  `--force`. A window that cannot be read is refused. A session's last window is never killed. Windows linked outside
+  their session group are refused. New windows and sessions get an explicit `exec zsh -l`, so the window stays a shell
+  after a CLI retires. It never types into a pane or starts an agent.
+- **Reviews.**
+  - heml REVISE → PASS, cycles 44–53 in `team-X2-roster/_bus/`;
+  - claude-seniorDev alignment (45) and deploy (52, 55);
+  - assay PASS on all four areas.
+- **Commits.**
+  - nablarva: `1aaf3c1` · `90bd59c` · `2f221ea` · `e83cc4b`;
+  - ledger: `054d5a9`;
+  - ia-sync deploy: `f5b510f`.
+- **Limits.** No transaction against concurrent tmux changes. No rollback. No agent start or readiness. A `view` leaves an
+  unattached session behind until it is attached once.
+- **Cleanup done with these rules (2026-12-10).**
+  - Office: the dot-named `nablarva-docs` group.
+  - Home: stale helloWorld views and plain-zsh windows, `traj-home`, `vist` and its views, `helper-utils-00-tmux`,
+    and `germline`, the last including its attached views, on Majkee's word.
+  - Kept for planned work: `seswin-B`, `terwor`.
+- **Detail** (may live only in the bed): [roster tools note](team-X2-roster/raw/NOTE.roster-tools.hemisphere-c.2026-12-10.md).
 
 ## Substrate — roster line
 
