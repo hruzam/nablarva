@@ -2,6 +2,7 @@
 
 `pen: claude-seniorDev (Majkee reads my pane remotely) · partner: Cartan (cartan-head) · opened 2026-12-08 ~22:52 UTC`
 `authority: Majkee 2026-12-08, verbatim in raw/decision.majkee.md · install blessing = autonomous run`
+`closed: concluded 2026-12-10 — locators + narrow reads proven, products indexed · .dev/observations/team-x4-geo-docs.claude-seniorDev.2026-12-10.md`
 `merged: raw/TEACH.cartan.md + raw/BUFFER.cartan.md at 2026-12-08 ~22:58 UTC · RELEASED: _bus/00.claude-seniorDev.release.md`
 
 ## Rules for this bed (Majkee 2026-12-08)
@@ -44,7 +45,7 @@
         measured missed follow-ups justify it (Cartan's correction, accepted). Count useful and false wakes.
   - [x] Handoff: `CACHE.team.md` (cold-start cards deferred: nothing to hand over yet) + two cold-start cards (documentation lead, execution lead). Octopus plans the next gate;
         Medusa runs only once that gate is released.
-- [ ] **P4 · close** (→ 02:30)
+- [x] **P4 · close** (closed 2026-12-10: observations promoted, ledger row → Solved + three duty rows, Carry line)
   - [ ] Result and dependencies go into this bed + `team-X.ledger.md`. Inform **eSharp** by file and line.
   - [ ] ≤ 15-line summary for Majkee
 

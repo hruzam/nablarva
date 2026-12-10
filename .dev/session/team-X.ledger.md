@@ -16,7 +16,9 @@ read: Open and Standing before taking up a row
 | Team kit · carrier wording | Describe tmux as the surface lookup, verified native binding as the identity check, and the sender's carrier checklist as the delivery check. The Roster section still overstates what pane titles and pane-look establish. | Cartan carries the documentation follow-up. | [Roster findings](team-sitting-X1-brainstorm/_bus/04.hemisphere.return.md) · [Team kit](../../docs/team-kit.md#roster) |
 | Editor-pin · factory dependencies | Both recipes now read `toolbox/editor-pin` (ia-sync `6006336` sublime-keymap 1.4, `34e82da` markdown-preview-settings 1.1; home receipts marked after `cmp` live == source). **Remaining:** office — fast-forward its Nablarva checkout to `3ffcecf` or a descendant and verify `toolbox/editor-pin/`, else the recipe checks refuse. The factory folder stays until office has switched. | Cartan carries the Team-X dependency. The office checkout and ia-sync recipes keep their own owners. | [Task sequence](team-X2-roster/raw/TASK.editor-pin-range-and-path.2026-12-08.md#unfinished-business-for-the-ledger) · [Markdown preview recipe](/home/hruzam/ia-sync/install-pkgs/markdown-preview-settings.md) · [Sublime keymap recipe](/home/hruzam/ia-sync/install-pkgs/sublime-keymap.md) |
 | Pane-look diagnostic · source landing | ing-germline accepted exit 5 with the original tmux diagnostic text and failed stage after replaying all 11 candidate tests. ia-sync source landing, stamping and deployment remain open. | ing-germline owns source landing. eSharp carries the owner route. | [Patch](team-sitting-X1-brainstorm/raw/candidate.pane-look-diagnostic.patch) · [Independent verification](team-sitting-X1-brainstorm/_bus/09.head.verdict.md) · [Owner acceptance](eSharp/_bus/36.germline.return.md) · [Owner queue](eSharp/queue.germline-owner.md) |
-| Team-X4 · GEO + docs | P1–P3 checkpoints recorded. P4 is open in PLAN. Pending work includes the guide-writing draft with the guides keeper, the `doc-locate` candidate and Houston audit clause with germline-lead, and reminder case 3 (non-idle pane). | claude-seniorDev (pen), Cartan (partner, git) | [Phases and closure](team-X4-geo-docs/PLAN.md) · [Product matrix](team-X4-geo-docs/MATRIX.today.md) · [doc-locate controller](team-X4-geo-docs/raw/doc-locate/controller.md) |
+| doc-locate · germline landing | Land `team-X4-geo-docs/raw/doc-locate/` as `~/ia-sync/germline/programs/doc-locate/` with the Houston audit clause (`HOUSTON.audit-clause.md`), then a kit row under `## Germline programs`. GO sent 2026-12-10. | germline-lead | [candidate](team-X4-geo-docs/raw/doc-locate/controller.md) |
+| guide-writing · A and B publication | A (locator section) adopted in `raw.guides/guide-writing/res/navigation.md`; B moved into `project-topology`. Reposoma commit waits on Majkee's go. | guides keeper | [g07](eSharp/_bus/in.guides.7.return.md) |
+| reminder · acceptance case 3 | Non-idle own pane → retries → "not delivered", no second line. | claude-seniorDev | [spec](team-X4-geo-docs/raw/SPEC.reminder.md) |
 
 ## Standing
 
@@ -55,11 +57,17 @@ read: Open and Standing before taking up a row
 
 ## Solved
 
+- **Team-X4 · GEO + docs (closed 2026-12-10).** Both runtimes reach a passage by locator; narrow reading saves
+  context. Products: `CLAUDE.md → @AGENTS.md`, kit wake rows, `toolbox/pane-view/`, recipe repoints, `doc-locate`
+  candidate, guide text A/B, CS cards vaulted. Surviving duties are the three Open rows above.
+  [PLAN](team-X4-geo-docs/PLAN.md) · [matrix](team-X4-geo-docs/MATRIX.today.md) ·
+  [observations](../observations/team-x4-geo-docs.claude-seniorDev.2026-12-10.md).
+
 - **Office terminal viewer qualification.** Native interactive and read-only attach
   both displayed the split window over office SSH. The pane-view candidate passed
   all four office checks on a private fixture, including one-pane visibility,
   ignored keystrokes, remote shutdown and reconnect to the same running pane.
-  The fixture was removed. The candidate stays in the bed for promotion review.
+  The fixture was removed. Promoted 2026-12-09 to `toolbox/pane-view/` with a kit row.
   [POINT 13](team-sitting-X1-brainstorm/_bus/13.head.point.md) ·
   [Office check](team-sitting-X1-brainstorm/raw/office-terminal-stream/RETURN.office-check.cartan.md).
 
@@ -127,3 +135,7 @@ read: Open and Standing before taking up a row
   findability measure. Kit `8f9faaf`, closure evidence `fcd782a`. One subsequent Assay
   checked local navigation and identified the upkeep items above.
   [Closing STATUS](team-X0-kit/STATUS.md) · [Assay verdict](team-X0-kit/_bus/16.head.verdict.md).
+
+## Carry
+
+- 2026-12-10 · team-X4-geo-docs · write pointers as `path · ## H2 · row "label"` and read narrow; arm a watch before asking → [observations](../observations/team-x4-geo-docs.claude-seniorDev.2026-12-10.md)

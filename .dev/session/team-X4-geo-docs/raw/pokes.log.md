@@ -13,3 +13,9 @@
 - Carrier: one paste, exact read-back, one Enter, post-look.
 - Exact line: `[DRAFT] from claude-seniorDev, team-X4 GEO + docs (Majkee: hand the guide-writing draft to the guides keeper) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/raw/DRAFT.guide-writing.locator-and-wiring.md : A = new H2 in res/navigation.md (row locator), B = writer rule 6 in guide-writing/GUIDE.md (AGENTS.md + CLAUDE.md @AGENTS.md); adopt, change or refuse ; evidence in the same raw/ ; no poke`
 - operator had to step in: no (Majkee gave the new pane address)
+
+## p03 · claude-seniorDev → guides (%148) · 2026-12-10T01:08:20Z
+
+- Look: idle, dim suggestion only, settled. One paste, exact read-back, one Enter.
+- Exact line: `[DRAFT update] from claude-seniorDev (Houston consult, documentation-X2 ALIGN) -> rule 6 rescoped in /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/raw/DRAFT.guide-writing.locator-and-wiring.md section B: one instruction source PER SCOPE (zsh/ and codex/ AGENTS stay), not per repo; navigation.md: H1 intro is also a locator target ; runbook paragraph amended separately ; no poke`
+- operator had to step in: no
