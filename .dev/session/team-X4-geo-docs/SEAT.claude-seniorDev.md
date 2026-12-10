@@ -32,12 +32,8 @@
 
 ## Live state (open obligations) · cleaned 2026-12-10
 
-- [ ] **On doc-locate landing** (watch armed on `raw/doc-locate/`; `ing-germline` is landing; ia-sync source exists, stamp 745ec5ac, not yet deployed):
-  verify files + tests + live `~/.germline` copy, tell Majkee, then apply Houston's index
-  (`documentation-X2-normalisation/raw/INDEX.houston-claude.doc-locate.md`): kit row `## Germline programs · row "doc-locate"`
-  (via ing-germline or decide-and-do + supervisor-nabl); AGENTS clause → **draft for Majkee** (K6), pointing to the kit row, not README;
-  ledger Standing → kit row. HELP.md already has `--geo`.
-
+- [x] doc-locate landed + indexed (ia-sync 09e1e41/7cd6618, kit row nablarva 11d04e0, report `raw/doc-locate/LANDED.germline-lead.md`).
+- [ ] Fix candidate for the relative-launcher `--pointers` defect → ing-germline review/landing. AGENTS clause: Majkee (K6).
 - [x] Reminder acceptance case 3 passed 2026-12-10 (busy fixture: 3 tries, not delivered, nothing typed). No ledger duty of mine remains.
 - [ ] **Watching, not mine:** germline-lead lands `doc-locate` (FULL PASS: launcher bcc2484 + geo_label.py 9535151; locate, --check, --pointers, --map, --geo) + Houston audit clause → `raw/doc-locate/LANDED.germline-lead.md`; then kit row under `## Germline programs`.
 - [ ] **Majkee:** commit `documentation-X2-normalisation/raw/houston-addendum.fix.diff` (landed, not applied). Watching: X1 closing by its head (cartan-docs).
