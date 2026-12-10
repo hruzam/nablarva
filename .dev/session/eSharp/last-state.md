@@ -1,13 +1,13 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 05:25 UTC
+as_of: 2026-12-10 05:28 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-10 05:25 UTC
+# Last state per working group — 2026-12-10 05:28 UTC
 
 ## For Majkee first — what only he can move
 
@@ -52,7 +52,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **pane-look diagnostic** (one new exit code for a failed tmux call): taken by the owner on 2026-12-08; **not merged, not deployed** (checked: no commit on the program since 2026-12-05).
 - **doc-locate** — a new team program, candidate from team-X4, to be landed by this owner as `~/.germline/programs/doc-locate/` (not installed yet; see 7b).
 - **The readiness word in pane-look** (`eSharp/queue.germline-owner.md`, row 2): held by the manager until the window line decides the §5 word. Its builder must know: `state` is a hint, not readiness; a cleared seat reads `identity unconfirmed`.
-- **push-gate** — a new program, the one push route, built on your release (guides POINT g11): source uncommitted in `~/ia-sync`, **with the shared auditor now**. Two policy choices in it are yours (protected approval receipts or a single-commit restriction; a root-owned policy and log or a native deny rule later); nothing is activated.
+- **push-gate** — the one push route, built on your release (guides POINT g11): **source passed its audit on the third round** (revise, revise, pass; 2026-12-10 05:26 UTC); the engineer accepted and is publishing the source through `supervisor-sync`. **Nothing is installed or activated**: the two policy choices on your list, the Claude hook and the root installation are open.
 - **G1 delayed proof:** technical pass, independent audit pass (`relay-X3-tests/_bus/143.auditor.return.md`). Custody stays until you name its retirement.
 
 ## 6. Guides — the guides seat (`guides`, pane `%148`, Claude, an atlas-ui build; 71% context), keeper of `~/reposoma/raw.guides/`
@@ -81,7 +81,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva; reliable, and it stops when the index is not clean.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager.
-- **Global auditor** (`auditor`, `%66`, Claude): shared, one audit at a time. **Released by a team's head or by the manager** (your word, decisions §30); whoever releases writes a row in `eSharp/audit-queue.md` first. Three audits closed. **Running: audit 4, the `push-gate` candidate** — round 1 returned *revise* (the gate's logic holds; the secret scan can be blinded); the engineer and the auditor loop one to one (§29). Round 2, the recheck of the corrections, is running since 04:54 UTC.
+- **Global auditor** (`auditor`, `%66`, Claude): shared, one audit at a time. **Released by a team's head or by the manager** (decisions §30); whoever releases writes a row in `eSharp/audit-queue.md` first. Four audits closed; the last, `push-gate`, passed on its third round (2026-12-10 05:26 UTC, source only). **The queue is free.**
 - **Groupless seats' records** (the manager, the supervisors, the auditor) are the manager's to keep (decisions §27).
 - **In `~/reposoma`** any seat commits its own files through its own `delta` (decisions §28).
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.

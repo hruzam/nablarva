@@ -11,7 +11,7 @@ keeper: eSharp manager (pane %77) — keeps the rows true; does not have to be a
 | 1 | window helper (lead.seswin) | the seat record's first version | 2026-12-08 · manager · `eSharp/_bus/68.manager.point.md` | 2026-12-08 20:06 · fail, narrow | closed |
 | 2 | window helper (lead.seswin) | the fix, second look | 2026-12-08 · manager · `eSharp/_bus/72.manager.point.md` | 2026-12-08 20:23 · pass | closed |
 | 3 | germline engineer | the G1 delayed proof (reposoma's cleaned public history) | 2026-12-09 17:53 · manager · `eSharp/_bus/77.manager.point.md` | 2026-12-09 17:58 · pass | closed |
-| 4 | germline engineer | the `push-gate` candidate — the one push route | 2026-12-10 04:26 · manager · `eSharp/_bus/82.manager.point.md` | round 1: 2026-12-10 04:33 · revise (`eSharp/_bus/in.germline.2.auditor.return.md`) · round 2: released 2026-12-10 04:54 by the engineer on Majkee's direct word (`eSharp/_bus/in.germline.4.point.md`); in progress at 05:03, expected at `eSharp/_bus/in.germline.4.auditor.return.md` | **RUNNING** — engineer and auditor loop one to one (§29); closes on their line to the manager |
+| 4 | germline engineer | the `push-gate` candidate — the one push route (source) | 2026-12-10 04:26 · manager · `eSharp/_bus/82.manager.point.md`; rounds 2 and 3 by the engineer, one to one (§29): `eSharp/_bus/in.germline.4.point.md`, `in.germline.5.point.md` | round 1: 04:33 revise · round 2: 05:12 revise (one narrow gap) · round 3: 05:26 **pass (source)** — `eSharp/_bus/in.germline.5.auditor.return.md` | closed 2026-12-10 05:26 — source only; installation gates stay open |
 
 ## How to release (a head, or the manager)
 
