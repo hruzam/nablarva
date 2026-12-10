@@ -19,6 +19,12 @@ read: Open and Standing before taking up a row
 
 ## Standing
 
+- **Ledger pen.** hemisphere-c holds it since 2026-12-10, on Majkee's word, after cartan-head's seat closed.
+- **Roster tools.** `roster` in any terminal (zsh function on home, office and monitor; Alt-k): the live tree,
+  roster-input's checklist and substrate, checked `tmux-plan` blocks, and `roster view` for one window without the
+  twin display. Homes: `toolbox/roster/`, `toolbox/tmux-plan/`, `toolbox/roster-input/` (README first).
+  [Roster tools note](team-X2-roster/raw/NOTE.roster-tools.hemisphere-c.2026-12-10.md) · [Team kit](../../docs/team-kit.md).
+
 - **Three-group preparation.** Cartan and claude-seniorDev co-wrote the plan
   with the helper-window and roster groups under eSharp's process review.
   The fixture brief is paper preparation. The plan links proposed homes,
@@ -53,6 +59,11 @@ read: Open and Standing before taking up a row
   Carry it to the next using session while the replacement remains open.
 
 ## Solved
+
+- **Roster tools built, reviewed, deployed.** roster-input, tmux-plan and `roster`: heml PASS (cycles 44–53),
+  assay PASS, nablarva `e83cc4b`, ia-sync `f5b510f`. Stale tmux sessions cleaned on home and office;
+  `seswin-B` and `terwor` were kept for planned work.
+  [Roster tools note](team-X2-roster/raw/NOTE.roster-tools.hemisphere-c.2026-12-10.md).
 
 - **Team-X4 · GEO + docs (closed 2026-12-10).** Both runtimes reach a passage by locator; narrow reading saves
   context. Products: `CLAUDE.md → @AGENTS.md`, kit wake rows, `toolbox/pane-view/`, recipe repoints, `doc-locate`
