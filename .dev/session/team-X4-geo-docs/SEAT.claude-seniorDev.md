@@ -25,12 +25,18 @@
 
 - Git: nablarva → `supervisor-nabl` (thread name works); ia-sync and reposoma → supervisor-sync, **thread
   `01a253e0-a2db-77c0-a615-c9332c0eff38`** (the name is ambiguous). Kit `docs/team-kit.md` opening rows.
-- Partner: Cartan = `codex queue --thread cartan-head`. germline-lead = thread `01a18b45-7706-7aa2-a1c8-876134cb21fa`.
+- Partner: Cartan = `codex queue --thread cartan-head`. germline engineer = **`ing-germline`** (%114, thread `01a25465-a59c-7b82-b0cb-c1c7545ec675`); the old germline-lead thread `01a18b45…` is retired (its window is gone). Check eSharp.board.md roster before routing.
 - Claude seats: typed send only after pane-look, exact read-back, one Enter. guides %148 · eSharp %77 · hemr %128 · seswin lead %80.
   Find others: kit `## Roster` command.
 - Own-pane reminders: `toolbox/panewake` (`--pane %123`).
 
 ## Live state (open obligations) · cleaned 2026-12-10
+
+- [ ] **On doc-locate landing** (watch armed on `raw/doc-locate/`; `ing-germline` is landing; ia-sync source exists, stamp 745ec5ac, not yet deployed):
+  verify files + tests + live `~/.germline` copy, tell Majkee, then apply Houston's index
+  (`documentation-X2-normalisation/raw/INDEX.houston-claude.doc-locate.md`): kit row `## Germline programs · row "doc-locate"`
+  (via ing-germline or decide-and-do + supervisor-nabl); AGENTS clause → **draft for Majkee** (K6), pointing to the kit row, not README;
+  ledger Standing → kit row. HELP.md already has `--geo`.
 
 - [x] Reminder acceptance case 3 passed 2026-12-10 (busy fixture: 3 tries, not delivered, nothing typed). No ledger duty of mine remains.
 - [ ] **Watching, not mine:** germline-lead lands `doc-locate` (FULL PASS: launcher bcc2484 + geo_label.py 9535151; locate, --check, --pointers, --map, --geo) + Houston audit clause → `raw/doc-locate/LANDED.germline-lead.md`; then kit row under `## Germline programs`.
@@ -50,6 +56,7 @@
 - `cp` is aliased `-i`. Use `command cp -f` for scripted overwrites.
 - SIGINT to a PID is not Ctrl-C. In pty tests, write `\x03`.
 - Scratch tests of Claude startup must run under `$HOME`. `/tmp` is untrusted, so nothing loads there.
+- Before resending to a seat, check its window still exists (tmux roster, eSharp board). Messages to a retired thread are silent losses.
 - A doorbell baselines what already exists. **Arm the watch before sending the request**, or check the file first.
 - Arm watchers with the tool's background mode, never `&` in a shell call (no wake on exit).
 - `pkill -f <pattern>` can kill my own shell (exit 144). Use `pgrep` first, then `kill <pid>`.
