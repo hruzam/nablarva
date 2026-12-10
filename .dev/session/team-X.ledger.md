@@ -16,7 +16,6 @@ read: Open and Standing before taking up a row
 | Team kit · carrier wording | Describe tmux as the surface lookup, verified native binding as the identity check, and the sender's carrier checklist as the delivery check. The Roster section still overstates what pane titles and pane-look establish. | Cartan carries the documentation follow-up. | [Roster findings](team-sitting-X1-brainstorm/_bus/04.hemisphere.return.md) · [Team kit](../../docs/team-kit.md#roster) |
 | Pane-look diagnostic · source landing | ing-germline accepted exit 5 with the original tmux diagnostic text and failed stage after replaying all 11 candidate tests. ia-sync source landing, stamping and deployment remain open. | ing-germline owns source landing. eSharp carries the owner route. | [Patch](team-sitting-X1-brainstorm/raw/candidate.pane-look-diagnostic.patch) · [Independent verification](team-sitting-X1-brainstorm/_bus/09.head.verdict.md) · [Owner acceptance](eSharp/_bus/36.germline.return.md) · [Owner queue](eSharp/queue.germline-owner.md) |
 | doc-locate · germline landing | Land the fully PASSED candidate (Cartan GEO recheck 2: launcher `bcc2484`, `scripts/geo_label.py` `9535151`, 16/16 tests; modes locate, `--check`, `--pointers`, `--map`, `--geo`) as `~/ia-sync/germline/programs/doc-locate/` with the Houston audit clause; then a kit row under `## Germline programs`. Deploy-time MAP.md deferred. Two GEO label gaps (flight binding.claude.md, tunnel.preamble.md) with the same owner. | germline-lead | [candidate](team-X4-geo-docs/raw/doc-locate/controller.md) · [review](/home/hruzam/ia-sync/.dev/session/germline-C0-loader/raw/REVIEW.cartan.map.md) |
-| reminder · acceptance case 3 | Non-idle own pane → retries → "not delivered", no second line. | claude-seniorDev | [spec](team-X4-geo-docs/raw/SPEC.reminder.md) |
 
 ## Standing
 
@@ -57,7 +56,7 @@ read: Open and Standing before taking up a row
 
 - **Team-X4 · GEO + docs (closed 2026-12-10).** Both runtimes reach a passage by locator; narrow reading saves
   context. Products: `CLAUDE.md → @AGENTS.md`, kit wake rows, `toolbox/pane-view/`, recipe repoints, `doc-locate`
-  candidate, guide text A/B, CS cards vaulted. Surviving duties: doc-locate landing (germline-lead), reminder case 3 (claude-seniorDev). Guide text published in reposoma `8e6ef49` (locator in navigation.md; instruction source per scope in project-topology).
+  candidate, guide text A/B, CS cards vaulted. Surviving duty: doc-locate landing (germline-lead). Reminder spec: all three acceptance cases passed (case 3 on 2026-12-10). Guide text published in reposoma `8e6ef49` (locator in navigation.md; instruction source per scope in project-topology).
   [PLAN](team-X4-geo-docs/PLAN.md) · [matrix](team-X4-geo-docs/MATRIX.today.md) ·
   [observations](../observations/team-x4-geo-docs.claude-seniorDev.2026-12-10.md).
 

@@ -32,7 +32,7 @@
 
 ## Live state (open obligations) · cleaned 2026-12-10
 
-- [ ] **My ledger duty:** reminder acceptance case 3, non-idle own pane (`raw/SPEC.reminder.md`; team-X ledger row "reminder · acceptance case 3").
+- [x] Reminder acceptance case 3 passed 2026-12-10 (busy fixture: 3 tries, not delivered, nothing typed). No ledger duty of mine remains.
 - [ ] **Watching, not mine:** germline-lead lands `doc-locate` (FULL PASS: launcher bcc2484 + geo_label.py 9535151; locate, --check, --pointers, --map, --geo) + Houston audit clause → `raw/doc-locate/LANDED.germline-lead.md`; then kit row under `## Germline programs`.
 - [ ] **Majkee:** commit `documentation-X2-normalisation/raw/houston-addendum.fix.diff` (landed, not applied). Watching: X1 closing by its head (cartan-docs).
 - [ ] **X2 start:** head + buddy not yet launched (Majkee's last checklist item); Cartan reviewing `RUNBOOK.draft.md`.

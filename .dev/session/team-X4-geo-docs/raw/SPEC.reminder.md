@@ -36,4 +36,8 @@ leads to retries and then "not delivered" logged, with no second line typed.
 **Acceptance run · 2026-12-08T23:37:35Z:**
 - ✓ deadline wake `9098c4` delivered to own idle pane %123 as one line, `[timer 9098c4] [reminder test] …`
 - ✓ `f1985a` cancelled before firing (`panewake list`: cancelled)
-- open: the non-idle → retries → "not delivered" case, not tested
+- ✓ **case 3 (2026-12-10T08:27Z):** a disposable pane on a private socket kept busy by a ticking spinner line, with an idle-looking
+  `❯ ` prompt and the caret at x=2, so only guard 3 (screen settled) fails. Timer `ee0de7`: `--in 4s --retry 3s --max-tries 3`. Log:
+  `try 1/3`, `try 2/3`, `try 3/3: not now: the screen changed between two reads 1 s apart`, then
+  `done: not delivered (no try found the pane ready); nothing typed`. The fixture screen holds 0 copies of the line. Fixture removed.
+  **All three acceptance cases pass.**
