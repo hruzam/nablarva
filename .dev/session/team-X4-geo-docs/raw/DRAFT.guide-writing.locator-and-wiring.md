@@ -27,10 +27,11 @@ it before opening the file:
 ## B · `GUIDE.md`: new writer rule 6, appended after rule 5
 
 ```markdown
-6. **One instruction file per repo:** the project's rules live in `AGENTS.md`; `CLAUDE.md` holds only the line
-   `@AGENTS.md`. Codex reads `AGENTS.md`. Claude Code 2.1.340 also discovers it natively, and the import adds no second
-   copy in the tested setup (Δ 67 cache-create tokens in a 400-line canary test) while covering versions or settings
-   without native discovery. Hold trust and launch settings constant in scratch tests. (team-X4 P1, 2026-12-09.)
+6. **One instruction source per scope:** a repo root or a scoped folder (e.g. `zsh/`, `codex/`) keeps its rules in
+   `AGENTS.md`; a `CLAUDE.md` beside it holds only `@AGENTS.md`, never a second copy. Codex reads `AGENTS.md`; Claude
+   Code 2.1.340 also discovers it natively, and the import added no second copy in the tested setup (Δ 67 cache-create
+   tokens, 400-line canary). Hold trust and launch settings constant in scratch tests. (Rescoped after Houston consult
+   2026-12-10: scoped AGENTS files stay.)
 ```
 
 Cross-reference to consider: `project-topology/flat.md` already draws `CLAUDE.md (@AGENTS.md)` in its tree and could link rule 6.

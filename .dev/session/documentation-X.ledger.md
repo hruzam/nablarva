@@ -18,4 +18,5 @@ read: Open and Standing before taking up a row
 ## Standing
 
 - Pointers name the passage (`AGENTS.md`, Standing rules). Tool: `doc-locate` (germline candidate, team-X4).
-- Origin of X2: [team-X4 matrix](team-X4-geo-docs/MATRIX.today.md) and [P1 receipts](team-X4-geo-docs/raw/).
+- Origin of X2: [team-X4 matrix](team-X4-geo-docs/MATRIX.today.md) · [P1 check](team-X4-geo-docs/raw/P1.cartan.check.md) ·
+  [Houston alignment consult](documentation-X2-normalisation/raw/ALIGN.houston-codex.md).

@@ -1,7 +1,7 @@
 ---
 name: doc-locate
 description: "Write documents a reader can enter by passage; resolve or lint a path · ## H2 · row locator before sending a reader there."
-stamp: 5149538b
+stamp: 00d0052d
 ---
 
 # doc-locate — point at the passage, not the file
@@ -15,13 +15,14 @@ point into.
 
 ## Write
 
-- **Sections:** an H1 introduction and H2 sections. Each H2 line is unique in its file and is the only anchor
+- **Sections:** an H1 introduction and H2 sections (both are locator targets). Each H2 line is unique in its file and is the only anchor
   (`raw.guides/guide-writing/res/navigation.md`; its `nav:` map is optional).
 - **Rows:** in a list of assets or rules, each item starts with a bold label, `- **label** — …`, unique within its H2.
 - **Pointers:** name the passage where the reader sees it before opening the file:
   `<path> · ## <exact H2> · row "<label>"` (the row part only for lists). A line range may follow as a hint and never
   replaces the label. Pin a commit only for durable citations.
-- **Instruction files:** one `AGENTS.md` per repo; `CLAUDE.md` holds only `@AGENTS.md`.
+- **Instruction files:** one instruction source per scope (a repo root, or a scoped folder such as `zsh/` or `codex/`).
+  A `CLAUDE.md` beside an `AGENTS.md` holds only `@AGENTS.md`; no duplicate vendor copies at the same scope.
 
 ## Check
 
@@ -36,8 +37,9 @@ bash ~/.germline/programs/doc-locate/scripts/locate.sh --check <file>    # dupli
 
 **Return.** The passage (the H2 section, or the one row up to the next item, heading or blank line), or the lint report.
 
-**Why** (team-X4 P1, n=1 per cell). Claude and Codex both found the row with or without a locator. The locator cut
-Claude's reading from 3 162 to 799 bytes. Codex read wide either way, so narrow reads are a reader habit and this script
-makes them one call.
+**Why** (team-X4 P1, n=1 per cell; `raw/P1.cartan.check.md`). Both runtimes found the row with or without a locator.
+Claude's output fell 3,162 → 799 bytes; Codex's rose 28,202 → 36,064 through wide context windows. The saving comes from
+narrow reading, which this script makes one call. Prose paragraphs and table rows are not rows: cite them by section
+plus a quoted phrase.
 
 **Requirements.** Bash, awk, grep. Tests: Python 3 (`tests/test_locate.py`).

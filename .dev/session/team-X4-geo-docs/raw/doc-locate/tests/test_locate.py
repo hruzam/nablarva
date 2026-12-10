@@ -68,6 +68,12 @@ class Locate(unittest.TestCase):
                 r = self.run_(*args)
                 self.assertEqual((r.returncode, r.stdout), (3, ""), r.stderr)
 
+    def test_h1_introduction_is_a_section(self):
+        r = self.run_('kit.md · # Kit')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.splitlines()[0], "# Kit")
+        self.assertNotIn("## Tools", r.stdout)
+
     def test_usage_errors_exit_2(self):
         for args in ([], ["kit.md", "Tools"], ["--check"], ["a", "## b", "c", "d"]):
             with self.subTest(args=args):

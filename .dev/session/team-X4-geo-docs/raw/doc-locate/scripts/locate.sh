@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # locate.sh — resolve a passage locator to exactly that passage, or lint a document's anchors. Read only.
 #
-#   locate.sh '<path> · ## <exact H2> · row "<bold row label>"'     one string, as written in briefs
+#   locate.sh '<path> · ## <exact H2> · row "<bold row label>"'     one string, as written in briefs (an H1 intro '# …' also works)
 #   locate.sh <path> '## <exact H2>' ['<row label>']                 the same, as arguments
 #   locate.sh --check <path>                                         lint: duplicate H2s, duplicate row labels per H2
 #
@@ -40,13 +40,13 @@ else
   file="$1"; h2="${2:-}"; label="${3:-}"; [ $# -le 3 ] || usage
 fi
 file="${file/#\~/$HOME}"
-[[ $h2 == '## '* ]] || usage
+[[ $h2 == '## '* || $h2 == '# '* ]] || usage     # an H2 section, or the H1 introduction (navigation.md)
 [ -f "$file" ] || { echo "locate.sh: no such file: $file" >&2; exit 3; }
 
 n=$(awk '/^```/{c=!c} !c' "$file" | grep -c -x -F -- "$h2")
 [ "$n" = 1 ] || { echo "locate.sh: anchor '$h2' found $n times in $file; nothing printed" >&2; exit 3; }
 
-section=$(awk -v h="$h2" '/^```/{c=!c} !c && $0==h {f=1; print; next} f && !c && /^(# |## )/ {exit} f' "$file")
+section=$(awk -v h="$h2" '/^```/{c=!c} !c && $0==h {f=1; print; next} f && !c && /^(# |## )/ {exit} f' "$file")   # H1 runs to the first H2
 if [ -z "$label" ]; then printf '%s\n' "$section"; exit 0; fi
 
 lead="- **$label**"
