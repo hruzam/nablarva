@@ -1,17 +1,18 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 04:25 UTC
+as_of: 2026-12-10 04:27 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-10 04:25 UTC
+# Last state per working group — 2026-12-10 04:27 UTC
 
 ## For Majkee first — what only he can move
 
 - [ ] **The deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd`, pushed, **not deployed** (checked: no `seatrec-glue.sh` in `~/.claude/hooks/`). `deploy.sh` replaces `~/.claude/settings.json` whole; the live file has an `autoMode` block and ia-sync's copy has none (checked: 1 and 0). Carry `autoMode` into ia-sync first, or copy the live file aside before the deploy. The newest backup is still `settings.json.bak-2026-12-08`, older than `autoMode`; a deploy on a later day writes a new one first. After the deploy: one live look that the 30-second refresh is honoured.
+- [ ] **Two policy choices of the `push-gate` build wait for you**, as its owner says (`eSharp/_bus/in.germline.2.point.md`): protected approval receipts or an initial single-commit restriction; a root-owned policy and log or, later, a native deny rule only. The audit running now chooses neither.
 - [ ] **Retirement of the old reposoma history's custody** — your named word, when you want it. The G1 delayed proof passed its independent audit on 2026-12-09 (all counts reproduced; none of the 238 old commit ids served by GitHub). A pass permits a recommendation only; a later retirement needs a fresh proof. I released that audit although it is not a build: say if the shared auditor should not take such work.
 - [ ] **Your gavel on the provisional last phase of a session** (guides, reposoma `0a8f513`: six steps, the light harvest in a ledger's `## Carry`, `flag.md` as fallback).
 - [ ] **Is a roster listing wanted at all?** Asked 2026-12-07, never answered. Until then nobody builds `seats` or `pane-send`.
@@ -48,6 +49,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **pane-look diagnostic** (one new exit code for a failed tmux call): taken by the owner on 2026-12-08; **not merged, not deployed** (checked: no commit on the program since 2026-12-05).
 - **doc-locate** — a new team program, candidate from team-X4, to be landed by this owner as `~/.germline/programs/doc-locate/` (not installed yet; see 7b).
 - **The readiness word in pane-look** (`eSharp/queue.germline-owner.md`, row 2): held by the manager until the window line decides the §5 word. Its builder must know: `state` is a hint, not readiness; a cleared seat reads `identity unconfirmed`.
+- **push-gate** — a new program, the one push route, built on your release (guides POINT g11): source uncommitted in `~/ia-sync`, **with the shared auditor now**. Two policy choices in it are yours (protected approval receipts or a single-commit restriction; a root-owned policy and log or a native deny rule later); nothing is activated.
 - **G1 delayed proof:** technical pass, independent audit pass (`relay-X3-tests/_bus/143.auditor.return.md`). Custody stays until you name its retirement.
 
 ## 6. Guides — the guides seat (`guides`, pane `%148`, Claude, an atlas-ui build; 71% context), keeper of `~/reposoma/raw.guides/`
@@ -76,7 +78,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva; reliable, and it stops when the index is not clean.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager.
-- **Global auditor** (`auditor`, `%66`, Claude; 74% context): shared; released by the manager, one team at a time (decisions §27). Three audits done. **The queue is free.** Expected: the Sublime surface's packet.
+- **Global auditor** (`auditor`, `%66`, Claude; 74% context): shared; released by the manager, one team at a time (decisions §27). Three audits done. **Running: audit 4 — the `push-gate` candidate** (the one push route; asked by the germline owner; released 2026-12-10 04:26 UTC, `eSharp/_bus/82.manager.point.md`; its answer goes to `eSharp/_bus/in.germline.2.auditor.return.md`). **Nothing else is released until it returns.** Expected after it: the Sublime surface's packet.
 - **Groupless seats' records** (the manager, the supervisors, the auditor) are the manager's to keep (decisions §27).
 - **In `~/reposoma`** any seat commits its own files through its own `delta` (decisions §28).
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
@@ -86,4 +88,4 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **Holds:** the board (`eSharp.board.md`), the decisions record (28 sections), the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), the germline owner's queue, the audit queue (private cache), this page.
 - **Cold-start card for a successor:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md`, committed (reposoma `e40412f`, updated after it). This page is the card's first pointer: the card says how to work, this page says where things stand.
-- **Nothing undelivered** except the light harvest to Cartan. **No wake timer is armed.**
+- **Nothing undelivered** except the light harvest to Cartan. **No wake timer is armed.** One audit is out (above): its one-word pointer will arrive in this pane.
