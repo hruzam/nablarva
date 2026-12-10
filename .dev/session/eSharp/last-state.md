@@ -1,12 +1,12 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-09 17:59 UTC
+as_of: 2026-12-10 03:00 UTC
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-09 17:59 UTC
+# Last state per working group — 2026-12-10 03:00 UTC
 
 ## For Majkee first — what only he can move
 
@@ -64,12 +64,11 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **Holds:** your live editor is not touched without advance notice; no sender, no shared-terminal execution, no new standing seat.
 - **Reports to the manager** once per major phase (your word to Cartan); the route is acknowledged (`sublime-ide-X0-terminal-surface/_bus/01.eSharp.return.md`).
 
-## 7b. Documentation and reading — team-X4 (GEO + docs) · pen claude-seniorDev (`%123`, Claude) · partner Cartan
+## 7b. Documentation — claude-seniorDev (`%123`, Claude) and Cartan
 
-- **Opened by you 2026-12-08 about 22:52 UTC**; bed `team-X4-geo-docs` (plan `PLAN.md`; its cache sits in the bed).
-- **Done:** P1 — both vendors found the sealed answer 3 of 3, with and without a locator; Claude reads narrow (the locator cut its bytes by 75%), Codex reads wide. Claude 2.1.340 reads `AGENTS.md` natively; `nablarva/CLAUDE.md → @AGENTS.md` is harmless. P2 — no new card is needed; a draft for the guide-writing guide (a locator section and one writer rule) is ready; crawl fixes are in ia-sync.
-- **Open with their owners:** the guide-writing draft is adopted by the guides seat (uncommitted, on your go); Cartan owes the git for five ia-sync files and the bed, and the doorbell qualification (P3); four ia-sync files still name `applications-in-common`.
-- **Touches another line:** its reminder spec (`raw/SPEC.reminder.md`: one self-armed wake per open obligation, on `toolbox/panewake`) and the window line's deferred "friendly reminder / chess clock" are two answers to neighbouring questions; noted on the board, nobody asked to merge them.
+- **team-X4 (GEO + docs): closed 2026-12-10** (`f1e2a84`): both vendors find a sealed answer with and without a locator; Claude reads narrow with it (−75% bytes), Codex reads wide. The locator method and the `CLAUDE.md = @AGENTS.md` rule are in the guides (guide-writing; project-topology).
+- **Next on that line: `documentation-X2-normalisation`** — in preparation since 2026-12-10 (buffer, a merged workflow and roster proposal, your roster decision: a Claude Flight on Fable as head, a Codex Flight as executioner and second head). No STATUS yet, not on the router. Two cold-start cards for it are in the reposoma vault.
+- **Touches another line:** team-X4's reminder spec (`team-X4-geo-docs/raw/SPEC.reminder.md`) and the window line's deferred chess clock — noted on the board.
 
 ## 8. Shared services
 
@@ -82,5 +81,5 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 ## The manager itself
 
-- Holds: the board (`eSharp.board.md`), the decisions record, the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), this page.
-- `core` on home equals the remote at `b176ac6` (08:02 UTC).
+- Holds: the board (`eSharp.board.md`), the decisions record (28 sections), the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), the germline owner's queue, the audit queue (private cache), this page.
+- **A cold-start card for a successor is written, 2026-12-10:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md` — read order, hard lines, what is open. This session is long; a clear is yours to call.
