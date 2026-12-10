@@ -31,7 +31,7 @@ Hops = reads from AGENTS.md to the product. Checked by `grep -F` over those inde
 | Loop step | Product | The call a seat makes |
 |---|---|---|
 | 2 · team on its feet | `CLAUDE.md → @AGENTS.md` | nothing: a Claude seat started in nablarva has AGENTS.md at wake (P1 witness) |
-| 3 · load tools + protocol | doc-locate | `locate.sh 'docs/team-kit.md · ## How seats talk, and poke logs · row "carriers"'` reads one row, not the chapter |
+| 3 · load tools + protocol | doc-locate | `locate.sh '<locator>'` with `docs/team-kit.md · ## How seats talk, and poke logs · row "carriers"` reads one row, not the chapter |
 | 3 · find a seat | roster = the system | `tmux list-panes -a -F '#{window_name} #{pane_id} …' \| sort -u` (kit `## Roster`) |
 | 4 · borrow the pen / buffer | TEACH → BUFFER → `release` | partner writes `raw/TEACH.*`, `raw/BUFFER.*`; pen merges, writes `_bus/00.*.release.md` |
 | 4–7 · wait without poking | doorbell (own watch) | `doorbell.sh --bed <bed> --watch raw --action stdout` prints a notice when a stable file change is detected |
@@ -40,5 +40,28 @@ Hops = reads from AGENTS.md to the product. Checked by `grep -F` over those inde
 | 8 · test on another host | pane-view | `toolbox/pane-view/pane-view.sh --host office %N`, watch the office pane; Ctrl-C stops |
 | 8 · find a failure cause | pane-look exit 5 (on landing) | `look.sh` prints tmux's own error and the failed stage instead of "not found" |
 | 10 · full audit | Houston audit + doc-locate clause | `locate.sh --check <doc>` and every passage locator resolves, or it is a `mech` finding |
-| 11 · docs written and indexed | locator rule (AGENTS Standing rules) | every pointer written as `path · ## H2 · row "label"` |
+| 11 · docs written and indexed | locator rule (AGENTS Standing rules) | every pointer written as `<path> · ## <H2> · row "<label>"` |
 | 13 · next run | ledger row + local CACHE.team.md | `team-X.ledger.md` row "Team-X4 · GEO + docs" → PLAN and this matrix. The team cache is local to the bed. |
+context sources are here: /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/MATRIX.today.md
+## 3 · Since the matrix (2026-12-09 → 2026-12-10): what the team added
+
+| ✓ | Product | Where (commit) | Index pointer | Status |
+|---|---|---|---|---|
+| [x] | **doc-locate** germline program: locate, `--check`, `--pointers`, `--map`, `--geo` | `~/ia-sync/germline/programs/doc-locate/` (ia-sync `09e1e41`), live in `~/.germline` | kit row pending (ing-germline); Houston index: `documentation-X2-normalisation/raw/INDEX.houston-claude.doc-locate.md` | landed; 16 tests; Cartan PASS ×3 |
+| [x] | GEO label gaps closed (flight Claude binding, tunnel preamble) | ia-sync `09e1e41` | `--geo global` → 0 unlabelled | done |
+| [x] | `pane-view` toolbox + kit row | `toolbox/pane-view/` | kit `## Scripts and tools · row "pane-view"` | office-qualified 4/4 |
+| [x] | `pane-view` shell function (like tree-snapshot) | ia-sync `zsh/ai/temple-pane-view.zsh` | `zsh/AGENTS.md` map row; `keyboard.zsh` PARTITION 10 | deployed on home |
+| [x] | Recipes repointed to the toolbox: sublime-keymap 1.4, markdown-preview-settings 1.1 | ia-sync `6006336`, `34e82da` | ia-sync `install-pkgs/README.md` | home receipts marked |
+| [x] | Kit wake rows: decide and do · git holder · no card, read the cache · buffer → release | `docs/team-kit.md` opening | AGENTS → kit | live |
+| [x] | Runbook guide: "No card, read the cache" + release as POINT | reposoma `raw.guides/runbook/GUIDE.md` (`565c20f`, `be65245`) | runbook `## Structure` | live |
+| [x] | Guide text: row locator (navigation.md), one instruction source per scope (project-topology) | reposoma `8e6ef49` | guide-writing manifest | published by the guides keeper |
+| [x] | `nablarva/CLAUDE.md → @AGENTS.md`; AGENTS lines: install/deploy order, L6 correction, pointer rule | nablarva `3350cfa`, `1df1327`, `83d5996`, `d1b82db` | loaded at start | live |
+| [x] | documentation-X ledger + X2 normalisation chapter: substrate, workflow, roster, RUNBOOK draft, decisions, checklist | `.dev/session/documentation-X2-normalisation/` | kit `## Ledgers · row "documentation-X"` | released; RUNBOOK draft waits for "final" |
+| [x] | Two cold-start cards (seniorDev, Cartan) | `~/reposoma/_cold-start/card/CS.docs-x2-normalisation-*` | X2 ledger row | vaulted |
+| [x] | Reminder spec, all 3 acceptance cases | `team-X4-geo-docs/raw/SPEC.reminder.md` | team-X ledger (Solved) | passed |
+| [x] | Seat compaction rules (seniorDev + Cartan) | `team-X4-geo-docs/SEAT.claude-seniorDev.md`, `raw/AUTOCOMPACT.cartan.md` | memory index + CACHE.team.md | live |
+| [x] | ia-sync entry-budget consult (measured startup tokens) | `~/ia-sync/.dev/session/ia-sync-entry-budget/raw/RETURN.seniordev.md` | that bed | answered (AGENTS now 71 lines) |
+| [x] | Human helpers: doc-locate (incl. `--geo`), tmux "watch one pane" | `~/reposoma/.majkee/helpers/` (private, gitignored) | operator only | written |
+| [x] | Freehand brief evaluated (Cartan + seniorDev) | X2 `raw/OPINION.cartan.freehand.md`, RUNBOOK draft | X2 ledger row | deferred to a later bend review |
+
+Open: kit row for doc-locate (ing-germline) · AGENTS clause (Majkee, K6) · X2 head + buddy start · deploy-time germline map deferred (if built: .gitignored).
