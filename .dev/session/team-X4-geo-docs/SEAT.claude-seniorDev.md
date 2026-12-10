@@ -33,13 +33,14 @@
 ## Live state (open obligations) · cleaned 2026-12-10
 
 - [ ] **My ledger duty:** reminder acceptance case 3, non-idle own pane (`raw/SPEC.reminder.md`; team-X ledger row "reminder · acceptance case 3").
-- [ ] **Watching, not mine:** germline-lead lands `doc-locate` (PASSED Cartan re-review 2, blob 3990621; locate, --check, --pointers, --map) + Houston audit clause → `raw/doc-locate/LANDED.germline-lead.md`; then kit row under `## Germline programs`.
+- [ ] **Watching, not mine:** germline-lead lands `doc-locate` (FULL PASS: launcher bcc2484 + geo_label.py 9535151; locate, --check, --pointers, --map, --geo) + Houston audit clause → `raw/doc-locate/LANDED.germline-lead.md`; then kit row under `## Germline programs`.
 - [ ] **Majkee:** commit `documentation-X2-normalisation/raw/houston-addendum.fix.diff` (landed, not applied). Watching: X1 closing by its head (cartan-docs).
 - [ ] **X2 start:** head + buddy not yet launched (Majkee's last checklist item); Cartan reviewing `RUNBOOK.draft.md`.
 - [x] ia-sync entry-budget consult answered: `~/ia-sync/.dev/session/ia-sync-entry-budget/raw/RETURN.seniordev.md` (frozen; measured
   startup tokens: Claude AGENTS ≈4.0k, Codex ≈2.6k; Orient reads ≈1.9× AGENTS). Substrate from Cartan for the next trial:
   `~/ia-sync/.dev/session/germline-C0-loader/raw/OPINION.cartan.first-prompt.2026-12-10.md` (no reply needed).
 - [x] X2 RUNBOOK draft: `documentation-X2-normalisation/raw/RUNBOOK.draft.md` (Cartan notes + Freehand opinion merged); final on Majkee's word.
+- [x] `pane-view` shell function wired like tree-snapshot, deployed on home (zsh-only); human helpers in `~/reposoma/.majkee/helpers/` (doc-locate, tmux section).
 - [x] Done today: X4 closed; CS cards vaulted; guide text published (reposoma `8e6ef49`); roster decided; X2 released; all my commits landed.
 
 ## Scars (do not repeat)
