@@ -160,6 +160,11 @@ There is no folder named "bench"; these are the suites and runs.
 
 Found with `/germline`; source `~/ia-sync/germline/programs/`, deployed `~/.germline/programs/`.
 
+- **doc-locate**, passage locators, anchor/pointer checks and labelled map/GEO views —
+  `~/.germline/programs/doc-locate/controller.md · ## Write`, then
+  `~/.germline/programs/doc-locate/controller.md · ## Check` · germline engineer ·
+  `before: writing or checking a document pointer` · CLI qualified on home.
+
 - **pane-look**, read one pane by position — `~/.germline/programs/pane-look/controller.md`, then `checklist.md` ·
   germline engineer · `before: typing into a pane`
 - **private-rsync**, an edited private folder from home to one host — `~/.germline/programs/private-rsync/controller.md`
