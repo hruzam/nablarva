@@ -1,4 +1,5 @@
 """doc-locate: scripts/locate.sh on synthetic documents in a temp dir. Run: python3 -m unittest -v test_locate"""
+import os
 import subprocess
 import tempfile
 import unittest
@@ -140,6 +141,34 @@ class Locate(unittest.TestCase):
         self.assertEqual(self.run_("mix.md", "## Example H2").returncode, 3)       # stays inside the outer ``` block
         self.assertEqual(self.run_("--map", "mixdir").stdout.splitlines(), ["mix.md  Real"])
         self.assertEqual(self.run_("--check", "mix.md").returncode, 0)
+
+    def test_geo_global_and_local_trees_same_pattern(self):
+        home = self.dir / "home"; g = home / ".germline" / "programs" / "x"; g.mkdir(parents=True)
+        (g / "controller.md").write_text('---\nname: x\ndescription: "Does x."\n---\n# X\n')
+        root = self.dir / "proj"; lg = root / ".germline" / "agents" / "h"; lg.mkdir(parents=True)
+        (root / "AGENTS.md").write_text("# Proj — read first\n")          # not in the map: loaded at startup anyway
+        (root / ".germline" / "head.md").write_text("# Local head\n")
+        (lg / "proj.md").write_text("# h · proj addendum\n")
+        (root / ".germline" / "cfg.json").write_text('{"_meta": {"role": "Local config."}}')
+        (root / ".germline" / "bare.json").write_text('{"a": 1}')
+        (root / ".germline" / "link.md").symlink_to(root / ".germline" / "head.md")
+        env = dict(os.environ, HOME=str(home))
+        r = subprocess.run(["bash", str(LOCATE), "--geo", "both", str(root)], capture_output=True, text=True, cwd=self.dir, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = r.stdout
+        self.assertIn("## global · ~/.germline", out)
+        self.assertIn("- **programs/x/controller.md** — Does x.", out)
+        self.assertIn("## local · " + str(root.resolve()) + "/.germline", out)
+        for row in ("- **head.md** — Local head", "- **agents/h/proj.md** — h · proj addendum",
+                    "- **cfg.json** — Local config.", "- **bare.json** — (no label)"):
+            self.assertIn(row, out)
+        self.assertNotIn("AGENTS.md", out)
+        self.assertNotIn("link.md", out)
+        self.assertIn("geo: 5 files, 1 without a label, 0 unreadable", r.stderr)
+        none = self.dir / "nolayer"; none.mkdir()
+        n = subprocess.run(["bash", str(LOCATE), "--geo", "local", str(none)], capture_output=True, text=True, env=env)
+        self.assertEqual(n.returncode, 0); self.assertIn("(no local .germline)", n.stdout)
+        self.assertEqual(subprocess.run(["bash", str(LOCATE), "--geo", "everywhere"], capture_output=True, text=True).returncode, 2)
 
     def test_read_only(self):
         before = {p: p.read_bytes() for p in self.dir.iterdir()}

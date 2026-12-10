@@ -1,7 +1,7 @@
 ---
 name: doc-locate
 description: "Write documents a reader can enter by passage; resolve or lint a path · ## H2 · row locator before sending a reader there."
-stamp: 593ef958
+stamp: 793528f1
 ---
 
 # doc-locate — point at the passage, not the file
@@ -33,7 +33,14 @@ bash ~/.germline/programs/doc-locate/scripts/locate.sh 'docs/team-kit.md · ## S
 bash ~/.germline/programs/doc-locate/scripts/locate.sh --check <file>    # duplicate H2s or row labels
 bash ~/.germline/programs/doc-locate/scripts/locate.sh --pointers <file> # every locator written in <file> resolves (run after writing)
 bash ~/.germline/programs/doc-locate/scripts/locate.sh --map <dir> [depth]  # thin tree: `path  label` from each file's own description or H1
+bash ~/.germline/programs/doc-locate/scripts/locate.sh --geo [global|local|both] [root]  # publishable GEO view (see below)
 ```
+
+**GEO view (`--geo`).** Markdown a seat can publish or read by locator, with one pattern for both layers:
+`## global · ~/.germline` (the global germline tree) and `## local · <root>/.germline` (the project's own germline tree; root =
+working directory by default), one `- **path** — label` row per md/json/yaml file. Instruction files such as AGENTS.md are not
+listed; they load at startup. Labels come from the file itself: markdown description/H1 (or its `@import`), JSON `description` /
+`_meta.role` / `_readme`, YAML `description:` / first comment. `(no label)` rows are GEO gaps for the file's owner. Needs Python 3.
 
 **Authority: read only.** It prints text from the named file; it never edits.
 
@@ -47,4 +54,4 @@ Claude's output fell 3,162 → 799 bytes; Codex's rose 28,202 → 36,064 through
 narrow reading, which this script makes one call. Prose paragraphs and table rows are not rows: cite them by section
 plus a quoted phrase.
 
-**Requirements.** Bash, awk, grep. Tests: Python 3 (`tests/test_locate.py`).
+**Requirements.** Bash, awk, grep; Python 3 for `--geo` and the tests (`tests/test_locate.py`).

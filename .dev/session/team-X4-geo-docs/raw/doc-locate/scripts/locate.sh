@@ -7,6 +7,9 @@
 #   locate.sh --map <dir> [depth]                                    thin tree: one line per .md file, `path  label`
 #                                                                    (label = frontmatter description, else the H1, both within the first
 #                                                                    40 lines; "(no label)" flagged; stderr: count, root, depth, git rev)
+#   locate.sh --geo [global|local|both] [root]                      publishable GEO view: `## scope` + `- **path** — label` rows;
+#                                                                    global = ~/.germline tree · local = <root>/.germline tree (same pattern;
+#                                                                    root defaults to the working directory) · md, json, yaml files
 #   locate.sh --pointers <path>                                      every `path · ## H2 [· row "label"]` written in <path> resolves
 #                                                                    (paths relative to <path>'s repo root, or ~; spans with <…> are skipped)
 #
@@ -65,7 +68,49 @@ map() {
   exit 0
 }
 
+geo() {
+  local scope="${1:-both}" root="${2:-$PWD}" here lbl n=0 weak=0 bad=0 rev f
+  here="$(cd "$(dirname "$0")" && pwd)"
+  case "$scope" in global|local|both) ;; *) usage ;; esac
+  [ -d "$root" ] && root="$(cd "$root" && pwd -P)"
+  emit() {   # emit <section title> <base dir> <file list>
+    local title="$1" base="$2" list="$3"
+    echo "## $title"; echo
+    while IFS= read -r f; do
+      [ -n "$f" ] || continue
+      if ! lbl=$(python3 -I "$here/geo_label.py" "$f" 2>/dev/null); then echo "locate.sh: geo: cannot read $f" >&2; bad=$((bad+1)); continue; fi
+      [ -n "$lbl" ] || { lbl="(no label)"; weak=$((weak+1)); }
+      printf -- '- **%s** — %s\n' "${f#"$base"/}" "$lbl"; n=$((n+1))
+    done < <(printf '%s\n' "$list" | LC_ALL=C sort)
+    echo
+  }
+  echo "# GEO map"; echo
+  if [ "$scope" != "local" ]; then
+    local g="$HOME/.germline" gl
+    [ -d "$g" ] || { echo "locate.sh: geo: no $g" >&2; exit 5; }
+    gl=$(find "$g" -maxdepth 4 -type f \( -name '*.md' -o -name '*.json' -o -name '*.yaml' -o -name '*.yml' \) -not -path '*/.git/*') \
+      || { echo "locate.sh: geo: scan of $g failed" >&2; exit 5; }
+    emit "global · ~/.germline" "$g" "$gl"
+  fi
+  if [ "$scope" != "global" ]; then
+    [ -d "$root" ] || { echo "locate.sh: no such directory: $root" >&2; exit 2; }
+    if [ -d "$root/.germline" ]; then                       # same pattern as global: the project's own germline tree
+      local ll
+      ll=$(find "$root/.germline" -maxdepth 4 -type f \( -name '*.md' -o -name '*.json' -o -name '*.yaml' -o -name '*.yml' \) -not -path '*/.git/*') \
+        || { echo "locate.sh: geo: scan of $root/.germline failed" >&2; exit 5; }
+      emit "local · $root/.germline" "$root/.germline" "$ll"
+    else
+      echo "## local · $root"; echo; echo "(no local .germline)"; echo
+    fi
+  fi
+  rev=$(git -C "$root" rev-parse --short HEAD 2>/dev/null || echo none)
+  echo "geo: $n files, $weak without a label, $bad unreadable · scope $scope · root $root · rev $rev" >&2
+  [ $bad -eq 0 ] || exit 5
+  exit 0
+}
+
 [ $# -ge 1 ] || usage
+if [ "$1" = "--geo" ]; then [ $# -le 3 ] || usage; geo "${2:-both}" "${3:-$PWD}"; fi
 if [ "$1" = "--map" ]; then [ $# -ge 2 ] && [ $# -le 3 ] || usage; map "$2" "${3:-2}"; fi
 if [ "$1" = "--check" ]; then [ $# -eq 2 ] || usage; lint "$2"; fi
 if [ "$1" = "--pointers" ]; then [ $# -eq 2 ] || usage; pointers "$2"; fi
