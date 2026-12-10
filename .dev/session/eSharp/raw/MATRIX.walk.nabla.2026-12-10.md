@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -74,23 +74,50 @@ Locators:
 | [ ] | **A2** push-gate: the first installation with sudo; the go for the Claude hook | hands + one go | at the walk | |
 | [ ] | **A3** the workflow proposal — three choices | decision | chapter 4 | |
 
-## 4 · The shape — my own, from scratch (to be walked; kick it there)
+## 4 · The shape — my own, from scratch; revision 2 after one challenge (to be walked; kick it there)
 
-Close to the first agreement of 2026-11-22: **a manager that holds no state.**
+Close to the first agreement of 2026-11-22: **a manager that holds no state.** What stood in the challenge: the scripts, one accountable seat, a challenger on demand. What changed is marked *(new)* or *(changed)*.
 
-- **The machine is scripts, not a model.** The summary per team is a projection of fields every STATUS already carries (`gate`, `checkpoint`, `expected`, `updated`), the ledgers' "Open" and the audit queue. `crawl.sh` prints it. Nobody writes it by hand.
-- **One brain holds the pen**, woken by exceptions only: a seam, something of his, a silent team. Its page holds only what no file says — about twenty-five lines.
-- **The second brand is a challenger on call**, not a second seat. Nothing reaches his page without a look into the record ("has he already said it"), a recommendation, and — for a real decision — one challenge attached.
-- **His channel is not the teams' doorbell.** He writes in the page or a file, or speaks to a scribe. He does not type into that pane.
+- **The machine is scripts, not a model.** It prints what each team *declares* — the fields every STATUS carries, the ledgers' "Open", the queues — each with its source and its age. *(new)* A missing field prints as unknown. A declared line is not a checked line; the two stay apart. Obligations without a live STATUS — the orchestrator's own, the services' — stand on one list.
+- **One brain holds the pen.** It wakes on exceptions — *(new)* **and it cross-reads at milestones**: when a session opens, when a gate is met, before a walk with him. An event says what changed. Only a cross-read says what is, and finds what nobody has flagged. Its page holds what no file says.
+- *(changed)* **The other brand is a standing seat with no standing duty.** Launched and idle, because only he can launch a seat. It is the challenger, the cross-reader with fresh eyes, and the orchestrator's second. It is given the original question, the limits and the sources — never only the brain's summary.
+- *(changed)* **Delivery never depends on an input row.** A request is a file in one inbox and stays unread until it is receipted; the typed line is a doorbell and nothing more. After a restart the inbox is the truth. His conversation is welcome in any pane; a long one sits better in a separate seat, which writes his decisions into the one record itself, so that he carries nothing between agents.
+- *(new)* **A shared resource is claimed by an atomic act,** not by reading a table: one file per request, one consumer that moves it. A VERDICT names the snapshot it judged and closes a gate for that snapshot only.
 - **Gates close on an independent VERDICT** unless the class is his by lock (L16, clause 6) or by the guard card.
-- **The breath is his four questions**, asked at natural stops — not a checklist at every step.
-- **Protocol, not method.** A handful of invariants; everything else is a trial with one number, deletable.
+- *(changed)* **The breath ends in a check.** At a repeated failure, at contradicting evidence, before a consequential escalation: look at the disputed source, test the assumption, or get one independent objection — and say in one line which. Routine steps run on the grants he already gave. Something urgent goes to him at once, with the uncertainty stated; review follows, and the notice is not an approval.
+- **A second breath is an invitation, not a rule** — mine, kept against the challenge: at a milestone he, or the challenger, asks the open question ("what would you do if nothing here were fixed"). It cannot be a standing form; it works only when the answer is allowed to change something.
+- **Protocol, not method.** A handful of invariants; everything else is a trial with one number, deletable. *(new)* The numbers come from the one list: obligations overdue, and time from request to resolution.
 
-Triangulation: a one-page POINT for the other vendor (ChatGPT, Astra) was handed to him in the chat on 2026-12-10; it is not in Git. Its answer lands in this chapter.
+### The challenge — Wave (ChatGPT), one round, verdict: revise
+
+| Finding | Disposition | Where it landed |
+|---|---|---|
+| Weakest assumption: waking on exceptions presumes the records show every problem, also those nobody has recognized | taken | the cross-read at milestones |
+| 1 · Project the facts, keep the judgment; unknowns stay unknown; a reported state and its evidence stay apart; services' obligations belong in | taken | first and second point. A check time is an obligation a head declares on the one list — not a new STATUS field (STATUS has none) |
+| 2 · The challenger must be informed independently; "on call" needs a seat that already runs; measure before adding a coordinator | taken — it corrects my "not a second seat" | third point; the two numbers |
+| 3 · Keep his conversation; separate it from delivery; receipts; reconcile after a restart | taken — it replaces my "he does not type into that pane" | fourth point |
+| 4 · Standing questions turn into ritual; a mandatory challenge rebuilds the queue; name the urgent path | taken, one bend | the breath ends in a check; the open question stays an invitation |
+| 5 · Two heads can both read "free" in the audit queue; a verdict must bind to what was reviewed | taken | fifth point |
+
+Checked by me before taking it: the doorbell does save its state before the hand-off to the wake timer, so a watch proves a change and never a receipt; STATUS has no check-time field; the audit queue's three steps are read, append, send.
+
+### Three cases walked — on paper only, nothing run
+
+| Case | What happens | What stays open |
+|---|---|---|
+| His draft sits in the orchestrator's input row; a head's request arrives | The request is a file in the inbox: nothing is lost. The doorbell refuses to type. It is handled at his next Enter. If the draft is abandoned, the head's own timeout takes the request to the orchestrator's second. | Until a status row shows the count of unread requests, he cannot see what waits behind his draft — the window line's surface |
+| A real decision is due and the challenger seat is down | The brain makes one of the other two checks and marks the key "not challenged", with the reason. Nothing blocks. Restoring the seat is one line under his hands. | A same-brand child is a weaker objection; say so when it is used |
+| Two heads ask for the auditor in the same minute | Two request files; the auditor is the one consumer and its move is the grant; the second is taken when the first is done. Each VERDICT names its snapshot. | The claim is local to one host; a seat on another host does not see it |
+
+Triangulation papers: the POINT for the other vendor and Wave's RETURN exist in the chat only (2026-12-10); they are not in Git.
 
 Locators:
 - `.dev/session/eSharp/eSharp.decisions.majkee.2026-11-22.md · ## 2. My answer — yes, if the manager holds no state`
 - `.dev/session/eSharp/BUFFER.manager.2026-12-10.md · ## Majkee's words` (his four questions)
+- `toolbox/doorbell/README.md · ## Actions and limits`
+- `toolbox/panewake/README.md · ## Guards: look first, send once`
+- `.dev/session/eSharp/audit-queue.md · ## How to release (a head, or the manager)`
+- `~/reposoma/raw.guides/status/GUIDE.md · ## Anatomy — fixed fields`
 
 ## 5 · The contract and the tools — after the shape
 
@@ -103,3 +130,4 @@ Locators:
 - 22:19 — "Nothing writen should be cage, so if you see different treatment I am open to your ideas." · "you can refuse and start fromscratch according your own" · "missing sometimes that moment, when agent stops -> 'catching breath' -> make some ask yourself autosocratic loop odr -> delegate socratic questions on second brain, spawn researches, make inner conclusion and gives output"
 - 22:20 — "when need pass something to another vendor, you can give me separate artifact for chatGPT astra for triangulation"
 - 22:33 — "Yes , push please." (the branch named above)
+- 23:00 — "Wave astra replying back," (with Wave's RETURN attached)
