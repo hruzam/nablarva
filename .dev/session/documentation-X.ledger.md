@@ -13,7 +13,7 @@ read: Open and Standing before taking up a row
 | Scope | Obligation | Owner | Evidence |
 |---|---|---|---|
 | X1 · organ discovery | Termbrana discovery packet and repeat complete; awaits Majkee GO or STOP. | cartan-docs (bed), Majkee (gate) | [STATUS](documentation-X1-organ-discovery/STATUS.md) · [discovery](documentation-X1-organ-discovery/discovery.md) |
-| X2 · normalisation | New chapter, substrate only: apply the locator rule, doc-locate lint, orphan sweep and instruction wiring across docs. Not planned or released yet. | pen open (claude-seniorDev wrote the substrate) | [substrate](documentation-X2-normalisation/raw/SUBSTRATE.normalisation.md) · [buffer](documentation-X2-normalisation/raw/BUFFER.majkee.2026-12-10.md) · [consideration](documentation-X2-normalisation/raw/CONSIDER.cartan.md) · CS cards vaulted 2026-12-10: `~/reposoma/_cold-start/card/CS.docs-x2-normalisation-seniordev.2026-12-10.md`, `…/CS.docs-x2-normalisation-cartan.2026-12-10.md` |
+| X2 · normalisation | New chapter, substrate only: apply the locator rule, doc-locate lint, orphan sweep and instruction wiring across docs. Not planned or released yet. | pen open (claude-seniorDev wrote the substrate) | [substrate](documentation-X2-normalisation/raw/SUBSTRATE.normalisation.md) · [buffer](documentation-X2-normalisation/raw/BUFFER.majkee.2026-12-10.md) · [consideration](documentation-X2-normalisation/raw/CONSIDER.cartan.md) · [workflow](documentation-X2-normalisation/raw/WORKFLOW.md) · [roster](documentation-X2-normalisation/raw/ROSTER.proposal.claude-seniorDev.md) · CS cards vaulted 2026-12-10: `~/reposoma/_cold-start/card/CS.docs-x2-normalisation-seniordev.2026-12-10.md`, `…/CS.docs-x2-normalisation-cartan.2026-12-10.md` |
 
 ## Standing
 

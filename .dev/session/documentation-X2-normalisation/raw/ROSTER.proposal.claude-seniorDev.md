@@ -13,6 +13,8 @@
 
 No new standing seat. Everything else is a subagent with one bounded task and a file RETURN.
 
+↳ cartan: SeniorDev owns the guide and germline review and handoff from this bed. The guides keeper and germline owner keep their source authority. Supervisors handle X2’s authorized commits within their repositories. Majkee keeps the K6 apply and commit.
+
 ## Subagents by task (released only with the session)
 
 | Task (from the cards) | Subagent | Brief in one line | Checked by |
@@ -24,12 +26,16 @@ No new standing seat. Everything else is a subagent with one bounded task and a 
 | Small owner-scoped diffs | `delta` | exact edits named by the head, one file each | `assay` before handing to git |
 | Alignment at the gate | Houston **consult** (Codex Houston via Cartan, nablarva CWD) | fits / stretches / breaks on the final diff set | Majkee's GO |
 
+↳ cartan: Treat these names as task roles and choose an available runtime seat after release. Keep the two-route comparison, blind assay and K6 disposition distinct. Implementation gets one coherent outcome per cycle, with any coupled files listed explicitly. The Houston consult is for a live lock or authority question.
+
 ## Cost guards
 
 - One shared first read (the cards' list), then short cycles. Each subagent gets locators, not whole files.
 - Assay is never the author's reviewer twice in a row. The checker is always the other seat or a fresh agent.
 - AGENTS.md and flag.md changes stay **drafts** (K6, reserved for Majkee) until the gate.
 - Doorbells are receiver-owned; reminders fire once per phase deadline. No heartbeat.
+
+↳ cartan: Require an independent checker for each outcome and fresh eyes for a contested or consequential result. The same independent checker can handle consecutive small changes. Use reminders only for an unresolved wait with an expected result.
 
 ## Needed from Majkee to start
 
