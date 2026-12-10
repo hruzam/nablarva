@@ -5,6 +5,7 @@ as_of: 2026-12-10 05:31 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
+syntax `[~]` - in process, you may close.
 ---
 
 # Last state per working group — 2026-12-10 05:31 UTC
@@ -15,8 +16,12 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 ### A. Blocks work until you act — three
 
-- [ ] **A1 · Deploy the seat-status glue** (ia-sync `d9fb725` + `4ef69cd`; not deployed). Before it: your `autoMode` block is in the live `~/.claude/settings.json` and not in ia-sync's copy, and `deploy.sh` replaces the file whole — carry it into ia-sync, or copy the live file aside. After it: one live look that the 30-second refresh is honoured. *Blocks:* the window team's next session.
-- [ ] **A2 · Two policy choices in the `push-gate` build** (its source passed the audit on 2026-12-10; nothing is installed): (a) protected approval receipts, or a first version limited to a single commit; (b) a root-owned policy and log, or later only a native deny rule. Source: `eSharp/_bus/in.germline.2.point.md`. *Blocks:* activation of the one push route.
+- [~] **A1 · Deploy the seat-status glue** (ia-sync `d9fb725` + `4ef69cd`; not deployed). Before it: your `autoMode` block is in the live `~/.claude/settings.json` and not in ia-sync's copy, and `deploy.sh` replaces the file whole — carry it into ia-sync, or copy the live file aside. After it: one live look that the 30-second refresh is honoured. *Blocks:* the window team's next session.
+> from `majkee` to `eSharp` : work like such once confirmed and task is closed |audited |working! -> automatic chaain of process.
+
+- [~] **A2 · Two policy choices in the `push-gate` build** (its source passed the audit on 2026-12-10; nothing is installed): (a) protected approval receipts, or a first version limited to a single commit; (b) a root-owned policy and log, or later only a native deny rule. Source: `eSharp/_bus/in.germline.2.point.md`. *Blocks:* activation of the one push route.
+> from `majkee` to `eSharp` -> decided already even thing that was within first vesion answered: `(a) protected approval receipts`
+
 - [ ] **A3 · The workflow proposal** — `eSharp/proposal.workflow.manager.2026-12-10.md`, three choices on its top: split this seat into a coordinator and an oraculum · reserve pairs (one or two) · a trial cap of three building teams. *Blocks:* how the next manager is briefed and how the new roster reports.
 
 ### B. Your word, when you want — five
