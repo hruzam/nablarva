@@ -1,25 +1,25 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 05:31 UTC
+as_of: 2026-12-10 05:58 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 syntax `[~]` - in process, you may close.
 ---
 
-# Last state per working group — 2026-12-10 05:31 UTC
+# Last state per working group — 2026-12-10 05:58 UTC
 
 ## For Majkee first — what only he can move
 
 **This section is the whole of what the manager has for you.** Nothing for you exists only in the chat. Twelve items, in three groups.
 
-### A. Blocks work until you act — three
+### A. Blocks work — two in process, one open
 
-- [~] **A1 · Deploy the seat-status glue** (ia-sync `d9fb725` + `4ef69cd`; not deployed). Before it: your `autoMode` block is in the live `~/.claude/settings.json` and not in ia-sync's copy, and `deploy.sh` replaces the file whole — carry it into ia-sync, or copy the live file aside. After it: one live look that the 30-second refresh is honoured. *Blocks:* the window team's next session.
+- [~] **A1 · Deploy the seat-status glue — prepared, and stopped one step before the real run; one word from you.** Done by `supervisor-sync`: your `autoMode` block and your 700k auto-compact window are carried into ia-sync (`df52ad7`, `8f350e2`), so a deploy keeps both; the live settings are copied aside (`~/.claude/settings.json.pre-seatrec-2026-12-10`); two dry runs, exit 0, no deletions. **The stop:** `deploy.sh` has a leg that syncs ia-sync's `majkee/` into `~/.majkee/` (lines 526–533), and no agent may look into that folder — the supervisor refused, rightly, and I do not lift that line. **Either** run `bash ~/ia-sync/deploy.sh` yourself (it is safe now), **or** write "leg ok" here and the supervisor runs it with the five checks. Report: `eSharp/_bus/95.supervisor-sync.return.md`.
 > from `majkee` to `eSharp` : work like such once confirmed and task is closed |audited |working! -> automatic chaain of process.
 
-- [~] **A2 · Two policy choices in the `push-gate` build** (its source passed the audit on 2026-12-10; nothing is installed): (a) protected approval receipts, or a first version limited to a single commit; (b) a root-owned policy and log, or later only a native deny rule. Source: `eSharp/_bus/in.germline.2.point.md`. *Blocks:* activation of the one push route.
+- [~] **A2 · `push-gate` — decided: (a) protected approval receipts**, root-owned under `/etc/push-gate/approvals/` (your line below; the guides seat's POINT g12). In work with the germline engineer: your keyboard for approve / list / revoke / log. Still yours: the go for the Claude hook, and the first installation with sudo.
 > from `majkee` to `eSharp` -> decided already even thing that was within first vesion answered: `(a) protected approval receipts`
 
 - [ ] **A3 · The workflow proposal** — `eSharp/proposal.workflow.manager.2026-12-10.md`, three choices on its top: split this seat into a coordinator and an oraculum · reserve pairs (one or two) · a trial cap of three building teams. *Blocks:* how the next manager is briefed and how the new roster reports.

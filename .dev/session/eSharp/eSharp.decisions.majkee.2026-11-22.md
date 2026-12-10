@@ -794,6 +794,27 @@ discuss with him (trajectory, still Fable for the long line, middle effort), and
 oraculum. All of it is for the manager to consider; a second brain for a challenge is the `memory` seat (`%78`).
 The answer is a proposal, `eSharp/proposal.workflow.manager.2026-12-10.md` — not canon until he says so.
 
+## 32. Written by him into the page: `[~]`, an automatic chain after a confirmed result, push-gate (a)
+
+Written by Majkee into `eSharp/last-state.md` itself on 2026-12-10, before 05:51 UTC (commit `67ea8c8` carries his
+lines); copied from the file by script. The first line stood above the list; the second under A1 (the deploy of the
+seat-status glue); the third under A2 (the push-gate choices).
+
+**Majkee:**
+> syntax `[~]` - in process, you may close.
+> from `majkee` to `eSharp` : work like such once confirmed and task is closed |audited |working! -> automatic chaain of process.
+> from `majkee` to `eSharp` -> decided already even thing that was within first vesion answered: `(a) protected approval receipts`
+
+**My reading — mine, not his words.**
+- `[~]` on an item means: in process, and the manager may close it — it does not wait for him.
+- Under A1: work of that kind — confirmed, with the task closed, audited and working — goes on as **an automatic
+  chain**, without a stop for him. So the deploy of an audited build is released by the manager through the
+  repository's machine seat. I take it in two steps (a dry run that is reported, then the real run), because the
+  deploy is whole-machine and not only the glue.
+- Under A2: he had already decided — **(a) protected approval receipts**.
+- The page is now a file both of us write in. His lines stay where he put them until the item closes; then they are
+  kept here.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
