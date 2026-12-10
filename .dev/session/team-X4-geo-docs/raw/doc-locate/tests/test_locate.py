@@ -183,7 +183,7 @@ class Locate(unittest.TestCase):
                             env=dict(os.environ, HOME=str(home2)))
         self.assertEqual(ok.returncode, 0, ok.stderr)
         self.assertIn("- **top.md** — Top", ok.stdout); self.assertNotIn("deep.md", ok.stdout)
-        self.assertIn("depth 4 (1 deeper files not listed)", ok.stderr)
+        self.assertIn("· depth 4", ok.stderr)                            # the bound is stated; no second scan
         proj = self.dir / "p2"; proj.mkdir(); (proj / ".germline").symlink_to(home2 / ".germline")
         lp = subprocess.run(["bash", str(LOCATE), "--geo", "local", str(proj)], capture_output=True, text=True)
         self.assertEqual(lp.returncode, 5)
