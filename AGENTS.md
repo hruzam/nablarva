@@ -41,6 +41,7 @@ standing plan.md (abolished — survey receipt, 2026-08-02). `.dev/session/GLOSS
 
 **Houston — project-design keeper (audit card):** Majkee invokes the audit. Its project method lives at `.germline/agents/houston/nablarva.md`, with the vendor bindings `~/.germline/agents/houston/binding.claude.md` and `binding.codex.md` and the shared identity at `~/.germline/agents/houston/identity.md`; the audit card is `~/.germline/agents/houston/cards/audit.md`. The audit returns wrapper-mechanics changes for Majkee to commit; `flag.md` retains authority over locks.
 
+> majkee1: do ve realy need roster here? because each working group has it own within session RUNBOOK, or any shape which will replace it.
 Four base seats, global roster — no domain seat pre-granted (earned, not assumed):
 - **architect** (@Houston-family) — plan + gates; owns `.dev/session/pulse.md`
 - **challenger** (@Janus) — before any lock
@@ -54,11 +55,12 @@ challenge, implement, verify, run scoped experiments, and delegate bounded work;
 candidates in the experimental bed but cannot lock canon. Shared files and gavels are common
 across vendors; Codex-specific mechanics stay native to Codex and promote to the surgical table
 only through the reviewed-merge boundary.
+> majkee2 END.
+
 
 ## Substrate map (the 2026-07-31 payload — append-only pen, never rewrite)
 
 - Design registry: meshup/REGISTRY.md · substrate archived under raw.nablarva/ — every former meshup/<X>/<f> is raw.nablarva/<X>/<f> (prefix rule, raw.nablarva/README.md).
-- `GEMINI.md` — retired Bluebottle stub (pre-project era); superseded by this file.
 - Test places — the tmux test server, the isolated test run, the test login home, the worktrees: `docs/test-places.md` (the word "sandbox" names none of them).
 - Team kit — scripts and tools, how seats talk and poke logs, roster, test places and second logins, bench and tests, germline programs, ledgers: `docs/team-kit.md` (pointers with read tags; open its sections, not the whole page).
 - Installation and deploy — one order for every seat: this file → `docs/team-kit.md`, "Scripts and tools" →

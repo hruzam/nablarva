@@ -1238,3 +1238,14 @@ no seat's history shows a send. "operator had to step in: yes" stays as written:
 
 - looked: settled yes, input row empty or suggestion only; read back, Enter at 02:37:30Z
 - operator had to step in: no
+
+## p159 — germline successor to eSharp, G1 audit route
+
+- Recorded: 2026-12-09T17:52:42.734442+00:00 (native write clock).
+- Carrier: one literal tmux paste to %77, one Enter; submitted 2026-12-09T17:52:17.129123+00:00.
+- Current target metadata: /tmp/tmux-1000/default, helloWorld-85, window eSharp, %77, claude, dead=0, in_mode=0. Historical board's session name differs; current metadata and pane layout were checked rather than inferred from the old label.
+- Look: 2026-12-09T17:51:47Z, settled; actual input row y56, x2; dim-only suggestion; no dialog or copy mode; idle past-tense footer. Deployed method 5f768487, pane-look f1ce0c5b, checklist 51df8c77; deploy marker 2026-12-08T08:33:39+01:00, source4bac650.
+- Read-back: 2026-12-09T17:52:03Z, four wrapped input rows 53–56 matched the intended line fully, no extra draft. One Enter only. Post-submit 17:52:18Z showed working spinner and empty input; this is submission observation, not acceptance.
+- Line: `[POINT 143] from germline of relay-X3-tests (Majkee, current chat + wake-X0 POINT09: G1 successor proof) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/143.germline.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/relay-X3-tests/_bus/143.manager.return.md ; no poke`
+- operator had to step in: no
+- Awaiting 143.manager.return.md; no second send or fallback.

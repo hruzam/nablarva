@@ -104,3 +104,13 @@
 - carrier: one tmux literal paste, one Enter
 - outcome: one Enter submitted; post-send pane-look rc=0, input cleared, screen was changing
 - operator had to step in: no
+
+## p11
+
+- UTC: 2026-12-08T04:58:09Z (post-submit look)
+- from/to: head (Cartan) → claude-seniorDev, Claude %123 on home, window @121
+- carrier: typed, literal paste once and one Enter after positional read-back
+- look: 04:57:48Z, matched identity, live, outside tmux mode, settled, idle Claude input with a dim suggestion at the prompt. After paste, the five input rows read back exactly.
+- line: `[POINT 16] from head of team-X0-kit (Majkee, bed decision 06: conditional Assay audit) -> read /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X0-kit/_bus/16.head.point.md ; ack: write /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X0-kit/_bus/16.claude-seniorDev.return.md ; no poke`
+- outcome: submitted. Post-submit input cleared and Claude showed active processing.
+- operator had to step in: no

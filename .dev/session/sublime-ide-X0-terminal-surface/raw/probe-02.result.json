@@ -1,0 +1,502 @@
+{
+  "cleanup": {
+    "attempted": true,
+    "kill_returncode": 0,
+    "socket_absent": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-V"
+      ],
+      "duration_ms": 3.0,
+      "label": "record tmux version",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "tmux 3.7c\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/zsh",
+        "--version"
+      ],
+      "duration_ms": 2.4,
+      "label": "record zsh version",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "zsh 5.9.2 (x86_64-pc-linux-gnu)\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/zsh",
+        "-d",
+        "-c",
+        "(( ${+functions[ide_fixture]} ))"
+      ],
+      "duration_ms": 4.0,
+      "label": "negative control: noninteractive fixture function availability",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-f",
+        "/dev/null",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "new-session",
+        "-d",
+        "-s",
+        "fixture",
+        "-x",
+        "80",
+        "-y",
+        "24",
+        "-c",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/home",
+        "/usr/bin/zsh",
+        "-d",
+        "-i"
+      ],
+      "duration_ms": 18.9,
+      "label": "start owned detached tmux/zsh fixture",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "display-message",
+        "-p",
+        "#{pid}|#{session_id}|#{session_name}"
+      ],
+      "duration_ms": 4.4,
+      "label": "record owned tmux server identity",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "3959163|$0|fixture\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "send-keys",
+        "-t",
+        "fixture:0.0",
+        "ide_fixture > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/function-output.txt; print -r -- done > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/function.done",
+        "Enter"
+      ],
+      "duration_ms": 3.9,
+      "label": "send shell command",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "send-keys",
+        "-t",
+        "fixture:0.0",
+        "-l",
+        "ide_fixture ex"
+      ],
+      "duration_ms": 4.5,
+      "label": "type completion input",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "send-keys",
+        "-t",
+        "fixture:0.0",
+        "Tab"
+      ],
+      "duration_ms": 5.0,
+      "label": "request completion with tab",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "send-keys",
+        "-t",
+        "fixture:0.0",
+        "Enter"
+      ],
+      "duration_ms": 4.3,
+      "label": "execute completed function",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "display-message",
+        "-p",
+        "-t",
+        "fixture:0.0",
+        "#{pane_pid}|#{pane_current_path}"
+      ],
+      "duration_ms": 4.3,
+      "label": "read pane identity",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "3959164|/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/home\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "resize-window",
+        "-t",
+        "fixture:0",
+        "-x",
+        "80",
+        "-y",
+        "24"
+      ],
+      "duration_ms": 3.7,
+      "label": "resize tmux window to 80x24",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "display-message",
+        "-p",
+        "-t",
+        "fixture:0.0",
+        "#{window_height}/#{window_width}|#{pane_height}/#{pane_width}"
+      ],
+      "duration_ms": 3.7,
+      "label": "read tmux window and pane dimensions",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "24/80|24/80\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "send-keys",
+        "-t",
+        "fixture:0.0",
+        "for attempt in {1..100}; do stty size > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.txt; read -r actual < /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.txt; print -r -- \"$actual\" >> /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.trace; if [[ \"$actual\" == '24 80' ]]; then print -r -- \"$actual\" > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.txt; print -r -- matched > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.done; break; fi; sleep 0.05; done; if [[ ! -e /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.done ]]; then read -r actual < /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.txt; print -r -- \"$actual\" > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.txt; print -r -- timeout > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-1-24-80.done; fi",
+        "Enter"
+      ],
+      "duration_ms": 4.9,
+      "label": "send shell command",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "resize-window",
+        "-t",
+        "fixture:0",
+        "-x",
+        "120",
+        "-y",
+        "36"
+      ],
+      "duration_ms": 4.0,
+      "label": "resize tmux window to 120x36",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "display-message",
+        "-p",
+        "-t",
+        "fixture:0.0",
+        "#{window_height}/#{window_width}|#{pane_height}/#{pane_width}"
+      ],
+      "duration_ms": 4.0,
+      "label": "read tmux window and pane dimensions",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "36/120|36/120\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "send-keys",
+        "-t",
+        "fixture:0.0",
+        "for attempt in {1..100}; do stty size > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.txt; read -r actual < /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.txt; print -r -- \"$actual\" >> /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.trace; if [[ \"$actual\" == '36 120' ]]; then print -r -- \"$actual\" > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.txt; print -r -- matched > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.done; break; fi; sleep 0.05; done; if [[ ! -e /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.done ]]; then read -r actual < /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.txt; print -r -- \"$actual\" > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.txt; print -r -- timeout > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-2-36-120.done; fi",
+        "Enter"
+      ],
+      "duration_ms": 7.4,
+      "label": "send shell command",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "resize-window",
+        "-t",
+        "fixture:0",
+        "-x",
+        "80",
+        "-y",
+        "24"
+      ],
+      "duration_ms": 4.1,
+      "label": "resize tmux window to 80x24",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "display-message",
+        "-p",
+        "-t",
+        "fixture:0.0",
+        "#{window_height}/#{window_width}|#{pane_height}/#{pane_width}"
+      ],
+      "duration_ms": 3.7,
+      "label": "read tmux window and pane dimensions",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "24/80|24/80\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "send-keys",
+        "-t",
+        "fixture:0.0",
+        "for attempt in {1..100}; do stty size > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.txt; read -r actual < /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.txt; print -r -- \"$actual\" >> /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.trace; if [[ \"$actual\" == '24 80' ]]; then print -r -- \"$actual\" > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.txt; print -r -- matched > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.done; break; fi; sleep 0.05; done; if [[ ! -e /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.done ]]; then read -r actual < /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.txt; print -r -- \"$actual\" > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.txt; print -r -- timeout > /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/size-3-24-80.done; fi",
+        "Enter"
+      ],
+      "duration_ms": 4.6,
+      "label": "send shell command",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "display-message",
+        "-p",
+        "-t",
+        "fixture:0.0",
+        "#{pane_pid}|#{pane_current_path}"
+      ],
+      "duration_ms": 7.8,
+      "label": "read pane identity",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "3959164|/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/home\n",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "kill-server"
+      ],
+      "duration_ms": 6.4,
+      "label": "kill only the owned tmux server by exact socket",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/usr/bin/tmux",
+        "-S",
+        "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock",
+        "has-session",
+        "-t",
+        "fixture"
+      ],
+      "duration_ms": 6.3,
+      "label": "verify owned tmux socket server is gone",
+      "returncode": 1,
+      "stderr": "no server running on /tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock\n",
+      "stdout": "",
+      "timed_out": false,
+      "timeout_seconds": 10
+    }
+  ],
+  "completion": {
+    "expected_argument": "example-value\n",
+    "input": "ide_fixture ex<Tab><Enter>",
+    "observed_argument": "example-value\n",
+    "second_invocation_observed": true
+  },
+  "controlled_environment_keys": [
+    "HOME",
+    "HISTFILE",
+    "LANG",
+    "LC_ALL",
+    "PATH",
+    "TERM",
+    "TZ",
+    "ZDOTDIR"
+  ],
+  "executables": {
+    "tmux": "/usr/bin/tmux",
+    "zsh": "/usr/bin/zsh"
+  },
+  "failures": [],
+  "fixture": {
+    "mode": "0700",
+    "root": "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x",
+    "socket": "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/tmux.sock"
+  },
+  "function": {
+    "expected": "ide-fixture-ok\n",
+    "marker_observed": true,
+    "observed": "ide-fixture-ok\n"
+  },
+  "helper": {
+    "path": "/home/hruzam/unikuklatrix/nablarva.wt/sublime-ide-X0-dev/probes/sublime_shell_probe.py",
+    "python": "3.14.7 (main, Aug 10 2026, 07:46:56) [GCC 16.1.1 20260728]",
+    "sha256": "a6c988891c838f2a2716341d324a6dd8d69d423b75b217d888bcbb026dd98bb2"
+  },
+  "negative_control": {
+    "expected_availability_check_returncode": "nonzero",
+    "observed_returncode": 1,
+    "passed": true
+  },
+  "outcome": "passed",
+  "persistence": {
+    "final_pane_pid_and_cwd": "3959164|/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/home",
+    "initial_pane_pid_and_cwd": "3959164|/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/home",
+    "persisted": true
+  },
+  "resizes": [
+    {
+      "expected": "24/80",
+      "marker_observed": true,
+      "marker_result": "matched\n",
+      "observed": "24/80",
+      "observed_raw": "24 80\n",
+      "pty_trace": "24 80\n",
+      "tmux_dimensions_expected": "24/80|24/80",
+      "tmux_dimensions_observed": "24/80|24/80"
+    },
+    {
+      "expected": "36/120",
+      "marker_observed": true,
+      "marker_result": "matched\n",
+      "observed": "36/120",
+      "observed_raw": "36 120\n",
+      "pty_trace": "36 120\n",
+      "tmux_dimensions_expected": "36/120|36/120",
+      "tmux_dimensions_observed": "36/120|36/120"
+    },
+    {
+      "expected": "24/80",
+      "marker_observed": true,
+      "marker_result": "matched\n",
+      "observed": "24/80",
+      "observed_raw": "24 80\n",
+      "pty_trace": "36 120\n36 120\n36 120\n24 80\n",
+      "tmux_dimensions_expected": "24/80|24/80",
+      "tmux_dimensions_observed": "24/80|24/80"
+    }
+  ],
+  "server_identity": "3959163|$0|fixture",
+  "startup": {
+    "expected_source": "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/zdotdir/.zshrc\n",
+    "marker_observed": true,
+    "observed_source": "/tmp/si0-shell2-30lpv64l/nablarva-sublime-shell-_o8to44x/zdotdir/.zshrc\n"
+  }
+}

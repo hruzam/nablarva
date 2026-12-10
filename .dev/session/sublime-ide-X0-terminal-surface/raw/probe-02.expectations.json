@@ -1,0 +1,40 @@
+{
+  "sealed_utc": "2026-12-08T10:28:07.401186+00:00",
+  "kind": "exploratory diagnostic \u2014 not a qualifying run",
+  "output": "/tmp/si0-shell2-30lpv64l/result.json",
+  "source": "/home/hruzam/unikuklatrix/nablarva.wt/sublime-ide-X0-dev/probes/sublime_shell_probe.py",
+  "expected": {
+    "noninteractive_custom_function_available": false,
+    "interactive_custom_function_output": "ide-fixture-ok",
+    "completed_argument": "example-value",
+    "rows_columns": [
+      [
+        24,
+        80
+      ],
+      [
+        36,
+        120
+      ],
+      [
+        24,
+        80
+      ]
+    ],
+    "shell_pid_persistent": true,
+    "cwd_persistent": true,
+    "owned_server_alive_after_cleanup": false
+  },
+  "not_proved": [
+    "Sublime hosting",
+    "terminal rendering",
+    "operator actual zsh-function failure",
+    "GUI input/focus",
+    "theme match",
+    "independent qualification"
+  ],
+  "source_sha256": "a6c988891c838f2a2716341d324a6dd8d69d423b75b217d888bcbb026dd98bb2",
+  "source_frozen_utc": "2026-12-08T10:23:16.225981+00:00",
+  "outer_TMPDIR": "/tmp/si0-shell2-30lpv64l",
+  "change": "Same expected values; observe tmux geometry and bounded PTY-size convergence instead of sampling immediately after resize."
+}

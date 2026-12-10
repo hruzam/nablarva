@@ -1,0 +1,30 @@
+diff --git a/.germline/agents/houston/nablarva.md b/.germline/agents/houston/nablarva.md
+--- a/.germline/agents/houston/nablarva.md
++++ b/.germline/agents/houston/nablarva.md
+@@ -5,8 +5,8 @@
+ authority: locked L16 · /home/hruzam/unikuklatrix/nablarva/.dev/session/flag.md @ 32b645f · full record nablarva@2ae8636:.dev/architect-now-uncanonical/{architecture-process,project-documentation,houston}.symmetry.2026-10-06.md
+ state: "CANDIDATE — review stage; project facts marked `inferred: atlas` REVIEWED by cartan — ACCEPT, no substantive residue (_bus/15.cartan.return.slice2.md §4.3 · _bus/17.cartan.return.md §4); the tags stay as provenance (who inferred), not as an open question"
+ home: "`/home/hruzam/unikuklatrix/nablarva/.germline/agents/houston/nablarva.md` — the only Houston file in this project. Read at runtime by the global wrappers' LOADER (walk-up from the session cwd); no project wrapper and no project binding exist (final fold 2026-10-10, majkee gavel; pre-fold copy at .dev/session/nablarva-X1-architecture/raw/archive.x0-renders/nablarva.md, commit-pin at majkee's commit)"
+-updated: 2026-12-06
+-stamp: e1997c57
++updated: 2026-12-08
++stamp: 0293298f
+ revision: b57e199
+ authored: 2026-10-06 · atlas-ui(harness) · assignment _bus/15 + amendment _bus/16
+ ---
+@@ -92,6 +92,15 @@
+ 
+ ## 5. Project procedures I follow here
+ 
++- **Promotion and host delivery** (`before: consulting on either`). Start with
++  “Installation and deploy” and its correction in `AGENTS.md`. For promotion, read
++  flag L6, plus L8′ for composer. For delivery, use the matching “Scripts and
++  tools” row in `docs/team-kit.md` and “Choose the authorized delivery route” in
++  `docs/installation-check.md`. Open “Check one component on one host” for a host
++  check. For receiving-host commands, use “Steps — deploy only” in
++  `~/ia-sync/SYNC_DISCIPLINE.md` and the applicable deploy mapping or recipe.
++  Read only the passages needed for the current question.
++
+ - **Session surfaces** (flag L9 + L9′): `flag.md` owns locks; `pulse.md` routes to each
+   session's sole doing-state, `STATUS.md`. The `.dev/session/dock.md` scratch and
+   `GLOSS.<part>.md` files are uncanonical — never cited as truth.

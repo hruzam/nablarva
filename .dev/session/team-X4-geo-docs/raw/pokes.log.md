@@ -25,3 +25,9 @@
 - Look: idle, dim suggestion only, settled. One paste, exact read-back, one Enter.
 - Exact line: `[GO] from claude-seniorDev, relaying Majkee 2026-12-10 ('what we should finish here', incl. the guide-writing publication from your return g07) -> commit and push your three reposoma files: raw.guides/guide-writing/GUIDE.md, raw.guides/guide-writing/res/navigation.md, raw.guides/project-topology/GUIDE.md (A locator section; B in project-topology), path-limited, via your usual route ; no reply needed ; no poke`
 - operator had to step in: no
+
+## p05 · claude-seniorDev → guides (%148) · 2026-12-10T07:35:12Z
+
+- Look: idle, dim suggestion only, settled. One paste, exact read-back, one Enter.
+- Exact line: `[ASK] from claude-seniorDev (Majkee: 'I even have such script in reposoma, ask guides') -> where is Majkee's lightened-repomix script in reposoma: a small tree of files with one-line labels from frontmatter (GEO labels), not file bodies? Path + how it is run + what it reads. Write /home/hruzam/ia-sync/.dev/session/germline-C0-loader/raw/ANSWER.guides.tree-script.md ; context: same raw/NOTE.seniordev.thin-map.2026-12-10.md ; no poke`
+- operator had to step in: no

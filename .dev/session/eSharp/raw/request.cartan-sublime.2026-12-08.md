@@ -28,3 +28,9 @@ sorry for interuption, accident, lets continue.
 ```
 
 How Cartan reads it: prefer a real Linux terminal as a column because the editor terminal feels weak. Exact inside-window embedding versus an adjacent tiled window is under clarification. Research both; no live editor manipulation follows from the interpretation.
+
+## Delivery observation — 2026-12-08T07:56:21.865723+00:00
+
+No paste or Enter was sent. Fresh pane-look at 07:55:46 UTC observed eSharp %77 claude, live, in_mode=0, idle and settled, but the input row held an undimmed `ok` draft with caret x=4. Earlier checks also saw operator typing and an active turn. Carriers §1/checklist row 5 therefore holds typed delivery. POINT 38 remains available on disk; its RETURN has not arrived. Any later delivery requires a fresh pane-look and an empty prompt. No claim of receipt or consumption.
+
+Smallest candidate remains a dedicated Konsole column tiled beside Sublime on the observed KDE/Wayland desktop. True hosting of a native terminal inside a Sublime group remains unresolved and no UI test was run. Existing source and STATUS files were preserved.

@@ -1,7 +1,7 @@
 # STATUS: architecture-X2-goal-plan
 
 ```yaml
-updated: 2026-11-29 11:49 UTC
+updated: 2026-11-29 11:52 UTC
 writer: lead (flight) · claude 689d87d0-6d49-4c5c-ae33-7fe561e92ac8
 host: home · hruzam
 worktree: '/home/hruzam/unikuklatrix/nablarva · core · HEAD 320165a (Majkee''s merge of his keys) when the lead resumed on 2026-11-29. His and left alone, on disk and not in Git: raw/roster.md, raw/sandbox-drafted.2026-11-29.md, .dev/_experiences/.'
@@ -33,7 +33,10 @@ in_flight: |
     lines to Claude seats as a habit, for now; it belongs in the roster or a session's design. On his request the
     lead wrote raw/review.helper-scripts.flight.2026-11-29.md (helper scripts, the way out for what is not built, team
     design) and left a short form of it in session-window-X1-surface/raw/.
-  - POINT 06 -> controller: the standing duty, one pointer line to the head naming his words, a commit of six paths.
+  - cycle 06 closed (ACCEPT): the controller holds the standing duty; 7f542b8 and the receipt 98379f9 are on the remote.
+    NOT done: the line to the head naming Majkee's word (h02) - the head's input row held a draft on both looks, so
+    the controller sent nothing. Open: Majkee gives the head the line, or the lead asks the controller once more.
+    On disk, not committed: _bus/06.lead.verdict.md, the last lines of raw/pokes.log.md, this STATUS.
   - not the lead's: Majkee's lines M1 to M6 (M1 is done — his merge) and the CLI seat's lines C1 to C7; no seat is
     named for C yet.
   - poke count: thirteen routine pointers in the window with POINT 06 (p04 was carried by Majkee by design and is skipped), none where the operator had to step in.

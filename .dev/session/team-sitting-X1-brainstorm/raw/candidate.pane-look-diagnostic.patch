@@ -1,0 +1,144 @@
+--- a/germline/programs/pane-look/controller.md
++++ b/germline/programs/pane-look/controller.md
+@@ -28,9 +28,11 @@
+ 
+ **Stops.**
+ - Usage error: exit 2, and nothing is read.
+-- Pane missing, or no server: exit 3, with one line on stderr. tmux 3.7c answers `display -t <missing pane>` with exit 0
+-  and empty fields, so a pane counts as found only if it reads back its own id.
++- Pane absent: exit 3 after a successful pane-id lookup that did not resolve to the requested pane.
++  tmux 3.7c answers `display -t <missing pane>` with exit 0 and empty fields.
+ - Pane dead: exit 4, with one line on stderr.
++- tmux call failed: exit 5. The failed stage is named and tmux's stderr is preserved when present.
++  A partial report printed before failure cannot authorize a send.
+ - Exit 0 means only that the pane was read. It is not a go.
+ 
+ **Return: the printed report, read top-down.**
+--- a/germline/programs/pane-look/scripts/look.sh
++++ b/germline/programs/pane-look/scripts/look.sh
+@@ -3,23 +3,34 @@
+ # Prints identity, mode, caret, the input row (at cursor_y) with escapes made visible, the rows around it,
+ # the footer, and whether two reads 1 s apart are equal. The head decides; this script only reports.
+ # -S names a private tmux server's socket; without it, tmux's default server is read, as before.
+-# A missing or dead pane prints one line on stderr and exits 3 (missing or gone) or 4 (dead). tmux 3.7c answers
++# Exit 3 means the pane id did not resolve, 4 means the pane is dead, and 5 means a tmux call failed. tmux 3.7c answers
+ # `display -t <missing pane>` with exit 0 and empty fields, so the pane is found only if it reads back its own id.
+ S=(); [ "$1" = "-S" ] && { [ -n "$2" ] || { echo "usage: look.sh [-S socket] %N"; exit 2; }; S=(-S "$2"); shift 2; }
+ P="$1"; [[ $# -eq 1 && $P =~ ^%[0-9]+$ ]] || { echo "usage: look.sh [-S socket] %N"; exit 2; }
+-tm() { tmux "${S[@]}" "$@"; }
+-gone() { echo "look.sh: pane $P not found${S:+ on ${S[1]}} (no such pane, or no server); nothing was looked at" >&2; exit 3; }
++tm() {
++  local stage=$1
++  shift
++  if tmux "${S[@]}" "$@"; then
++    return 0
++  fi
++  printf 'look.sh: %s failed for pane %s%s\n' "$stage" "$P" "${S[1]:+ on ${S[1]}}" >&2
++  return 5
++}
++gone() { echo "look.sh: pane $P not found${S:+ on ${S[1]}}. Nothing was looked at" >&2; exit 3; }
+ fmt='#{window_name} #{pane_id} #{pane_current_command} dead=#{pane_dead} in_mode=#{pane_in_mode} x=#{cursor_x} y=#{cursor_y} h=#{pane_height}'
+-[ "$(tm display -p -t "$P" '#{pane_id}' 2>/dev/null)" = "$P" ] || gone
+-id=$(tm display -p -t "$P" "$fmt") || gone
+-dead=$(tm display -p -t "$P" '#{pane_dead}') || gone
++pane_id=$(tm 'pane id lookup' display -p -t "$P" '#{pane_id}') || exit 5
++[ "$pane_id" = "$P" ] || gone
++id=$(tm 'pane identity lookup' display -p -t "$P" "$fmt") || exit 5
++dead=$(tm 'pane liveness lookup' display -p -t "$P" '#{pane_dead}') || exit 5
+ [ "$dead" = 0 ] || { echo "look.sh: pane $P is dead (its program exited); nothing was looked at: $id" >&2; exit 4; }
+ date -u '+looked %Y-%m-%dT%H:%M:%SZ'
+ echo "$id"
+ coords='#{cursor_x} #{cursor_y} #{pane_in_mode} #{pane_width}'
+-before=$(tm display -p -t "$P" "$coords") || gone
+-A=$(tm capture-pane -p -e -t "$P") || gone; sleep 1; B=$(tm capture-pane -p -e -t "$P") || gone
+-after=$(tm display -p -t "$P" "$coords") || gone
++before=$(tm 'initial caret lookup' display -p -t "$P" "$coords") || exit 5
++A=$(tm 'first screen capture' capture-pane -p -e -t "$P") || exit 5
++sleep 1
++B=$(tm 'second screen capture' capture-pane -p -e -t "$P") || exit 5
++after=$(tm 'final caret lookup' display -p -t "$P" "$coords") || exit 5
+ read -r x y mode width <<< "$after"
+ settled=0
+ if [ "$A" = "$B" ] && [ "$before" = "$after" ]; then
+--- a/germline/programs/pane-look/tests/test_look.py
++++ b/germline/programs/pane-look/tests/test_look.py
+@@ -48,6 +48,12 @@
+ SHIM = '''#!/bin/sh
+ printf '%s\\n' "$*" >> {log}
+ [ "$1" = -S ] && [ "$2" = {socket} ] || {{ echo "shim: refused a call without the test's socket" >&2; exit 97; }}
++if [ "$3" = "${{LOOK_TEST_FAIL_COMMAND-}}" ]; then
++    if [ -n "${{LOOK_TEST_ERROR-}}" ]; then
++        printf '%s\\n' "$LOOK_TEST_ERROR" >&2
++    fi
++    exit 1
++fi
+ exec {tmux} "$@"
+ '''
+ 
+@@ -132,17 +138,44 @@
+         self.assertEqual(result.returncode, 0, result.stderr)
+         self.assertIn("settled: NO (screen or caret changed within 1 s)", result.stdout.splitlines())
+ 
+-    def test_a_missing_pane_exits_non_zero_with_one_line(self):
+-        pane = self.start()
+-        for name, target in (("no such pane", "%999"), ("no server", pane)):
+-            with self.subTest(name):
+-                if name == "no server":
+-                    self.tmux("kill-server")
+-                result = self.look(target)
+-                self.assertEqual(result.returncode, 3)
+-                self.assertEqual(result.stdout, "")
+-                [line] = result.stderr.splitlines()
+-                self.assertIn(f"pane {target} not found on {self.socket}", line)
++    def test_a_missing_pane_exits_3_with_one_line(self):
++        self.start()
++        result = self.look("%999")
++        self.assertEqual((result.returncode, result.stdout), (3, ""))
++        [line] = result.stderr.splitlines()
++        self.assertIn(f"pane %999 not found on {self.socket}", line)
++
++    def test_missing_server_exits_5_and_keeps_native_diagnostic(self):
++        pane = "%0"
++        self.assertFalse(self.socket.exists())
++        native = self.tmux("display", "-p", "-t", pane, "#{pane_id}", check=False)
++        self.assertNotEqual(native.returncode, 0)
++        self.assertTrue(native.stderr)
++        result = self.look(pane)
++        self.assertEqual((result.returncode, result.stdout), (5, ""))
++        self.assertIn(native.stderr, result.stderr)
++        self.assertIn("pane id lookup failed", result.stderr)
++
++    def test_denied_lookup_exits_5_and_keeps_native_diagnostic(self):
++        pane = self.start()
++        self.env.update(LOOK_TEST_FAIL_COMMAND="display", LOOK_TEST_ERROR="Operation not permitted")
++        result = self.look(pane)
++        self.assertEqual((result.returncode, result.stdout), (5, ""))
++        self.assertEqual(result.stderr.splitlines(), [
++            "Operation not permitted",
++            f"look.sh: pane id lookup failed for pane {pane} on {self.socket}",
++        ])
++
++    def test_capture_failure_exits_5_even_after_identity(self):
++        pane = self.start()
++        self.env["LOOK_TEST_FAIL_COMMAND"] = "capture-pane"
++        result = self.look(pane)
++        self.assertEqual(result.returncode, 5)
++        self.assertIn(f" {pane} ", result.stdout)
++        self.assertNotIn("settled:", result.stdout)
++        self.assertEqual(result.stderr.splitlines(), [
++            f"look.sh: first screen capture failed for pane {pane} on {self.socket}",
++        ])
+ 
+     def test_only_a_pane_id_and_nothing_after_it(self):
+         # A name such as "head" resolves by pattern, and a trailing "-S x" would be ignored: both are refused
+@@ -183,8 +216,8 @@
+         code = "\n".join(line for line in text.splitlines() if not line.startswith("#"))
+         # One wrapper, tm(), carries every tmux call and the socket; it is called with reads only.
+         self.assertEqual(re.findall(r"\btmux\b", code), ["tmux"])
+-        self.assertIn('tm() { tmux "${S[@]}" "$@"; }', code)
+-        self.assertEqual(set(re.findall(r"\btm (\S+)", code)), READS)
++        self.assertIn('if tmux "${S[@]}" "$@"; then', code)
++        self.assertEqual(set(re.findall(r"\btm '[^']+' (\S+)", code)), READS)
+ 
+ 
+ if __name__ == "__main__":

@@ -1,0 +1,233 @@
+{
+  "home": {
+    "time_utc": "2026-12-07T09:02:24+00:00",
+    "hostname": "hruzam",
+    "logical": "home",
+    "os": [
+      "ID=manjaro",
+      "ID_LIKE=arch"
+    ],
+    "ia_sync_head": "b08d9957879dfc84c3908c6c3e3ee440a211631a",
+    "nablarva_head": "a77d280b9467c484de3306e9f332052513c3c8c3",
+    "ia_sync_paths": {
+      "deploy.sh": {
+        "worktree_sha256": "add228e025caceb5c2eb95e9ea55217752945e68a5d8f3dfc1df60a06eaae57a",
+        "dirty": ""
+      },
+      "install-pkgs/run.sh": {
+        "worktree_sha256": "e89f604ef15b71af9d1c915464637032dc1418388c0c648bf81ae81c8894e61f",
+        "dirty": ""
+      },
+      "install-pkgs/README.md": {
+        "worktree_sha256": "de541c57fd5a6c7d21de0ce81c58de9432faa0b9e5070bcc0ee8c6b73b7ca4a0",
+        "dirty": ""
+      },
+      "install-pkgs/sublime-observer.md": {
+        "worktree_sha256": "b196724342d62c198a1d2849b6a8dec6072564e88257bc41727baaeb64c948d2",
+        "dirty": ""
+      },
+      "SYNC_DISCIPLINE.md": {
+        "worktree_sha256": "cc767dca1fc202428ff1fc17abbae5b6d1b63e4f649ef65880ccb5457df155bc",
+        "dirty": ""
+      }
+    },
+    "recipe": {
+      "status": "not qualified; the first install is the normal-profile witness of nablarva session sublime-observer-X1-file-publish",
+      "version": "1.1",
+      "hosts": "home",
+      "automation": "manual",
+      "src-root": "~/unikuklatrix/nablarva/toolbox/sublime-observer"
+    },
+    "recipe_eligible": true,
+    "readme_inventory": "### sublime-observer · v1.0 · hosts: home · MANUAL",
+    "shell_syntax": {
+      "deploy.sh": 0,
+      "install-pkgs/run.sh": 0
+    },
+    "install_receipt_path": "/home/hruzam/.local/state/ia-sync/installed.json",
+    "install_receipt_file": true,
+    "sublime_observer_receipt": null,
+    "sublime_text_package": "sublime-text-4 4.4215-1",
+    "sublime_launcher": true,
+    "payload_source": {
+      "type": "directory",
+      "files": {
+        ".python-version": "5b02189ab1f9bb5caa7611320f35cd6a072da88db0533f62c4b3194f8bee4b79",
+        "SublimeObserver.sublime-commands": "63940d84652e35b78b02225c91bf8b24bc5320de7af78211534222f64e5e4857",
+        "SublimeObserver.sublime-settings": "449ad70ba465589e677dfb5e269599c9cb0ae7c2ce493fc91b3bf8be821b1d5d",
+        "contract.py": "fc8d951bc31c7543259e6edde207a21322c78854789df28268dfbaa116489eef",
+        "publisher.py": "0fb95e5c9509dd89786f41e2c4b9c133c620b04b9e0d51a1be5cac959e4d30cb"
+      }
+    },
+    "deployed_loose": {
+      "type": "absent",
+      "files": {
+        ".python-version": null,
+        "SublimeObserver.sublime-commands": null,
+        "SublimeObserver.sublime-settings": null,
+        "contract.py": null,
+        "publisher.py": null
+      }
+    },
+    "deployed_archive": null,
+    "pane_look_deployed": {
+      "controller.md": "88b4eecf02e803f0df1b4bc1ca39015a71f36dfaa79712d6a6795a9e9c969be6",
+      "checklist.md": "c9c86cdbc25924527ab3cdd0b2cb0672c487b7cfb7cb795f61971f3ad56ba13a",
+      "scripts/look.sh": "16853fa6d388c4f675b6885d590e1d85c4fe591d0620f3e0bafc3e03a3ced69c"
+    }
+  },
+  "office": {
+    "time_utc": "2026-12-07T09:02:23+00:00",
+    "hostname": "hruzam-120922",
+    "logical": "office",
+    "os": [
+      "ID=manjaro",
+      "ID_LIKE=arch"
+    ],
+    "ia_sync_head": "ea59670d666acb6a16e598b7d4d26889f7042fd7",
+    "nablarva_head": "61a964fca5006d0ebce124f508e99e389b29f697",
+    "ia_sync_paths": {
+      "deploy.sh": {
+        "worktree_sha256": "add228e025caceb5c2eb95e9ea55217752945e68a5d8f3dfc1df60a06eaae57a",
+        "dirty": ""
+      },
+      "install-pkgs/run.sh": {
+        "worktree_sha256": "e89f604ef15b71af9d1c915464637032dc1418388c0c648bf81ae81c8894e61f",
+        "dirty": ""
+      },
+      "install-pkgs/README.md": {
+        "worktree_sha256": "de541c57fd5a6c7d21de0ce81c58de9432faa0b9e5070bcc0ee8c6b73b7ca4a0",
+        "dirty": ""
+      },
+      "install-pkgs/sublime-observer.md": {
+        "worktree_sha256": "b196724342d62c198a1d2849b6a8dec6072564e88257bc41727baaeb64c948d2",
+        "dirty": ""
+      },
+      "SYNC_DISCIPLINE.md": {
+        "worktree_sha256": "cc767dca1fc202428ff1fc17abbae5b6d1b63e4f649ef65880ccb5457df155bc",
+        "dirty": ""
+      }
+    },
+    "recipe": {
+      "status": "not qualified; the first install is the normal-profile witness of nablarva session sublime-observer-X1-file-publish",
+      "version": "1.1",
+      "hosts": "home",
+      "automation": "manual",
+      "src-root": "~/unikuklatrix/nablarva/toolbox/sublime-observer"
+    },
+    "recipe_eligible": false,
+    "readme_inventory": "### sublime-observer · v1.0 · hosts: home · MANUAL",
+    "shell_syntax": {
+      "deploy.sh": 0,
+      "install-pkgs/run.sh": 0
+    },
+    "install_receipt_path": "/home/hruzam/.local/state/ia-sync/installed.json",
+    "install_receipt_file": true,
+    "sublime_observer_receipt": null,
+    "sublime_text_package": "sublime-text-4 4.4200-1",
+    "sublime_launcher": true,
+    "payload_source": {
+      "type": "directory",
+      "files": {
+        ".python-version": "5b02189ab1f9bb5caa7611320f35cd6a072da88db0533f62c4b3194f8bee4b79",
+        "SublimeObserver.sublime-commands": "63940d84652e35b78b02225c91bf8b24bc5320de7af78211534222f64e5e4857",
+        "SublimeObserver.sublime-settings": "449ad70ba465589e677dfb5e269599c9cb0ae7c2ce493fc91b3bf8be821b1d5d",
+        "contract.py": "fc8d951bc31c7543259e6edde207a21322c78854789df28268dfbaa116489eef",
+        "publisher.py": "0fb95e5c9509dd89786f41e2c4b9c133c620b04b9e0d51a1be5cac959e4d30cb"
+      }
+    },
+    "deployed_loose": {
+      "type": "absent",
+      "files": {
+        ".python-version": null,
+        "SublimeObserver.sublime-commands": null,
+        "SublimeObserver.sublime-settings": null,
+        "contract.py": null,
+        "publisher.py": null
+      }
+    },
+    "deployed_archive": null,
+    "pane_look_deployed": {
+      "controller.md": "88b4eecf02e803f0df1b4bc1ca39015a71f36dfaa79712d6a6795a9e9c969be6",
+      "checklist.md": "c9c86cdbc25924527ab3cdd0b2cb0672c487b7cfb7cb795f61971f3ad56ba13a",
+      "scripts/look.sh": "16853fa6d388c4f675b6885d590e1d85c4fe591d0620f3e0bafc3e03a3ced69c"
+    }
+  },
+  "monitor": {
+    "time_utc": "2026-12-07T09:02:23+00:00",
+    "hostname": "hruzam-mntr",
+    "logical": "monitor",
+    "os": [
+      "ID=manjaro",
+      "ID_LIKE=arch"
+    ],
+    "ia_sync_head": "ea59670d666acb6a16e598b7d4d26889f7042fd7",
+    "nablarva_head": "61a964fca5006d0ebce124f508e99e389b29f697",
+    "ia_sync_paths": {
+      "deploy.sh": {
+        "worktree_sha256": "add228e025caceb5c2eb95e9ea55217752945e68a5d8f3dfc1df60a06eaae57a",
+        "dirty": ""
+      },
+      "install-pkgs/run.sh": {
+        "worktree_sha256": "e89f604ef15b71af9d1c915464637032dc1418388c0c648bf81ae81c8894e61f",
+        "dirty": ""
+      },
+      "install-pkgs/README.md": {
+        "worktree_sha256": "de541c57fd5a6c7d21de0ce81c58de9432faa0b9e5070bcc0ee8c6b73b7ca4a0",
+        "dirty": ""
+      },
+      "install-pkgs/sublime-observer.md": {
+        "worktree_sha256": "b196724342d62c198a1d2849b6a8dec6072564e88257bc41727baaeb64c948d2",
+        "dirty": ""
+      },
+      "SYNC_DISCIPLINE.md": {
+        "worktree_sha256": "cc767dca1fc202428ff1fc17abbae5b6d1b63e4f649ef65880ccb5457df155bc",
+        "dirty": ""
+      }
+    },
+    "recipe": {
+      "status": "not qualified; the first install is the normal-profile witness of nablarva session sublime-observer-X1-file-publish",
+      "version": "1.1",
+      "hosts": "home",
+      "automation": "manual",
+      "src-root": "~/unikuklatrix/nablarva/toolbox/sublime-observer"
+    },
+    "recipe_eligible": false,
+    "readme_inventory": "### sublime-observer · v1.0 · hosts: home · MANUAL",
+    "shell_syntax": {
+      "deploy.sh": 0,
+      "install-pkgs/run.sh": 0
+    },
+    "install_receipt_path": "/home/hruzam/.local/state/ia-sync/installed.json",
+    "install_receipt_file": true,
+    "sublime_observer_receipt": null,
+    "sublime_text_package": "sublime-text-4 4.4215-1",
+    "sublime_launcher": true,
+    "payload_source": {
+      "type": "directory",
+      "files": {
+        ".python-version": "5b02189ab1f9bb5caa7611320f35cd6a072da88db0533f62c4b3194f8bee4b79",
+        "SublimeObserver.sublime-commands": "63940d84652e35b78b02225c91bf8b24bc5320de7af78211534222f64e5e4857",
+        "SublimeObserver.sublime-settings": "449ad70ba465589e677dfb5e269599c9cb0ae7c2ce493fc91b3bf8be821b1d5d",
+        "contract.py": "fc8d951bc31c7543259e6edde207a21322c78854789df28268dfbaa116489eef",
+        "publisher.py": "0fb95e5c9509dd89786f41e2c4b9c133c620b04b9e0d51a1be5cac959e4d30cb"
+      }
+    },
+    "deployed_loose": {
+      "type": "absent",
+      "files": {
+        ".python-version": null,
+        "SublimeObserver.sublime-commands": null,
+        "SublimeObserver.sublime-settings": null,
+        "contract.py": null,
+        "publisher.py": null
+      }
+    },
+    "deployed_archive": null,
+    "pane_look_deployed": {
+      "controller.md": "88b4eecf02e803f0df1b4bc1ca39015a71f36dfaa79712d6a6795a9e9c969be6",
+      "checklist.md": "c9c86cdbc25924527ab3cdd0b2cb0672c487b7cfb7cb795f61971f3ad56ba13a",
+      "scripts/look.sh": "16853fa6d388c4f675b6885d590e1d85c4fe591d0620f3e0bafc3e03a3ced69c"
+    }
+  }
+}

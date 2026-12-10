@@ -14,3 +14,7 @@ CACHE.*.md
 .dev/session/relay-X3-tests/_bus/67.dev-cartan.return.md
 # operator vault (L22′, 2026-12-02): out of Git; home is canonical and refills the other hosts privately
 .hlm/
+# preference-prediction seed (majkee 2026-12-02, trial 01: "please, now .gitignore"): notes on reading the operator; out of Git, to join the project private sector
+.dev/_experiences/
+# preference-prediction-X0-first-game raw/ (majkee 2026-12-02, trial 02): his verbatim answers and sealed predictions; private sector
+.dev/session/preference-prediction-X0-first-game/raw/

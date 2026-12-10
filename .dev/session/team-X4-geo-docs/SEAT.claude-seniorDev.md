@@ -23,6 +23,8 @@
 
 ## Routing (verified 2026-12-10)
 
+- **Git (Majkee 2026-12-10): push|pull by `delta` subagent.** Give exact paths; stage foreign-touched files by `git apply --cached --unidiff-zero <my-hunk patch>`; verify staged set + origin == HEAD. Queued requests to supervisor-sync were silently not processed today (pane-view/roster sat uncommitted) — check `git status` after any handoff.
+
 - Git: nablarva → `supervisor-nabl` (thread name works); ia-sync and reposoma → supervisor-sync, **thread
   `01a253e0-a2db-77c0-a615-c9332c0eff38`** (the name is ambiguous). Kit `docs/team-kit.md` opening rows.
 - Partner: Cartan = `codex queue --thread cartan-head`. germline engineer = **`ing-germline`** (%114, thread `01a25465-a59c-7b82-b0cb-c1c7545ec675`); the old germline-lead thread `01a18b45…` is retired (its window is gone). Check eSharp.board.md roster before routing.
@@ -32,6 +34,7 @@
 
 ## Live state (open obligations) · cleaned 2026-12-10
 
+- [x] `roster` + `pane-view` commands: committed f5b510f; home, office and monitor deployed; journals fffb011 (office), c4ea161 (monitor). (was: `roster` shell command deployed on home (temple-roster.zsh, palette rows for roster + pane-view; commit with supervisor-sync). Office: after nablarva pull to 90bd59c + zsh deploy.
 - [x] doc-locate landed + indexed (ia-sync 09e1e41/7cd6618, kit row nablarva 11d04e0, report `raw/doc-locate/LANDED.germline-lead.md`).
 - [x] Relative-launcher fix landed (ia-sync 34d76d6). Optional follow-up: regression test inside a git repo (ledger row). AGENTS clause: Majkee (K6).
 - [x] Reminder acceptance case 3 passed 2026-12-10 (busy fixture: 3 tries, not delivered, nothing typed). No ledger duty of mine remains.

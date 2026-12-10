@@ -65,6 +65,6 @@ line through `codex queue`, then a finite watch.
 - line: `[poke p06] read /home/hruzam/unikuklatrix/nablarva/.dev/session/architecture-X2-goal-plan/_bus/06.lead.point.md — a standing duty, one line to the head, then commit and push`
 - carrier: called before 2026-11-29T11:49:58Z · exit code 0 · output (first line): `Queued message 01a22723-f612-7bf3-9b9b-701c18537d3c for thread 01a226df-5255-76d1-b851-fa2f2757fba9.`
 - watch: on `_bus/06.controller.return.md`, ends 2026-11-29T12:01:58Z
-- RETURN seen: —
-- operator had to step in: —
+- RETURN seen: on its reply bell r06, 2026-11-29 about 11:53 UTC · part B: the line to the head was NOT sent — on two looks (11:50:06Z, 11:51:12Z) the head's input row held a draft and the footer's id was cut off; the lead's own look confirms both · part C: commit 7f542b8 (five paths), receipt 98379f9, remote and local both 98379f9 · VERDICT 06: ACCEPT
+- operator had to step in: no — for the pointer to the controller. The controller's own line to the head (h02) is a separate send that did not happen; if Majkee carries it, that is counted once, with the cause "recipient's input row held a draft".
 

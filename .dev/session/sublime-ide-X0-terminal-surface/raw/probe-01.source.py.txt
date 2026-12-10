@@ -1,0 +1,326 @@
+#!/usr/bin/env python3
+"""Run the sealed, shell-only tmux/zsh fixture for sublime-ide-X0."""
+
+import argparse
+import hashlib
+import json
+import os
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+TMUX = "/usr/bin/tmux"
+ZSH = "/usr/bin/zsh"
+TIMEOUT_SECONDS = 10
+POLL_SECONDS = 0.05
+
+
+def command(record, label, argv, *, env=None, timeout=TIMEOUT_SECONDS):
+    """Run one bounded command and retain its safe, controlled output."""
+    started = time.monotonic()
+    item = {"label": label, "argv": argv, "timeout_seconds": timeout}
+    try:
+        completed = subprocess.run(
+            argv,
+            env=env,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=timeout,
+            check=False,
+        )
+        item.update(
+            returncode=completed.returncode,
+            stdout=completed.stdout,
+            stderr=completed.stderr,
+            timed_out=False,
+        )
+    except subprocess.TimeoutExpired as error:
+        item.update(
+            returncode=None,
+            stdout=safe_text(error.stdout),
+            stderr=safe_text(error.stderr),
+            timed_out=True,
+        )
+    item["duration_ms"] = round((time.monotonic() - started) * 1000, 1)
+    record.append(item)
+    return item
+
+
+def wait_for(path, timeout=TIMEOUT_SECONDS):
+    """Bounded polling for one file created by the synthetic shell."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if path.exists():
+            return True
+        time.sleep(POLL_SECONDS)
+    return path.exists()
+
+
+def wait_for_text(path, expected, timeout=TIMEOUT_SECONDS):
+    """Bounded polling for one exact synthetic-shell result."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if read_text(path) == expected:
+            return True
+        time.sleep(POLL_SECONDS)
+    return read_text(path) == expected
+
+
+def safe_text(value):
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return value or ""
+
+
+def read_text(path):
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError as error:
+        return None if isinstance(error, FileNotFoundError) else "<read error: %s>" % error
+
+
+def pane_command(records, socket, shell_command, marker, *, timeout=TIMEOUT_SECONDS):
+    """Send one fixed command and wait only for its fixture marker."""
+    command(
+        records,
+        "send shell command",
+        [TMUX, "-S", str(socket), "send-keys", "-t", "fixture:0.0", shell_command, "Enter"],
+    )
+    return wait_for(marker, timeout)
+
+
+def pane_identity(records, socket):
+    item = command(
+        records,
+        "read pane identity",
+        [TMUX, "-S", str(socket), "display-message", "-p", "-t", "fixture:0.0", "#{pane_pid}|#{pane_current_path}"],
+    )
+    return item["stdout"].strip() if item["returncode"] == 0 else None
+
+
+def resize_and_measure(records, socket, root, sequence, rows, columns):
+    suffix = "%s-%s-%s" % (sequence, rows, columns)
+    marker = root / ("size-%s.done" % suffix)
+    output = root / ("size-%s.txt" % suffix)
+    command(
+        records,
+        "resize tmux window to %sx%s" % (columns, rows),
+        [TMUX, "-S", str(socket), "resize-window", "-t", "fixture:0", "-x", str(columns), "-y", str(rows)],
+    )
+    shell_command = "stty size > %s; print -r -- done > %s" % (
+        shlex.quote(str(output)),
+        shlex.quote(str(marker)),
+    )
+    observed_marker = pane_command(records, socket, shell_command, marker)
+    observed = read_text(output)
+    value = None
+    if observed is not None:
+        pieces = observed.strip().split()
+        if len(pieces) == 2:
+            value = "/".join(pieces)
+    return {
+        "expected": "%s/%s" % (rows, columns),
+        "marker_observed": observed_marker,
+        "observed_raw": observed,
+        "observed": value,
+    }
+
+
+def write_result(output, result):
+    temporary = output.with_name(output.name + ".tmp-%s" % os.getpid())
+    temporary.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(temporary, output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, help="absolute result JSON path")
+    args = parser.parse_args()
+    output = Path(args.output)
+    if not output.is_absolute():
+        parser.error("--output must be an absolute path")
+    if not output.parent.is_dir():
+        parser.error("--output parent directory must already exist")
+
+    records = []
+    failures = []
+    root = None
+    socket = None
+    server_may_exist = False
+    result = {
+        "helper": {
+            "path": str(Path(__file__).resolve()),
+            "sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "python": sys.version,
+        },
+        "executables": {"tmux": TMUX, "zsh": ZSH},
+        "controlled_environment_keys": ["HOME", "HISTFILE", "LANG", "LC_ALL", "PATH", "TERM", "TZ", "ZDOTDIR"],
+        "commands": records,
+        "failures": failures,
+    }
+
+    try:
+        if not (Path(TMUX).is_file() and os.access(TMUX, os.X_OK)):
+            raise RuntimeError("required tmux binary is unavailable: %s" % TMUX)
+        if not (Path(ZSH).is_file() and os.access(ZSH, os.X_OK)):
+            raise RuntimeError("required zsh binary is unavailable: %s" % ZSH)
+
+        command(records, "record tmux version", [TMUX, "-V"])
+        command(records, "record zsh version", [ZSH, "--version"])
+        root = Path(tempfile.mkdtemp(prefix="nablarva-sublime-shell-"))
+        root.chmod(0o700)
+        home = root / "home"
+        zdotdir = root / "zdotdir"
+        home.mkdir(mode=0o700)
+        zdotdir.mkdir(mode=0o700)
+        socket = root / "tmux.sock"
+        loaded = root / "startup-loaded.txt"
+        received_argument = root / "received-argument.txt"
+        invocation_count = root / "invocation-count.txt"
+        zshrc = zdotdir / ".zshrc"
+        zshrc.write_text(
+            "HISTFILE=/dev/null\n"
+            "HISTSIZE=0\n"
+            "SAVEHIST=0\n"
+            "setopt NO_APPEND_HISTORY NO_INC_APPEND_HISTORY\n"
+            "autoload -Uz compinit\n"
+            "compinit -D\n"
+            "typeset -gi IDE_FIXTURE_CALLS=0\n"
+            "ide_fixture() { (( IDE_FIXTURE_CALLS += 1 )); print -r -- \"$1\" > %s; print -r -- \"$IDE_FIXTURE_CALLS\" > %s; print -r -- ide-fixture-ok; }\n"
+            "_ide_fixture() { compadd -Q -- example-value; }\n"
+            "compdef _ide_fixture ide_fixture\n"
+            "print -r -- %s > %s\n" % (
+                shlex.quote(str(received_argument)),
+                shlex.quote(str(invocation_count)),
+                shlex.quote(str(zshrc)),
+                shlex.quote(str(loaded)),
+            ),
+            encoding="utf-8",
+        )
+        zshrc.chmod(0o600)
+        environment = {
+            "HOME": str(home),
+            "ZDOTDIR": str(zdotdir),
+            "HISTFILE": "/dev/null",
+            "LANG": "C",
+            "LC_ALL": "C",
+            "PATH": "/usr/bin:/bin",
+            "TERM": "screen-256color",
+            "TZ": "UTC",
+        }
+        result["fixture"] = {"root": str(root), "socket": str(socket), "mode": "0700"}
+
+        negative = command(
+            records,
+            "negative control: noninteractive fixture function availability",
+            [ZSH, "-d", "-c", "(( ${+functions[ide_fixture]} ))"],
+            env=environment,
+        )
+        result["negative_control"] = {
+            "expected_availability_check_returncode": "nonzero",
+            "observed_returncode": negative["returncode"],
+            "passed": negative["returncode"] not in (0, None) and not negative["timed_out"],
+        }
+        if not result["negative_control"]["passed"]:
+            failures.append("noninteractive zsh unexpectedly found ide_fixture")
+
+        server_may_exist = True
+        started = command(
+            records,
+            "start owned detached tmux/zsh fixture",
+            [TMUX, "-f", "/dev/null", "-S", str(socket), "new-session", "-d", "-s", "fixture", "-x", "80", "-y", "24", "-c", str(home), ZSH, "-d", "-i"],
+            env=environment,
+        )
+        if started["returncode"] != 0:
+            raise RuntimeError("could not start the owned tmux fixture")
+        server = command(
+            records,
+            "record owned tmux server identity",
+            [TMUX, "-S", str(socket), "display-message", "-p", "#{pid}|#{session_id}|#{session_name}"],
+        )
+        result["server_identity"] = server["stdout"].strip() if server["returncode"] == 0 else None
+
+        startup_loaded = wait_for(loaded)
+        result["startup"] = {
+            "expected_source": str(zshrc) + "\n",
+            "marker_observed": startup_loaded,
+            "observed_source": read_text(loaded),
+        }
+        if result["startup"]["observed_source"] != str(zshrc) + "\n":
+            failures.append("interactive zsh did not load the synthetic .zshrc")
+
+        function_marker = root / "function.done"
+        function_output = root / "function-output.txt"
+        function_ready = pane_command(
+            records,
+            socket,
+            "ide_fixture > %s; print -r -- done > %s" % (shlex.quote(str(function_output)), shlex.quote(str(function_marker))),
+            function_marker,
+        )
+        result["function"] = {
+            "expected": "ide-fixture-ok\n",
+            "marker_observed": function_ready,
+            "observed": read_text(function_output),
+        }
+        if result["function"]["observed"] != "ide-fixture-ok\n":
+            failures.append("interactive custom function did not return its fixed output")
+
+        command(records, "type completion input", [TMUX, "-S", str(socket), "send-keys", "-t", "fixture:0.0", "-l", "ide_fixture ex"])
+        command(records, "request completion with tab", [TMUX, "-S", str(socket), "send-keys", "-t", "fixture:0.0", "Tab"])
+        time.sleep(0.2)  # A bounded pause lets zsh's key-driven completion edit its buffer.
+        command(records, "execute completed function", [TMUX, "-S", str(socket), "send-keys", "-t", "fixture:0.0", "Enter"])
+        completion_ready = wait_for_text(invocation_count, "2\n")
+        result["completion"] = {
+            "input": "ide_fixture ex<Tab><Enter>",
+            "expected_argument": "example-value\n",
+            "second_invocation_observed": completion_ready,
+            "observed_argument": read_text(received_argument),
+        }
+        if result["completion"]["observed_argument"] != "example-value\n":
+            failures.append("key-driven completion did not pass example-value to ide_fixture")
+
+        initial_identity = pane_identity(records, socket)
+        result["resizes"] = [
+            resize_and_measure(records, socket, root, 1, 24, 80),
+            resize_and_measure(records, socket, root, 2, 36, 120),
+            resize_and_measure(records, socket, root, 3, 24, 80),
+        ]
+        final_identity = pane_identity(records, socket)
+        result["persistence"] = {
+            "initial_pane_pid_and_cwd": initial_identity,
+            "final_pane_pid_and_cwd": final_identity,
+            "persisted": initial_identity is not None and initial_identity == final_identity,
+        }
+        if any(item["observed"] != item["expected"] for item in result["resizes"]):
+            failures.append("one or more stty dimensions did not match the requested tmux size")
+        if not result["persistence"]["persisted"]:
+            failures.append("pane pid or cwd did not persist across resize checks")
+    except Exception as error:
+        failures.append("probe exception: %s" % error)
+    finally:
+        cleanup = {"attempted": server_may_exist, "socket_absent": None}
+        if server_may_exist and socket is not None:
+            killed = command(records, "kill only the owned tmux server by exact socket", [TMUX, "-S", str(socket), "kill-server"])
+            absent = command(records, "verify owned tmux socket server is gone", [TMUX, "-S", str(socket), "has-session", "-t", "fixture"])
+            cleanup["kill_returncode"] = killed["returncode"]
+            cleanup["socket_absent"] = absent["returncode"] not in (0, None) and not absent["timed_out"]
+            if not cleanup["socket_absent"]:
+                failures.append("owned tmux server still answered on its exact socket after cleanup")
+        result["cleanup"] = cleanup
+        result["outcome"] = "passed" if not failures else "failed"
+        try:
+            write_result(output, result)
+        except OSError as error:
+            print("probe outcome=%s evidence=%s write_error=%s" % (result["outcome"], output, error))
+            return 2
+        print("probe outcome=%s evidence=%s" % (result["outcome"], output))
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

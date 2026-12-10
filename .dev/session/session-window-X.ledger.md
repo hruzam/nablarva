@@ -19,7 +19,7 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
 - [ ] **Deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd` (the audit's F1/F3 fix): Majkee's release, then
   the ia-sync machine seat per host (`git pull`, `deploy.sh --dry-run` — full scope, there is no Claude-only scope — the
   real run, a journal entry); home first. Before it, **F2**: the live `~/.claude/settings.json` has an `autoMode` block
-  ia-sync's lacks — carry it in or accept it is dropped. **Today a same-day backup without `autoMode` already exists (`settings.json.bak-2026-12-08`, 07:33 UTC) and deploy.sh keeps it, so a deploy on this date backs up nothing current: route 1, or copy the live file aside by hand first** (X2 `_bus/audit.shared.return-2.md`). After it: the live
+  ia-sync's lacks — carry it in or accept it is dropped. **Today a same-day backup without `autoMode` already exists (`settings.json.bak-2026-12-08`, 07:33 UTC) and deploy.sh keeps it, so a deploy on this date backs up nothing current: route 1, or copy the live file aside by hand first** (X2 `_bus/audit.shared.return-2.md`). **Majkee 2026-12-08: "autoMode yes"** — carry it into ia-sync (public: a privacy scan first), or hand-copy the local JSON to `office` and `monitor` over tailscale/SSH; his confirmation of the route before either (X2 `raw/decision.majkee.automode.2026-12-08.md`). After it: the live
   hashes against ia-sync, and one bound pane on the final revision with `refreshInterval: 30` (never run live) ·
   route: X2 `raw/NOTE.nablarva-promotion.claude-seniorDev.2026-12-08.md`
 - [ ] **The Codex side** (Majkee 2026-12-08, "do not forget on codex side") — a Codex runtime producer (its terminal

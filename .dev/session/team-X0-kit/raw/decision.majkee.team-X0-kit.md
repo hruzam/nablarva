@@ -47,3 +47,9 @@ Codex one. The bed stays open.
 fresh seats answered 3 of 3 against the original seal. The author confirmed after the trial that one hop measures
 extra source content shown to a test seat: Claude zero, Codex one. Record the different tool-open count alongside
 it. Preserve the frozen reports and private seal with the closed bed.
+
+## 06 · 2026-12-08T04:57:43Z · conditional Assay audit
+
+> Ok, ask `claude-seniorDev` to release subagent `assay` for audit in vase wasn't made already
+
+**How the head reads it.** Ask claude-seniorDev for the receipt if Assay already checked the current agent-facing team kit. Otherwise release one read-only Assay check on current navigation, with a file return. The X0 gate stays closed.

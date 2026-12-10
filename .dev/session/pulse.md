@@ -104,3 +104,13 @@
     seat and once by a Codex seat. The packet ends with a recommendation to continue, change or stop.
   - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/preference-prediction-X0-first-game/STATUS.md`
 
+- `preference-prediction-X1-guard-pilot`
+  - gate: Majkee records ADOPT, CHANGE or STOP on the guard card after a pilot of about thirty scored lines from at
+    least two absences, at least ten from a Claude head and ten from a Codex head, with the three measures reported
+    (two error counts, his minutes per review, each head's context share). The result is called a pilot: it can show
+    the card is unclear or useless; it cannot show that a rare harmful error is excluded.
+  - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/preference-prediction-X1-guard-pilot/STATUS.md`
+
+- `sublime-ide-X0-terminal-surface`
+  - gate: Majkee records GO or STOP on an independently checked home-host feasibility packet showing whether a separately running zsh/tmux terminal can be presented as a themed Sublime editor group, distinguishing native-window hosting from terminal-renderer projection, with shell-function fidelity, resizing and lifetime limits evidenced, and one bounded next experiment.
+  - STATUS: `/home/hruzam/unikuklatrix/nablarva/.dev/session/sublime-ide-X0-terminal-surface/STATUS.md`

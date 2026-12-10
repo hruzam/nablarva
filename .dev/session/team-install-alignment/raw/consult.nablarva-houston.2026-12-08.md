@@ -1,0 +1,26 @@
+# Houston consult — Nablarva promotion and host delivery
+
+2026-12-08 · Cartan for Majkee. The Codex Houston child received the open question before I opened the Claude-side consultation. It reported canary `hc-9b3f0521`, working directory `/home/hruzam/unikuklatrix/nablarva`, and card `consult`. It read the Houston identity `3702b18f`, Codex binding `437e8193`, this project's addendum `e1997c57`, and the consult card `5435b1c7`. The blind verdict was `stretches` because older wrapper pointers conflict with the current delivery procedure. I then compared the Claude note, and Houston returned `fits` for the one-bullet addendum change. [Claude check](../../session-window-X2-first-version/raw/NOTE.nablarva-promotion.claude-seniorDev.2026-12-08.md) · [Nablarva addendum](../../../../.germline/agents/houston/nablarva.md).
+
+## Current route and ownership
+
+| Step | Owner | Where to read |
+|---|---|---|
+| Establish the component source, dependencies, checks and payload | Nablarva component owner and assigned task | The Nablarva saddle routes to the owning task and component README. [AGENTS.md](../../../../AGENTS.md) |
+| Promote reviewed work | The head owns integration and promotes the surviving changes under L16. The task names its reviewer, review evidence and authorized Git holder. Majkee owns canon and gavels. | L6 sets the reviewed-merge boundary. L16 clauses 1 and 12 assign integration and promotion. L8′ gives the composer its publication route through ia-sync. [Flag](../../flag.md) · [Team kit](../../../../docs/team-kit.md) |
+| Deliver and activate on an authorized host | The ia-sync machine seat owns host activation and local settings. The component owner supplies the payload and dependency requirements. | `AGENTS.md` → team kit **Scripts and tools** → installation check → ia-sync receiving procedure and the applicable mapping or recipe. Check the real deploy flags and dry-run before deployment. `update` applies all eligible new or stale automatic recipes and reports manual steps. [Installation check](../../../../docs/installation-check.md) · [Receiving procedure](/home/hruzam/ia-sync/SYNC_DISCIPLINE.md:57) |
+| Verify and record | The owning task keeps evidence and STATUS. The ia-sync machine seat records actual machine-layer changes in the host journal. | [Installation check, steps 2–4](../../../../docs/installation-check.md:22) |
+
+## Comparison of the open points
+
+- **Reviewed merge.** Both checks found that L6 names no universal reviewer, review record or merge command. Codex found the complementary L16 assignment to the session head. Review and Git execution are assigned for the specific change. The repository Git holder can carry the commit without becoming the component reviewer. [L16](/home/hruzam/unikuklatrix/nablarva/.dev/session/flag.md:158) · [Git routing](/home/hruzam/unikuklatrix/nablarva/docs/team-kit.md:27).
+- **Host checkout dependency.** Recipes that source their payload from Nablarva need the approved checkout and bytes on each host where those recipes run. Editor-pin is a current example. Files carried in ia-sync itself, such as the Claude glue, travel through its deployment route. Houston compared the two local editor-pin files against the pinned payload and found the existing 1.3 receipt. That check was on home. [Editor-pin recipe](/home/hruzam/ia-sync/install-pkgs/editor-pin-sublime.md:25) · [Claude deploy mapping](/home/hruzam/ia-sync/deploy.sh:459).
+- **Artifact transport.** The portable-artifact proposal still has no selected delivery route to hosts. The current runner invokes a configured recipe and has no general fetch path or artifact receipt. Package shape and any shared runtime mechanism also remain open. [Artifact consultation verdict](../_bus/01.head.verdict.md) · [Architecture §4.7](/home/hruzam/unikuklatrix/nablarva/docs/ARCHITECTURE.md:248).
+
+The two records agree that L6 governs promotion and `SYNC_DISCIPLINE.md` governs host delivery. The appended AGENTS correction is already published at `83d5996`. The Claude note's stale hook statement was corrected in ia-sync at `e8d3076`. [AGENTS correction](../../../../AGENTS.md:67) · [Delivery discipline](/home/hruzam/ia-sync/SYNC_DISCIPLINE.md:106).
+
+## Wrapper diff for Majkee
+
+Houston proposed one routing bullet in §5 of `.germline/agents/houston/nablarva.md`. After Majkee raised the reading cost, I made the pointer conditional and named the exact sections and kit rows. The index leads only to the passages needed for the current question. The diff adds the bullet and refreshes the addendum date and stamp. I verified the named passages and ran `git apply --check --whitespace=error`. [Proposed diff](houston-nablarva.installation-route.2026-12-08.diff).
+
+The blind consult also found that the older Convergence notes say there is no `--zsh-only` option and that the global Codex binding calls the Houston main profile hand-installed. The current deploy script supports `--zsh-only` and includes the profile in its allowlist. Those are separate documentation findings. [Convergence notes](../../../../.germline/agents/convergence.md:54) · [Codex binding](/home/hruzam/.germline/agents/houston/binding.codex.md:18) · [Deploy flags](/home/hruzam/ia-sync/deploy.sh:26) · [Profile allowlist](/home/hruzam/ia-sync/deploy.sh:264).

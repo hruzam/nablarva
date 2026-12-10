@@ -1,0 +1,182 @@
+Candidate test record
+Base commit: 4bac6501cd05469c540fac957a8b42afc33b2d35
+Isolated parent: /tmp/nablarva-pane-look-m398o1u2
+Base file SHA-256:
+c9c86cdbc25924527ab3cdd0b2cb0672c487b7cfb7cb795f61971f3ad56ba13a  germline/programs/pane-look/checklist.md
+88b4eecf02e803f0df1b4bc1ca39015a71f36dfaa79712d6a6795a9e9c969be6  germline/programs/pane-look/controller.md
+16853fa6d388c4f675b6885d590e1d85c4fe591d0620f3e0bafc3e03a3ced69c  germline/programs/pane-look/scripts/look.sh
+0f9f6d7d4cd110a5aa4b151079f486b3593a2349eff001c56424f7be8baebabc  germline/programs/pane-look/tests/test_look.py
+2ad2bb9fbc4c421f238049a2b02f87c42df6ea0d182a02cc111ba70b3eebf332  germline/programs/pane-look/tests/test_suggestions.py
+Patch SHA-256: 8e7e1c268726644a2e01f77fe8b8fb79c1ce27f69e6313fbab4f35e45cb89b7d
+Patch apply check against the pristine extracted base: PASS.
+The live ia-sync pane-look files matched the base hash manifest after testing.
+The candidate controller carries the existing stamp for owner handling at merge.
+
+The initial pass exposed a test-harness assumption: a private socket can remain
+after tmux has stopped. A retry confirmed that waiting for unlink alone was
+insufficient. The final fixture uses a fresh unused socket for missing-server
+classification and confirms the suite's private server stops before removing
+its own scratch directory. The script change was identical across the runs.
+
+===== initial base =====
+tmux version: tmux 3.7c
+Private test socket: /tmp/pl-proof-lhy_rr82/sandbox-server
+Running: /usr/bin/python3 -m unittest discover -v -s /tmp/nablarva-pane-look-m398o1u2/base/germline/programs/pane-look/tests
+test_a_dead_pane_exits_non_zero_with_one_line (test_look.Look.test_a_dead_pane_exits_non_zero_with_one_line) ... ok
+test_a_missing_pane_exits_non_zero_with_one_line (test_look.Look.test_a_missing_pane_exits_non_zero_with_one_line) ... ok
+test_a_moving_pane_is_not_settled (test_look.Look.test_a_moving_pane_is_not_settled) ... ok
+test_only_a_pane_id_and_nothing_after_it (test_look.Look.test_only_a_pane_id_and_nothing_after_it) ... ok
+test_reports_the_pane_settled_with_the_caret_after_the_prompt (test_look.Look.test_reports_the_pane_settled_with_the_caret_after_the_prompt) ... ok
+test_the_pane_is_unchanged_and_received_nothing (test_look.Look.test_the_pane_is_unchanged_and_received_nothing) ... ok
+test_the_script_holds_no_typing_word (test_look.Look.test_the_script_holds_no_typing_word) ... ok
+test_row_classification_and_read_only (test_suggestions.Suggestions.test_row_classification_and_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 20.757s
+
+OK
+Traceback (most recent call last):
+  File "/tmp/nablarva-pane-look-m398o1u2/run_fixture.py", line 30, in <module>
+    assert not socket.exists(), socket
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: /tmp/pl-proof-lhy_rr82/sandbox-server
+
+===== initial candidate =====
+tmux version: tmux 3.7c
+Private test socket: /tmp/pl-proof-k7m7iedm/sandbox-server
+Running: /usr/bin/python3 -m unittest discover -v -s /tmp/nablarva-pane-look-m398o1u2/candidate/germline/programs/pane-look/tests
+test_a_dead_pane_exits_non_zero_with_one_line (test_look.Look.test_a_dead_pane_exits_non_zero_with_one_line) ... ok
+test_a_missing_pane_exits_3_with_one_line (test_look.Look.test_a_missing_pane_exits_3_with_one_line) ... ok
+test_a_moving_pane_is_not_settled (test_look.Look.test_a_moving_pane_is_not_settled) ... ok
+test_capture_failure_exits_5_even_after_identity (test_look.Look.test_capture_failure_exits_5_even_after_identity) ... ok
+test_denied_lookup_exits_5_and_keeps_native_diagnostic (test_look.Look.test_denied_lookup_exits_5_and_keeps_native_diagnostic) ... ok
+test_missing_server_exits_5_and_keeps_native_diagnostic (test_look.Look.test_missing_server_exits_5_and_keeps_native_diagnostic) ... FAIL
+test_only_a_pane_id_and_nothing_after_it (test_look.Look.test_only_a_pane_id_and_nothing_after_it) ... ok
+test_reports_the_pane_settled_with_the_caret_after_the_prompt (test_look.Look.test_reports_the_pane_settled_with_the_caret_after_the_prompt) ... ok
+test_the_pane_is_unchanged_and_received_nothing (test_look.Look.test_the_pane_is_unchanged_and_received_nothing) ... ok
+test_the_script_holds_no_typing_word (test_look.Look.test_the_script_holds_no_typing_word) ... ok
+test_row_classification_and_read_only (test_suggestions.Suggestions.test_row_classification_and_read_only) ... ok
+
+======================================================================
+FAIL: test_missing_server_exits_5_and_keeps_native_diagnostic (test_look.Look.test_missing_server_exits_5_and_keeps_native_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/nablarva-pane-look-m398o1u2/candidate/germline/programs/pane-look/tests/test_look.py", line 156, in test_missing_server_exits_5_and_keeps_native_diagnostic
+    self.assertIn(native.stderr, result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'server exited unexpectedly\n' not found in 'no server running on /tmp/pl-proof-k7m7iedm/pl-di2vop10/look.sock\nlook.sh: pane id lookup failed for pane %0 on /tmp/pl-proof-k7m7iedm/pl-di2vop10/look.sock\n'
+
+----------------------------------------------------------------------
+Ran 11 tests in 21.282s
+
+FAILED (failures=1)
+Traceback (most recent call last):
+  File "/tmp/nablarva-pane-look-m398o1u2/run_fixture.py", line 30, in <module>
+    assert not socket.exists(), socket
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: /tmp/pl-proof-k7m7iedm/sandbox-server
+
+===== retry base =====
+tmux version: tmux 3.7c
+Private test socket: /tmp/pl-proof-o43zziua/sandbox-server
+Running: /usr/bin/python3 -m unittest discover -v -s /tmp/nablarva-pane-look-m398o1u2/base/germline/programs/pane-look/tests
+test_a_dead_pane_exits_non_zero_with_one_line (test_look.Look.test_a_dead_pane_exits_non_zero_with_one_line) ... ok
+test_a_missing_pane_exits_non_zero_with_one_line (test_look.Look.test_a_missing_pane_exits_non_zero_with_one_line) ... ok
+test_a_moving_pane_is_not_settled (test_look.Look.test_a_moving_pane_is_not_settled) ... ok
+test_only_a_pane_id_and_nothing_after_it (test_look.Look.test_only_a_pane_id_and_nothing_after_it) ... ok
+test_reports_the_pane_settled_with_the_caret_after_the_prompt (test_look.Look.test_reports_the_pane_settled_with_the_caret_after_the_prompt) ... ok
+test_the_pane_is_unchanged_and_received_nothing (test_look.Look.test_the_pane_is_unchanged_and_received_nothing) ... ok
+test_the_script_holds_no_typing_word (test_look.Look.test_the_script_holds_no_typing_word) ... ok
+test_row_classification_and_read_only (test_suggestions.Suggestions.test_row_classification_and_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 20.814s
+
+OK
+Traceback (most recent call last):
+  File "/tmp/nablarva-pane-look-m398o1u2/run_fixture.py", line 34, in <module>
+    assert not socket.exists(), socket
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: /tmp/pl-proof-o43zziua/sandbox-server
+
+===== retry candidate =====
+tmux version: tmux 3.7c
+Private test socket: /tmp/pl-proof-bhd2yagj/sandbox-server
+Running: /usr/bin/python3 -m unittest discover -v -s /tmp/nablarva-pane-look-m398o1u2/candidate/germline/programs/pane-look/tests
+test_a_dead_pane_exits_non_zero_with_one_line (test_look.Look.test_a_dead_pane_exits_non_zero_with_one_line) ... ok
+test_a_missing_pane_exits_3_with_one_line (test_look.Look.test_a_missing_pane_exits_3_with_one_line) ... ok
+test_a_moving_pane_is_not_settled (test_look.Look.test_a_moving_pane_is_not_settled) ... ok
+test_capture_failure_exits_5_even_after_identity (test_look.Look.test_capture_failure_exits_5_even_after_identity) ... ok
+test_denied_lookup_exits_5_and_keeps_native_diagnostic (test_look.Look.test_denied_lookup_exits_5_and_keeps_native_diagnostic) ... ok
+test_missing_server_exits_5_and_keeps_native_diagnostic (test_look.Look.test_missing_server_exits_5_and_keeps_native_diagnostic) ... FAIL
+test_only_a_pane_id_and_nothing_after_it (test_look.Look.test_only_a_pane_id_and_nothing_after_it) ... ok
+test_reports_the_pane_settled_with_the_caret_after_the_prompt (test_look.Look.test_reports_the_pane_settled_with_the_caret_after_the_prompt) ... ok
+test_the_pane_is_unchanged_and_received_nothing (test_look.Look.test_the_pane_is_unchanged_and_received_nothing) ... ok
+test_the_script_holds_no_typing_word (test_look.Look.test_the_script_holds_no_typing_word) ... ok
+test_row_classification_and_read_only (test_suggestions.Suggestions.test_row_classification_and_read_only) ... ok
+
+======================================================================
+FAIL: test_missing_server_exits_5_and_keeps_native_diagnostic (test_look.Look.test_missing_server_exits_5_and_keeps_native_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/nablarva-pane-look-m398o1u2/candidate/germline/programs/pane-look/tests/test_look.py", line 151, in test_missing_server_exits_5_and_keeps_native_diagnostic
+    self.wait(lambda: not self.socket.exists())
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/nablarva-pane-look-m398o1u2/candidate/germline/programs/pane-look/tests/test_look.py", line 108, in wait
+    self.fail("timed out")
+    ~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: timed out
+
+----------------------------------------------------------------------
+Ran 11 tests in 31.530s
+
+FAILED (failures=1)
+Traceback (most recent call last):
+  File "/tmp/nablarva-pane-look-m398o1u2/run_fixture.py", line 34, in <module>
+    assert not socket.exists(), socket
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: /tmp/pl-proof-bhd2yagj/sandbox-server
+
+===== final base =====
+tmux version: tmux 3.7c
+Private test socket: /tmp/pl-proof-c8cn96oy/sandbox-server
+Running: /usr/bin/python3 -m unittest discover -v -s /tmp/nablarva-pane-look-m398o1u2/base/germline/programs/pane-look/tests
+test_a_dead_pane_exits_non_zero_with_one_line (test_look.Look.test_a_dead_pane_exits_non_zero_with_one_line) ... ok
+test_a_missing_pane_exits_non_zero_with_one_line (test_look.Look.test_a_missing_pane_exits_non_zero_with_one_line) ... ok
+test_a_moving_pane_is_not_settled (test_look.Look.test_a_moving_pane_is_not_settled) ... ok
+test_only_a_pane_id_and_nothing_after_it (test_look.Look.test_only_a_pane_id_and_nothing_after_it) ... ok
+test_reports_the_pane_settled_with_the_caret_after_the_prompt (test_look.Look.test_reports_the_pane_settled_with_the_caret_after_the_prompt) ... ok
+test_the_pane_is_unchanged_and_received_nothing (test_look.Look.test_the_pane_is_unchanged_and_received_nothing) ... ok
+test_the_script_holds_no_typing_word (test_look.Look.test_the_script_holds_no_typing_word) ... ok
+test_row_classification_and_read_only (test_suggestions.Suggestions.test_row_classification_and_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 20.815s
+
+OK
+Private server stopped. Its scratch directory will be removed.
+Private socket and scratch directory removed.
+
+===== final candidate =====
+tmux version: tmux 3.7c
+Private test socket: /tmp/pl-proof-hvqq04yw/sandbox-server
+Running: /usr/bin/python3 -m unittest discover -v -s /tmp/nablarva-pane-look-m398o1u2/candidate/germline/programs/pane-look/tests
+test_a_dead_pane_exits_non_zero_with_one_line (test_look.Look.test_a_dead_pane_exits_non_zero_with_one_line) ... ok
+test_a_missing_pane_exits_3_with_one_line (test_look.Look.test_a_missing_pane_exits_3_with_one_line) ... ok
+test_a_moving_pane_is_not_settled (test_look.Look.test_a_moving_pane_is_not_settled) ... ok
+test_capture_failure_exits_5_even_after_identity (test_look.Look.test_capture_failure_exits_5_even_after_identity) ... ok
+test_denied_lookup_exits_5_and_keeps_native_diagnostic (test_look.Look.test_denied_lookup_exits_5_and_keeps_native_diagnostic) ... ok
+test_missing_server_exits_5_and_keeps_native_diagnostic (test_look.Look.test_missing_server_exits_5_and_keeps_native_diagnostic) ... ok
+test_only_a_pane_id_and_nothing_after_it (test_look.Look.test_only_a_pane_id_and_nothing_after_it) ... ok
+test_reports_the_pane_settled_with_the_caret_after_the_prompt (test_look.Look.test_reports_the_pane_settled_with_the_caret_after_the_prompt) ... ok
+test_the_pane_is_unchanged_and_received_nothing (test_look.Look.test_the_pane_is_unchanged_and_received_nothing) ... ok
+test_the_script_holds_no_typing_word (test_look.Look.test_the_script_holds_no_typing_word) ... ok
+test_row_classification_and_read_only (test_suggestions.Suggestions.test_row_classification_and_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 21.113s
+
+OK
+Private server stopped. Its scratch directory will be removed.
+Private socket and scratch directory removed.
+
