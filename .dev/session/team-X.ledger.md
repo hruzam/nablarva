@@ -14,7 +14,6 @@ read: Open and Standing before taking up a row
 |---|---|---|---|
 | X1 office · proof disposition | The independently verified one-shot MCP look succeeded and teardown was verified. The direct shell returned `EPERM` under the tested narrow policy. Whether the MCP result satisfies decision 02 remains open. The authorized look is spent. | Cartan carries the decision. Majkee owns disposition. Germline engineer is the office preparation owner. | [Closing STATUS](team-X1-host-install/STATUS.md) · [decision 02](team-X1-host-install/raw/decision.majkee.team-X1.md) · [one-look verdict](team-X1-host-install/_bus/10.head.verdict.md) · [teardown](team-X1-host-install/_bus/11.head.verdict.md) · [direct-shell evidence](team-X1-host-install/_bus/12.head.verdict.md) · [process observation](../observations/team-x1-host-install.cartan.2026-12-08.md) |
 | Team kit · carrier wording | Describe tmux as the surface lookup, verified native binding as the identity check, and the sender's carrier checklist as the delivery check. The Roster section still overstates what pane titles and pane-look establish. | Cartan carries the documentation follow-up. | [Roster findings](team-sitting-X1-brainstorm/_bus/04.hemisphere.return.md) · [Team kit](../../docs/team-kit.md#roster) |
-| Editor-pin · factory dependencies | Both recipes now read `toolbox/editor-pin` (ia-sync `6006336` sublime-keymap 1.4, `34e82da` markdown-preview-settings 1.1; home receipts marked after `cmp` live == source). **Remaining:** office — fast-forward its Nablarva checkout to `3ffcecf` or a descendant and verify `toolbox/editor-pin/`, else the recipe checks refuse. The factory folder stays until office has switched. | Cartan carries the Team-X dependency. The office checkout and ia-sync recipes keep their own owners. | [Task sequence](team-X2-roster/raw/TASK.editor-pin-range-and-path.2026-12-08.md#unfinished-business-for-the-ledger) · [Markdown preview recipe](/home/hruzam/ia-sync/install-pkgs/markdown-preview-settings.md) · [Sublime keymap recipe](/home/hruzam/ia-sync/install-pkgs/sublime-keymap.md) |
 | Pane-look diagnostic · source landing | ing-germline accepted exit 5 with the original tmux diagnostic text and failed stage after replaying all 11 candidate tests. ia-sync source landing, stamping and deployment remain open. | ing-germline owns source landing. eSharp carries the owner route. | [Patch](team-sitting-X1-brainstorm/raw/candidate.pane-look-diagnostic.patch) · [Independent verification](team-sitting-X1-brainstorm/_bus/09.head.verdict.md) · [Owner acceptance](eSharp/_bus/36.germline.return.md) · [Owner queue](eSharp/queue.germline-owner.md) |
 | doc-locate · germline landing | Land `team-X4-geo-docs/raw/doc-locate/` as `~/ia-sync/germline/programs/doc-locate/` with the Houston audit clause (`HOUSTON.audit-clause.md`), then a kit row under `## Germline programs`. GO sent 2026-12-10. | germline-lead | [candidate](team-X4-geo-docs/raw/doc-locate/controller.md) |
 | reminder · acceptance case 3 | Non-idle own pane → retries → "not delivered", no second line. | claude-seniorDev | [spec](team-X4-geo-docs/raw/SPEC.reminder.md) |
@@ -87,6 +86,17 @@ read: Open and Standing before taking up a row
   [Task and runtime evidence](team-X2-roster/raw/TASK.editor-pin-range-and-path.2026-12-08.md) ·
   [Receipt and journal publication](team-X2-roster/_bus/38.supervisor-sync.return.md).
 
+- **Editor-pin recipe repoint and office source dependency resolved.** Both ia-sync recipes read Nablarva’s
+  `toolbox/editor-pin`. Markdown preview is 1.1 (`34e82da`, `affc25c`). Sublime keymap is 1.5 (`92af099`).
+  Verified 2026-12-10 that office is at `7f76fca`, a descendant of `3ffcecf`, and SHA-256 matches home for all
+  ten tracked toolbox files. README heading upkeep belongs to ia-sync: it still labels the keymap 1.4.
+  The factory folder remains under the operator’s preservation hold.
+  [Original carry](team-X2-roster/raw/TASK.editor-pin-range-and-path.2026-12-08.md#unfinished-business-for-the-ledger) ·
+  [Markdown preview recipe](/home/hruzam/ia-sync/install-pkgs/markdown-preview-settings.md) ·
+  [Sublime keymap recipe](/home/hruzam/ia-sync/install-pkgs/sublime-keymap.md) ·
+  [README heading](/home/hruzam/ia-sync/install-pkgs/README.md:177) ·
+  [Preservation hold](team-X2-roster/raw/OPERATOR-HOLD.no-pruning.md).
+
 - **Team-X receipt pilot and roster retrospective.** The offline pilot
   reproduced the registered read/checksum distinction on the two proof traces
   and passed independent verification. The accepted roster note found four
@@ -134,6 +144,32 @@ read: Open and Standing before taking up a row
   findability measure. Kit `8f9faaf`, closure evidence `fcd782a`. One subsequent Assay
   checked local navigation and identified the upkeep items above.
   [Closing STATUS](team-X0-kit/STATUS.md) · [Assay verdict](team-X0-kit/_bus/16.head.verdict.md).
+
+## Parked
+
+- **Supervisors on other hosts.** Majkee proposed extending supervisor coverage over tailnet/SSH. Hemr relayed the idea to heml. It remains uncommissioned.
+  [Majkee’s idea relayed to heml](team-X2-roster/raw/NOTE.majkee-relay.supervisors-to-hosts.for-heml.2026-12-08.md) ·
+  [Pair handoff](team-X2-roster/_bus/41.hemisphere.return.md).
+- **Codex token-consumption report.** The separate review is complete and its disposition is local and unpublished. Revisit only if Majkee commissions token work.
+  [RETURN 27 §5](team-X2-roster/_bus/27.hemisphere.return.md#5-recommended-next-task) ·
+  [Parked agreement](team-X2-roster/_bus/41.hemisphere.return.md) ·
+  [Publication disposition](team-X2-roster/raw/REVIEW.token-report-publication.2026-12-10.md).
+
+## Substrate — roster line
+
+- **Editor-pin installation route.** Historical source and delivery consultation. See Solved for the later recipe and office evidence. [Installation note](team-X2-roster/raw/NOTE.editor-pin-install-route.2026-12-08.md).
+- **Nablarva deployment route.** Where to read and who owns source, recipe and delivery. [Deployment route](team-X2-roster/raw/NOTE.nablarva-deploy-route.claude-seniorDev.2026-12-08.md#the-route).
+- **Deployment alignment.** Historical differences between the install and the route. The machine-seat gap was addressed by the subsequent review. [Alignment differences](team-X2-roster/raw/NOTE.nablarva-deploy-route.alignment.hemisphere-c.2026-12-08.md#differs).
+- **Supervisors on other hosts.** Majkee’s idea relayed to heml, carried under Parked. [Supervisor note](team-X2-roster/raw/NOTE.majkee-relay.supervisors-to-hosts.for-heml.2026-12-08.md).
+- **Audit queue.** Historical proposal. For release and queue rules, use eSharp’s current notice. [Audit-queue note](team-X2-roster/raw/NOTE.majkee-relay.audit-queue.for-eSharp.2026-12-08.md) · [Notice e86](eSharp/_bus/86.manager.notice.md).
+- **Codex token consumption.** `REPORT.codex-token-consumption.hemisphere-c.2026-12-08.md` is local only, outside Git. The completed review keeps it unpublished. [Publication disposition](team-X2-roster/raw/REVIEW.token-report-publication.2026-12-10.md).
+- **Editor-pin pair retrospective.** Accepted account of repeated steps and the reply-path collision, with evidence limits checked in verdict 35. [Rank 4 reading](team-X2-roster/raw/REVIEW.editor-pin-pair-steps.2026-12-08.md#reading-for-rank-4-authors-view-heml-checks) · [Verdict 35](team-X2-roster/_bus/35.hemisphere.verdict.md).
+- **ia-sync `4bac650`.** Historical machine-seat review after the editor-pin 1.2 recipe commit. [Checks](team-X2-roster/raw/REVIEW.ia-sync-4bac650.claude-seniorDev.2026-12-08.md#checked).
+- **Competence captions.** Caption, profile and grant distinctions for the roster and helper window. [Forwardable conclusion](team-X2-roster/raw/PROPOSAL.competence-captions.2026-12-08.md#forwardable-conclusion).
+- **Programmatic roster composition.** Parked proposal for composing a team from a task. Swarm, composite and long-chain ideas stay with the fresh-team and composer material. [Small first experiment](team-X2-roster/raw/DRAFT.roster-composer.2026-12-08.md#small-first-experiment).
+- **Team cache.** Evidence from one pair’s use. [What team-X2 showed](team-X2-roster/raw/BRIEF.team-cache.for-eSharp.hemisphere-c.2026-12-08.md#what-team-x2-showed-one-instance-honest).
+- **Fresh-team preparation.** Historical checklist for assembling and waking a team. [Fresh-start checklist](team-X2-roster/raw/TEAM.fresh-start.2026-12-07.md#fresh-start-checklist).
+- **Pen and cache.** The pair’s bounded agreement for lending the pen and using the team cache. [Agreement](team-X2-roster/raw/AGREEMENT.pen-and-cache.2026-12-08.md).
 
 ## Carry
 

@@ -56,4 +56,4 @@ A bounded composition prototype would be a concrete reason to continue or reopen
 - Competence-caption proposal: `PROPOSAL.competence-captions.2026-12-08.md` in this raw folder; caption agreement is recorded in this bed’s cycle23.
 - Window/roster interface: `/home/hruzam/unikuklatrix/nablarva/.dev/session/eSharp/seam.window-roster.2026-12-07.md`.
 
-This file is a local, uncommitted draft. No code, publication, deployment or new architecture lock follows from saving it.
+This file is a preserved draft proposal. Its publication does not release code, deployment or a new architecture lock.
