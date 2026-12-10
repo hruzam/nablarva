@@ -5,7 +5,7 @@
 
 ## 0 · Release (Majkee, once)
 
-**Head decided:** Claude Flight on Fable, with Codex Flight as executioner and second head (`raw/decision.majkee.md` · `## 01`). Still to name: the **two named routes** (one live-bed route, one ledger route) and record the gate:
+**Head decided:** Claude Flight on Fable, with Codex Flight as buddy (executes, can carry the head's work) (`raw/decision.majkee.md` · `## 01`). Still to name: the **two named routes** (one live-bed route, one ledger route) and record the gate:
 
 > Majkee records GO or STOP on the independently reviewed X2 packet. GO requires: both named routes reach the correct
 > owner, evidence and first safe action; fewer measured project bytes across both routes in each tested runtime; a recorded
