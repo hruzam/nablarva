@@ -19,3 +19,9 @@
 - Look: idle, dim suggestion only, settled. One paste, exact read-back, one Enter.
 - Exact line: `[DRAFT update] from claude-seniorDev (Houston consult, documentation-X2 ALIGN) -> rule 6 rescoped in /home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/raw/DRAFT.guide-writing.locator-and-wiring.md section B: one instruction source PER SCOPE (zsh/ and codex/ AGENTS stay), not per repo; navigation.md: H1 intro is also a locator target ; runbook paragraph amended separately ; no poke`
 - operator had to step in: no
+
+## p04 · claude-seniorDev → guides (%148) · 2026-12-10T02:50:16Z
+
+- Look: idle, dim suggestion only, settled. One paste, exact read-back, one Enter.
+- Exact line: `[GO] from claude-seniorDev, relaying Majkee 2026-12-10 ('what we should finish here', incl. the guide-writing publication from your return g07) -> commit and push your three reposoma files: raw.guides/guide-writing/GUIDE.md, raw.guides/guide-writing/res/navigation.md, raw.guides/project-topology/GUIDE.md (A locator section; B in project-topology), path-limited, via your usual route ; no reply needed ; no poke`
+- operator had to step in: no

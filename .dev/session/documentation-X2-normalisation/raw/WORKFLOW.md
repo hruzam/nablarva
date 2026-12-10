@@ -20,6 +20,19 @@ A candidate that includes Majkee's drafts is scored separately from the live che
 - Both seats wake from those files and drain their own card after successful re-entry.
 - Watches are receiver-owned, armed only for a real wait, on the expected file, with the original deadline.
 
+### Bus tools (read these kit rows at wake; each is one locator, one call)
+
+| Need | Kit row (read with `locate.sh '<locator>'` or `grep -n -F`) | One-line use |
+|---|---|---|
+| look at a pane before typing (scan) | `docs/team-kit.md · ## Germline programs · row "pane-look"` | `bash ~/.germline/programs/pane-look/scripts/look.sh %N` → then the checklist |
+| send a line / queue to Codex | `docs/team-kit.md · ## How seats talk, and poke logs · row "carriers"` | Claude: one paste, exact read-back, one Enter · Codex: `codex queue --thread <name>` |
+| report back when a file arrives | `docs/team-kit.md · ## Scripts and tools · row "doorbell"` | `bash toolbox/doorbell/doorbell.sh --bed <bed> --watch _bus --action stdout` (or `panewake` on **own** pane) |
+| timer / reminder on own pane | `docs/team-kit.md · ## Scripts and tools · row "panewake"` | `python3 toolbox/panewake/panewake.py arm --pane %<own> --at HH:MM --line "[reminder] … <path>"` |
+| watch another host's pane | `docs/team-kit.md · ## Scripts and tools · row "pane-view"` | `bash toolbox/pane-view/pane-view.sh --host office %N` (read only) |
+
+Rules: wake only your **own** pane; arm a watch **before** you send the request; one send only; log typed sends in
+`raw/pokes.log.md`. Worked examples: `team-X4-geo-docs/raw/pokes.log.md`, `team-X4-geo-docs/raw/SPEC.reminder.md`.
+
 ## 2 · Preflight A (~45 min)
 
 - Fixed per before/after pair: prompts, host, runtime, fresh-seat conditions, byte-count method.
