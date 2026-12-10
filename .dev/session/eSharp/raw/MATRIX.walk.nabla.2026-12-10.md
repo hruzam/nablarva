@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -138,7 +138,22 @@ Locators:
 - `.dev/session/eSharp/audit-queue.md · ## How to release (a head, or the manager)`
 - `~/reposoma/raw.guides/status/GUIDE.md · ## Anatomy — fixed fields`
 
-## 5 · The contract and the tools — the watch is entered; the rest is not walked
+## 5 · The contract and the tools — being walked by voice
+
+### The contract
+
+| ✓ | Point | His idea | My answer | His word |
+|---|---|---|---|---|
+| [~] | **5.1 The outside page** — where the brain's results stand, so that he does not hunt for them in a terminal that scrolls | A routine for "which output, the final output, should go outside and … how often and when"; a later event — an audit, a second team, a subtask returned — can change the last output. "markdown per team or one … big markdown with … three, four, five … places and special tags" | Both of his forms, one under the other. Each team has its own small file. The brain never rewrites it: it adds a dated entry at the end — what it concluded, what that rests on, and whether an audit is still out. A script builds the one page from the newest entry of each team, with the latest changes on top and each entry's age. The pane gets one pointer line. An entry is written when a team's conclusion changes, not at every turn. This bends what I said by voice ("replaces it whole"): add, do not replace — the older result stays underneath, two results that land close together cannot overwrite each other, and adding a file or a line is a write every build of the seat has. | |
+| [~] | **5.2 The queue** — a head's poke or relay to the brain "can be done by many voices … in a short time" | "there are some constraints about this" | Every request is a file in one inbox. One ring covers many letters: the watch holds back a second ring while the first is undelivered or not yet receipted. At a wake the brain empties the inbox, oldest first, a stopped gate or a blocked team ahead of the rest. Each answer goes by file to the path the head named; then the team's entry on the page, if its conclusion changed. | |
+| [ ] | **5.3** What a head owes, and what it is owed | | at the walk | |
+| [ ] | **5.4** Recovery, both ways: a silent team; a silent brain | | at the walk | |
+| [ ] | **5.5** The other small tools and the order of building | | at the walk | |
+
+Neighbours of 5.1:
+
+- The proposal already says a reply in the chat is "the change and the pointer", and the page is the place: `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## Majkee and the manager — files, not chat`. New in his idea: a place per team, and a result that an audit or another team has overtaken.
+- Reading a CLI's raw last output as markdown is the job of his own transcript view, for both vendors — the bed `.dev/session/termbrana-M0-markdown-test/`, which by the goal plan waits for him to close its test views and send one follow-up: `.dev/session/architecture-X2-goal-plan/GOAL.plan.md · ## 0 · Clear the router first — words only, no work`. The page holds conclusions only; it is not a second transcript reader.
 
 ### Tools needed
 
@@ -173,6 +188,9 @@ Locators:
 4. Where the status log lives, and whether it goes into Git.
 5. From G10's header: his word for a live run, for the output channel, for the home.
 6. The numbers for one week: useful wakes, false wakes, missed items.
+7. Rings join: while one ring is undelivered or not receipted, no second ring is armed (point 5.2).
+8. The page: built from the newest entry of each team's file, the latest changes on top, each with its age; built by the watch or on demand, never by a seat (point 5.1). Whether an entry is a line added to one file or a new small file is the coder's choice.
+9. A net, if wanted later, and not checked here: at the end of a turn the Claude harness hands a hook the text of the final reply, so a script could keep every last output without any habit. From a public issue report and a third-party schema page, searched 2026-12-10; to be checked on the installed version. Claude only — the Codex side would need its own.
 
 ## 6 · Release — the workflow file, his answers as a decision file, a short briefing for the teams
 
@@ -199,3 +217,12 @@ Spoken, between 23:00 and 23:42 — as the speech-to-text delivered it; "…" ma
 - "if we have … more rules, some of them can be forgotten in … the time. I saw it many times, and there is no … 100% working … discipline."
 - "this is a special eSharp tool. Which can … create … a reactive … space for … each team … bet … I think … the bust can be enough and status"
 - 23:42 — "so you can add to the metrics that we need … this kind of tool I suppose … it can be mentioned in … the first files … what I mentioned when we started. but maybe not. There can be only the … line in the ruling … this decision is … the exact mechanism which … maybe was … just only bite a little bit. … I agree. with the shape … and we can close this part."
+
+Spoken, between 23:42 and 23:52 — the same way:
+
+- "what I have in … my head also is … the queue … itself. When the team leader is … poke or relay to the brain, … who then can be done by many voices … in a … short time. So there are some constraints about this."
+- "when … I should read … the clean output from the CLI's … UI, there is a problem … that … last output is … fast drifting … from … the … history, so finding it it's not … so easy."
+- "some routine which output, the final output, should go outside and … how often and when."
+- "we have … one output before … arrive … the audit or the second … team which can be aligned or some … subtask which is sent to do another one … executioner … which can change the … logic of … last output."
+- "I thought that can be … markdown per team or one … big markdown with … three, four, five … places and special tags when can be injected … the last output to the … exact … team matter." · "But this is only the idea. It can it can be again challenged."
+- 23:52 — "depending if the chapter 4 is closed, and I, as much as I understand is, so yes, we can … take … the chapter 5."
