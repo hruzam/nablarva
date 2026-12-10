@@ -3,7 +3,19 @@
 `shape: pair (head + buddy) with bounded subagents · method: ~/reposoma/raw.guides/runbook/res/roster.md · ## Choose the shape`
 `a proposal for Majkee and the head; it grants nothing. Cards: ~/reposoma/_cold-start/card/CS.docs-x2-normalisation-*.md`
 
-## Seats
+## Decided roster (Majkee 2026-12-10, raw/decision.majkee.md · ## 01) — supersedes the proposal below
+
+| Seat | Role | Start |
+|---|---|---|
+| **Claude Flight** | **head**: STATUS owner, orchestrates its subagents (task roles in the table below) | `cd ~/unikuklatrix/nablarva && claude --agent flight --model fable` |
+| **Codex Flight** (Cartan line) | **executioner** + **standing second head** (takes over from the same RUNBOOK/STATUS if the head stops; interpretation) | `codex -C ~/unikuklatrix/nablarva` (card: `CS.docs-x2-normalisation-cartan`) |
+| supervisor-nabl / supervisor-sync | git holders | kit opening row |
+
+claude-seniorDev: not a standing seat; consulted reviewer only if the head asks. Its vaulted card stays an input for the head's first read.
+
+---
+
+## Seats (original proposal)
 
 | Seat | Role | Why this seat |
 |---|---|---|
