@@ -69,7 +69,7 @@ map() {
 }
 
 geo() {
-  local scope="${1:-both}" root="${2:-$PWD}" here lbl n=0 weak=0 bad=0 rev f
+  local scope="${1:-both}" root="${2:-$PWD}" here lbl n=0 weak=0 bad=0 rev f beyond=0
   here="$(cd "$(dirname "$0")" && pwd)"
   case "$scope" in global|local|both) ;; *) usage ;; esac
   [ -d "$root" ] && root="$(cd "$root" && pwd -P)"
@@ -87,14 +87,18 @@ geo() {
   echo "# GEO map"; echo
   if [ "$scope" != "local" ]; then
     local g="$HOME/.germline" gl
+    [ -L "$g" ] && { echo "locate.sh: geo: $g is a symlink; refusing a linked scope root" >&2; exit 5; }
     [ -d "$g" ] || { echo "locate.sh: geo: no $g" >&2; exit 5; }
+    beyond=$((beyond + $(find "$g" -mindepth 5 -type f \( -name '*.md' -o -name '*.json' -o -name '*.yaml' -o -name '*.yml' \) 2>/dev/null | wc -l)))
     gl=$(find "$g" -maxdepth 4 -type f \( -name '*.md' -o -name '*.json' -o -name '*.yaml' -o -name '*.yml' \) -not -path '*/.git/*') \
       || { echo "locate.sh: geo: scan of $g failed" >&2; exit 5; }
     emit "global · ~/.germline" "$g" "$gl"
   fi
   if [ "$scope" != "global" ]; then
     [ -d "$root" ] || { echo "locate.sh: no such directory: $root" >&2; exit 2; }
+    [ -L "$root/.germline" ] && { echo "locate.sh: geo: $root/.germline is a symlink; refusing a linked scope root" >&2; exit 5; }
     if [ -d "$root/.germline" ]; then                       # same pattern as global: the project's own germline tree
+      beyond=$((beyond + $(find "$root/.germline" -mindepth 5 -type f \( -name '*.md' -o -name '*.json' -o -name '*.yaml' -o -name '*.yml' \) 2>/dev/null | wc -l)))
       local ll
       ll=$(find "$root/.germline" -maxdepth 4 -type f \( -name '*.md' -o -name '*.json' -o -name '*.yaml' -o -name '*.yml' \) -not -path '*/.git/*') \
         || { echo "locate.sh: geo: scan of $root/.germline failed" >&2; exit 5; }
@@ -104,7 +108,7 @@ geo() {
     fi
   fi
   rev=$(git -C "$root" rev-parse --short HEAD 2>/dev/null || echo none)
-  echo "geo: $n files, $weak without a label, $bad unreadable · scope $scope · root $root · rev $rev" >&2
+  echo "geo: $n files, $weak without a label, $bad unreadable · scope $scope · root $root · rev $rev · depth 4 ($beyond deeper files not listed)" >&2
   [ $bad -eq 0 ] || exit 5
   exit 0
 }

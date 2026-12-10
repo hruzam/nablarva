@@ -1,7 +1,7 @@
 ---
 name: doc-locate
 description: "Write documents a reader can enter by passage; resolve or lint a path · ## H2 · row locator before sending a reader there."
-stamp: 793528f1
+stamp: 0c815f9c
 ---
 
 # doc-locate — point at the passage, not the file
@@ -40,7 +40,8 @@ bash ~/.germline/programs/doc-locate/scripts/locate.sh --geo [global|local|both]
 `## global · ~/.germline` (the global germline tree) and `## local · <root>/.germline` (the project's own germline tree; root =
 working directory by default), one `- **path** — label` row per md/json/yaml file. Instruction files such as AGENTS.md are not
 listed; they load at startup. Labels come from the file itself: markdown description/H1 (or its `@import`), JSON `description` /
-`_meta.role` / `_readme`, YAML `description:` / first comment. `(no label)` rows are GEO gaps for the file's owner. Needs Python 3.
+`_meta.role` / `_readme`, YAML `description:` / first comment. `(no label)` rows are GEO gaps for the file's owner. Needs Python 3. Scope roots that are symlinks are refused (exit 5). Each tree is scanned to depth 4;
+the stderr summary states the depth and how many deeper files were not listed.
 
 **Authority: read only.** It prints text from the named file; it never edits.
 

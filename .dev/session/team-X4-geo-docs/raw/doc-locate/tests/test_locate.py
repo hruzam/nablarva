@@ -170,6 +170,24 @@ class Locate(unittest.TestCase):
         self.assertEqual(n.returncode, 0); self.assertIn("(no local .germline)", n.stdout)
         self.assertEqual(subprocess.run(["bash", str(LOCATE), "--geo", "everywhere"], capture_output=True, text=True).returncode, 2)
 
+    def test_geo_refuses_linked_scope_and_declares_depth(self):
+        real = self.dir / "realgerm" / "a" / "b" / "c" / "d"; real.mkdir(parents=True)
+        (self.dir / "realgerm" / "top.md").write_text("# Top\n")
+        (real / "deep.md").write_text("# Too deep\n")                      # depth 5 from the scope root
+        home = self.dir / "h1"; home.mkdir(); (home / ".germline").symlink_to(self.dir / "realgerm")
+        linked = subprocess.run(["bash", str(LOCATE), "--geo", "global"], capture_output=True, text=True,
+                                env=dict(os.environ, HOME=str(home)))
+        self.assertEqual(linked.returncode, 5); self.assertIn("symlink", linked.stderr)
+        home2 = self.dir / "h2"; home2.mkdir(); (self.dir / "realgerm").rename(home2 / ".germline")
+        ok = subprocess.run(["bash", str(LOCATE), "--geo", "global"], capture_output=True, text=True,
+                            env=dict(os.environ, HOME=str(home2)))
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        self.assertIn("- **top.md** — Top", ok.stdout); self.assertNotIn("deep.md", ok.stdout)
+        self.assertIn("depth 4 (1 deeper files not listed)", ok.stderr)
+        proj = self.dir / "p2"; proj.mkdir(); (proj / ".germline").symlink_to(home2 / ".germline")
+        lp = subprocess.run(["bash", str(LOCATE), "--geo", "local", str(proj)], capture_output=True, text=True)
+        self.assertEqual(lp.returncode, 5)
+
     def test_read_only(self):
         before = {p: p.read_bytes() for p in self.dir.iterdir()}
         self.run_('kit.md · ## Tools · row "doorbell"'); self.run_("--check", "dup.md")
