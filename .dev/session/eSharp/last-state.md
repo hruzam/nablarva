@@ -1,85 +1,89 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 03:00 UTC
+as_of: 2026-12-10 04:25 UTC
+checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-10 03:00 UTC
+# Last state per working group — 2026-12-10 04:25 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **The deploy of the seat-status glue is yours. The fix passed its second look (pass, 20:23 UTC). Before you run `deploy.sh` today, save your `autoMode` block.** The deploy replaces `~/.claude/settings.json` whole and ia-sync's copy has no `autoMode`. And **today's backup already exists** (`settings.json.bak-2026-12-08`, written 07:33 UTC, before `autoMode` was added at 09:52): `deploy.sh` keeps an existing same-day backup, so a deploy today takes **no** backup of the current file. Two safe routes, the auditor's words: carry `autoMode` into ia-sync first, **or copy the live file aside by hand before the deploy**. After the deploy: one live look that `refreshInterval: 30` is honoured.
-- [ ] For your knowledge, no action: one sentence on the gate sheet you decided on was not borne out by the raw evidence, and the final revision was never run live; the window line has put a dated correction beside it. The auditor's judgement: neither reverses your GO.
-- [ ] Is a **roster listing** wanted at all? Until you say so, nobody builds `seats` or `pane-send`.
-- [ ] **Retirement of the old reposoma history's custody — your named word, when you want it.** The G1 delayed proof passed its independent audit (the shared auditor, 2026-12-09 17:58 UTC, in place of `audit2`): every count of the owner reproduced on the auditor's own copy; none of the 238 old commit ids is served by GitHub. A pass permits a recommendation only; a later retirement needs a fresh proof again. Not provable by anyone: copies made by others while the old history was public (forks: 0). File contents were outside the proof's scope — paths and messages only. I released that audit although it is not a build; say if the shared auditor should not take such work.
-- [ ] **The guides seat is nearly out of context: 9% left** (pane `%148` since 2026-12-09, the same session in a new pane). It adopted team-X4's guide-writing draft on 2026-12-09 (a locator section in the guide-writing guide; the `CLAUDE.md = @AGENTS.md` rule in the project-topology guide) — in reposoma's working tree, **committed only on your go**; whether that rule also enters canon is yours.
-- [ ] **The provisional last phase of a session** is in the guides (reposoma `0a8f513`): your gavel. `flag.md` as the fallback and the light harvest are already yours and in. The bus kinds are off this list: by your word to the guides seat a new kind is first used, then fixed in the guide once the run proves it.
-- [ ] **Two live beds still order an agol pass at their end** and are on nobody's line that I coordinate: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260) and ia-sync `incarnations-00-mechanism` (line 128). Their heads should note in STATUS that the harvest is retired.
+- [ ] **The deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd`, pushed, **not deployed** (checked: no `seatrec-glue.sh` in `~/.claude/hooks/`). `deploy.sh` replaces `~/.claude/settings.json` whole; the live file has an `autoMode` block and ia-sync's copy has none (checked: 1 and 0). Carry `autoMode` into ia-sync first, or copy the live file aside before the deploy. The newest backup is still `settings.json.bak-2026-12-08`, older than `autoMode`; a deploy on a later day writes a new one first. After the deploy: one live look that the 30-second refresh is honoured.
+- [ ] **Retirement of the old reposoma history's custody** — your named word, when you want it. The G1 delayed proof passed its independent audit on 2026-12-09 (all counts reproduced; none of the 238 old commit ids served by GitHub). A pass permits a recommendation only; a later retirement needs a fresh proof. I released that audit although it is not a build: say if the shared auditor should not take such work.
+- [ ] **Your gavel on the provisional last phase of a session** (guides, reposoma `0a8f513`: six steps, the light harvest in a ledger's `## Carry`, `flag.md` as fallback).
+- [ ] **Is a roster listing wanted at all?** Asked 2026-12-07, never answered. Until then nobody builds `seats` or `pane-send`.
+- [ ] **The side-quest of 2026-11-26** — eight points for your word (`eSharp/side-quest.2026-11-26.md`, section 10) — was never answered. Half are overtaken by the roster chapter and the bus rule; nobody has said which.
+- [ ] **Two live beds still order an agol pass at their end**, on no line the manager coordinates: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260), ia-sync `incarnations-00-mechanism` (line 128).
+- [ ] nablarva `AGENTS.md` still says session folders "die with the task" and "before prune" — your file; the no-pruning word supersedes both.
+- [ ] Whether the gaveled row "project conventions" in Houston's map also gets a line in `flag.md`.
 
-## 1. Window helper — group 1 · head lead.seswin (`seswin:lead`, `%80`, Claude) · buddy audit.seswin (`%81`, Codex)
+## 1. Window helper — group 1 · pair in tmux session `seswin`: lead `%80` (Claude) · audit `%81` (Codex)
 
-- **Done:** X1 (`session-window-X1-surface`) — gate met, GO 2026-12-07; **closed properly on 2026-12-08** (late closing snapshot, off the router, commit `18b8e64`). Only the relay pane passed everything, for Claude; the data underneath works.
-- **Done:** X2 (`session-window-X2-first-version`) — **closed 2026-12-08 20:18 UTC at your GO, "refresh A"** (`f80d18f`). The seat record's first version, `seatrec`, is in `toolbox/seatrec/` on `core` (`33b6c30`): writer and Claude glue, CLI, relay pane, a test-server kit, 81 tests. Its glue is in ia-sync (`d9fb725`, `4ef69cd`), not deployed. The first audit: fail, narrow — answered (F1, F3 fixed; F2 carried to your deploy; F4, F5 corrected beside the sheet).
-- **Now:** no session is open on this line. The ledger's open rows carry the deploy, the Codex side (your "do not forget on codex side"), one live run on the final revision, the interrupt and crash rows, the cost of `/clear`, and one word of the contract's §5.
-- **Next:** your deploy (see the first line of your list); then the next session of the line, from the ledger. The auditor's second look passed: the hung-server bound holds (1.0 s, against a block of more than 6 s before), and no path of the gate script exits non-zero. Two small gaps in X2's closing are with its head (no `## Carry` line; STATUS not in the closing-snapshot form).
-- **The contract's readers:** the group's buddy opposes it; `hemisphere-c` reads it for the roster line. The first version, once built, goes to the global auditor.
+- **X1 closed:** `session-window-X1-surface` — GO 2026-12-07; closed 2026-12-08 (`18b8e64`). Only the relay pane passed everything, for Claude.
+- **X2 closed:** `session-window-X2-first-version` — closed 2026-12-08 at your "GO, refresh A" (`f80d18f`); its closing is complete (STATUS in snapshot form, off the router, one line in the ledger's `## Carry`). The seat record's first version, `seatrec`, is on `core` in `toolbox/seatrec/` (`33b6c30`); 81 tests. Its glue is in ia-sync, not deployed. Two audits: fail-narrow, then pass on the fix.
+- **Now:** no session is open on this line. The pair's sessions are alive (39% and 70% context).
+- **Next, from the ledger's "Open"** (`session-window-X.ledger.md`): your deploy and its first live look; the Codex side (your "do not forget on codex side"); one live run on the final revision; the interrupt and crash rows; the cost of `/clear` (a cleared seat reads `identity unconfirmed` until its CLI is relaunched); one word of the contract's §5; removal of the worktrees `nablarva.wt/seatrec` and `seatrec-run` (both still exist).
+- **Team cache in use here** (`~/.cache/nablarva/seswin/CACHE.team.md`), the second team to try it; its end question is owed at the next hand-back.
 
 ## 2. Shared terminal — group 2 · no head
 
 - **Parked on your word** (2026-12-07): too many agents; resources kept for test subjects. tmux session `terwor` holds two shells. No frame is written.
 
-## 3. Roster — head hemisphere (`%126`, Codex) · buddy hemisphere-c (`%128`, Claude)
+## 3. Roster — hemisphere (`%126`, Codex) · hemisphere-c (`%128`, Claude)
 
-- **Done:** the roster chapter is published in the RUNBOOK guide; the gate is complete; the bed is kept. Today's retrospective on the editor-pin pair loop is accepted by Cartan: check that a return path is free when a POINT is created, and match the answer to the request — **no new sender, no roster tool**.
-- **Handed over, in effect:** the roster line's one read of the seat-record contract is hemisphere-c's now (accepted; handoff line in `team-X.ledger.md`). If its session closes or restarts before the draft exists, the duty returns to the manager.
-- **Open with its owner:** the editor-pin task still owes a live test in your Sublime (hemisphere-c).
+- **Closed and kept:** the roster chapter is in the RUNBOOK guide; the bed is in Git. No task is open.
+- **Its one duty to the manager is done:** hemisphere-c read the seat-record contract for the roster line (`eSharp/_bus/50.hemisphere-c.return.md`).
+- **Open with its owner, as last heard:** the editor-pin task still owes a live test in your Sublime (hemisphere-c).
 
 ## 4. Team-X — head Cartan (`cartan-head`, `%118`, Codex) · partner claude-seniorDev (`%123`, Claude)
 
-- **Done today:** the three-group sitting (`team-sitting-X1-brainstorm`): one plan, every member's contribution on file. Two products: the pane-look diagnostic candidate, and a read-only receipt pilot that stays with Team-X until a second consumer exists.
-- **Rule proposals for the kit (not placed by me):** a reversible in-scope fix is done, checked and reported, not consulted; git goes to the supervisor seat named by the line.
+- **The three-group sitting** (`team-sitting-X1-brainstorm`, 2026-12-08) is over: one plan, every member's contribution on file. Its two products: the pane-look diagnostic candidate (now with the germline owner) and a read-only receipt pilot that stays with Team-X until a second consumer exists.
+- **In the kit since then:** a reversible in-scope fix is done, checked and reported, not consulted; git goes to the supervisor of the repository.
 
-## 5. Germline — owner the germline engineer (`ing-germline`, `%114`, Codex)
+## 5. Germline — owner the germline engineer (`ing-germline`, `%114`, Codex; 28% context)
 
-- **pane-look diagnostic** (one new exit code, 5, for a failed tmux call): the owner's answer is **take**; it replayed the tests itself. **Not merged, not deployed** — the landing is its own next step.
-- **Behind it in the same queue** (`eSharp/queue.germline-owner.md`): the readiness word in pane-look. From the audit, its builder must know three things: `state` is a hint, not readiness; a cleared seat reads `identity unconfirmed`; the word `pane absent` is printed for more than the contract's §5 says — the contract's holder decides whether to amend §5 or add a word.
-- **G1 delayed proof** (2026-12-09): technical pass by the owner, **independent audit: PASS** (`relay-X3-tests/_bus/143.auditor.return.md`). The owner finalizes its report; custody of the old history stays until you name its retirement.
+- **pane-look diagnostic** (one new exit code for a failed tmux call): taken by the owner on 2026-12-08; **not merged, not deployed** (checked: no commit on the program since 2026-12-05).
+- **doc-locate** — a new team program, candidate from team-X4, to be landed by this owner as `~/.germline/programs/doc-locate/` (not installed yet; see 7b).
+- **The readiness word in pane-look** (`eSharp/queue.germline-owner.md`, row 2): held by the manager until the window line decides the §5 word. Its builder must know: `state` is a hint, not readiness; a cleared seat reads `identity unconfirmed`.
+- **G1 delayed proof:** technical pass, independent audit pass (`relay-X3-tests/_bus/143.auditor.return.md`). Custody stays until you name its retirement.
 
-## 6. Guides — the guides seat (`guides`, pane `%148` since 2026-12-09 — it was `%61`; Claude, an atlas-ui build), keeper of `~/reposoma/raw.guides/`
+## 6. Guides — the guides seat (`guides`, pane `%148`, Claude, an atlas-ui build; 71% context), keeper of `~/reposoma/raw.guides/`
 
-- **Done:** the no-pruning rule is in the guides (reposoma `0a5a126`). The agol harvest is taken out of the closing rule, quoting your own sentence (working tree, not committed yet).
-- **Done 2026-12-08:** the **provisional last phase** is published (reposoma `b3b4f95`, then `33cb75a` + `0a8f513`): 1 promote the results · 2 promote the observations · 3 clean the ledger — a surviving duty gets a row with a named holder; **the light harvest: one line per closed session in the ledger's `## Carry` section**; no line ledger → `flag.md` · 4 close the STATUS, `checkpoint: concluded — <sentence> · <pointer>` · 5 off the router · 6 the closing commit through a committer (now `git fetch` + `merge --ff-only`). No agol harvest, no prune.
-- **The manager is a coordinating reader of the `## Carry` sections**; no ledger on its lines has one yet.
-- **Keeps a team cache** on your word (`~/.cache/nablarva/guides/CACHE.team.md`); its entry card borrows space in the manager's folder (`eSharp/CACHE.guides.pointer.md`), since reposoma has no bed for it.
-- **Told once** (`eSharp/_bus/44.manager.notice.md`): lead.seswin (X1's router row and a late snapshot are its choice), Cartan, Hemisphere.
-- **Agreed as the manager's own experiment (your "1. agree", 2026-12-08):** no orchestrator agent definition yet; a brief for the seat at its next clear, and a data list in `eSharp/observations.manager.2026-11-22.md`.
+- **In the guides, all committed:** the no-pruning rule; the provisional last phase (1 results · 2 observations · 3 the ledger, with the light harvest and `flag.md` as fallback · 4 the closing snapshot · 5 off the router · 6 the commit through a committer); the agol harvest retired; team-X4's row locator and "one instruction source per scope" (reposoma `8e6ef49`, with a pointer in canon, `3821a0c`).
+- **Context:** it stood at 9% on 2026-12-09 and is at 71% now.
+- **Keeps a team cache** (`~/.cache/nablarva/guides/CACHE.team.md`); its entry card sits in the manager's folder, ignored by Git. The manager's notice about that (`eSharp/_bus/66.manager.notice.md`) has no answer.
+- **Uses the manager's bus as its file home** (`eSharp/_bus/in.guides.N.*`), also for its exchanges with other seats; the manager commits those files.
 
-## 7. Sublime terminal surface — head Cartan (Codex resident) · bed `sublime-ide-X0-terminal-surface`
+## 7. Sublime terminal surface — head Cartan · bed `sublime-ide-X0-terminal-surface`
 
-- **Asked by you 2026-12-08:** a real terminal shown as a column beside sources in Sublime. Now a session with its own bed and ledger (`sublime-ide-X.ledger.md`).
-- **Gate:** your GO or STOP on an independently checked feasibility packet — can a separately running zsh/tmux be shown as a themed editor group, with shell-function fidelity, resizing and lifetime limits evidenced.
-- **Now:** no runtime or GUI trial has run. First source finding: the installed Sublime API has no supported way to host a native window on Linux; a renderer projection is the route under study. A probe helper is being written in its own development worktree.
-- **Holds:** your live editor is not touched without advance notice; no sender, no shared-terminal execution, no new standing seat.
-- **Reports to the manager** once per major phase (your word to Cartan); the route is acknowledged (`sublime-ide-X0-terminal-surface/_bus/01.eSharp.return.md`).
+- **Asked by you 2026-12-08:** a real terminal shown as a column beside sources in Sublime.
+- **Gate:** your GO or STOP on an independently checked feasibility packet.
+- **State, as last heard** (its STATUS is of 2026-12-08 10:30 UTC; nothing newer reached the manager): the shell baseline passed on a private fixture; one finding crossed to the window line — a finished resize command is not a finished resize. Next is an isolated editor profile and one hosting probe.
+- **Holds:** your live editor is not touched without advance notice; no sender, no shared-terminal execution.
+- **Owed to it by the manager:** the light harvest rule, at its next report.
 
-## 7b. Documentation — claude-seniorDev (`%123`, Claude) and Cartan
+## 7b. Documentation — pen claude-seniorDev (`%123`, Claude; 30% context) · partner Cartan
 
-- **team-X4 (GEO + docs): closed 2026-12-10** (`f1e2a84`): both vendors find a sealed answer with and without a locator; Claude reads narrow with it (−75% bytes), Codex reads wide. The locator method and the `CLAUDE.md = @AGENTS.md` rule are in the guides (guide-writing; project-topology).
-- **Next on that line: `documentation-X2-normalisation`** — in preparation since 2026-12-10 (buffer, a merged workflow and roster proposal, your roster decision: a Claude Flight on Fable as head, a Codex Flight as executioner and second head). No STATUS yet, not on the router. Two cold-start cards for it are in the reposoma vault.
-- **Touches another line:** team-X4's reminder spec (`team-X4-geo-docs/raw/SPEC.reminder.md`) and the window line's deferred chess clock — noted on the board.
+- **team-X4 (GEO + docs): closed 2026-12-10** (`f1e2a84`). Result: both vendors find a sealed answer with or without a locator; Claude reads narrow with it, Codex reads wide.
+- **Its tool — doc-locate:** `.dev/session/team-X4-geo-docs/raw/doc-locate/` (`controller.md`, `scripts/locate.sh`, tests). It resolves a pointer of the form `<path> · ## <H2> · row "<label>"` to exactly that passage, and lints a document's anchors (`--check`) and the pointers written in it (`--pointers`). A candidate; it works from that path today. The manager ran `--check` on this page and on its cold-start card.
+- **`documentation-X2-normalisation`: released by you on 2026-12-10 03:33 UTC** (its decision 02: GO on X1, routes, gate, release). A RUNBOOK draft exists; no STATUS yet and not on the router (checked). Head: a Claude Flight on Fable; a Codex Flight as executioner and second head. Two cold-start cards for it are in the reposoma vault.
+- **Touches another line:** team-X4's reminder spec and the window line's deferred chess clock — on the board.
 
 ## 8. Shared services
 
-- **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva. Working; four commits today.
-- **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager yet.
-- **Global auditor** (`auditor`, `%66`, Claude): shared; released by the manager, one team at a time (decisions §27). Three audits so far: the window helper's first version (fail, narrow) and its fix (pass), 2026-12-08; the G1 delayed proof (pass), 2026-12-09. **The queue is free.** Expected: the Sublime surface's packet.
-- **Seats that belong to no group** (the manager, the supervisors, the auditor): their records are the manager's to keep (decisions §27). The guides seat is its own team of one.
+- **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva; reliable, and it stops when the index is not clean.
+- **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager.
+- **Global auditor** (`auditor`, `%66`, Claude; 74% context): shared; released by the manager, one team at a time (decisions §27). Three audits done. **The queue is free.** Expected: the Sublime surface's packet.
+- **Groupless seats' records** (the manager, the supervisors, the auditor) are the manager's to keep (decisions §27).
+- **In `~/reposoma`** any seat commits its own files through its own `delta` (decisions §28).
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
-- **Gone:** supervisorCli, seniorDev, the old germline-lead window.
+- **Gone:** supervisorCli, seniorDev, the old germline-lead window, audit2.
 
 ## The manager itself
 
-- Holds: the board (`eSharp.board.md`), the decisions record (28 sections), the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), the germline owner's queue, the audit queue (private cache), this page.
-- **A cold-start card for a successor is written, 2026-12-10:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md` — read order, hard lines, what is open. This session is long; a clear is yours to call.
+- **Holds:** the board (`eSharp.board.md`), the decisions record (28 sections), the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), the germline owner's queue, the audit queue (private cache), this page.
+- **Cold-start card for a successor:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md`, committed (reposoma `e40412f`, updated after it). This page is the card's first pointer: the card says how to work, this page says where things stand.
+- **Nothing undelivered** except the light harvest to Cartan. **No wake timer is armed.**
