@@ -29,6 +29,10 @@ start with `~`.
   → `supervisor-sync`. Any agent may ask them directly. A bed's `RUNBOOK.md` may name another git seat for its own work ·
   Majkee 2026-12-08 in hemisphere-c's pane ("supervisors are asked freely by agents"; "What ever is bash, git->push,
   should go to %60"), superseding "Team-X today: `cartan-head`" from the sitting · `wake`
+- **no card, read the cache** — a seat arriving without a cold-start card reads the bed's `CACHE.team.md`, then asks
+  its head · `~/reposoma/raw.guides/runbook/GUIDE.md · ## Structure`, paragraph "No card, read the cache" · `wake`
+- **buffer → release** — a partner writes `raw/TEACH.<seat>.md` and `raw/BUFFER.<seat>.md`; the pen merges them and
+  records `_bus/00.<pen>.release.md`, the start signal · same paragraph · `wake`
 
 ## Scripts and tools
 
@@ -173,4 +177,6 @@ Found with `/germline`; source `~/ia-sync/germline/programs/`, deployed `~/.germ
   frontmatter's `read:` says where to stop) · no pen named: **open** · `before: working on that line`
 - **terminal-workspace-X** — `.dev/session/terminal-workspace-X.ledger.md` · unassigned: **open** ·
   `before: working on that line`
+- **documentation-X** — `.dev/session/documentation-X.ledger.md` (X1 organ discovery; X2 normalisation, substrate
+  only) · pen **open** · `before: writing or normalising project documentation`
 - **vist-X** — `.dev/session/vist-X.ledger.md`, a tombstone merged into relay-X · none · `on-order`
