@@ -87,6 +87,16 @@ class Locate(unittest.TestCase):
         self.assertIn("duplicate H2: ## A", bad.stdout)
         self.assertIn("duplicate row label in ## A :: x", bad.stdout)
 
+    def test_pointers_checks_every_written_locator(self):
+        (self.dir / "brief.md").write_text(
+            "# Brief\n\n## Refs\n\n- see `kit.md · ## Tools · row \"doorbell\"`\n"
+            "- and `kit.md · ## Gone · row \"x\"`\n- template `<path> · ## <H2>` is skipped\n")
+        r = self.run_("--pointers", "brief.md")
+        self.assertEqual(r.returncode, 4)
+        self.assertIn('ok    kit.md · ## Tools · row "doorbell"', r.stdout)
+        self.assertIn('MISS  kit.md · ## Gone · row "x"', r.stdout)
+        self.assertIn("pointers: 2 checked, 1 missing", r.stdout)
+
     def test_read_only(self):
         before = {p: p.read_bytes() for p in self.dir.iterdir()}
         self.run_('kit.md · ## Tools · row "doorbell"'); self.run_("--check", "dup.md")

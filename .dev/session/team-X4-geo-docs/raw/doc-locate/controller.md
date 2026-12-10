@@ -1,7 +1,7 @@
 ---
 name: doc-locate
 description: "Write documents a reader can enter by passage; resolve or lint a path · ## H2 · row locator before sending a reader there."
-stamp: 00d0052d
+stamp: 13f19fe7
 ---
 
 # doc-locate — point at the passage, not the file
@@ -18,7 +18,7 @@ point into.
 - **Sections:** an H1 introduction and H2 sections (both are locator targets). Each H2 line is unique in its file and is the only anchor
   (`raw.guides/guide-writing/res/navigation.md`; its `nav:` map is optional).
 - **Rows:** in a list of assets or rules, each item starts with a bold label, `- **label** — …`, unique within its H2.
-- **Pointers:** name the passage where the reader sees it before opening the file:
+- **Pointers:** write each as ONE backticked span so `--pointers` can find it; name the passage where the reader sees it before opening the file:
   `<path> · ## <exact H2> · row "<label>"` (the row part only for lists). A line range may follow as a hint and never
   replaces the label. Pin a commit only for durable citations.
 - **Instruction files:** one instruction source per scope (a repo root, or a scoped folder such as `zsh/` or `codex/`).
@@ -29,11 +29,12 @@ point into.
 ```sh
 bash ~/.germline/programs/doc-locate/scripts/locate.sh 'docs/team-kit.md · ## Scripts and tools · row "shell and agent configuration deployment"'
 bash ~/.germline/programs/doc-locate/scripts/locate.sh --check <file>    # duplicate H2s or row labels
+bash ~/.germline/programs/doc-locate/scripts/locate.sh --pointers <file> # every locator written in <file> resolves (run after writing)
 ```
 
 **Authority: read only.** It prints text from the named file; it never edits.
 
-**Stops.** 2 usage · 3 anchor or row missing or not unique (nothing printed) · 4 lint problems. 0 means found or clean.
+**Stops.** 2 usage · 3 anchor or row missing or not unique (nothing printed) · 4 lint or pointer problems. 0 means found or clean.
 
 **Return.** The passage (the H2 section, or the one row up to the next item, heading or blank line), or the lint report.
 

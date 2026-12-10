@@ -4,10 +4,12 @@
 #   locate.sh '<path> · ## <exact H2> · row "<bold row label>"'     one string, as written in briefs (an H1 intro '# …' also works)
 #   locate.sh <path> '## <exact H2>' ['<row label>']                 the same, as arguments
 #   locate.sh --check <path>                                         lint: duplicate H2s, duplicate row labels per H2
+#   locate.sh --pointers <path>                                      every `path · ## H2 [· row "label"]` written in <path> resolves
+#                                                                    (paths relative to <path>'s repo root, or ~; spans with <…> are skipped)
 #
 # A section runs from its H2 to the next H1/H2. A row is a list item whose bold lead is the label
 # (`- **label** …`) and runs to the next list item, heading or blank line.
-# Exit: 0 found/clean · 2 usage · 3 anchor or row missing or not unique (nothing printed) · 4 lint problems found.
+# Exit: 0 found/clean · 2 usage · 3 anchor or row missing or not unique (nothing printed) · 4 lint or pointer problems found.
 set -uo pipefail
 usage() { echo 'usage: locate.sh "<path> · ## <H2> · row \"<label>\"" | locate.sh <path> "## <H2>" [label] | locate.sh --check <path>' >&2; exit 2; }
 
@@ -24,8 +26,23 @@ lint() {
   exit $rc
 }
 
+pointers() {
+  local f="$1" root n=0 bad=0 span loc
+  [ -f "$f" ] || { echo "locate.sh: no such file: $f" >&2; exit 2; }
+  root=$(git -C "$(dirname "$f")" rev-parse --show-toplevel 2>/dev/null) || root=$(dirname "$f")
+  while IFS= read -r span; do
+    loc="${span:1:${#span}-2}"
+    [[ $loc == *'<'* ]] && continue
+    n=$((n+1))
+    if ( cd "$root" && bash "$0" "$loc" >/dev/null 2>&1 ); then echo "ok    $loc"; else echo "MISS  $loc"; bad=$((bad+1)); fi
+  done < <(grep -oE '`[^`]* · #{1,2} [^`]*`' "$f")
+  echo "pointers: $n checked, $bad missing ($f)"
+  [ $bad -eq 0 ] && exit 0 || exit 4
+}
+
 [ $# -ge 1 ] || usage
 if [ "$1" = "--check" ]; then [ $# -eq 2 ] || usage; lint "$2"; fi
+if [ "$1" = "--pointers" ]; then [ $# -eq 2 ] || usage; pointers "$2"; fi
 
 if [ $# -eq 1 ]; then   # one-string form: path · ## H2 [· row "label"]
   s="$1"
