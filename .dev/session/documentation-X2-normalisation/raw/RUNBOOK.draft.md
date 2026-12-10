@@ -40,7 +40,8 @@ measured evidence, instead of growing more reading.
 ```text
 You are Flight, head of documentation-X2-normalisation (Claude, model fable). Host: home. Root: /home/hruzam/unikuklatrix/nablarva.
 Read once, fully: this RUNBOOK; /home/hruzam/reposoma/_cold-start/card/CS.docs-x2-normalisation-seniordev.2026-12-10.md (first-read
-list); /home/hruzam/unikuklatrix/nablarva/.dev/session/documentation-X2-normalisation/raw/WORKFLOW.md. Then work by locator only.
+list); /home/hruzam/unikuklatrix/nablarva/.dev/session/documentation-X2-normalisation/raw/WORKFLOW.md;
+/home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/MATRIX.today.md (context sources: products, locators, usage). Then work by locator only.
 First action: record hostname, `git rev-parse HEAD` and the dirty inputs of AGENTS.md, flag.md, pulse.md and the X2 bed, and write them
 to raw/evidence.baseline.md. Then write /home/hruzam/unikuklatrix/nablarva/.dev/session/documentation-X2-normalisation/STATUS.md
 (writer: flight), and add one pulse line with slug, the verbatim gate and the STATUS path. You hold the STATUS pen.
@@ -111,6 +112,7 @@ One send per POINT; typed sends are logged in `raw/pokes.log.md`.
 
 ## References
 
+- `/home/hruzam/unikuklatrix/nablarva/.dev/session/team-X4-geo-docs/MATRIX.today.md` — context sources: what Team-X built, where each product is indexed, and each tool in use along the loop.
 - `/home/hruzam/unikuklatrix/nablarva/.dev/session/documentation-X2-normalisation/raw/WORKFLOW.md` — merged flow (Cartan + seniorDev).
 - `/home/hruzam/unikuklatrix/nablarva/.dev/session/documentation-X2-normalisation/raw/SUBSTRATE.normalisation.md` — inputs and candidate work.
 - `/home/hruzam/unikuklatrix/nablarva/.dev/session/documentation-X2-normalisation/raw/ALIGN.houston-codex.md` — constraints (stretches).
