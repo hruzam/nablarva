@@ -1,18 +1,20 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 04:27 UTC
+as_of: 2026-12-10 05:01 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-10 04:27 UTC
+# Last state per working group — 2026-12-10 05:01 UTC
 
 ## For Majkee first — what only he can move
 
 - [ ] **The deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd`, pushed, **not deployed** (checked: no `seatrec-glue.sh` in `~/.claude/hooks/`). `deploy.sh` replaces `~/.claude/settings.json` whole; the live file has an `autoMode` block and ia-sync's copy has none (checked: 1 and 0). Carry `autoMode` into ia-sync first, or copy the live file aside before the deploy. The newest backup is still `settings.json.bak-2026-12-08`, older than `autoMode`; a deploy on a later day writes a new one first. After the deploy: one live look that the 30-second refresh is honoured.
 - [ ] **Two policy choices of the `push-gate` build wait for you**, as its owner says (`eSharp/_bus/in.germline.2.point.md`): protected approval receipts or an initial single-commit restriction; a root-owned policy and log or, later, a native deny rule only. The audit running now chooses neither.
+- [ ] **Twelve of the sixteen beds on the router have not been touched for 20 days or more** (found by a first crawl, 2026-12-10; three are older than 60 days: `nablarva-02-pipe-qualification` 83, `muticula-01-qualify` 65). None is on a line the manager coordinates. Say whether the manager should ask their heads — or you — which are alive, and close the rest by the last phase.
+- [ ] **Two ledgers carry ten open boxes each and no holder who reports to the manager:** `preference-prediction-X.ledger.md` (2 days old), `sublime-observer-X.ledger.md` (24 days old).
 - [ ] **Retirement of the old reposoma history's custody** — your named word, when you want it. The G1 delayed proof passed its independent audit on 2026-12-09 (all counts reproduced; none of the 238 old commit ids served by GitHub). A pass permits a recommendation only; a later retirement needs a fresh proof. I released that audit although it is not a build: say if the shared auditor should not take such work.
 - [ ] **Your gavel on the provisional last phase of a session** (guides, reposoma `0a8f513`: six steps, the light harvest in a ledger's `## Carry`, `flag.md` as fallback).
 - [ ] **Is a roster listing wanted at all?** Asked 2026-12-07, never answered. Until then nobody builds `seats` or `pane-send`.
@@ -78,7 +80,7 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **supervisor-nabl** (`%59`, Codex): commits and pushes for the manager in nablarva; reliable, and it stops when the index is not clean.
 - **supervisor-sync** (`%60`, Codex): the same for `~/ia-sync`. Not used by the manager.
-- **Global auditor** (`auditor`, `%66`, Claude; 74% context): shared; released by the manager, one team at a time (decisions §27). Three audits done. **Running: audit 4 — the `push-gate` candidate** (the one push route; asked by the germline owner; released 2026-12-10 04:26 UTC, `eSharp/_bus/82.manager.point.md`; its answer goes to `eSharp/_bus/in.germline.2.auditor.return.md`). **Nothing else is released until it returns.** Expected after it: the Sublime surface's packet.
+- **Global auditor** (`auditor`, `%66`, Claude): shared, one audit at a time. **Released by a team's head or by the manager** (your word, decisions §30); whoever releases writes a row in `eSharp/audit-queue.md` first. Three audits closed. **Running: audit 4, the `push-gate` candidate** — round 1 returned *revise* (the gate's logic holds; the secret scan can be blinded); the engineer and the auditor loop one to one (§29). Round 2, the recheck of the corrections, is running since 04:54 UTC.
 - **Groupless seats' records** (the manager, the supervisors, the auditor) are the manager's to keep (decisions §27).
 - **In `~/reposoma`** any seat commits its own files through its own `delta` (decisions §28).
 - **A coder for scripts and simulations:** a separate Codex seat per case, on request; or `supervisor-nabl`.
@@ -86,8 +88,8 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 ## The manager itself
 
-- **Holds:** the board (`eSharp.board.md`), the decisions record (28 sections), the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), the germline owner's queue, the audit queue (private cache), this page.
-- **Cold-start card for a successor:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md`, committed (reposoma `e40412f`, updated after it). This page is the card's first pointer: the card says how to work, this page says where things stand.
-- **A buffer written before a compaction, 2026-12-10 04:45 UTC:** `eSharp/BUFFER.manager.2026-12-10.md` — your four questions, the manager's answers, eight things it thinks are missing, and the first three steps after the compaction.
-- **The push-gate audit loops engineer-to-auditor, one to one** (your word, decisions §29); the queue stays closed until they say it is over.
-- **Nothing undelivered** except the light harvest to Cartan. **No wake timer is armed.** One audit is out (above): its one-word pointer will arrive in this pane.
+- **Holds:** the per-group page (this), the decisions record (30 sections), the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), the audit queue (`eSharp/audit-queue.md`, tracked since 2026-12-10), the germline owner's queue, the board (its seat table waits for the new roster you announced).
+- **A hotfix on trial, by your invitation:** `eSharp/raw/crawl.sh` — read-only; lists every routed bed's STATUS age and every ledger's open boxes; pokes nobody. Its first run found the two lines at the top of this page. The manager runs it when it rewrites this page; if it does not earn its place in a week, it is deleted.
+- **Pane watching (context, stuck, waiting) is the window helper's work** (your word); the need is noted for that line's next session, not built here.
+- **Cold-start card for a successor:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md`. The next holder may be `oraculum`, working through subagents (your word). **Buffer:** `eSharp/BUFFER.manager.2026-12-10.md`.
+- **Undelivered:** the light harvest to Cartan; the notice on who may release an audit (`eSharp/_bus/86.manager.notice.md`) to the auditor — it was in the middle of the push-gate recheck at 05:03 UTC, so nothing was typed into its pane. **No wake timer is armed.**

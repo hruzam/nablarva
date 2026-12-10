@@ -749,6 +749,32 @@ one: when the engineer comes back with the build, the two loop directly, without
 round. The manager releases nothing else meanwhile and marks the queue row when it is over. For every other team §27
 stands. He also asked to have the answers written down as a buffer, because the session is to be compacted.
 
+## 30. After the compaction: who releases an audit, a status crawl as a hotfix, the next manager, a new roster
+
+Typed at the computer on 2026-12-10 (transcript stamp 2026-12-10T05:00:00.761Z), copied by script.
+
+**Majkee:**
+> 1. autocompact was released automaticly faster than I catch between runs.
+> 2. observation agent panes -> that is why hellper window is builded
+> 3. thought you can release after workflow looped or team agent stucked (forgot to reply or wainting on me instead or whatever can be, losing such run discipline) audit of ther pahse or checkboxes. eventualy have script which controll their status on specific tags like `orchestrator, manager, eSharp, audit, auditor` - not sur if not caging or overengineering, but thought, that can help you to have controll over, + some friendly reminder script reading checkboxes - ask if solved or stale against STATUS, orphans! -> same cage/overengineering question, nor have to be systematic, can be HOTFIX improvisation which can provve or not itself.
+> 4. audit can be released by team head, by you (regular also f.e. but visely not canonade fly each 5 minutes).
+> 5. crawl by supervisors?
+> 6. next you, can be theoretically `oraculum` pure bash so deleagion should be on subagents, i can ene make the windows.
+> 7. new roster will arive.
+>
+> ---
+>
+> You can use also data from buffer because I hoped that will help against autocompact memory shot.
+
+**My reading — mine, not his words.**
+1. The compaction ran before he could time it; the buffer was meant to protect against that, and may be used.
+2. Watching the seats' panes (context, stuck, waiting) is what the window helper is built for — the need goes to that line, not into a tool of the manager's.
+3. The manager may release an audit of a phase or of a team's checkboxes when a workflow has looped or a seat is stuck. A script that reads tagged status and a reminder that asks about open boxes are **invited as a hotfix, not ordered** — he himself asks whether they are a cage. Tried on the spot: `eSharp/raw/crawl.sh`, read-only, pokes nobody.
+4. **This changes §27:** an audit may be released by a team's head as well as by the manager; the manager may also release one regularly, but sparingly.
+5. "crawl by supervisors?" — a question. I read it as: could a supervisor seat run the crawl. Not decided.
+6. The next holder of this seat may be `oraculum`, working through subagents; he makes the windows himself.
+7. A new roster is coming; the board's seat table is not refreshed until it arrives.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
