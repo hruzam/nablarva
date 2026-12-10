@@ -77,6 +77,9 @@ Keep the matched candidate evidence and the live evidence separate, especially i
 
 - Matched before/after route replays per runtime (fixed prompts, host, runtime, byte method), with reads to the first safe action
   and unmeasured parts disclosed.
+- Each replay receipt also saves: route prompt, checkout, runtime/model, measurement boundary, project bytes, correctness;
+  startup bytes where observable; tokens, cost and wall time kept separately when available. This makes the receipts reusable by
+  the Freehand brief's experiment (§4) without widening X2's gate (`raw/OPINION.cartan.freehand.md`).
 - The ranked finding receipt in `raw/` with a disposition per verified finding; the Q1 assay table; the K6 reconciliation.
 - Independent verification of each landed outcome; Houston consult only where a lock or authority boundary is touched.
 
@@ -121,6 +124,8 @@ One send per POINT; typed sends are logged in `raw/pokes.log.md`.
 
 ## What this session deliberately does not do
 
+- Apply the Freehand brief's D1 (bend-card strata) or D2 (meter): a separate, later bend review. X2 only lists the A5 bend-card
+  method audit as a future finding (`raw/brief.freehand-harness-thinning.2026-12-10.md`, `raw/OPINION.cartan.freehand.md`).
 - Apply or commit AGENTS.md / flag.md changes (Majkee); open recurring automation or a lint cadence (L16.7); build new seats or tools
   beyond the doc-locate landing that germline-lead owns; edit other beds' live STATUS.
 
