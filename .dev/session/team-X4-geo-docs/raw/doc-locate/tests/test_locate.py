@@ -97,6 +97,42 @@ class Locate(unittest.TestCase):
         self.assertIn('MISS  kit.md · ## Gone · row "x"', r.stdout)
         self.assertIn("pointers: 2 checked, 1 missing", r.stdout)
 
+    def test_map_lists_files_with_their_own_labels(self):
+        m = self.dir / "m"; (m / "sub").mkdir(parents=True)
+        (m / "a.md").write_text('---\nname: a\ndescription: "Reads one pane, read only."\n---\n# Ignored H1\n')
+        (m / "sub" / "b.md").write_text("```sh\n# not a heading\n```\n# Bee guide\n")
+        (m / "c.md").write_text("plain text, no heading\n")
+        r = self.run_("--map", "m")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.splitlines(), ["a.md  Reads one pane, read only.", "c.md  (no label)", "sub/b.md  Bee guide"])
+        self.assertIn("map: 3 files, 1 without a label", r.stderr)
+        self.assertEqual(self.run_("--map", "m", "1").stdout.count("\n"), 2)   # depth 1 hides sub/
+        (m / "late.md").write_text("x\n" * 50 + "# Too late\n")
+        self.assertIn("late.md  (no label)", self.run_("--map", "m").stdout)   # label search is bounded to 40 lines
+        self.assertIn("depth 2", self.run_("--map", "m").stderr)
+
+    def test_map_stays_in_tree_and_fails_visibly(self):
+        m = self.dir / "t"; m.mkdir()
+        outside = self.dir / "outside.md"; outside.write_text("# Outside secret\n")
+        (m / "link.md").symlink_to(outside)                        # symlink: not followed, not listed
+        (m / "folder.md").mkdir()                                  # directory named *.md: not a document
+        (m / "tilde.md").write_text("~~~\n# not this\n~~~\n# Real H1\n")
+        r = self.run_("--map", "t/")                               # trailing slash keeps paths relative
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.splitlines(), ["tilde.md  Real H1"])
+        self.assertNotIn("Outside secret", r.stdout)
+        bad = self.run_("--map", "t", "99999")                     # out-of-range depth is refused, not a silent 0-file map
+        self.assertEqual(bad.returncode, 2)
+        (m / "locked.md").write_text("# L\n"); (m / "locked.md").chmod(0)
+        locked = self.run_("--map", "t")
+        (m / "locked.md").chmod(0o644)
+        self.assertEqual(locked.returncode, 5)                     # unreadable file → incomplete scan → nonzero
+        self.assertIn("cannot read", locked.stderr)
+
+    def test_tilde_fence_does_not_create_a_heading(self):
+        (self.dir / "f.md").write_text("# F\n\n## A\n\n~~~\n## not a heading\n~~~\n")
+        self.assertEqual(self.run_("f.md", "## not a heading").returncode, 3)
+
     def test_read_only(self):
         before = {p: p.read_bytes() for p in self.dir.iterdir()}
         self.run_('kit.md · ## Tools · row "doorbell"'); self.run_("--check", "dup.md")

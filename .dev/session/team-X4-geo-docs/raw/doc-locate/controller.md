@@ -1,7 +1,7 @@
 ---
 name: doc-locate
 description: "Write documents a reader can enter by passage; resolve or lint a path · ## H2 · row locator before sending a reader there."
-stamp: 13f19fe7
+stamp: 593ef958
 ---
 
 # doc-locate — point at the passage, not the file
@@ -21,6 +21,8 @@ point into.
 - **Pointers:** write each as ONE backticked span so `--pointers` can find it; name the passage where the reader sees it before opening the file:
   `<path> · ## <exact H2> · row "<label>"` (the row part only for lists). A line range may follow as a hint and never
   replaces the label. Pin a commit only for durable citations.
+- **Labels (GEO):** every file another seat may enter says what it is for in one line: frontmatter `description:`, else a
+  telling H1. `--map` shows the labels and flags files without one.
 - **Instruction files:** one instruction source per scope (a repo root, or a scoped folder such as `zsh/` or `codex/`).
   A `CLAUDE.md` beside an `AGENTS.md` holds only `@AGENTS.md`; no duplicate vendor copies at the same scope.
 
@@ -30,11 +32,13 @@ point into.
 bash ~/.germline/programs/doc-locate/scripts/locate.sh 'docs/team-kit.md · ## Scripts and tools · row "shell and agent configuration deployment"'
 bash ~/.germline/programs/doc-locate/scripts/locate.sh --check <file>    # duplicate H2s or row labels
 bash ~/.germline/programs/doc-locate/scripts/locate.sh --pointers <file> # every locator written in <file> resolves (run after writing)
+bash ~/.germline/programs/doc-locate/scripts/locate.sh --map <dir> [depth]  # thin tree: `path  label` from each file's own description or H1
 ```
 
 **Authority: read only.** It prints text from the named file; it never edits.
 
-**Stops.** 2 usage · 3 anchor or row missing or not unique (nothing printed) · 4 lint or pointer problems. 0 means found or clean.
+**Stops.** 2 usage · 3 anchor or row missing or not unique (nothing printed) · 4 lint or pointer problems ·
+5 map scan incomplete (find or read error). 0 means found or clean. Code blocks fenced with ``` or ~~~ are skipped in every mode.
 
 **Return.** The passage (the H2 section, or the one row up to the next item, heading or blank line), or the lint report.
 
