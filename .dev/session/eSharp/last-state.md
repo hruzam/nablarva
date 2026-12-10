@@ -88,4 +88,6 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 
 - **Holds:** the board (`eSharp.board.md`), the decisions record (28 sections), the bus (`eSharp/_bus/`; how to report: `eSharp/README.md`), the germline owner's queue, the audit queue (private cache), this page.
 - **Cold-start card for a successor:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md`, committed (reposoma `e40412f`, updated after it). This page is the card's first pointer: the card says how to work, this page says where things stand.
+- **A buffer written before a compaction, 2026-12-10 04:45 UTC:** `eSharp/BUFFER.manager.2026-12-10.md` — your four questions, the manager's answers, eight things it thinks are missing, and the first three steps after the compaction.
+- **The push-gate audit loops engineer-to-auditor, one to one** (your word, decisions §29); the queue stays closed until they say it is over.
 - **Nothing undelivered** except the light harvest to Cartan. **No wake timer is armed.** One audit is out (above): its one-word pointer will arrive in this pane.

@@ -736,6 +736,19 @@ nablarva and ia-sync a Claude seat still hands its commit to the supervisor of t
 that it sat uncommitted were wrong: I had never looked, because I ran no Git in reposoma. Nothing was staged, committed or pushed.
 **Told:** the head of X2, for its card of today (`eSharp/_bus/63.manager.notice.md`).
 
+## 29. Four questions before a compaction; the push-gate audit runs engineer-to-auditor
+
+Typed at the computer on 2026-12-10 (transcript stamp 2026-12-10T04:43:31.230Z); his words stand whole in `eSharp/BUFFER.manager.2026-12-10.md`,
+copied there by script, with the manager's answers. The one ruling in them:
+
+**Majkee:**
+> AUDIT - Yes when germline engineer back with build (safety gate for git), germline engineer runs with auditor one.
+
+**My reading — mine, not his words.** For the `push-gate` build the germline engineer and the shared auditor work one to
+one: when the engineer comes back with the build, the two loop directly, without a new release from the manager for each
+round. The manager releases nothing else meanwhile and marks the queue row when it is over. For every other team §27
+stands. He also asked to have the answers written down as a buffer, because the session is to be compacted.
+
 ## Not decided here
 
 - The sandbox release (sheet 2, A3): worded, not given. The place is settled — his server `tmux -L sandbox-server`, one session for each group (sections 12 and 13). The lead of group 1 asks for it at its read-back.
