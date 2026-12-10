@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -145,7 +145,7 @@ Locators:
 | ✓ | Point | His idea | My answer | His word |
 |---|---|---|---|---|
 | [~] | **5.1 The outside page** — where the brain's results stand, so that he does not hunt for them in a terminal that scrolls | A routine for "which output, the final output, should go outside and … how often and when"; a later event — an audit, a second team, a subtask returned — can change the last output. "markdown per team or one … big markdown with … three, four, five … places and special tags" | Both of his forms, one under the other. Each team has its own small file. The brain never rewrites it: it adds a dated entry at the end — what it concluded, what that rests on, and whether an audit is still out. A script builds the one page from the newest entry of each team, with the latest changes on top and each entry's age. The pane gets one pointer line. An entry is written when a team's conclusion changes, not at every turn. This bends what I said by voice ("replaces it whole"): add, do not replace — the older result stays underneath, two results that land close together cannot overwrite each other, and adding a file or a line is a write every build of the seat has. | |
-| [~] | **5.2 The queue** — a head's poke or relay to the brain "can be done by many voices … in a short time" | "there are some constraints about this" | Every request is a file in one inbox. One ring covers many letters: the watch holds back a second ring while the first is undelivered or not yet receipted. At a wake the brain empties the inbox, oldest first, a stopped gate or a blocked team ahead of the rest. Each answer goes by file to the path the head named; then the team's entry on the page, if its conclusion changed. | |
+| [x] | **5.2 The queue** — a head's poke or relay to the brain "can be done by many voices … in a short time" | His form of it: no direct poke. A head writes "just the E sharp bass file" and waits; "the automatic script will … poke … the E sharp"; what is unanswered "it's waiting in the queue until be answered by E sharp". His question before it: how does the brain tell a team "now I am free, you can continue"? | It does not announce that it is free: each request gets its own answer. A head writes its request as a file into eSharp's bus and types into nobody's pane. The watch rings eSharp; one ring covers many letters. eSharp empties the queue oldest first, a stopped gate or a blocked team ahead of the rest, and writes each answer as a file at the path the head named. A head does not sit idle meanwhile: it parks the blocked piece and goes on with the rest (the guard card). One exception: what is urgent or damaging goes straight to him, not into the queue. | "Yes" — to this as his word on the point, with one condition for the whole: "it should be … CLI first, or … better to say, imagine you are on the E sharp place. If you … are aligned with the idea, then we can write it down." (voice, 2026-12-11 00:06) |
 | [ ] | **5.3** What a head owes, and what it is owed | | at the walk | |
 | [ ] | **5.4** Recovery, both ways: a silent team; a silent brain | | at the walk | |
 | [ ] | **5.5** The other small tools and the order of building | | at the walk | |
@@ -154,6 +154,28 @@ Neighbours of 5.1:
 
 - The proposal already says a reply in the chat is "the change and the pointer", and the page is the place: `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## Majkee and the manager — files, not chat`. New in his idea: a place per team, and a result that an audit or another team has overtaken.
 - Reading a CLI's raw last output as markdown is the job of his own transcript view, for both vendors — the bed `.dev/session/termbrana-M0-markdown-test/`, which by the goal plan waits for him to close its test views and send one follow-up: `.dev/session/architecture-X2-goal-plan/GOAL.plan.md · ## 0 · Clear the router first — words only, no work`. The page holds conclusions only; it is not a second transcript reader.
+
+### From the seat — his test: "imagine you are on the E sharp place"
+
+Aligned. Sitting in that seat as a CLI, this is what I would need, and what I would refuse to carry:
+
+- **One entry point.** Every wake brings the same act: one listing, no longer than a screen — what is unanswered, oldest first, a stopped gate or a blocked team on top; the lines in a STATUS that name me; the stated times that passed; the tail of the status log. I read that and I write files. Nothing else is my routine.
+- **The ring carries no content.** One line that says: read the listing, with its absolute path. A cleared or compacted seat can act on that line alone.
+- **"Answered" is a fact a script can see.** A request is open until an answer file stands at the path its head named. So I keep no receipts and write no times; the script keeps the books from the files and their times: arrived, shown, answered, parked, overdue. The bus rule already pairs a question and its answer by name.
+- **A parked answer is still an answer.** When a request waits on him, I answer the head "parked — waits for his word" and the script keeps it on the one list until a later answer closes it. No table kept by hand.
+- **The same in the other direction.** My answer is a file; the head's own watch rings the head. Then no seat types into another seat's pane at all — the most error-prone ritual in the manager's card goes away, and the rule "arm only your own pane" holds everywhere.
+- **I am watched by the same watch.** When I park something, I state my own next time; if it passes, my second is rung, or I show as unknown on his page.
+- What I would refuse: a syntax I must remember in my own output; several places to look; timers to arm by hand; stamps written from memory; a long page to rewrite.
+
+Two holes seen from the seat:
+
+- **The urgent path has no channel.** "Goes straight to him" needs a way to reach him away from the terminal. None is named in the kit or in the three tool pages; his deferred goal G10 says a notification is a separate output channel that he would have to name. His to name.
+- **My own context.** Each wake costs some. The listing should show how much I have left, once seat records are bound, so that I write my buffer and put one line under his hands before I run dry — only he can clear a seat.
+
+Locators:
+- `.dev/session/eSharp/README.md · ## How to report to the manager — the bus rule (2026-12-08)` (the names of a question and its answer; the kinds, of which a notice owes no return)
+- `.dev/session/relay-X0-carryover/goals/G10.friendly-reminder.md · # G10 — a vendor-neutral "friendly reminder" when a seat is asleep` (the output channel is his to name)
+- `.dev/session/eSharp/BUFFER.manager.2026-12-10.md · ## What I think is missing — asked of myself as eSharp, today` (nobody watches the seats' context)
 
 ### Tools needed
 
@@ -191,6 +213,11 @@ Neighbours of 5.1:
 7. Rings join: while one ring is undelivered or not receipted, no second ring is armed (point 5.2).
 8. The page: built from the newest entry of each team's file, the latest changes on top, each with its age; built by the watch or on demand, never by a seat (point 5.1). Whether an entry is a line added to one file or a new small file is the coder's choice.
 9. A net, if wanted later, and not checked here: at the end of a turn the Claude harness hands a hook the text of the final reply, so a script could keep every last output without any habit. From a public issue report and a third-party schema page, searched 2026-12-10; to be checked on the installed version. Claude only — the Codex side would need its own.
+10. The listing: one command, one screen, the seat's only entry point; the ring names it and nothing else (from the seat).
+11. The books: arrived, shown, answered, parked, overdue — all derived from files and their times; a request is open until its answer file exists at the named path; a notice owes no answer.
+12. Both directions: the same tool run on a head's own bus rings the head when its answer lands. For a Codex head the native queue is the door; a timer calling it is a candidate until witnessed (the reminder spec).
+13. The seat's own context in the listing, once seat records are bound (the window line's work).
+14. The urgent channel: not defined. His to name.
 
 ## 6 · Release — the workflow file, his answers as a decision file, a short briefing for the teams
 
@@ -226,3 +253,9 @@ Spoken, between 23:42 and 23:52 — the same way:
 - "we have … one output before … arrive … the audit or the second … team which can be aligned or some … subtask which is sent to do another one … executioner … which can change the … logic of … last output."
 - "I thought that can be … markdown per team or one … big markdown with … three, four, five … places and special tags when can be injected … the last output to the … exact … team matter." · "But this is only the idea. It can it can be again challenged."
 - 23:52 — "depending if the chapter 4 is closed, and I, as much as I understand is, so yes, we can … take … the chapter 5."
+
+Spoken, between 23:52 and 00:06 on 2026-12-11 — the same way; "E sharp" is eSharp and "bass" is bus:
+
+- "The second part, point two, … many voices. … how you … be able to … say the team now I am free, you can continue."
+- "there would be better instead to direct poke. to write just the E sharp bass file" · "and wait … after the automatic script will … poke … the E sharp and when is … some unresolved unanswered it's waiting in the queue until be answered by E sharp"
+- 00:06 — "Yes, if … look, the whole process … which we are doing now, it should be … CLI first, or … better to say, imagine you are on the E sharp place." · "If you if you are aligned with the idea, then we can write it down."
