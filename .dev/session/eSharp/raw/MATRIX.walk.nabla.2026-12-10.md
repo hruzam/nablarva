@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -144,11 +144,27 @@ Locators:
 
 | ✓ | Point | His idea | My answer | His word |
 |---|---|---|---|---|
-| [~] | **5.1 The outside page** — where the brain's results stand, so that he does not hunt for them in a terminal that scrolls | A routine for "which output, the final output, should go outside and … how often and when"; a later event — an audit, a second team, a subtask returned — can change the last output. "markdown per team or one … big markdown with … three, four, five … places and special tags" | Both of his forms, one under the other. Each team has its own small file. The brain never rewrites it: it adds a dated entry at the end — what it concluded, what that rests on, and whether an audit is still out. A script builds the one page from the newest entry of each team, with the latest changes on top and each entry's age. The pane gets one pointer line. An entry is written when a team's conclusion changes, not at every turn. This bends what I said by voice ("replaces it whole"): add, do not replace — the older result stays underneath, two results that land close together cannot overwrite each other, and adding a file or a line is a write every build of the seat has. | |
+| [x] | **5.1 The outside page** — where eSharp's results stand, so that he does not hunt for them in a terminal that scrolls | A routine for "which output, the final output, should go outside and … how often and when"; a later event — an audit, a second team, a subtask returned — can change the last output. Then, in the walk: a script with two flags, one for a completely new entry and one to add to the entry that stands; a registry that says which areas exist; a format less fragile than tags in markdown; a debug mode to see what his registry turns into. | The agreed form stands in the list under this table: a script with two verbs that eSharp only calls; entries kept as one JSON object per line, written by the script alone; the markdown page rendered from them for his reading and never parsed; a registry of areas in TOML, his to edit; a check and a preview. | "Okay, agree." (voice, 2026-12-11 00:17) — to the entries as JSON lines written by the script and the registry in TOML written by him; before it "Yes" to the two verbs. Then, 00:18: "can you add to the script? … some debug mode". |
 | [x] | **5.2 The queue** — a head's poke or relay to the brain "can be done by many voices … in a short time" | His form of it: no direct poke. A head writes "just the E sharp bass file" and waits; "the automatic script will … poke … the E sharp"; what is unanswered "it's waiting in the queue until be answered by E sharp". His question before it: how does the brain tell a team "now I am free, you can continue"? | It does not announce that it is free: each request gets its own answer. A head writes its request as a file into eSharp's bus and types into nobody's pane. The watch rings eSharp; one ring covers many letters. eSharp empties the queue oldest first, a stopped gate or a blocked team ahead of the rest, and writes each answer as a file at the path the head named. A head does not sit idle meanwhile: it parks the blocked piece and goes on with the rest (the guard card). One exception: what is urgent or damaging goes straight to him, not into the queue. | "Yes" — to this as his word on the point, with one condition for the whole: "it should be … CLI first, or … better to say, imagine you are on the E sharp place. If you … are aligned with the idea, then we can write it down." (voice, 2026-12-11 00:06) |
 | [ ] | **5.3** What a head owes, and what it is owed | | at the walk | |
 | [ ] | **5.4** Recovery, both ways: a silent team; a silent brain | | at the walk | |
 | [ ] | **5.5** The other small tools and the order of building | | at the walk | |
+
+5.1 as agreed — whose is whose:
+
+- **Two verbs** (his). *new*: a completely new entry for an area; the script writes the frame and the time. *add*: lines joined to the entry that stands. eSharp calls the script with the text and never opens the file — which answers his question whether a small change of opinion could be written without rereading the file.
+- Mine, not vetoed: *add* puts its own time on the lines it joins; past about ten lines the script asks for a new entry; an entry is short and whole by itself, not a difference against the last one.
+- **JSON lines, written by the script alone** (his question whether JSON "can be better"; agreed). One entry per line, so a damaged line costs that entry and not the file. It is also the format the services card names for streams. The markdown page is only what the script renders for him. No tags stand in any text.
+- His question on YAML or TOML: YAML kicked — its indentation carries meaning and it guesses types. TOML taken for the one file a person edits by hand (agreed).
+- **A registry of areas** (his): "one … area for each team", and more "for the auditor or some … side … semi team, like … somebody who is writing the guide". The script refuses a name it does not know, so a typing slip cannot open a new area.
+- **He sets the boundaries of each team in the registry** (his, 00:18). So I withdraw my bend by voice that team names come from the router. The router lists open sessions only: the window helper has none today and would be refused. The ledgers miss lines as well. The registry is the one list, and it is his. What the bend was for — two lists that do not drift apart — the check gives instead.
+- **A debug mode** (his, 00:18): after he edits the registry he can "generate plain file" and see whether it came out "by good shape". As two more verbs. *check* reads the registry, says what is wrong in it, and lists every routed bed and every ledger with the area it falls into, or none. *preview* renders every area to a plain file, the empty ones too, and never touches the live page. Mine: *new* and *add* take a dry run as well; the colours already count a dry run of anything as free.
+- A note for the brief, not a bend: his own registries are JSON — the folder `~/ia-sync/zsh/registries/` and `registry.json` at this repo's root; TOML stands in his repos only where a vendor or a toolchain asks for it. TOML for this registry is his word; the coder checks that it does not split a convention unseen. The standard-library reader needs Python 3.11 or newer.
+- A seam: in the services card an area is a namespace of the store service, and a service is born on its second caller (its section 3, rule 1, and section 4.2). So this is one single-purpose script now.
+
+Locators:
+- `~/ia-sync/protocole/colors/PROTOCOLE.md · ## The colors` (green: a dry run of anything)
+- `.dev/session/architecture-X2-goal-plan/raw/card.services.nabla.2026-11-28.md` (sections 3 and 4.2)
 
 Neighbours of 5.1:
 
@@ -182,6 +198,7 @@ Locators:
 | ✓ | Tool | What it does | New code | Who builds | His word |
 |---|---|---|---|---|---|
 | [~] | **The watch for eSharp, one run per bed.** No name yet: the naming law asks for a sweep before a name lands. | Started once for each routed bed, each run with its own bed path and its own state file. It watches that bed's `_bus/` and `STATUS.md`. It appends the line to the status log. It rings the brain's own pane on three things only: a new line in a STATUS that names the orchestrator, a new file in the brain's bus, a stated time that passed without its result on file. | Three small parts beside the doorbell and the wake timer that exist: the check for the naming line with a memory of what it already rang for; the status-log line; the clock on the stated time. | A coder, on a brief. Not the brain. | The need is his: "so you can add to the metrics that we need … this kind of tool" (voice, 23:42; "metrics" is the matrix). The brief, a live run and the build are not released. |
+| [~] | **The script for the outside page.** No name yet. | Verbs: new, add, check, preview; a dry run for the first two. It alone writes the entries, one JSON object per line, and renders the markdown page from the newest entry of each area. It reads the registry of areas and refuses a name that is not in it. | All of it is new, and small. | A coder, on a brief. Not the brain. | The form is his word (voice, 2026-12-11 00:17 and 00:18). The brief and the build are not released. |
 
 **Where it was touched before** — his question at the close: "it can be mentioned in … the first files … but maybe not. There can be only the … line in the ruling". Both. The ruling holds his own line; the first files touch it in three places; none of them joins the three parts or rings the brain. The decision of this walk does.
 
@@ -218,6 +235,11 @@ Locators:
 12. Both directions: the same tool run on a head's own bus rings the head when its answer lands. For a Codex head the native queue is the door; a timer calling it is a candidate until witnessed (the reminder spec).
 13. The seat's own context in the listing, once seat records are bound (the window line's work).
 14. The urgent channel: not defined. His to name.
+15. The page script — an entry's fields: the area, the time (the script's), the text; what it rests on and whether an audit is still out, as flags or as lines of the text.
+16. The page script — who may call it: eSharp alone to start. A second caller, such as the auditor writing into its own area, only on his word.
+17. The page script — where the entries and the rendered page live, and whether the page is tracked in Git, so that it travels by a push to where he reads it.
+18. The registry — for each area a name, a title and its boundary: which lines or beds belong to it. A sketch and not a format: an area "window" that holds the line session-window; an area "auditor" that holds no line at all.
+19. The page script — the number of lines at which add asks for a new entry: a number to tune.
 
 ## 6 · Release — the workflow file, his answers as a decision file, a short briefing for the teams
 
@@ -259,3 +281,12 @@ Spoken, between 23:52 and 00:06 on 2026-12-11 — the same way; "E sharp" is eSh
 - "The second part, point two, … many voices. … how you … be able to … say the team now I am free, you can continue."
 - "there would be better instead to direct poke. to write just the E sharp bass file" · "and wait … after the automatic script will … poke … the E sharp and when is … some unresolved unanswered it's waiting in the queue until be answered by E sharp"
 - 00:06 — "Yes, if … look, the whole process … which we are doing now, it should be … CLI first, or … better to say, imagine you are on the E sharp place." · "If you if you are aligned with the idea, then we can write it down."
+
+Spoken, between 00:06 and 00:18 on 2026-12-11 — the same way; "wall field" is whole field, "the text for the script" is the tags for the script, and "the ducks" I read as the tags — his to correct:
+
+- "when … the E sharp is just only … changing a little bit opinion, isn't it better to rewrite the part of the text between the selected text so even E sharp … don't have to reread the file each time?"
+- "we can have … the script with … two flags. One is … completely new one, so script is automatically written in the proper tags," · "the second flag is … add so … instead of … writing the wall field in the file, it will be … in the space in the lines between end tag … and … already existing … text."
+- "Yes, but then we have to define what the tags can be have. because the script is very deterministic. So there can be a lot of parse problems. … maybe the JSON … this time can be better." · "the text for the script can have been in … some specific … registry. which will say which tags are … offered for each … team stream or problematic. So we can have … one … area for each team, and … additional for the auditor or some … side … semi team, like … somebody who is writing the guide."
+- "some … less fragile by syntax … file like an … YAML or TOML, instead of JSON"
+- 00:17 — "Okay, agree."
+- 00:18 — "Please, can you add to the script? … some some lines. … I need to have … some debug mode for example, when I set … the … boundaries for each team, to the registry, then … can … I … generate plain file to see … if … the ducks … were translated to the file … by … good shape"
