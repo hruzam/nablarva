@@ -449,12 +449,14 @@ def resolve_out(explicit, start=None, bed=False):
 
 
 def write(dirpath, name, text):
-    os.makedirs(dirpath, mode=0o700, exist_ok=True)
     path = os.path.join(dirpath, name)
     try:
+        os.makedirs(dirpath, mode=0o700, exist_ok=True)
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600)
     except FileExistsError:
         raise SystemExit("refusing to overwrite or follow an existing entry: %s" % path)
+    except OSError as e:
+        raise SystemExit("cannot write %s: %s" % (path, e.strerror))
     with os.fdopen(fd, "w") as f:
         f.write(text)
     return path

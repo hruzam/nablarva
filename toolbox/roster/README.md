@@ -18,8 +18,8 @@ roster check PLAN.md         # dry run: commands + the tree it will make (+ = ne
 roster apply PLAN.md         # [i/N] ok|FAIL live, then the live tree and a receipt
 ```
 
-Until it is deployed to the terminal (`ia-sync`; route with claude-seniorDev), run it by path:
-`~/unikuklatrix/nablarva/toolbox/roster/roster`.
+Deployed as the zsh function `roster` on home, office and monitor (ia-sync `zsh/ai/temple-roster.zsh`, `f5b510f`; Alt-k
+palette). Without it, run by path: `~/unikuklatrix/nablarva/toolbox/roster/roster`.
 
 By default everything it writes stays private, under `~/.cache/nablarva/` (checklists, plans, receipts). It writes
 elsewhere only where you send it:

@@ -35,7 +35,7 @@ server default                      # the normal server (default if omitted)
     window kill @124                # by @id or by name
     view supervisorCli as view-supervisor-cli   # attach THIS terminal to that window (last step only)
 
-server new lab                      # tmux -L lab: test or lab use, never seats
+server new lab                      # socket /tmp/tmux-<uid>/lab: test or lab use, never seats
   session new work                  # no name → s-<UTC time>
     window new 2
 ```
@@ -102,7 +102,7 @@ its own view at attach, so it goes when its terminal goes. Old leftovers can be 
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover toolbox/tmux-plan/tests   # from the repo root
 ```
 
-20 tests: parsing (fenced blocks, names, order, bounds) and live runs against private tmux servers in a temporary
+22 tests: parsing (fenced blocks, names, order, bounds) and live runs against private tmux servers in a temporary
 socket folder. The live runs cover create with fallbacks, rename and kill, target validation, started-seat
 protection with and without `--force`, the unreadable guard, the explicit shell, grouped-alias identity, the
 last-window refusal, the trees, stop-on-failure with not-attempted steps, and a receipt that survives Ctrl-C.

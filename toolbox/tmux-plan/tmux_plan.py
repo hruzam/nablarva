@@ -314,7 +314,7 @@ def build(steps, tm, force=False):
             if tm.alive(srv) or os.path.exists(tm.sock(srv)):
                 raise PlanError("line %d: server %r already exists" % (n, srv))
             m.new_servers.add(srv)
-            warns.append("line %d: new server %r is for test or lab use; seats do not live on a -L server" % (n, srv))
+            warns.append("line %d: new server %r is for test or lab use; seats do not live on a separate test server" % (n, srv))
             continue
         model = m.server(srv, n)
         sname = renamed.get((srv, st["session"]), st["session"])
@@ -381,8 +381,9 @@ def build(steps, tm, force=False):
                 raise PlanError("line %d: cannot read the panes of window %s (%s); refusing to change it"
                                 % (n, wid, win["name"]))
             if clis and not force:
-                raise PlanError("line %d: window %s (%s) runs %s; a started seat keeps its name and is not killed "
-                                "(use --force if you mean it)" % (n, wid, win["name"], "/".join(sorted(clis))))
+                what = "keeps its name" if st["op"] == "window-rename" else "is not killed"
+                raise PlanError("line %d: window %s (%s) runs %s; a started seat %s "
+                                "(use --force if you mean it)" % (n, wid, win["name"], "/".join(sorted(clis)), what))
             if clis:
                 warns.append("line %d: --force on window %s (%s), which runs %s" % (n, wid, win["name"], "/".join(sorted(clis))))
 
