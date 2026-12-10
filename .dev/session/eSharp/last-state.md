@@ -1,28 +1,38 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 05:28 UTC
+as_of: 2026-12-10 05:31 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 ---
 
-# Last state per working group — 2026-12-10 05:28 UTC
+# Last state per working group — 2026-12-10 05:31 UTC
 
 ## For Majkee first — what only he can move
 
-- [ ] **The workflow proposal you asked for** — `eSharp/proposal.workflow.manager.2026-12-10.md`, draft 2, challenged once by the `memory` seat (verdict: revise; all five findings taken). Three choices on its top are yours: split the seat into a coordinator and an oraculum; reserve pairs; a trial cap of three building teams.
-- [ ] **The deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd`, pushed, **not deployed** (checked: no `seatrec-glue.sh` in `~/.claude/hooks/`). `deploy.sh` replaces `~/.claude/settings.json` whole; the live file has an `autoMode` block and ia-sync's copy has none (checked: 1 and 0). Carry `autoMode` into ia-sync first, or copy the live file aside before the deploy. The newest backup is still `settings.json.bak-2026-12-08`, older than `autoMode`; a deploy on a later day writes a new one first. After the deploy: one live look that the 30-second refresh is honoured.
-- [ ] **Two policy choices of the `push-gate` build wait for you**, as its owner says (`eSharp/_bus/in.germline.2.point.md`): protected approval receipts or an initial single-commit restriction; a root-owned policy and log or, later, a native deny rule only. The audit running now chooses neither.
-- [ ] **Twelve of the sixteen beds on the router have not been touched for 20 days or more** (found by a first crawl, 2026-12-10; three are older than 60 days: `nablarva-02-pipe-qualification` 83, `muticula-01-qualify` 65). None is on a line the manager coordinates. Say whether the manager should ask their heads — or you — which are alive, and close the rest by the last phase.
-- [ ] **Two ledgers carry ten open boxes each and no holder who reports to the manager:** `preference-prediction-X.ledger.md` (2 days old), `sublime-observer-X.ledger.md` (24 days old).
-- [ ] **Retirement of the old reposoma history's custody** — your named word, when you want it. The G1 delayed proof passed its independent audit on 2026-12-09 (all counts reproduced; none of the 238 old commit ids served by GitHub). A pass permits a recommendation only; a later retirement needs a fresh proof. I released that audit although it is not a build: say if the shared auditor should not take such work.
-- [ ] **Your gavel on the provisional last phase of a session** (guides, reposoma `0a8f513`: six steps, the light harvest in a ledger's `## Carry`, `flag.md` as fallback).
-- [ ] **Is a roster listing wanted at all?** Asked 2026-12-07, never answered. Until then nobody builds `seats` or `pane-send`.
-- [ ] **The side-quest of 2026-11-26** — eight points for your word (`eSharp/side-quest.2026-11-26.md`, section 10) — was never answered. Half are overtaken by the roster chapter and the bus rule; nobody has said which.
-- [ ] **Two live beds still order an agol pass at their end**, on no line the manager coordinates: nablarva `termpanum-X1-source-qualification` (RUNBOOK line 260), ia-sync `incarnations-00-mechanism` (line 128).
-- [ ] nablarva `AGENTS.md` still says session folders "die with the task" and "before prune" — your file; the no-pruning word supersedes both.
-- [ ] Whether the gaveled row "project conventions" in Houston's map also gets a line in `flag.md`.
+**This section is the whole of what the manager has for you.** Nothing for you exists only in the chat. Twelve items, in three groups.
+
+### A. Blocks work until you act — three
+
+- [ ] **A1 · Deploy the seat-status glue** (ia-sync `d9fb725` + `4ef69cd`; not deployed). Before it: your `autoMode` block is in the live `~/.claude/settings.json` and not in ia-sync's copy, and `deploy.sh` replaces the file whole — carry it into ia-sync, or copy the live file aside. After it: one live look that the 30-second refresh is honoured. *Blocks:* the window team's next session.
+- [ ] **A2 · Two policy choices in the `push-gate` build** (its source passed the audit on 2026-12-10; nothing is installed): (a) protected approval receipts, or a first version limited to a single commit; (b) a root-owned policy and log, or later only a native deny rule. Source: `eSharp/_bus/in.germline.2.point.md`. *Blocks:* activation of the one push route.
+- [ ] **A3 · The workflow proposal** — `eSharp/proposal.workflow.manager.2026-12-10.md`, three choices on its top: split this seat into a coordinator and an oraculum · reserve pairs (one or two) · a trial cap of three building teams. *Blocks:* how the next manager is briefed and how the new roster reports.
+
+### B. Your word, when you want — five
+
+- [ ] **B1 · Stale beds.** Twelve of sixteen beds on the router are untouched for 20 days or more (oldest: `nablarva-02-pipe-qualification` 83 days, `muticula-01-qualify` 65). Two ledgers carry ten open boxes each with no holder reporting to me (`preference-prediction-X`, `sublime-observer-X`). Say "ask them" and I ask their heads which are alive.
+- [ ] **B2 · Retire the custody of reposoma's old history.** The proof passed its independent audit (2026-12-09). A pass is a recommendation only; a later retirement needs a fresh proof.
+- [ ] **B3 · Gavel the provisional last phase of a session** (guides, reposoma `0a8f513`).
+- [ ] **B4 · Is a roster listing wanted at all?** Until you say so nobody builds `seats` or `pane-send`. The new roster you announced may answer it.
+- [ ] **B5 · May the shared auditor take work that is not a build?** I released one such audit (the reposoma proof).
+
+### C. Loose ends — four; a yes or "drop" each
+
+- [ ] **C1 ·** The side-quest of 2026-11-26: eight points never answered (`eSharp/side-quest.2026-11-26.md`, section 10). I think most are overtaken; "drop" closes it.
+- [ ] **C2 ·** Two beds still order an agol pass at closure: nablarva `termpanum-X1-source-qualification`, ia-sync `incarnations-00-mechanism`.
+- [ ] **C3 ·** nablarva `AGENTS.md` still says session folders "die with the task" and "before prune" — your file.
+- [ ] **C4 ·** Whether the row "project conventions" in Houston's map also gets a line in `flag.md`.
 
 ## 1. Window helper — group 1 · pair in tmux session `seswin`: lead `%80` (Claude) · audit `%81` (Codex)
 
@@ -93,4 +103,4 @@ copy: each version is appended, dated, to Majkee's scratchpad (append only; the 
 - **A hotfix on trial, by your invitation:** `eSharp/raw/crawl.sh` — read-only; lists every routed bed's STATUS age and every ledger's open boxes; pokes nobody. Its first run found the two lines at the top of this page. The manager runs it when it rewrites this page; if it does not earn its place in a week, it is deleted.
 - **Pane watching (context, stuck, waiting) is the window helper's work** (your word); the need is noted for that line's next session, not built here.
 - **Cold-start card for a successor:** `~/reposoma/_cold-start/card/CS.eSharp-manager.2026-12-10.md`. The next holder may be `oraculum`, working through subagents (your word). **Buffer:** `eSharp/BUFFER.manager.2026-12-10.md`.
-- **Undelivered:** the light harvest to Cartan; the notice on who may release an audit (`eSharp/_bus/86.manager.notice.md`) to the auditor — it was in the middle of the push-gate recheck at 05:03 UTC, so nothing was typed into its pane. **No wake timer is armed.**
+- **Undelivered:** the light harvest to Cartan. The notice on who may release an audit reached the auditor at 05:28 UTC.
