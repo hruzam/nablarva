@@ -21,9 +21,9 @@ lint() {
   local f="$1" rc=0
   [ -f "$f" ] || { echo "locate.sh: no such file: $f" >&2; exit 2; }
   local dup
-  dup=$(awk '/^(```|~~~)/{c=!c} !c && /^## /' "$f" | sort | uniq -d)
+  dup=$(awk '/^(```|~~~)/{m=substr($0,1,3); if(!c){c=1; fm=m} else if(m==fm){c=0}} !c && /^## /' "$f" | sort | uniq -d)
   [ -n "$dup" ] && { printf 'duplicate H2: %s\n' "$dup"; rc=4; }
-  dup=$(awk '/^(```|~~~)/{c=!c; next} c{next} /^(# |## )/{h=$0; next}
+  dup=$(awk '/^(```|~~~)/{m=substr($0,1,3); if(!c){c=1; fm=m} else if(m==fm){c=0}; next} c{next} /^(# |## )/{h=$0; next}
              match($0,/^- \*\*[^*]+\*\*/){print h " :: " substr($0,5,RLENGTH-6)}' "$f" | sort | uniq -d)
   [ -n "$dup" ] && { printf 'duplicate row label in %s\n' "$dup"; rc=4; }
   [ $rc -eq 0 ] && echo "clean: $f"
@@ -55,7 +55,7 @@ map() {
     [ -n "$f" ] || continue
     if ! head -n 40 -- "$f" >/dev/null 2>&1; then echo "locate.sh: map: cannot read $f" >&2; bad=$((bad+1)); continue; fi
     label=$(head -n 40 -- "$f" | awk 'NR==1 && /^---$/ {fm=1; next} fm && /^---$/ {exit} fm && /^description:/ {sub(/^description:[ ]*/,""); gsub(/^"|"$/,""); print; exit}')
-    [ -n "$label" ] || label=$(head -n 40 -- "$f" | awk '/^(```|~~~)/{c=!c; next} !c && /^# /{sub(/^# /,""); print; exit}')   # labels: first 40 lines only
+    [ -n "$label" ] || label=$(head -n 40 -- "$f" | awk '/^(```|~~~)/{m=substr($0,1,3); if(!c){c=1; fm=m} else if(m==fm){c=0}; next} !c && /^# /{sub(/^# /,""); print; exit}')   # labels: first 40 lines only
     [ -n "$label" ] || { label="(no label)"; weak=$((weak+1)); }
     printf '%s  %s\n' "${f#"$dir"/}" "$label"; n=$((n+1))
   done < <(printf '%s\n' "$list" | LC_ALL=C sort)
@@ -86,13 +86,13 @@ file="${file/#\~/$HOME}"
 [[ $h2 == '## '* || $h2 == '# '* ]] || usage     # an H2 section, or the H1 introduction (navigation.md)
 [ -f "$file" ] || { echo "locate.sh: no such file: $file" >&2; exit 3; }
 
-n=$(awk '/^(```|~~~)/{c=!c} !c' "$file" | grep -c -x -F -- "$h2")
+n=$(awk '/^(```|~~~)/{m=substr($0,1,3); if(!c){c=1; fm=m} else if(m==fm){c=0}} !c' "$file" | grep -c -x -F -- "$h2")
 [ "$n" = 1 ] || { echo "locate.sh: anchor '$h2' found $n times in $file; nothing printed" >&2; exit 3; }
 
-section=$(awk -v h="$h2" '/^(```|~~~)/{c=!c} !c && $0==h {f=1; print; next} f && !c && /^(# |## )/ {exit} f' "$file")   # H1 runs to the first H2
+section=$(awk -v h="$h2" '/^(```|~~~)/{m=substr($0,1,3); if(!c){c=1; fm=m} else if(m==fm){c=0}} !c && $0==h {f=1; print; next} f && !c && /^(# |## )/ {exit} f' "$file")   # H1 runs to the first H2
 if [ -z "$label" ]; then printf '%s\n' "$section"; exit 0; fi
 
 lead="- **$label**"
-n=$(printf '%s\n' "$section" | awk -v l="$lead" '/^(```|~~~)/{c=!c; next} !c && index($0,l)==1{n++} END{print n+0}')
+n=$(printf '%s\n' "$section" | awk -v l="$lead" '/^(```|~~~)/{m=substr($0,1,3); if(!c){c=1; fm=m} else if(m==fm){c=0}; next} !c && index($0,l)==1{n++} END{print n+0}')
 [ "$n" = 1 ] || { echo "locate.sh: row \"$label\" found $n times under '$h2'; nothing printed" >&2; exit 3; }
-printf '%s\n' "$section" | awk -v l="$lead" '/^(```|~~~)/{c=!c; if(f) exit; next} !c && index($0,l)==1 {f=1; print; next} f && (/^- / || /^#/ || /^$/) {exit} f'
+printf '%s\n' "$section" | awk -v l="$lead" '/^(```|~~~)/{if(f) exit; m=substr($0,1,3); if(!c){c=1; fm=m} else if(m==fm){c=0}; next} !c && index($0,l)==1 {f=1; print; next} f && (/^- / || /^#/ || /^$/) {exit} f'

@@ -133,6 +133,14 @@ class Locate(unittest.TestCase):
         (self.dir / "f.md").write_text("# F\n\n## A\n\n~~~\n## not a heading\n~~~\n")
         self.assertEqual(self.run_("f.md", "## not a heading").returncode, 3)
 
+    def test_mixed_fences_close_only_on_their_own_marker(self):
+        doc = "# Real\n\n## Outer\n\n```md\n~~~\n# Example H1\n## Example H2\n~~~\n```\n"
+        (self.dir / "mix.md").write_text(doc)
+        (self.dir / "mixdir").mkdir(); (self.dir / "mixdir" / "mix.md").write_text("```md\n~~~\n# Example H1\n~~~\n```\n# Real\n")
+        self.assertEqual(self.run_("mix.md", "## Example H2").returncode, 3)       # stays inside the outer ``` block
+        self.assertEqual(self.run_("--map", "mixdir").stdout.splitlines(), ["mix.md  Real"])
+        self.assertEqual(self.run_("--check", "mix.md").returncode, 0)
+
     def test_read_only(self):
         before = {p: p.read_bytes() for p in self.dir.iterdir()}
         self.run_('kit.md · ## Tools · row "doorbell"'); self.run_("--check", "dup.md")
