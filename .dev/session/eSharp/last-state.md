@@ -1,14 +1,14 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-11 15:18 UTC
+as_of: 2026-12-11 15:22 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 syntax `[~]` - in process, you may close.
 ---
 
-# Last state per working group — 2026-12-11 15:18 UTC
+# Last state per working group — 2026-12-11 15:22 UTC
 
 ## For Majkee first — what only he can move
 
@@ -26,13 +26,15 @@ syntax `[~]` - in process, you may close.
 
 - [ ] **A4 · The Codex trial of the seat record** (your word of 2026-12-11: parallel with X3, the manager coordinates). Framed and ready for a head: `eSharp/frame.codex-trial.manager.2026-12-11.md`. **Yours before it can run:** (1) a head — a Codex seat — and a witness who is not the builder; you make the windows. (2) Your word for two releases on the tmux test server: Codex **with hooks on**, and Codex **with the status-line provider selected**. Without them only the terminal-title channel can be tried.
 
-### B. Your word, when you want — five
+### B. Your word, when you want — six
 
 - [ ] **B1 · Stale beds.** Twelve of sixteen beds on the router are untouched for 20 days or more (oldest: `nablarva-02-pipe-qualification` 83 days, `muticula-01-qualify` 65). Two ledgers carry ten open boxes each with no holder reporting to me (`preference-prediction-X`, `sublime-observer-X`). Say "ask them" and I ask their heads which are alive.
 - [ ] **B2 · Retire the custody of reposoma's old history.** The proof passed its independent audit (2026-12-09). A pass is a recommendation only; a later retirement needs a fresh proof.
 - [ ] **B3 · Gavel the provisional last phase of a session** (guides, reposoma `0a8f513`).
 - [ ] **B4 · Is a one-line-per-seat listing wanted?** (the old roster question, now concrete). The seat record can give alive, state and context per seat; the window head will not build a listing without your word. "Yes" puts it into that line's next session, after the binding launcher.
 - [ ] **B5 · May the shared auditor take work that is not a build?** I released one such audit (the reposoma proof).
+
+- [ ] **B6 · A germline seat.** None is alive. Waiting for one: the readiness word (`eSharp/_bus/102.manager.point.md`), the pane-look diagnostic taken on 2026-12-08 and never merged, and your approval keyboard for push-gate if it is not finished. Not urgent.
 
 ### C. Loose ends — four; a yes or "drop" each
 
@@ -64,11 +66,11 @@ syntax `[~]` - in process, you may close.
 - **The three-group sitting** (`team-sitting-X1-brainstorm`, 2026-12-08) is over: one plan, every member's contribution on file. Its two products: the pane-look diagnostic candidate (now with the germline owner) and a read-only receipt pilot that stays with Team-X until a second consumer exists.
 - **In the kit since then:** a reversible in-scope fix is done, checked and reported, not consulted; git goes to the supervisor of the repository.
 
-## 5. Germline — owner the germline engineer (`ing-germline`, `%114`, Codex; 28% context)
+## 5. Germline — owner the germline engineer (no seat alive since 2026-12-11; it was `ing-germline`, `%114`)
 
 - **pane-look diagnostic** (one new exit code for a failed tmux call): taken by the owner on 2026-12-08; **not merged, not deployed** (checked: no commit on the program since 2026-12-05).
 - **doc-locate** — a new team program, candidate from team-X4, to be landed by this owner as `~/.germline/programs/doc-locate/` (not installed yet; see 7b).
-- **The readiness word in pane-look** (`eSharp/queue.germline-owner.md`, row 2): held by the manager until the window line decides the §5 word. Its builder must know: `state` is a hint, not readiness; a cleared seat reads `identity unconfirmed`.
+- **The readiness word in pane-look** — **released, not delivered.** The contract's word is picked (`cli absent`, amendment 1, 2026-12-11), so the hold is over; the POINT is written (`eSharp/_bus/102.manager.point.md`). **No germline seat is alive** (checked 2026-12-11 15:21 UTC): it waits for whoever opens that seat. Not urgent — a live proof needs X3's bound seat first.
 - **push-gate** — the one push route, built on your release (guides POINT g11): **source passed its audit on the third round** (revise, revise, pass; 2026-12-10 05:26 UTC); the engineer accepted and is publishing the source through `supervisor-sync`. **Nothing is installed or activated**: the two policy choices on your list, the Claude hook and the root installation are open.
 - **G1 delayed proof:** technical pass, independent audit pass (`relay-X3-tests/_bus/143.auditor.return.md`). Custody stays until you name its retirement.
 

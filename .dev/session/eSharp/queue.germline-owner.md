@@ -19,3 +19,11 @@ All paths are under `/home/hruzam/unikuklatrix/nablarva/.dev/session/`.
 The manager's ruling after consult e98: **add a word; do not stretch `pane absent`** (a pane that exists and is not the
 seat's is a different fact from no pane). The contract's holder — the window line's head — picks the word in that
 line's next session and amends the contract; then row 2 goes to the germline owner as one POINT. Nothing is sent before.
+
+## Note 2026-12-11 15:22 UTC — row 2 is released; it waits for a living germline seat
+
+The contract's holder picked the word: **`cli absent`** (amendment 1,
+`session-window-X2-first-version/raw/contract.seat-record.amendment-1.2026-12-11.md`; the window head's note
+`session-window-X2-first-version/_bus/35.manager.note.md`). The POINT for row 2 is written:
+`eSharp/_bus/102.manager.point.md`. **Not delivered:** no germline seat is alive in tmux at this time. Whoever opens
+that seat next gets one pointer line to it.
