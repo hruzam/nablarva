@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -146,7 +146,7 @@ Locators:
 |---|---|---|---|---|
 | [x] | **5.1 The outside page** — where eSharp's results stand, so that he does not hunt for them in a terminal that scrolls | A routine for "which output, the final output, should go outside and … how often and when"; a later event — an audit, a second team, a subtask returned — can change the last output. Then, in the walk: a script with two flags, one for a completely new entry and one to add to the entry that stands; a registry that says which areas exist; a format less fragile than tags in markdown; a debug mode to see what his registry turns into. | The agreed form stands in the list under this table: a script with two verbs that eSharp only calls; entries kept as one JSON object per line, written by the script alone; the markdown page rendered from them for his reading and never parsed; a registry of areas in TOML, his to edit; a check and a preview. | "Okay, agree." (voice, 2026-12-11 00:17) — to the entries as JSON lines written by the script and the registry in TOML written by him; before it "Yes" to the two verbs. Then, 00:18: "can you add to the script? … some debug mode". |
 | [x] | **5.2 The queue** — a head's poke or relay to the brain "can be done by many voices … in a short time" | His form of it: no direct poke. A head writes "just the E sharp bass file" and waits; "the automatic script will … poke … the E sharp"; what is unanswered "it's waiting in the queue until be answered by E sharp". His question before it: how does the brain tell a team "now I am free, you can continue"? | It does not announce that it is free: each request gets its own answer. A head writes its request as a file into eSharp's bus and types into nobody's pane. The watch rings eSharp; one ring covers many letters. eSharp empties the queue oldest first, a stopped gate or a blocked team ahead of the rest, and writes each answer as a file at the path the head named. A head does not sit idle meanwhile: it parks the blocked piece and goes on with the rest (the guard card). One exception: what is urgent or damaging goes straight to him, not into the queue. | "Yes" — to this as his word on the point, with one condition for the whole: "it should be … CLI first, or … better to say, imagine you are on the E sharp place. If you … are aligned with the idea, then we can write it down." (voice, 2026-12-11 00:06) |
-| [ ] | **5.3** What a head owes, and what it is owed | | at the walk | |
+| [~] | **5.3** What a head owes, and what it is owed | — | Four things each way, in the list "5.3 as proposed" under this section's seat view. Against draft 3: five tagged lines become one; six pointer events become three occasions, by file; the hour is measured by the script; new are his words verbatim and a team that can read what is written about it. | |
 | [ ] | **5.4** Recovery, both ways: a silent team; a silent brain | | at the walk | |
 | [ ] | **5.5** The other small tools and the order of building | | at the walk | |
 
@@ -192,6 +192,32 @@ Locators:
 - `.dev/session/eSharp/README.md · ## How to report to the manager — the bus rule (2026-12-08)` (the names of a question and its answer; the kinds, of which a notice owes no return)
 - `.dev/session/relay-X0-carryover/goals/G10.friendly-reminder.md · # G10 — a vendor-neutral "friendly reminder" when a seat is asleep` (the output channel is his to name)
 - `.dev/session/eSharp/BUFFER.manager.2026-12-10.md · ## What I think is missing — asked of myself as eSharp, today` (nobody watches the seats' context)
+
+### 5.3 as proposed — what a head owes, and what it is owed (waits for his word)
+
+Kept as short as it can be, by the rule of this walk: what a script can do does not become a rule for a seat, and a habit that is forgotten shows as unknown.
+
+A head owes:
+
+1. **Its STATUS stays true.** Nothing new — it is its only doing-state already. eSharp reads it through the status log and does not ask how the work is going.
+2. **One habit: it states when it expects its next result,** in the line of its STATUS that names eSharp. A team that states nothing shows as unknown.
+3. **It writes to eSharp on three occasions, and only then:** it is blocked and has nothing left to do · something crosses to another line, a need of its own or his word about that line · something is his to decide. By a file into eSharp's bus, or by that line in its STATUS. It types into no pane outside its team.
+4. **It releases its own audits,** as a request that names the snapshot to be judged.
+
+What it does not owe: reports of progress, acknowledgements, pointer lines. A met gate needs no report of its own — the audit request shows it. "I am about to be compacted, cleared or handed over" is a fourth occasion only until the seat record can show a seat's context by itself. Who its second is, is a fact said once, not a running duty.
+
+A head is owed:
+
+1. **A frame to start from:** what the session is for, and what other lines already hold that it must not build again.
+2. **An answer to every request, by file, at the path it named:** a decision, a route to another line, or "parked — waits for his word". Never silence. As a trial, within an hour of the ring — draft 3's number, now measured by the script; past it the head turns to eSharp's second (5.4).
+3. **Silence otherwise.** No timer pokes and no questions about progress. eSharp writes to a team only an answer, a notice that another line touches its work, or his word. It addresses the head, the second only when the head is lost, never the members.
+4. **His words as he said them:** verbatim, in a file, with where he said them — not eSharp's reading of them. And mine: a team can read what eSharp wrote about it on the page; nothing is said about a team that the team cannot see.
+
+Locators:
+- `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## What a head owes the manager`
+- `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## What the manager owes a head`
+- `.dev/session/eSharp/README.md · ## How to report to the manager — the bus rule (2026-12-08)` (rule 4: at the gate, at a gate STOP, at a blocker; otherwise the full sequence once)
+- `.dev/session/preference-prediction-X1-guard-pilot/guard.card.md` (what waits and what does not)
 
 ### Tools needed
 
@@ -290,3 +316,7 @@ Spoken, between 00:06 and 00:18 on 2026-12-11 — the same way; "wall field" is 
 - "some … less fragile by syntax … file like an … YAML or TOML, instead of JSON"
 - 00:17 — "Okay, agree."
 - 00:18 — "Please, can you add to the script? … some some lines. … I need to have … some debug mode for example, when I set … the … boundaries for each team, to the registry, then … can … I … generate plain file to see … if … the ducks … were translated to the file … by … good shape"
+
+Typed in the chat, 2026-12-11:
+
+- 08:04 — "Yes please" (to going on to what a head owes and what it is owed)
