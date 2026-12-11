@@ -10,6 +10,7 @@
 `revised 2026-12-11 12:51 UTC: his word on the build (W17, changed) — from the tools that stand, tried in real sessions, no test area`
 `revised 2026-12-11 13:00 UTC: the watch starts from the seat record, which holds more than this brief had used (his flag of 13:56; 37 to 39)`
 `revised 2026-12-11 13:47 UTC: the reset script — he calls it the reincarnation — gains what the talk of 14:31 to 14:44 gave (40 to 43)`
+`revised 2026-12-11 13:57 UTC: the friendly reminder gains a third occasion — the goal handed back after a compaction (5.21; 44)`
 
 ## For all three — read this first
 
@@ -63,7 +64,7 @@ Read before the first line of code:
 4. The books, derived from files and their times, never kept by hand. Each state has one meaning: arrived · shown to the reader · answered — an answer file stands at the named path · shown to the one who asked · acted on. A parked answer stays open until a later one closes it. A withdrawal closes on the head's report. A notice owes no answer. [11]
 5. The listing. One command, one screen, the reader's only entry point: what is unanswered, oldest first, a stopped gate or a blocked team on top · the lines in a STATUS that name the reader · stated times that passed · the tail of the status log · the switches that are set · the watch's own last run. [10]
 6. The status log. One line for each observed change of a STATUS: time, team, writer, checkpoint, next. A writer that flips back shows two seats on one pen. [4, 31]
-7. The friendly reminder — his name for it, his goal G10; the timer and the buzzer are its parts (his word of 2026-12-11, 14:54). A stated time passed and no result is on file: the team shows as unknown, and one file goes into that team's own bus, where its own run rings its own pane. No answer by the set time: one ring to eSharp, with what a look at the pane gave and the ages. Never a second ring to the same seat for the same time. A cycle that closed by STOP or BLOCKED is not late. [5.4; 31]
+7. The friendly reminder — his name for it, his goal G10; the timer and the buzzer are its parts (his word of 2026-12-11, 14:54). A stated time passed and no result is on file: the team shows as unknown, and one file goes into that team's own bus, where its own run rings its own pane. No answer by the set time: one ring to eSharp, with what a look at the pane gave and the ages. Never a second ring to the same seat for the same time. A cycle that closed by STOP or BLOCKED is not late. A third occasion, his idea of 14:54: after a compaction the seat is handed its goal line again — a pointer into its RUNBOOK, and one question, whether something important was dropped. By the event, once for each compaction, never by the clock. [5.4, 5.21; 31, 44]
 8. The ring when he is away. One line over HTTP, the bell only. The topic or the token comes from a file outside Git. [5.18; 33]
 9. Its own return. A watch that ended comes back by something that is no seat: the system's timer, or a sleeper that re-arms itself as the wake timer does. It shows when it last ran, so that a dead watch can be seen. [3]
 
@@ -78,8 +79,9 @@ Read before the first line of code:
 5. The switch is set: nothing is typed and nothing goes out; the listing says so.
 6. The script is stopped and started: every state comes back from the files.
 7. A request whose words stand in one of his decision files shows that file's path and line before it goes. With no hit it goes as before. A hit holds nothing back.
+8. After a compaction the seat gets one line with the pointer to its goal, once for that compaction, and none by the clock.
 
-**Its numbers, for one week.** Useful wakes, false wakes, items missed · requests refused · requests not sent after a look · rings not delivered. [6]
+**Its numbers, for one week.** Useful wakes, false wakes, items missed · requests refused · requests not sent after a look · goal lines handed after a compaction · rings not delivered. [6]
 
 ## 2 · The page script — where results stand
 
