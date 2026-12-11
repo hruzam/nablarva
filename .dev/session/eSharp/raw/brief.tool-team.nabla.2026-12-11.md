@@ -1,14 +1,17 @@
 # Briefs for eSharp's tool team — three scripts
 
-`draft · Nabla (claude.ai, project Nabla.Tmux) · 2026-12-11 · authority: none. The briefs are released for building, and for tests in the test places, when Majkee signs key W17 in decision.majkee.eSharp-walk.2026-12-11.md. A live run needs W12 and W13; a clear without his hand needs G3`
+`draft · Nabla (claude.ai, project Nabla.Tmux) · 2026-12-11 · authority: none. By his spoken word of 2026-12-11 13:49 (key W17, typed in decision.majkee.eSharp-walk.2026-12-11.md; his merge signs it) the briefs are released: built from the tools that stand, changed where one is close, and tried in real sessions. Still his: his reading in W12, the home in W13, and the grant G3 for a clear without his hand`
 `for: the two coders of eSharp's tool team — one makes, one checks. eSharp asks by file`
 `no script here has a name. The naming law asks for a sweep for duplicates before a name lands: propose one, he lands it. Until then: the watch, the page script, the reset script`
 `the why of each point, with his words, is the walk's matrix:`
 `.dev/session/eSharp/raw/MATRIX.walk.nabla.2026-12-10.md · ## 5 · The contract and the tools — walked by voice, 2026-12-10 and 2026-12-11`
 `a number in brackets is a point of its list "Open for the brief"; a number like 5.4 is a row of its table "The contract"`
 `revised 2026-12-11 11:42 UTC: the look before a question entered the watch — point 3, accept line 7, one number (5.20; 36)`
+`revised 2026-12-11 12:51 UTC: his word on the build (W17, changed) — from the tools that stand, tried in real sessions, no test area`
 
 ## For all three — read this first
+
+**HIS WORD ON THE BUILD (2026-12-11 13:49).** Start from the tools that stand and change them; write new code only where nothing stands. No test area is asked for this build: it is tried in real sessions, and he tries it by hand in a mid session — one agent, checked by the other brand, and the reverse, on simple tasks. Two guards stay, and cost nothing: a script's switch exists before its first live run, and the first clear typed by a script is the one in his mid session, before the top pair.
 
 **PHILOSOPHY.**
 
@@ -25,9 +28,9 @@
 - Every script has a switch of its own: a file whose presence turns its acting off. It still reports, and the listing shows which switches are set. [35]
 - Every verb that writes has a dry run, and the dry run is tested to leave no trace.
 - Every script writes one line for each event into its own log, so that its number can be counted. Each brief names the number.
-- Tests run on a private tmux server and in the test places, never in his live session.
+- The trial is in real sessions, by his word of 13:49. A script's own tests run as its neighbours' do.
 
-**NOT RELEASED by these briefs.** A live run in a real session. An install on a host. A name. Each needs his word; the first two are what the header of his goal G10 keeps for him.
+**NOT RELEASED by these briefs.** An install on a host: publishing is his. A name. A clear without his hand, until he has given the grant G3. *A live run in a real session was released by his word of 13:49.*
 
 Read before the first line of code:
 
@@ -120,7 +123,7 @@ Read before the first line of code:
 - Claude. The context share, measured against the window at which the seat compacts by itself, is a field of the seat record (`ctx_used`), and so is a state: working, idle, waiting. A hook runs before a compaction — it is told whether the compaction was asked for or automatic — and another one after it. A hook at the start of a session is told that the start was a clear, and what it prints is added to the fresh context. The reset command is the clear.
 - Codex. The reset command is the one for a new chat inside the running program, and a choice about the working folder may follow it. Its configuration names a feature for hooks; events around a compaction are described only outside the vendor's own pages. The context share stands on its pane only: a Codex seat has no runtime part in the seat record.
 
-**Accept when** — all of it in a test place, on a throwaway seat.
+**Accept when** — first in his mid session, on a seat whose loss is cheap; the top pair after it.
 
 1. A typed reset reaches an idle seat's own pane, and the card line after it; the fresh seat reads the card.
 2. The same against a row that holds text, and against a dialog: nothing is typed; it stops and rings.
@@ -135,10 +138,10 @@ Read before the first line of code:
 | Step | What | It waits for |
 |---|---|---|
 | beside all | The count of what teams stop for, by kind, from what exists today | nothing: `crawl.sh` reads most of it |
-| 1 | The watch: the inbox, the listing, the books | his key W17 to build; W12 and W13 before it runs live |
+| 1 | The watch: the inbox, the listing, the books | released (W17, 13:49); his reading in W12 |
 | 2 | The two lines of a request; the page script | his registry |
 | 3 | The clock, the buzzer, the ring when he is away | his install of ntfy, and its mode (W7) |
-| 4 | The reset script | the seat records bound; one try in a test place; his grant G3 |
+| 4 | The reset script | the seat records bound; his own try in a mid session; his grant G3 |
 | later | The door through a line in a STATUS, if not built in step 1 · the listing for a gate, as the input of the Auditor's check of coverage · the claim by an atomic act · a verdict held against its snapshot · the extractor of his words | each when a number shows that it is missing |
 
 A change to a script that already serves seats goes live behind its switch, on the top pair first, at the end of a loop — and the Auditor has looked before it serves every seat.

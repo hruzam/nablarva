@@ -138,5 +138,16 @@ B5  yes — as one test: the shared Auditor takes anything that has a fixed thin
 
 A2  done — "This job is already finished. and deployed." · "Yeah, I finished it yesterday. by my
     hand." (13:43)
+
+W17 changed — released, and wider than recommended. "I don't have really a big … problem to run
+    them in the living sessions"; "we can try … to use already existing tools … which can be …
+    changed"; "I would try to publish them and test in the real … situations"; "I'm going to test
+    them also by my hand. Let's say in some mid session … One agent and check … with the second
+    one … brand and vice versa"; "This is not the build which need … to be proven by testing …
+    area at the moment." (13:49)
+    (Nabla's readings, his to strike: these sentences give two of the three words of W13 — the
+    implementation, as the tools that stand, changed; and a live run. The home was not named. And
+    they replace "one try in a test place" in G3 by his own try in a mid session; the grant
+    itself still waits.)
 ```
 > from MAJKEE END
