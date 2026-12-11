@@ -123,5 +123,9 @@ B2  parked — as recommended, with two changes of his. The copies on all hosts 
     rotation is declined: "I don't think in the … re- … Pozoma … repo is … really something …
     dangerous. like … tokens"; the worst would be "session transcript history or some documents
     about … how to … write … to the bash … command for getting credentials". (13:31)
+
+B3  yes — the word "PROVISIONAL" leaves the last phase of a session.
+B4  yes — the listing with one line per seat, after the binding launcher.
+    His words for the two: "I'm saying yes to to first two" (13:37).
 ```
 > from MAJKEE END
