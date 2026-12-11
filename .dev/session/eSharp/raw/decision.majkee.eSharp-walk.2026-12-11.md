@@ -127,5 +127,13 @@ B2  parked — as recommended, with two changes of his. The copies on all hosts 
 B3  yes — the word "PROVISIONAL" leaves the last phase of a session.
 B4  yes — the listing with one line per seat, after the binding launcher.
     His words for the two: "I'm saying yes to to first two" (13:37).
+
+B5  yes — as one test: the shared Auditor takes anything that has a fixed thing to judge and a
+    yardstick to judge it against, a build or not. Its cases: a build against its brief; a step
+    that cannot be undone or goes public, against the conditions stated for it; a team's state
+    against the checkboxes of its own phase — at the end of the work, or earlier when it loops or
+    stalls. Help where no yardstick exists stays out: that is a consult for a fresh sub-agent.
+    His word: "Yes." (13:40), after two earlier answers to other versions — they stand in the
+    walk's matrix, under the table of section 2.
 ```
 > from MAJKEE END
