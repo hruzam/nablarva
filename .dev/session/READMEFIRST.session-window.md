@@ -47,17 +47,17 @@ note; its RUNBOOK and STATUS are the framing head's.
 |---|---|---|
 | `CS.session-window-X3.flight.2026-12-11.md` | `card/` | **the one to use** — committed |
 | `CS.session-window-X2-first-version.flight.2026-12-08.md` | `card/` | X2's, marked CLOSED at the top — do not resume from it; committed |
-| `CS.session-window-X2-first-version.audit-seswin.2026-12-08.md` | `archive/` | the partner's X2 card — history, **not a current handoff** (it still names an earlier role you corrected); not committed — its own delta commits it as history |
+| `CS.session-window-X3.audit-seswin.2026-12-11.md` | `card/` | the partner’s current **Flight** handoff — replaces the obsolete December 8 audit card, deleted on Majkee’s word; new card not yet committed |
 | ~~`CS.session-window-X2-first-version.flight.2026-12-07.md`~~ | ~~`archive/`~~ | **erased 2026-12-11 15:48 UTC on your word** (never committed; superseded by the 12-08 card) |
 | `CS.session-window-X0.office.2026-11-19.md` | `card/` | X0's (closed 2026-11-25) — committed; stale, belongs in `archive/` |
 
-**No fresh card exists for the partner.** If audit.seswin goes on with X3, it gets a card for its current role first.
+**Partner handoff:** `~/reposoma/_cold-start/card/CS.session-window-X3.audit-seswin.2026-12-11.md` — current-role Flight buddy; read its prompt-0 and follow the head’s bounded POINT.
 
 ## 5 · What waits for you
 
 - **Who heads X3** — the partner recommends a fresh Opus Flight for framing and the first gate, Sonnet for bounded
-  execution after. **Which seats to bind** first. **Q4** — whether you want a seat-record listing at all (roster = the
-  system today).
+  execution after. **Which seats to bind** first. **Q4** — whether you want a seat-record listing at all; the question with its context and options is the
+  ledger's row "Q4 — is a seat-record listing wanted at all?".
 - **The Codex trial** (`session-window-X4-codex-runtime`, framed by the manager, beside X3): on your page as **A4** — its
   head, its witness, and your word on two test-server releases (Codex with hooks on; with the status-line provider
   selected).

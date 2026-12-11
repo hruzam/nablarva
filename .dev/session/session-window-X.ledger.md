@@ -51,6 +51,18 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
   receipts — the ia-sync machine seat's, X3 records whether a durable copy is needed; the shared auditor's scratch folder
   — the auditor's; X0's card in `~/reposoma/_cold-start/card/` belongs in `archive/` — moved by X3's head with the author's
   or Majkee's word · holder: X3's head unless named otherwise
+- [ ] **Q4 — is a seat-record listing wanted at all?** (Majkee's; asked at X1's gate, `.dev/session/eSharp/seam.window-roster.2026-12-07.md`
+  · `## 7. Majkee's, at the gate — beyond GO or STOP`; held only in X2's local team cache until 2026-12-11.)
+  **What it would be:** one line per seat from the seat records — name, alive (from the process), working · idle ·
+  waiting with its age, context, the caption — a small `seatrec.py list` over the state directory.
+  **Who wants it:** the eSharp manager, as "seats at a glance" (`eSharp/_bus/98.manager.point.md`, candidate 2; the
+  head's answer `eSharp/_bus/98.lead.return.md`).
+  **Against, or before it:** Team-X settled "roster = the system" — seats are found by the live tmux listing (kit
+  `## Roster`); a second roster must not compete with it. It shows only bound Claude seats (no seat is bound yet; Codex
+  seats are owned-only), and its state is a hint, not readiness. It is cheap once a binding launcher exists.
+  **Options:** no listing (keep the live tmux roster); a listing as a view over the records, read at a decision and never
+  polled; or wait until X3 has bound real seats and decide on what it shows · holder: Majkee (his word), recorded by
+  X3's head; nobody builds one meanwhile
 - [ ] **The readiness word in pane-look** (e28) now that real records exist — the manager commissions the germline engineer
 - [ ] Holder **audit.seswin (%81)** (Majkee 2026-12-08): the X1 Claude sample's trust entry in `~/.claude.json` — X2's four runs are done (2026-12-08); keep or remove it now, with a backup, and record which
 - [ ] Organ seam with ovitmugen (holder: X3's head, custody): which part extends ovitmugen (`~/ia-sync/zsh/session/ovitmugen.*`, bed `ovitmugen-01-basement`) and which stays a separate helper — the X0 substrate names ovitmugen's fixed panes as the "cage" complaint
