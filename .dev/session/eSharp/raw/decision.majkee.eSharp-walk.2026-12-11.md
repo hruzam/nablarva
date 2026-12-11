@@ -117,5 +117,11 @@ B1  changed — he runs the cleanup himself, in a short session of its own, toda
     I have … everything what is needed for and … this can be out of E Sharp's … focus." (13:25)
     He owes a pointer to how the cleanup was made; its place is the walk's matrix, section 2.
     Not spoken to: the "waits on" lines for the other stale beds, and the two ledgers.
+
+B2  parked — as recommended, with two changes of his. The copies on all hosts come by his ordinary
+    maintenance sessions with the CLIs on each host, "without any specific header". The line on
+    rotation is declined: "I don't think in the … re- … Pozoma … repo is … really something …
+    dangerous. like … tokens"; the worst would be "session transcript history or some documents
+    about … how to … write … to the bash … command for getting credentials". (13:31)
 ```
 > from MAJKEE END
