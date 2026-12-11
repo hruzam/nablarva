@@ -11,6 +11,7 @@
 `revised 2026-12-11 13:00 UTC: the watch starts from the seat record, which holds more than this brief had used (his flag of 13:56; 37 to 39)`
 `revised 2026-12-11 13:47 UTC: the reset script — he calls it the reincarnation — gains what the talk of 14:31 to 14:44 gave (40 to 43)`
 `revised 2026-12-11 13:57 UTC: the friendly reminder gains a third occasion — the goal handed back after a compaction (5.21; 44)`
+`revised 2026-12-11 13:59 UTC: that line moved to the reset script, where he agreed it is built; the ring goes in steps — the public server first (W7)`
 
 ## For all three — read this first
 
@@ -64,8 +65,8 @@ Read before the first line of code:
 4. The books, derived from files and their times, never kept by hand. Each state has one meaning: arrived · shown to the reader · answered — an answer file stands at the named path · shown to the one who asked · acted on. A parked answer stays open until a later one closes it. A withdrawal closes on the head's report. A notice owes no answer. [11]
 5. The listing. One command, one screen, the reader's only entry point: what is unanswered, oldest first, a stopped gate or a blocked team on top · the lines in a STATUS that name the reader · stated times that passed · the tail of the status log · the switches that are set · the watch's own last run. [10]
 6. The status log. One line for each observed change of a STATUS: time, team, writer, checkpoint, next. A writer that flips back shows two seats on one pen. [4, 31]
-7. The friendly reminder — his name for it, his goal G10; the timer and the buzzer are its parts (his word of 2026-12-11, 14:54). A stated time passed and no result is on file: the team shows as unknown, and one file goes into that team's own bus, where its own run rings its own pane. No answer by the set time: one ring to eSharp, with what a look at the pane gave and the ages. Never a second ring to the same seat for the same time. A cycle that closed by STOP or BLOCKED is not late. A third occasion, his idea of 14:54: after a compaction the seat is handed its goal line again — a pointer into its RUNBOOK, and one question, whether something important was dropped. By the event, once for each compaction, never by the clock. [5.4, 5.21; 31, 44]
-8. The ring when he is away. One line over HTTP, the bell only. The topic or the token comes from a file outside Git. [5.18; 33]
+7. The friendly reminder — his name for it, his goal G10; the timer and the buzzer are its parts (his word of 2026-12-11, 14:54). A stated time passed and no result is on file: the team shows as unknown, and one file goes into that team's own bus, where its own run rings its own pane. No answer by the set time: one ring to eSharp, with what a look at the pane gave and the ages. Never a second ring to the same seat for the same time. A cycle that closed by STOP or BLOCKED is not late. His third occasion for a reminder — the goal handed back after a compaction or at the end of a loop — is built with the reset script, which acts at those moments already: brief 3. [5.4, 5.21; 31, 44]
+8. The ring when he is away. One line over HTTP, the bell only. The topic or the token comes from a file outside Git. Step one, by his word of 14:58: the public server and the app that works today, with a long random topic. Step two, later: a server of his own that only Tailscale reaches. [5.18; 33]
 9. Its own return. A watch that ended comes back by something that is no seat: the system's timer, or a sleeper that re-arms itself as the wake timer does. It shows when it last ran, so that a dead watch can be seen. [3]
 
 **What stands already.** The doorbell: one watch, its state saved before the hand-off. The wake timer: the caller's own pane, a look first, one send. pane-look: what a look establishes. The seat record: a state and a context share for a Claude seat. It holds more than this brief had used: a timer, a state of the last message, a task and a caption, a wake mode — and a small program shows them in three rows under a seat's pane. Start there. The clock is the record's timer, and the watch keeps no second copy of anything the record holds. [37, 38, 39]
@@ -79,9 +80,8 @@ Read before the first line of code:
 5. The switch is set: nothing is typed and nothing goes out; the listing says so.
 6. The script is stopped and started: every state comes back from the files.
 7. A request whose words stand in one of his decision files shows that file's path and line before it goes. With no hit it goes as before. A hit holds nothing back.
-8. After a compaction the seat gets one line with the pointer to its goal, once for that compaction, and none by the clock.
 
-**Its numbers, for one week.** Useful wakes, false wakes, items missed · requests refused · requests not sent after a look · goal lines handed after a compaction · rings not delivered. [6]
+**Its numbers, for one week.** Useful wakes, false wakes, items missed · requests refused · requests not sent after a look · rings not delivered. [6]
 
 ## 2 · The page script — where results stand
 
@@ -116,6 +116,7 @@ Read before the first line of code:
 - After the clear the seat is bound again in the seat record, or its readers go blind for it. One of a pair at a time. The record says for how long the seat is away. [42]
 - The card points to the goal line of the RUNBOOK and never restates it; the seat's second reads the card against it. What he says to a seat stands in a file as he said it, written at that moment; the card only points to it. A seat with no partner has its card read cold by a fresh sub-agent. [43; G3 on paper, line 7]
 - What a script can gather, the script writes into the card — the uncommitted files, the unanswered requests, the stated time. The seat adds only what no script knows. The card is asked for at the end of a loop where that is possible. [G3 on paper, line 6]
+- After a compaction, and at the end of a loop, the script hands the seat its goal line again: a pointer into its RUNBOOK and one question, whether something important was dropped. Once for each such moment, never by the clock. Count the lines handed and the drifts they caught. [5.21; 44]
 
 **GOAL.** A seat's context is reset at a point the seat agreed to, with its cold-start card written, in place of a third compaction — for every seat, and without his hand where he granted it.
 
@@ -152,7 +153,7 @@ Read before the first line of code:
 | beside all | The count of what teams stop for, by kind, from what exists today | nothing: `crawl.sh` reads most of it |
 | 1 | The watch: the inbox, the listing, the books | released (W17, 13:49); his answer to W12 of 13:56: start from the seat record — the map stands in the matrix |
 | 2 | The two lines of a request; the page script | his registry |
-| 3 | The clock, the buzzer, the ring when he is away | his install of ntfy, and its mode (W7) |
+| 3 | The friendly reminder, and the ring when he is away | his install of the app; the mode is answered (W7, 14:58): the public server first, his own as a second step |
 | 4 | The reset script | the seat records bound; his own try in a mid session; his grant G3 |
 | later | The door through a line in a STATUS, if not built in step 1 · the listing for a gate, as the input of the Auditor's check of coverage · the claim by an atomic act · a verdict held against its snapshot · the extractor of his words | each when a number shows that it is missing |
 

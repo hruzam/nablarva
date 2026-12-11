@@ -221,5 +221,13 @@ W13 the home: "this is covered already" (14:54). The friendly reminder is "the r
     With the two words given at 13:49 — the implementation and the live run — the key is answered.
     His further idea, a reminder of the goal from time to time, "like a … Ralph Wingum script",
     is no key: it stands on the edge of the paper, and he may write the note himself.
+    (Later that minute he took the catch — by the event, not on a timer — and agreed where it
+    goes: "Agree with your lean." It stands in the matrix as row 5.21.)
+
+W7  changed — in steps. "the first step is the … easiest one, and the second step is consider what
+    we can do under our own, … let's say, pseudo server or tail scale server … Because existing a
+    mobile application now it's the … working mechanism and everything what I want to build is …
+    not working mechanism." (14:58) So: the public server and the app that works first; a server
+    of his own behind Tailscale as a second step.
 ```
 > from MAJKEE END
