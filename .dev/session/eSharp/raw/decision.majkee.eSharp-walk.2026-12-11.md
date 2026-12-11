@@ -109,5 +109,13 @@ C3  as recommended — yes, and wider: two findings to the documentation team, a
 C4  as recommended — yes, one more hunk of the same patch.
     His words for the four: "Okay, I'm satisfied." — and, to the check whether that also stood
     for these four, "Yes, please." (12:33).
+
+B1  changed — he runs the cleanup himself, in a short session of its own, today if it is prepared;
+    it leaves eSharp's focus. "Okay, I have an … brief for the cleaning … and also have … some of
+    my … recommendation for it. So maybe I can do it … before because it shouldn't be … a long …
+    session. and I can do it, … let's say, today. … I … check it if … the session is prepared and
+    I have … everything what is needed for and … this can be out of E Sharp's … focus." (13:25)
+    He owes a pointer to how the cleanup was made; its place is the walk's matrix, section 2.
+    Not spoken to: the "waits on" lines for the other stale beds, and the two ledgers.
 ```
 > from MAJKEE END
