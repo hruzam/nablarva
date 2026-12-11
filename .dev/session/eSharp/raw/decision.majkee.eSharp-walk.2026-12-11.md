@@ -171,5 +171,8 @@ G2  open — "I am not sure … really when … the auditors … should … be t
     permission"; a blind alley, "also clear"; and a direction he is "a little bit against" — the
     relay, where he holds to "vendor neutral … system with the adapters". He broke off here for a
     phone call. Nabla's answer waits for his return, in the matrix, part "G2".
+    14:28, back: two kinds of research are "not the same research … by the word" — the one that
+    is "the goal which is written in the run book", and the small one a head releases alone in a
+    running session: "Then we will continue."
 ```
 > from MAJKEE END
