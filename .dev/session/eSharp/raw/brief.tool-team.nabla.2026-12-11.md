@@ -113,6 +113,7 @@ Read before the first line of code:
 - Before any clear the script lists uncommitted files itself. Each gets one answer from the seat: to the committer, with paths and message · left, and why, in the card · history only. No clear while one is unanswered. A seat stages nothing. [41]
 - After the clear the seat is bound again in the seat record, or its readers go blind for it. One of a pair at a time. The record says for how long the seat is away. [42]
 - The card points to the goal line of the RUNBOOK and never restates it; the seat's second reads the card against it. The card lists what he granted in that pane since the last note, in his words. [43]
+- What a script can gather, the script writes into the card — the uncommitted files, the unanswered requests, the stated time. The seat adds only what no script knows. The card is asked for at the end of a loop where that is possible. [G3 on paper, line 6]
 
 **GOAL.** A seat's context is reset at a point the seat agreed to, with its cold-start card written, in place of a third compaction — for every seat, and without his hand where he granted it.
 

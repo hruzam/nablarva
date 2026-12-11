@@ -195,5 +195,8 @@ G3  in talk, 14:31 to 14:44 — no yes to the grant itself yet. His words in it:
     status itself, each uncommitted file gets an answer, and no clear while one is unanswered.
     The whole talk, with what was said for Nabla and what Nabla corrected and added, stands in the
     walk's matrix, part "G3 on paper".
+    14:46: "I'm confirming your … idea or your … proposal, maybe. … the cure, yes." · "there was
+    … the judge is tired, maybe is … unanswered, I'm correct?" 14:47: "Take." — both to
+    sentences said for Nabla by voice; the written form of the grant is put to him for one answer.
 ```
 > from MAJKEE END
