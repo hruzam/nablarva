@@ -1,7 +1,7 @@
 ---
 kind: decision file — Majkee's own words, typed by him into this file, or typed at his spoken word and signed by his merge
 prepared_by: Nabla (claude.ai, project Nabla.Tmux) · 2026-12-11 · the keys and the recommendations are Nabla's; everything between `> from MAJKEE:` and `> from MAJKEE END` is his
-status: OPEN — nothing in this file is signed
+status: OPEN — being answered by voice since 2026-12-11 12:25, typed by Nabla at his spoken word; nothing is signed before his merge
 asks: his signature, strike or change, key by key, on what the walk of 2026-12-10 and 2026-12-11 arrived at
 checked: one challenge by the other vendor, in two steps (the papers stand in `.dev/session/eSharp/briefing-brains/`); no audit; nothing was run
 ---
@@ -94,6 +94,11 @@ Where these lines would go:
 
 > from MAJKEE:
 ```
+typed by Nabla (claude.ai) at Majkee's spoken word · 2026-12-11 · answers given by voice, key by key ·
+pushed on branch nabla-esharp-walk-2026-12-10 — his merge into core is the countersignature
 
+W3  yes — "I think … sounds sounds fine, and I have also the research built. for the CLI, which can be
+    spawned" (12:25). His research builds are the form: epoch on the Claude side, researcher on the
+    Codex side. A conclusion keeps their marks: the source and the confidence.
 ```
 > from MAJKEE END
