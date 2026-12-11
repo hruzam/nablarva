@@ -68,3 +68,16 @@
 | The readiness word in pane-look, on the new word `cli absent` | the manager → the germline owner |
 | The X1 Claude sample's trust entry in `~/.claude.json` — back it up, keep or remove it, record which (ledger) | audit.seswin |
 | Clean-up after the audit: worktrees `nablarva.wt/seatrec` and `nablarva.wt/seatrec-run`, branch `seatrec`, run folders `~/.cache/nablarva/seswin/run-1…4` | X3's head |
+
+## 7 · Loose ends — the orphan sweep of 2026-12-11 (yours first)
+
+Two seats swept the line independently (the head and the partner) and merged: X2 `raw/ORPHANS.lead.2026-12-11.md` ·
+`_bus/39.audit-seswin.return.md`. Every item now has a holder in the ledger (`## Open`, the rows "The file-poke bridge"
+and "Loose ends from the orphan sweep"). The two that need **you**:
+
+- **Run 3's Codex sample is still running** on the test server (`sandbox`, window `codex-sample`). Keep it or end it —
+  you close samples. Nothing will touch it until you say.
+- **X0's old card** in `~/reposoma/_cold-start/card/` belongs in `archive/`; X3's head moves it on your word.
+
+Found and fixed by the sweep: the line's dependency on the shared file-poke bridge was not carried at X2's close — it is
+now a ledger row for X3; a broken locator in the ledger; holders named on six older rows.

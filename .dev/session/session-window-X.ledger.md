@@ -39,14 +39,27 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
   (supervisor-nabl removes them); the private run folders `~/.cache/nablarva/seswin/run-1 … run-4` (wipe); the kit
   follow-ups (start in a Git work tree refused; NO_COLOR unset — done; permission-mode value unvalidated; relay row 2
   cut; kit.made accumulation; bind.sh's running check) · holder: this line's next head
+- [ ] **The file-poke bridge — a provisional dependency carried from X2** (X2's RUNBOOK, last section; missed at X2's close,
+  found by the orphan sweep 2026-12-11): this line coordinates by `~/reposoma/raw.guides/bus/res/file-poke.md` · §Carry-forward
+  and retirement, the bridge tracked at `.dev/session/relay-X.ledger.md`; X3's RUNBOOK ends with the same fixed pointer;
+  retirement belongs to the head that qualifies a replacement · holder: X3's head
+- [ ] **Loose ends from the orphan sweep 2026-12-11** (X2 `raw/ORPHANS.lead.2026-12-11.md` merged with `_bus/39.audit-seswin.return.md`):
+  run 3's Codex sample still running in the test server's `%0` — Majkee keeps or ends it (he closes samples), X3 records
+  which; X1's tree `~/.cache/nablarva/session-window/` (kit, `raw/`, `state/`, `sample-claude/` — the trusted folder X3's
+  run needs — `sample-codex/`) — X3's head keeps it for its run, then an inventory and released deletions only; the
+  team cache `~/.cache/nablarva/seswin/CACHE.team.md` — its end question answered by the X2 head (x2-40), X3 keeps or
+  wipes it; the deploy's rollback `~/.claude/settings.json.pre-seatrec-2026-12-10` and the `/tmp/e95-deploy-*.txt`
+  receipts — the ia-sync machine seat's, X3 records whether a durable copy is needed; the shared auditor's scratch folder
+  — the auditor's; X0's card in `~/reposoma/_cold-start/card/` belongs in `archive/` — moved by X3's head with the author's
+  or Majkee's word · holder: X3's head unless named otherwise
 - [ ] **The readiness word in pane-look** (e28) now that real records exist — the manager commissions the germline engineer
 - [ ] Holder **audit.seswin (%81)** (Majkee 2026-12-08): the X1 Claude sample's trust entry in `~/.claude.json` — X2's four runs are done (2026-12-08); keep or remove it now, with a backup, and record which
-- [ ] Organ seam with ovitmugen: which part extends ovitmugen (`~/ia-sync/zsh/session/ovitmugen.*`, bed `ovitmugen-01-basement`) and which stays a separate helper — the X0 substrate names ovitmugen's fixed panes as the "cage" complaint
-- [ ] Other hosts: office/monitor not probed; home tmux comfort profile never loaded on office
-- [ ] Deferred here from the relay line (Majkee 2026-11-21 and 2026-11-22): the friendly reminder — a chess clock the operator can inspect, extend, pause and reset, with the helper window as its surface and workflow state shown apart from terminal output. Not built, not released, no owner until this line's group has its own lead. Definition and his words: `relay-X0-carryover/goals/G10.friendly-reminder.md` · `relay-X0-carryover/raw/decision.majkee.walkthrough.2026-11-21.md` (T6, T11) · `relay-X0-carryover/raw/decision.majkee.walkthrough-2.2026-11-22.md` (S5)
-- [ ] Seams from Team-X's matrix (`.dev/session/team-X4-geo-docs/MATRIX.today.md`): `toolbox/pane-view/` is a read-only screen view (seatrec gives facts, never send authority); roster = the system (kit `## Roster`) — a seat-record listing stays Q4, Majkee's word; Team-X4's reminder spec (`raw/SPEC.reminder.md`, panewake) serves one own-seat deadline — this line's chess-clock row waits for that seam
-- [ ] Parked: zero-pane read mode (transcripts + `capture-pane`) · vendor adapters for Codex metadata. (The second tmux status row is no longer parked: it is one of the three routes X1 tries.)
-- [ ] Seam to the terminal-workspace line, files only: X1 writes the one list of status fields; the shared terminal's "somebody tried while it was closed" notice may be shown on this line's surface (majkee 2026-11-25, `eSharp.decisions.majkee.2026-11-22.md` §8)
+- [ ] Organ seam with ovitmugen (holder: X3's head, custody): which part extends ovitmugen (`~/ia-sync/zsh/session/ovitmugen.*`, bed `ovitmugen-01-basement`) and which stays a separate helper — the X0 substrate names ovitmugen's fixed panes as the "cage" complaint
+- [ ] Other hosts: office/monitor not probed; home tmux comfort profile never loaded on office (holder: X3's head, custody; the glue's office deploy is the ia-sync machine seat's)
+- [ ] Deferred here from the relay line (Majkee 2026-11-21 and 2026-11-22): the friendly reminder — a chess clock the operator can inspect, extend, pause and reset, with the helper window as its surface and workflow state shown apart from terminal output. Not built, not released; holder: X3's head (custody), seam with Team-X4's reminder spec first. Definition and his words: `relay-X0-carryover/goals/G10.friendly-reminder.md` · `relay-X0-carryover/raw/decision.majkee.walkthrough.2026-11-21.md` (T6, T11) · `relay-X0-carryover/raw/decision.majkee.walkthrough-2.2026-11-22.md` (S5)
+- [ ] Seams from Team-X's matrix (holder: X3's head, custody) (`.dev/session/team-X4-geo-docs/MATRIX.today.md`): `toolbox/pane-view/` is a read-only screen view (seatrec gives facts, never send authority); roster = the system (kit `## Roster`) — a seat-record listing stays Q4, Majkee's word; Team-X4's reminder spec (`raw/SPEC.reminder.md`, panewake) serves one own-seat deadline — this line's chess-clock row waits for that seam
+- [ ] Parked (holder: X3's head, custody): zero-pane read mode (transcripts + `capture-pane`) · vendor adapters for Codex metadata. (The second tmux status row is no longer parked: it is one of the three routes X1 tries.)
+- [ ] Seam to the terminal-workspace line, files only (holder: X3's head, custody): X1 writes the one list of status fields; the shared terminal's "somebody tried while it was closed" notice may be shown on this line's surface (majkee 2026-11-25, `.dev/session/eSharp/eSharp.decisions.majkee.2026-11-22.md · ## 8. His voice answers to sheet 2`)
 
 ## Carry
 - 2026-12-08 · session-window-X2-first-version · the head's own checks and gate sheet carried its blind spots (five check-design faults reached the runs; a gate-sheet sentence taken from runners' summaries over the raw rows, caught by the shared audit) — read the observations and the audit before writing checks or a gate sheet; the writer's identity rules (generation, the pane's own process, nested CLI, subagent `agent_id`) are the part to build on → `.dev/observations/session-window-X2-first-version.flight.2026-12-08.md`, `session-window-X2-first-version/_bus/audit.shared.return.md`
