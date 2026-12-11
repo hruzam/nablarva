@@ -31,7 +31,7 @@
 
 ## Audits and gates
 
-12. A gate in between closes on the Auditor's verdict, which names its snapshot. His GO or STOP closes the whole work. One audit at a time: `.dev/session/eSharp/audit-queue.md`. [5.12, section 4]
+12. A gate in between closes on the Auditor's verdict, which names its snapshot — where its RUNBOOK names the Auditor and the question is whether the brief was met. The gate of a research or design session, and a gate that names nobody, are his. His GO or STOP closes the whole work. One audit at a time: `.dev/session/eSharp/audit-queue.md`. [5.12, section 4]
 13. The Auditor also checks coverage against the original brief: what was promised, what evidence covers it, what has no owner, what drifted from the start with no reason given. [5.15, 5.16]
 14. Your own work is read by fresh eyes that your partner sends — from the files, not from your summary — and by the Auditor at the end of the work. [5.16]
 

@@ -76,13 +76,13 @@ The reasons for the four C boxes, with their sources:
 # Part 4 — four grants, in plain words. Each lifts a line that was yours alone: yes, no, or changed
 
 - **G1** — eSharp may decide between two teams whose decisions contradict, after its partner has read both positions. Limits: nothing that cannot be undone; nothing against what you signed. The decision stands on your page; the head that lost may appeal to you. *(S6. Your guard card's "Granted?" then covers it; without this grant the card makes such a choice wait for you.)*
-- **G2** — In a work of several sessions, a gate in between closes on the Auditor's verdict. Your GO or STOP closes the whole work. *(S10. Fifteen of sixteen gates on the router are worded for your GO today.)*
+- **G2** — In a work of several sessions, a gate in between closes on the Auditor's verdict. Your GO or STOP closes the whole work. *(S10. Fifteen of sixteen gates on the router are worded for your GO today.)* *Narrowed at your doubt of 2026-12-11 14:18: the form you said yes to stands in the block below.*
 - **G3** — A script may clear the context of a seat, and may create a seat anew with its predecessor's settings — at the contract point of S14, with a card written after the script's message, on the seat's own "ready". For every seat; first on the top pair; never before one try in a test place. *(S14, W6. Until today only you cleared or started a seat.)*
 - **G4** — eSharp may write and test a small script for its own seat, and leaves one line that it did. What other seats run goes to its tool team. *(S12. It amends the hard line "You write no code" of the manager's cold-start card.)*
 
 # Part 5 — drafted lines for canon. Yours to gavel; nothing here is applied by anyone
 
-- **D1** — For the runbook guide, where a gate is defined: *"A gate names who closes it. In a work of several sessions, a session in between closes on the verdict of an independent audit, and the last one on Majkee's GO or STOP. A work that is one session closes on his GO or STOP."* It follows G2. The guide's closing pass already starts on "a VERDICT, or the operator's recorded GO".
+- **D1** — For the runbook guide, where a gate is defined: *"A gate names who closes it. In a work of several sessions, a gate in between may close on the verdict of an independent audit, where the question is whether the brief was met. The gate of a session whose goal is research or design is Majkee's, and so is any gate that names nobody. The last gate of the work, and the gate of a work that is one session, close on his GO or STOP."* *(Redrafted on 2026-12-11 at 14:30 to the narrow form of G2.)* It follows G2. The guide's closing pass already starts on "a VERDICT, or the operator's recorded GO".
 - **D2** — For the manager's cold-start card, under its hard line on code: *"A small script for your own seat is allowed; leave one line that you made it. What other seats run goes to your tool team."* It follows G4.
 - **D3** — For the runbook guide's closing pass, if you take B3: the word "PROVISIONAL" leaves its first line.
 - **D4** — No line is drafted for "only he clears or starts a seat": I did not find that sentence written in the manager's card, the team kit or the AGENTS page. It was your spoken rule. If a card carries it, G3 needs one line there.
@@ -166,7 +166,7 @@ W12 answered in his own form, not by yes or no (13:56). The state of the seats i
 G1  yes — "The one is clear, and I think, … or I … agree with you. that … it's already solved."
     (14:16; the grants taken point by point)
 
-G2  open — "I am not sure … really when … the auditors … should … be the … gate." (14:18) His three
+G2  yes, at the moment and in a narrower form (14:30, below). First his doubt — "I am not sure … really when … the auditors … should … be the … gate." (14:18) His three
     cases: a proven hypothesis or a finished job, where preparing the next bed "need not my
     permission"; a blind alley, "also clear"; and a direction he is "a little bit against" — the
     relay, where he holds to "vendor neutral … system with the adapters". He broke off here for a
@@ -174,5 +174,12 @@ G2  open — "I am not sure … really when … the auditors … should … be t
     14:28, back: two kinds of research are "not the same research … by the word" — the one that
     is "the goal which is written in the run book", and the small one a head releases alone in a
     running session: "Then we will continue."
+    14:29: "if it was about the research gate, … it's … my yes on it."
+    14:30, to the grant itself: "At the moment, I'm able to say yes. If … will something change in
+    the future, … I need to put to the hand the metrics again, or can … track … the problem and …
+    change the opinion or … the gate." · "meaning."
+    The form he said yes to: the Auditor closes a gate in between where the only question is
+    whether the brief was met; the gate of a session whose goal is research or design stays his;
+    where the RUNBOOK names nobody, the gate stays his.
 ```
 > from MAJKEE END
