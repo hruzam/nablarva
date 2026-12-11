@@ -158,5 +158,9 @@ W12 answered in his own form, not by yes or no (13:56). The state of the seats i
     be … quite different … body." · "or parallel mechanism."
     (Nabla's reading, put back to him: the verdict of 27 November does not stand in the way of
     the watch. His flag stands in the matrix: what is tracked, and by what.)
+    13:59, added by him: "the watcher or tracker or the pen … as an … second … CLI pen can cover
+    all functions … to display and besides them there should be some build … or scripts which is
+    maintaining and if they have … the same … purpose or output or mechanism that can have one
+    name". Read as: one family, and wanted — the pane displays, scripts beside it maintain.
 ```
 > from MAJKEE END
