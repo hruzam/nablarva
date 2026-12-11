@@ -149,5 +149,14 @@ W17 changed — released, and wider than recommended. "I don't have really a big
     implementation, as the tools that stand, changed; and a live run. The home was not named. And
     they replace "one try in a test place" in G3 by his own try in a mid session; the grant
     itself still waits.)
+
+W12 answered in his own form, not by yes or no (13:56). The state of the seats is to be shown and
+    tried: "helper pan within one Tmax window. Where is … the status line and … few …
+    informations" — as a better first try "than the scanning the pen … by an existing script",
+    which "I will not closing". And: "it's fine if it would be flagged in the matrix because …
+    I'm not sure if … the tooling covering every … intent of what would be tracked. Or if it need
+    be … quite different … body." · "or parallel mechanism."
+    (Nabla's reading, put back to him: the verdict of 27 November does not stand in the way of
+    the watch. His flag stands in the matrix: what is tracked, and by what.)
 ```
 > from MAJKEE END

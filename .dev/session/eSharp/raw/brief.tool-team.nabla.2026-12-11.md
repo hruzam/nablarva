@@ -8,6 +8,7 @@
 `a number in brackets is a point of its list "Open for the brief"; a number like 5.4 is a row of its table "The contract"`
 `revised 2026-12-11 11:42 UTC: the look before a question entered the watch — point 3, accept line 7, one number (5.20; 36)`
 `revised 2026-12-11 12:51 UTC: his word on the build (W17, changed) — from the tools that stand, tried in real sessions, no test area`
+`revised 2026-12-11 13:00 UTC: the watch starts from the seat record, which holds more than this brief had used (his flag of 13:56; 37 to 39)`
 
 ## For all three — read this first
 
@@ -65,7 +66,7 @@ Read before the first line of code:
 8. The ring when he is away. One line over HTTP, the bell only. The topic or the token comes from a file outside Git. [5.18; 33]
 9. Its own return. A watch that ended comes back by something that is no seat: the system's timer, or a sleeper that re-arms itself as the wake timer does. It shows when it last ran, so that a dead watch can be seen. [3]
 
-**What stands already.** The doorbell: one watch, its state saved before the hand-off. The wake timer: the caller's own pane, a look first, one send. pane-look: what a look establishes. The seat record: a state and a context share for a Claude seat.
+**What stands already.** The doorbell: one watch, its state saved before the hand-off. The wake timer: the caller's own pane, a look first, one send. pane-look: what a look establishes. The seat record: a state and a context share for a Claude seat. It holds more than this brief had used: a timer, a state of the last message, a task and a caption, a wake mode — and a small program shows them in three rows under a seat's pane. Start there. The clock is the record's timer, and the watch keeps no second copy of anything the record holds. [37, 38, 39]
 
 **Accept when.**
 
@@ -138,7 +139,7 @@ Read before the first line of code:
 | Step | What | It waits for |
 |---|---|---|
 | beside all | The count of what teams stop for, by kind, from what exists today | nothing: `crawl.sh` reads most of it |
-| 1 | The watch: the inbox, the listing, the books | released (W17, 13:49); his reading in W12 |
+| 1 | The watch: the inbox, the listing, the books | released (W17, 13:49); his answer to W12 of 13:56: start from the seat record — the map stands in the matrix |
 | 2 | The two lines of a request; the page script | his registry |
 | 3 | The clock, the buzzer, the ring when he is away | his install of ntfy, and its mode (W7) |
 | 4 | The reset script | the seat records bound; his own try in a mid session; his grant G3 |
