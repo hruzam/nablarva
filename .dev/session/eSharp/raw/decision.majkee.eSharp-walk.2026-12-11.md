@@ -208,5 +208,18 @@ G3  yes (14:48, at the end of the talk below): "Yes." · "My answer is yes." His
     the build: a seat hands its files to the committer and stages nothing; after the clear the
     seat is bound again in the seat record; never both halves of a pair in one window; what a
     script can gather, the script writes into the card.)
+    What his three short answers answered, as the voice lines reached the record: "the cure, yes"
+    (14:46) — what he says to a seat goes into a file as he said it, and the card only points to
+    that file. "Take." (14:47) — no seat judges its own card alone: the script checks the
+    mechanical part, the partner reads the card cold, and a seat with no partner has a fresh
+    sub-agent for it. "Yes." · "My answer is yes." (14:48) — "grant three itself, the script
+    clearing and restarting a seat with those guards".
+
+W13 the home: "this is covered already" (14:54). The friendly reminder is "the reminder … part of
+    the script … which is controlling … the stack", and it "can including the timer or … buzzer";
+    "I can extend … the existing … build or … point which we already have … in our … matrix."
+    With the two words given at 13:49 — the implementation and the live run — the key is answered.
+    His further idea, a reminder of the goal from time to time, "like a … Ralph Wingum script",
+    is no key: it stands on the edge of the paper, and he may write the note himself.
 ```
 > from MAJKEE END
