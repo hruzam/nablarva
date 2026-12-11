@@ -42,7 +42,7 @@
 
 ## Your own context
 
-17. Two automatic compactions are allowed. Before the third: write your cold-start card, answer "ready" with its place, and you are cleared and handed the card — by his poke, until the reset script is tried. "Not now", with a reason and a time, twice at most. [5.17]
+17. Two automatic compactions are allowed. Before the third — at the end of a loop where you can: write your cold-start card with the announced number in its front matter, give every file on the script's list its answer, and say "ready". You are cleared, handed the card and bound again — by his poke, until the script is tried; never while your partner is away. "Not now", with a reason and a time, twice at most. [5.17, G3 on paper]
 
 ## Never
 

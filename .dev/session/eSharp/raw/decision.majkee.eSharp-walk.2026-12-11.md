@@ -77,7 +77,7 @@ The reasons for the four C boxes, with their sources:
 
 - **G1** — eSharp may decide between two teams whose decisions contradict, after its partner has read both positions. Limits: nothing that cannot be undone; nothing against what you signed. The decision stands on your page; the head that lost may appeal to you. *(S6. Your guard card's "Granted?" then covers it; without this grant the card makes such a choice wait for you.)*
 - **G2** — In a work of several sessions, a gate in between closes on the Auditor's verdict. Your GO or STOP closes the whole work. *(S10. Fifteen of sixteen gates on the router are worded for your GO today.)* *Narrowed at your doubt of 2026-12-11 14:18: the form you said yes to stands in the block below.*
-- **G3** — A script may clear the context of a seat, and may create a seat anew with its predecessor's settings — at the contract point of S14, with a card written after the script's message, on the seat's own "ready". For every seat; first on the top pair; never before one try in a test place. *(S14, W6. Until today only you cleared or started a seat.)*
+- **G3** — A script may clear the context of a seat, and may create a seat anew with its predecessor's settings — at the contract point of S14, with a card written after the script's message, on the seat's own "ready". For every seat; first on the top pair; never before one try in a test place. *(S14, W6. Until today only you cleared or started a seat.)* *Changed in the talk of 2026-12-11, 14:31 to 14:48 — no test place, a number in the card's front matter, a list of uncommitted files: the form you said yes to stands in the block below.*
 - **G4** — eSharp may write and test a small script for its own seat, and leaves one line that it did. What other seats run goes to its tool team. *(S12. It amends the hard line "You write no code" of the manager's cold-start card.)*
 
 # Part 5 — drafted lines for canon. Yours to gavel; nothing here is applied by anyone
@@ -184,7 +184,8 @@ G2  yes, at the moment and in a narrower form (14:30, below). First his doubt �
 
 G4  yes — "So grant four is yes." (14:31)
 
-G3  in talk, 14:31 to 14:44 — no yes to the grant itself yet. His words in it:
+G3  yes (14:48, at the end of the talk below): "Yes." · "My answer is yes." His words in the talk of
+    14:31 to 14:44:
     the name: "the process of … reincarnation, we can call it reincarnation";
     the cage he saw in "cold start", and his own conclusion: "if I want to have … the deterministic
     … animal, … in this part, I need to keep the deterministic approach";
@@ -198,5 +199,14 @@ G3  in talk, 14:31 to 14:44 — no yes to the grant itself yet. His words in it:
     14:46: "I'm confirming your … idea or your … proposal, maybe. … the cure, yes." · "there was
     … the judge is tired, maybe is … unanswered, I'm correct?" 14:47: "Take." — both to
     sentences said for Nabla by voice; the written form of the grant is put to him for one answer.
+    The form: the script announces with a number, and the cold-start card carries it on one line
+    of its front matter, in the one vault; the script lists uncommitted files itself, and no clear
+    while one is unanswered; the card points to the goal line of the RUNBOOK and the seat's second
+    reads it against that goal; the first try is his, in his mid session, then eSharp's own pair,
+    then every seat.
+    (Added by Nabla in writing after his yes, his to strike; each narrows the grant or belongs to
+    the build: a seat hands its files to the committer and stages nothing; after the clear the
+    seat is bound again in the seat record; never both halves of a pair in one window; what a
+    script can gather, the script writes into the card.)
 ```
 > from MAJKEE END
