@@ -25,7 +25,7 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
   ARCHITECTURE); reconcile office; a binding launcher for assigned seats; one predeclared run on the final hashes with
   refresh 30 / declared 60 — interrupt, crash, `/clear` and restart cost, C11 young-record with the relay; a fix-or-defer
   on the nested-CLI and unchecked native-binding gaps. Not in X3: Codex runtime, a roster listing, the reminder clock,
-  office/monitor rollout. **X3's first framing step:** fold the partner's custody table (X2 `raw/BUFFER.audit-seswin.md` · after "Continuity is part of the X3 gate") into these `## Open` rows — each with why it matters, why deferred, evidence, custodian and return condition; Codex custody is X4's (e100). **Binds X3 (eSharp e100):** `seatrec_write.py` has one editor at a time and X3 is first — X3's head tells the manager whether X3 changes it (the fix-or-defer above) or not, so the Codex writer change can start from the right commit; the Codex trial X4 changes no tracked file under `toolbox/seatrec/`. **§5's new word `cli absent`** (X2 `raw/contract.seat-record.amendment-1.2026-12-11.md`) lands in the reader and the relay in X3. Card: `~/reposoma/_cold-start/card/CS.session-window-X3.flight.2026-12-11.md` · holder: the
+  office/monitor rollout. **X3's first framing step:** fold the partner's custody table (X3 `session-window-X3-bound-seat/raw/BUFFER.audit-seswin.md` · after "Continuity is part of the X3 gate") into these `## Open` rows — each with why it matters, why deferred, evidence, custodian and return condition; Codex custody is X4's (e100). **Binds X3 (eSharp e100):** `seatrec_write.py` has one editor at a time and X3 is first — X3's head tells the manager whether X3 changes it (the fix-or-defer above) or not, so the Codex writer change can start from the right commit; the Codex trial X4 changes no tracked file under `toolbox/seatrec/`. **§5's new word `cli absent`** (X2 `raw/contract.seat-record.amendment-1.2026-12-11.md`) lands in the reader and the relay in X3. Card: `~/reposoma/_cold-start/card/CS.session-window-X3.flight.2026-12-11.md` · holder: the
   fresh head Majkee starts
 - [ ] **The Codex side** (Majkee 2026-12-08, "do not forget on codex side") — a Codex runtime producer (its terminal
   title or the status-line provider, each after its own check), a relay pane under Codex, a demonstrated Codex carrier.
@@ -43,9 +43,8 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
   found by the orphan sweep 2026-12-11): this line coordinates by `~/reposoma/raw.guides/bus/res/file-poke.md` · §Carry-forward
   and retirement, the bridge tracked at `.dev/session/relay-X.ledger.md`; X3's RUNBOOK ends with the same fixed pointer;
   retirement belongs to the head that qualifies a replacement · holder: X3's head
-- [ ] **Loose ends from the orphan sweep 2026-12-11** (X2 `raw/ORPHANS.lead.2026-12-11.md` merged with `_bus/39.audit-seswin.return.md`):
-  run 3's Codex sample still running in the test server's `%0` — Majkee keeps or ends it (he closes samples), X3 records
-  which; X1's tree `~/.cache/nablarva/session-window/` (kit, `raw/`, `state/`, `sample-claude/` — the trusted folder X3's
+- [ ] **Loose ends from the orphan sweep 2026-12-11** (X3 `session-window-X3-bound-seat/raw/ORPHANS.lead.2026-12-11.md` merged with X2 `session-window-X2-first-version/_bus/39.audit-seswin.return.md`):
+  run 3's Codex sample — **ended 2026-12-11 15:48 UTC on Majkee's word** (one checked SIGTERM; `%0` back at its shell); X1's tree `~/.cache/nablarva/session-window/` (kit, `raw/`, `state/`, `sample-claude/` — the trusted folder X3's
   run needs — `sample-codex/`) — X3's head keeps it for its run, then an inventory and released deletions only; the
   team cache `~/.cache/nablarva/seswin/CACHE.team.md` — its end question answered by the X2 head (x2-40), X3 keeps or
   wipes it; the deploy's rollback `~/.claude/settings.json.pre-seatrec-2026-12-10` and the `/tmp/e95-deploy-*.txt`

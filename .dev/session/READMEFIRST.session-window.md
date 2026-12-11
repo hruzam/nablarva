@@ -6,12 +6,16 @@
 
 ## 1 · Where to start (in this order)
 
+X3's bed exists since 2026-12-11 (`.dev/session/session-window-X3-bound-seat/`), holding only its moved sources and a
+note; its RUNBOOK and STATUS are the framing head's.
+
+
 1. This page.
 2. The card for the next session: `~/reposoma/_cold-start/card/CS.session-window-X3.flight.2026-12-11.md` — give it to a
    fresh Flight with prompt-0. Its first action re-checks everything below against the live state.
 3. The ledger: `.dev/session/session-window-X.ledger.md` · `## Open` (with holders) and `## Carry` (what to read first).
 4. The partner's custody table — why each deferred item matters and when it returns:
-   `.dev/session/session-window-X2-first-version/raw/BUFFER.audit-seswin.md` · the table after "Continuity is part of the
+   `.dev/session/session-window-X3-bound-seat/raw/BUFFER.audit-seswin.md` · the table after "Continuity is part of the
    X3 gate". **X3's head folds it into the ledger's `## Open` rows as its first framing step.**
 5. For understanding, not for doing: `.dev/session/GLOSS.session-window.md` · `## Big picture (read once)`.
 
@@ -44,7 +48,7 @@
 | `CS.session-window-X3.flight.2026-12-11.md` | `card/` | **the one to use** — committed |
 | `CS.session-window-X2-first-version.flight.2026-12-08.md` | `card/` | X2's, marked CLOSED at the top — do not resume from it; committed |
 | `CS.session-window-X2-first-version.audit-seswin.2026-12-08.md` | `archive/` | the partner's X2 card — history, **not a current handoff** (it still names an earlier role you corrected); not committed — its own delta commits it as history |
-| `CS.session-window-X2-first-version.flight.2026-12-07.md` | `archive/` | the earlier X2 head's — history, not committed |
+| ~~`CS.session-window-X2-first-version.flight.2026-12-07.md`~~ | ~~`archive/`~~ | **erased 2026-12-11 15:48 UTC on your word** (never committed; superseded by the 12-08 card) |
 | `CS.session-window-X0.office.2026-11-19.md` | `card/` | X0's (closed 2026-11-25) — committed; stale, belongs in `archive/` |
 
 **No fresh card exists for the partner.** If audit.seswin goes on with X3, it gets a card for its current role first.
@@ -71,12 +75,11 @@
 
 ## 7 · Loose ends — the orphan sweep of 2026-12-11 (yours first)
 
-Two seats swept the line independently (the head and the partner) and merged: X2 `raw/ORPHANS.lead.2026-12-11.md` ·
-`_bus/39.audit-seswin.return.md`. Every item now has a holder in the ledger (`## Open`, the rows "The file-poke bridge"
+Two seats swept the line independently (the head and the partner) and merged: X3 `session-window-X3-bound-seat/raw/ORPHANS.lead.2026-12-11.md` ·
+X2 `_bus/39.audit-seswin.return.md`. Every item now has a holder in the ledger (`## Open`, the rows "The file-poke bridge"
 and "Loose ends from the orphan sweep"). The two that need **you**:
 
-- **Run 3's Codex sample is still running** on the test server (`sandbox`, window `codex-sample`). Keep it or end it —
-  you close samples. Nothing will touch it until you say.
+- ~~Run 3's Codex sample~~ — **ended 2026-12-11 15:48 UTC on your word.**
 - **X0's old card** in `~/reposoma/_cold-start/card/` belongs in `archive/`; X3's head moves it on your word.
 
 Found and fixed by the sweep: the line's dependency on the shared file-poke bridge was not carried at X2's close — it is
