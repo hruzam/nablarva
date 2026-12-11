@@ -181,5 +181,7 @@ G2  yes, at the moment and in a narrower form (14:30, below). First his doubt â€
     The form he said yes to: the Auditor closes a gate in between where the only question is
     whether the brief was met; the gate of a session whose goal is research or design stays his;
     where the RUNBOOK names nobody, the gate stays his.
+
+G4  yes â€” "So grant four is yes." (14:31)
 ```
 > from MAJKEE END
