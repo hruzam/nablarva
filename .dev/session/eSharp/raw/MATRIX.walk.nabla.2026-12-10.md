@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · revised 07:20 UTC (5.3 closed on his word; the leader's own harness set beside the design) · revised 08:15 UTC (5.6 to 5.11 from the voice walk of that morning; the pass over the closed points) · revised 08:26 UTC (after the pass: his two checks, the three sizes of work, triangulation apart first, the second challenge to Wave) · revised 08:32 UTC (the partner's line held as a trial; the bell: the checker by default, a direct poke for the fast case; his doubt and the minimum first; his yes: the gates in between close on the audit, and a small audit of what is left) · revised 09:22 UTC (Wave's return to the second challenge: where the two answers met, the gaps kept, what is taken and what is withdrawn) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · revised 07:20 UTC (5.3 closed on his word; the leader's own harness set beside the design) · revised 08:15 UTC (5.6 to 5.11 from the voice walk of that morning; the pass over the closed points) · revised 08:26 UTC (after the pass: his two checks, the three sizes of work, triangulation apart first, the second challenge to Wave) · revised 08:32 UTC (the partner's line held as a trial; the bell: the checker by default, a direct poke for the fast case; his doubt and the minimum first; his yes: the gates in between close on the audit, and a small audit of what is left) · revised 09:22 UTC (Wave's return to the second challenge: where the two answers met, the gaps kept, what is taken and what is withdrawn) · revised 10:27 UTC (gap 7 on paper: five cases, at his ask) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -431,6 +431,22 @@ Locators:
 - `~/ia-sync/protocole/colors/PROTOCOLE.md · ## The rule in one line` (gate by what is hard to undo; continuity)
 - `.dev/session/eSharp/last-state.md · ## For Majkee first — what only he can move`
 
+### Gap 7 on paper — five cases (his ask of 11:26: "I need to hear it from outside to … see the levels")
+
+Asked which he wants — a head that asks eSharp and waits, or one that goes on and leaves a line — he asked for cases first. They are examples and not observations: the objects are his, the events are invented.
+
+| # | The case | It goes on and leaves a line | It asks eSharp and waits | The level |
+|---|---|---|---|---|
+| 1 | A head reshapes its own draft in its own session folder. Git holds it; nobody else reads it | It does it. At most one line in its STATUS | It stands still until eSharp's turn comes — for a step that was its own | Its own: do it |
+| 2 | A head rewrites the inside of its own helper script. Inside its task, it can be taken back, nobody relies on the inside — but the head hesitates | It writes its two lines, goes on and leaves the line. eSharp reads it at its next wake and does nothing | The same wait, up to the hour of the trial; with three teams eSharp becomes the queue | Its own, with a doubt: go on, one line |
+| 3 | The same head wants to change what the helper prints. Say another team's script reads that output | Not a case for going on: the head cannot know who reads it | Right here. eSharp knows the other lines: "that team reads it — agree the format first", or "nobody does — go". The head parks that piece and works on the rest | Touches another line: ask eSharp |
+| 4 | A head wants to push, to deploy to a host, to change AGENTS, a lock or a guide | Never by going on. These are refused in code wherever a narrow place exists | eSharp's "go ahead" changes nothing; it waits for him — unless his instruction already covers exactly that step: then it is done and not asked twice | His: wait for him |
+| 5 | Case 3 taken for case 2: the head is sure that nobody reads the output, goes on, and an hour later the other team's script breaks | The line it left is how eSharp catches it at its next wake: a stop; one small commit is taken back; the head says what was built on it. The cost is the other team's broken hour | It would have been caught before — at the price of every right step waiting as well | The error that going on allows |
+
+What each way costs. Going on: nothing waits; the rare wrong step costs a revert and somebody's lost time, and the line left behind is what makes it findable. Asking and waiting: nothing goes wrong early; every step waits, and a slow or dead eSharp stops all teams at once. How rare the wrong step is, nobody knows yet — his guard pilot counts exactly that.
+
+Four levels, then: its own · its own with a doubt · touches another line · his.
+
 ### Tools needed
 
 | ✓ | Tool | What it does | New code | Who builds | His word |
@@ -591,3 +607,7 @@ Through Wave's step-2 page, not said to me — Wave's wording of his clarificati
 Typed in the chat, 2026-12-11:
 
 - 10:11 — "Both outputs are landed, i am just pushing them in repository `reposoma` you can find them here : `.dev/session/eSharp/briefing-brains/`." (They stand in nablarva, on `core`, commit 5aacb1a.)
+
+Spoken, 2026-12-11 — the same way:
+
+- 11:26 — "Well, on your which do you want? … can you create … some, … let's say, cases … when they can, when it can happen, and … what can be? … I I need to hear it from outside to … see the levels."
