@@ -6,6 +6,7 @@
 `the why of each point, with his words, is the walk's matrix:`
 `.dev/session/eSharp/raw/MATRIX.walk.nabla.2026-12-10.md · ## 5 · The contract and the tools — walked by voice, 2026-12-10 and 2026-12-11`
 `a number in brackets is a point of its list "Open for the brief"; a number like 5.4 is a row of its table "The contract"`
+`revised 2026-12-11 11:42 UTC: the look before a question entered the watch — point 3, accept line 7, one number (5.20; 36)`
 
 ## For all three — read this first
 
@@ -53,7 +54,7 @@ Read before the first line of code:
 
 1. The inbox. For eSharp: its own bus, and the STATUS of each routed bed. For a head: its own bus. A new file in the bus, or a new line in a STATUS that names the reader, makes one ring into the reader's own pane. It remembers what it already rang for. Rings join: while one ring is not delivered or not looked at, no second ring is armed. [5.2; 7, 12]
 2. The naming line. One exact token in a STATUS, and where it may stand — a candidate for the guides seat, which keeps the status guide; a trial until then. The same line holds the time at which the team expects its next result. The doorbell sees size and time only, so this needs a read of the content. [1, 2]
-3. A request, and a line left. A request carries two lines — what it is for, what the head would decide itself — and names the path for its answer; one without them is refused when it is written. A line left by a head that goes on carries the same two lines and, where the head hesitated, the tag of the guard card. It owes no answer and rings nobody. [5.9; 22, 30]
+3. A request, and a line left. A request carries two lines — what it is for, what the head would decide itself — and names the path for its answer; one without them is refused when it is written. Before a request goes, the script looks: it searches the places where his answers stand for the question's own words and shows path and line; the head then sends, or does not. The listing shows the same beside each unanswered request, so eSharp sees an earlier answer before it passes a question up. The look is one command that any seat may call. Its places are a list in a file that he keeps, and it never opens the two folders that the house rule closes. A line left by a head that goes on carries the same two lines and, where the head hesitated, the tag of the guard card. It owes no answer and rings nobody. [5.9, 5.20; 22, 30, 36]
 4. The books, derived from files and their times, never kept by hand. Each state has one meaning: arrived · shown to the reader · answered — an answer file stands at the named path · shown to the one who asked · acted on. A parked answer stays open until a later one closes it. A withdrawal closes on the head's report. A notice owes no answer. [11]
 5. The listing. One command, one screen, the reader's only entry point: what is unanswered, oldest first, a stopped gate or a blocked team on top · the lines in a STATUS that name the reader · stated times that passed · the tail of the status log · the switches that are set · the watch's own last run. [10]
 6. The status log. One line for each observed change of a STATUS: time, team, writer, checkpoint, next. A writer that flips back shows two seats on one pen. [4, 31]
@@ -71,8 +72,9 @@ Read before the first line of code:
 4. A stated time passes: the team's bus gets one file. No answer: eSharp gets one ring. Nothing more happens for that time.
 5. The switch is set: nothing is typed and nothing goes out; the listing says so.
 6. The script is stopped and started: every state comes back from the files.
+7. A request whose words stand in one of his decision files shows that file's path and line before it goes. With no hit it goes as before. A hit holds nothing back.
 
-**Its numbers, for one week.** Useful wakes, false wakes, items missed · requests refused · rings not delivered. [6]
+**Its numbers, for one week.** Useful wakes, false wakes, items missed · requests refused · requests not sent after a look · rings not delivered. [6]
 
 ## 2 · The page script — where results stand
 

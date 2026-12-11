@@ -71,7 +71,7 @@ They stand on its page: `.dev/session/eSharp/last-state.md · ## For Majkee firs
 - **C4** — A flag line for the row "project conventions". *Yes, one more hunk of the same patch.*
 
 The reasons for the four C boxes, with their sources:
-`.dev/session/eSharp/raw/MATRIX.walk.nabla.2026-12-10.md · ## 1 · Loose ends (C) — walked 2026-12-10; waits for his word`
+`.dev/session/eSharp/raw/MATRIX.walk.nabla.2026-12-10.md · ## 1 · Loose ends (C) — walked 2026-12-10; closed on his word 2026-12-11`
 
 # Part 4 — four grants, in plain words. Each lifts a line that was yours alone: yes, no, or changed
 
@@ -101,5 +101,13 @@ W3  yes — "I think … sounds sounds fine, and I have also the research built.
     spawned" (12:25) · "It's not the skill; it's the agent or sub-agent." (12:26). The form is his
     research agent, which a CLI spawns as a sub-agent: epoch on the Claude side, researcher on the
     Codex side. A conclusion keeps its marks: the source and the confidence.
+
+C1  as recommended — drop.
+C2  as recommended — drop, no edit.
+C3  as recommended — yes, and wider: two findings to the documentation team, as hunks of its
+    waiting patch; he applies once.
+C4  as recommended — yes, one more hunk of the same patch.
+    His words for the four: "Okay, I'm satisfied." — and, to the check whether that also stood
+    for these four, "Yes, please." (12:33).
 ```
 > from MAJKEE END
