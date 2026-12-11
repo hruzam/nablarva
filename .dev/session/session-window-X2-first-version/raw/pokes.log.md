@@ -90,3 +90,8 @@ One row per labelled line, sent or received by this bed's seats. Times are UTC.
 | 82 | 2026-12-11 15:48:53 | — | row 81 sent | — | 0 | count 12, foreign 0; supervisor idle (ctx 73%) |
 | 83 | 2026-12-11 15:49:43 (file) | supervisor-nabl → lead.seswin | x2-42 RETURN | file, watched | 0 | rows 81–82 reconciled: effefcf pushed 17f06f3..effefcf, 0 0; X3-bound-seat holds 4 tracked files |
 | 84 | 2026-12-11 16:00:14 | lead.seswin → supervisor-nabl | `[commit x2-43]` → _bus/43.supervisor-nabl.point.md | `codex queue --thread 01a253d3…` after a look and a count | see the next row | Q4 as a ledger row with context (Majkee asked where it is written) |
+| 85 | 2026-12-11 16:00:20 | — | row 84 sent | — | 0 | count 5, foreign 0; supervisor idle (ctx 72%) |
+| 86 | 2026-12-11 16:01:07 (file) | supervisor-nabl → lead.seswin | x2-43 RETURN | file, watched | 0 | rows 84–85 reconciled |
+| 87 | 2026-12-11 16:04:33 | lead.seswin → audit.seswin (%81) | `[explainer x2-44]` → _bus/44.lead.point.md | `codex queue --thread 01a2555f…` after a look (idle, ctx 45%) | 0 | Majkee: a picture of the helper window, delegated to the partner; the head reads, privacy-checks and publishes |
+| 88 | 2026-12-11 17:12:28 (file) | audit.seswin → lead.seswin | x2-44 explainer | file, watched | 0 | row 87 reconciled: EXPLAINER.helper-window.html read whole, privacy-checked, published (v1); the partner's 4 later fixes read and republished (v2), https://claude.ai/artifact/BmD62Taxw8SYV2F71yp37R |
+| 89 | 2026-12-11 17:12:28 | lead.seswin → supervisor-nabl | `[commit x2-45]` → _bus/45.supervisor-nabl.point.md | `codex queue --thread 01a253d3…` after a look and a count | see the next row | the explainer, local-server-X0-preview's instructions |

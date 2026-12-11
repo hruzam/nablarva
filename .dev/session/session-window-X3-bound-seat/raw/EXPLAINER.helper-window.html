@@ -1,0 +1,190 @@
+<title>Helper Window</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root { color-scheme: light; --page:#f4f3ed; --panel:#fffefa; --ink:#192b2d; --muted:#58696a; --line:#d5ded8; --accent:#096d65; --accent-soft:#e0eee7; --terminal:#152a2c; --terminal-ink:#e7f2eb; --terminal-muted:#a5bbb5; --warning:#815617; --warning-soft:#fff0d6; --code:#eaf0e9; --shadow:#192b2d12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#101c1e; --panel:#17272a; --ink:#e4eee8; --muted:#adc0bc; --line:#34484a; --accent:#81d4ba; --accent-soft:#203e38; --terminal:#0c1719; --terminal-ink:#e7f2eb; --terminal-muted:#a5bbb5; --warning:#f2ca88; --warning-soft:#3d3222; --code:#25383a; --shadow:#00000033; color-scheme:dark; } }
+:root[data-theme="dark"] { --page:#101c1e; --panel:#17272a; --ink:#e4eee8; --muted:#adc0bc; --line:#34484a; --accent:#81d4ba; --accent-soft:#203e38; --terminal:#0c1719; --terminal-ink:#e7f2eb; --terminal-muted:#a5bbb5; --warning:#f2ca88; --warning-soft:#3d3222; --code:#25383a; --shadow:#00000033; color-scheme:dark; }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:'DM Sans',sans-serif; font-size:16px; line-height:1.6; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:28px 56px; }
+main { max-width:1080px; margin-inline:auto; min-width:0; }
+header { padding-block:16px 30px; border-bottom:1px solid var(--line); }
+.eyebrow,.section-no { color:var(--accent); font-size:.75rem; letter-spacing:.13em; text-transform:uppercase; font-weight:700; }
+h1 { font-size:clamp(2.4rem,6.2vw,4.6rem); line-height:1.06; letter-spacing:-.05em; max-width:16ch; margin:14px 0 20px; }
+h2 { font-size:clamp(1.55rem,3vw,2.1rem); line-height:1.2; letter-spacing:-.035em; margin:5px 0 16px; }
+h3 { font-size:1.03rem; line-height:1.35; margin:0 0 8px; }
+p { margin:0 0 16px; }
+.lede { max-width:65ch; font-size:1.13rem; color:var(--muted); }
+nav { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:20px; }
+a { color:var(--accent); text-underline-offset:4px; }
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+section { margin-top:42px; scroll-margin-top:16px; min-width:0; }
+.section-head { display:flex; align-items:start; gap:16px; }
+.section-no { padding-top:7px; flex:none; }
+.section-intro { max-width:75ch; color:var(--muted); }
+.pill { display:inline-block; padding:3px 9px; border-radius:99px; font-size:.73rem; font-weight:700; background:var(--accent-soft); color:var(--accent); }
+.pill.warn { background:var(--warning-soft); color:var(--warning); }
+.window { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--terminal); color:var(--terminal-ink); box-shadow:0 14px 40px var(--shadow); }
+.window-bar { display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:space-between; background:var(--panel); color:var(--ink); padding:12px 18px; border-bottom:1px solid var(--line); font-size:.83rem; }
+.cli-space { min-height:175px; padding:24px; display:flex; flex-direction:column; justify-content:center; border-bottom:1px solid var(--terminal-muted); }
+.cli-space strong { font-size:1.15rem; }
+.cli-space p { max-width:52ch; color:var(--terminal-muted); margin:7px 0 0; font-size:.9rem; }
+.terminal-scroll { min-width:0; max-width:100%; overflow-x:auto; background:var(--terminal); color:var(--terminal-ink); }
+pre,code { font-family:'JetBrains Mono',monospace; }
+pre { margin:0; padding:16px 18px; font-size:12px; line-height:1.75; white-space:pre; tab-size:2; }
+.mock-relay pre { color:var(--terminal-ink); }
+.row-key { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.row-key>div,.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; min-width:0; }
+.row-key b { display:block; font-size:.73rem; color:var(--accent); margin-bottom:5px; }
+.row-key p { font-size:.88rem; margin:0; color:var(--muted); }
+.note { border-left:3px solid var(--accent); padding:12px 16px; background:var(--accent-soft); border-radius:0 9px 9px 0; font-size:.9rem; }
+.note.warn { border-color:var(--warning); background:var(--warning-soft); color:var(--warning); }
+.capture-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.capture { margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--panel); min-width:0; }
+figcaption { padding:13px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; }
+figcaption span { font-size:.78rem; color:var(--muted); }
+.capture>p { font-size:.87rem; color:var(--muted); padding:12px 18px 0; margin-bottom:9px; }
+.provenance { padding:0 18px 12px; font-size:.75rem; color:var(--muted); }
+summary { cursor:pointer; }
+.provenance code { display:block; margin-top:8px; overflow-wrap:anywhere; }
+.exit-event { margin-top:14px; padding:14px 18px; border:1px dashed var(--line); border-radius:10px; font-size:.87rem; }
+.flow-scroll,.table-scroll { overflow-x:auto; min-width:0; max-width:100%; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+pre.mermaid { min-width:760px; padding:22px; background:var(--panel); color:var(--ink); }
+.flow-scroll svg { max-width:none; }
+.fine { font-size:.8rem; color:var(--muted); }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; }
+th { background:var(--code); color:var(--ink); font-size:.75rem; letter-spacing:.02em; }
+th,td { padding:13px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+td:first-child { font-weight:600; }
+td code { font-size:.8rem; overflow-wrap:anywhere; }
+.capability-table { min-width:620px; }
+.unknown-table { min-width:480px; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.card p,.card li { font-size:.9rem; color:var(--muted); }
+.card ul { padding-left:19px; margin:12px 0 0; }
+.card .pill { margin-bottom:12px; }
+.channel-list { display:grid; gap:8px; margin-top:18px; }
+.channel-list>div { padding:12px 16px; background:var(--panel); border:1px solid var(--line); border-radius:9px; font-size:.88rem; }
+.channel-list b { color:var(--accent); }
+.neighbours { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-block:18px; }
+.neighbours p { font-size:.87rem; color:var(--muted); margin:0; }
+footer { margin-top:42px; padding-top:20px; border-top:1px solid var(--line); font-size:.8rem; color:var(--muted); }
+footer ul { padding-left:18px; }
+footer li { margin-bottom:6px; overflow-wrap:anywhere; }
+@media (max-width:680px) { .row-key,.grid-3,.neighbours { grid-template-columns:minmax(0,1fr); } .cli-space { padding:20px; min-height:150px; } pre { font-size:11px; padding:14px; } .section-head { gap:10px; } section { margin-top:32px; } .window-bar,figcaption { padding:12px 14px; } }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+</style>
+<main lang="en">
+<header>
+<div class="eyebrow">Session-window · field guide · 11 December 2026</div>
+<h1>The helper window,<br>today and next.</h1>
+<p class="lede">Your conversation stays in the CLI pane. A small, read-only relay beneath it shows the seat’s recorded facts, their age and what is unknown.</p>
+<p><span class="pill">Built and tested in sample windows</span> <span class="pill warn">Real-seat launcher still next</span></p>
+<nav aria-label="On this page"><a href="#look">The window</a><a href="#captures">Real captures</a><a href="#pipes">The pipes</a><a href="#capabilities">Capabilities</a><a href="#next">Today and next</a></nav>
+</header>
+<section id="look" aria-labelledby="look-title">
+<div class="section-head"><span class="section-no">01</span><h2 id="look-title">One window, two panes.</h2></div>
+<p class="section-intro">This is a drawing of the built layout, not a live feed. The launcher binds one named seat to its CLI. The relay uses at most three rows underneath.</p>
+<div class="window" role="group" aria-label="Illustration of a CLI pane above a three-row relay pane">
+<div class="window-bar"><strong>A named seat’s tmux window</strong><span>Illustration · Claude layout</span></div>
+<div class="cli-space"><strong>The CLI conversation</strong><p>Prompts, replies and permission dialogs remain here.<br>The helper does not type into this pane.</p></div>
+<div class="terminal-scroll mock-relay" tabindex="0"><pre>task review-plan 8s · msg queued 8s · job reviewer 8s
+example-seat gen 2 1m · idle 5s · id &lt;id&gt; 1s · wake manual 8s
+timer budget until 16:30 · 12:10 left · set 8s</pre></div>
+</div>
+<div class="row-key"><div><b>ROW 1 · THE ASSIGNMENT</b><p>Task · message state · caption job, when it fits. These are maintained declarations.</p></div><div><b>ROW 2 · THE SEAT</b><p>Unknown words first; then seat · generation · state · short id · wake mode, with ages.</p></div><div><b>ROW 3 · THE TIMER</b><p>Timer kind · deadline · time left or overrun. Showing a timer does not arm a wake.</p></div></div>
+<p class="fine" style="margin-top:14px">Model, effort, context and location live in the same record and can be read with the reader. The present three-row relay does not display all those fields.</p>
+</section>
+<section id="captures" aria-labelledby="captures-title">
+<div class="section-head"><span class="section-no">02</span><h2 id="captures-title">What the runs actually showed.</h2></div>
+<p class="section-intro">These are real relay text captures from 8 December, rendered in monospace. Identifiers, pane numbers, home paths, host names and account details are masked. These files contain no original color styling; the terminal colors here are presentation only. On a narrow screen, scroll inside each wide panel.</p>
+<div class="capture-grid"><figure class="capture"><figcaption><strong>Normal relay</strong><span>80 columns · run 3, C7 · 19:23:44 UTC</span></figcaption><div class="terminal-scroll" tabindex="0" aria-label="Scrollable masked relay capture"><pre>task X2-witnessed-run 9s · msg completed 8s · job sample 9s
+claude-sample gen 1 108s · idle 27s · id &lt;id&gt; 1s · wake manual 9s
+timer budget until 20:53 · 29:49 left · set 9s</pre></div><p>Three rows, each value carrying its age.</p><details class="provenance"><summary>Capture source</summary><code>run-3/evidence/C7/cap.*relay1.txt</code></details></figure>
+<figure class="capture"><figcaption><strong>Narrow window</strong><span>70 columns · run 3, C8 · 19:24:52 UTC</span></figcaption><div class="terminal-scroll" tabindex="0" aria-label="Scrollable masked relay capture"><pre>task X2-witnessed-run 77s · msg completed 76s · job sample 77s
+claude-sample gen 1 2m · idle 95s · id &lt;id&gt; 0s · wake manual 77s
+timer budget until 20:53 · 28:41 left · set 77s</pre></div><p>The relay redraws for the pane’s own measured width.</p><details class="provenance"><summary>Capture source</summary><code>run-3/evidence/C8/*live-held.w70.txt</code></details></figure>
+<figure class="capture"><figcaption><strong>Wide window</strong><span>120 columns · run 3, C8 · 19:24:55 UTC</span></figcaption><div class="terminal-scroll" tabindex="0" aria-label="Scrollable masked relay capture"><pre>task X2-witnessed-run 80s · msg completed 79s · job sample 80s
+claude-sample gen 1 2m · idle 98s · id &lt;id&gt; 1s · wake manual 80s
+timer budget until 20:53 · 28:38 left · set 80s</pre></div><p>More room does not create a second source of facts.</p><details class="provenance"><summary>Capture source</summary><code>run-3/evidence/C8/*live-held.w120.txt</code></details></figure>
+<figure class="capture"><figcaption><strong>Identity changed</strong><span>70 columns · run 3, C8 · 19:25:25 UTC</span></figcaption><div class="terminal-scroll" tabindex="0" aria-label="Scrollable masked relay capture"><pre>task X2-witnessed-run 110s · msg completed 108s · job sample 110s
+glue silent · identity unconfirmed · claude-sample gen 1 3m · idle 2m…
+timer budget until 20:53 · 28:08 left · set 110s</pre></div><p>After /clear, the identity conflict is latched. Quit and relaunch through a binder to begin a new generation.</p><details class="provenance"><summary>Capture source</summary><code>run-3/evidence/C8/*unconfirmed-held.w70.txt</code></details></figure>
+<figure class="capture"><figcaption><strong>CLI has ended</strong><span>80 columns · run 4, C11 · 19:45:41 UTC</span></figcaption><div class="terminal-scroll" tabindex="0" aria-label="Scrollable masked relay capture"><pre>no task · msg -
+pane absent · glue silent · claude-sample gen 1 116s · idle 57s · id &lt;id&gt; 1…
+no timer</pre></div><p>Historical wording: this reader said “pane absent” for a dead CLI. The agreed new distinction is explained below.</p><details class="provenance"><summary>Capture source</summary><code>run-4/evidence/C11/relay/cap.2026-12-08T19:45:41.581Z.txt</code></details></figure></div>
+<div class="exit-event"><strong>19:45:45 UTC · relay gone.</strong> The runner then recorded that the relay pane had disappeared. This is an event marker, not another terminal picture.<details class="provenance"><summary>Event source</summary><code>run-4/evidence/C11/relay/gone.2026-12-08T19:45:45.236Z.txt</code></details></div>
+<p class="note warn" style="margin-top:16px">The last capture proves the absence display; the event marker proves the relay exited. The run’s separate “dead CLI with a still-young record” check failed its timing condition. These pictures do not make that check pass.</p>
+</section>
+<section id="pipes" aria-labelledby="pipes-title">
+<div class="section-head"><span class="section-no">03</span><h2 id="pipes-title">Where the facts flow.</h2></div>
+<p class="section-intro">Two parts form one seat record. Claude observes runtime facts. The roster maintainer supplies assignment and carrier data. Neither a record nor a diagram grants permission to send.</p>
+<div class="flow-scroll" tabindex="0" aria-label="Scrollable data-flow diagram"><pre class="mermaid">
+flowchart TB
+  S["Claude status-line JSON"] --> G["seatrec-glue.sh"]
+  H["Four Claude hooks"] --> G
+  G --> N{"Pane has @seat_name?"}
+  N -- "No" --> I["INERT: write nothing"]
+  N -- "Yes" --> W["seatrec_write.py: runtime checks"]
+  W -- "Mismatch / invalid input" --> F["REFUSE: no publication"]
+  W -- "Accepted" --> RT["seat-name.runtime"]
+  M["Roster maintainer"] --> SS["seatrec.py state-set"]
+  SS --> O["Same writer: owned checks"]
+  O -- "Valid generation and fields" --> OW["seat-name.owned"]
+  O -- "Invalid / self-grant" --> F
+  L["Launcher"] --> B["bind BEFORE exec of CLI"]
+  B -- "Claude: reset runtime header" --> RT
+  B -- "Checked binding / new generation" --> OW
+  B --> P["Pane @seat_name + @seat_generation"]
+  RT --> R["Shared seat-record reader"]
+  OW --> R
+  R --> C["seatrec.py read"]
+  R --> V["Three-row relay pane"]
+  R -. "Next: agreed words" .-> Q["pane-look readiness word"]
+</pre></div>
+<p class="fine" style="margin-top:12px">The runtime and owned paths use one per-seat lock: read the part, merge only observed fields, then replace it atomically. The relay calls the shared reader logic directly; it does not launch the command-line reader as a subprocess.</p>
+<div class="grid-3"><div class="card"><h3>Inert when unbound</h3><p>No seat name on the pane means no runtime publication. Installing the glue does not bind existing sessions.</p></div><div class="card"><h3>Refuses the wrong writer</h3><p>Generation, bound pane process and native session checks protect identity. Nested CLI and subagent events are excluded. A changed native id from the seat itself latches a conflict until rebind.</p></div><div class="card"><h3>Maintained separately</h3><p>The seat cannot grant its own owned data. Binding and carrier changes require the expected generation; carrier updates need an explicit check time.</p></div></div>
+<details style="margin-top:16px"><summary>Which four hooks?</summary><div class="table-scroll" style="margin-top:12px"><table><thead><tr><th>Hook</th><th>Recorded hint</th></tr></thead><tbody><tr><td><code>UserPromptSubmit</code></td><td>working</td></tr><tr><td><code>PermissionRequest</code></td><td>waiting</td></tr><tr><td><code>PostToolUse</code></td><td>working</td></tr><tr><td><code>Stop</code></td><td>idle</td></tr></tbody></table></div></details>
+<p class="note" style="margin-top:16px">Binder exception: a Claude bind creates both parts. A Codex bind creates only the owned part and removes any retired runtime file. Codex has no runtime producer in this version.</p>
+</section>
+<section id="capabilities" aria-labelledby="capabilities-title">
+<div class="section-head"><span class="section-no">04</span><h2 id="capabilities-title">What can be shown—and what it means.</h2></div>
+<div class="table-scroll" tabindex="0"><table class="capability-table"><thead><tr><th>Field or fact</th><th>What it tells you</th><th>Where today</th></tr></thead><tbody>
+<tr><td>Task · message state · job</td><td>Maintainer’s declarations, with ages. A message-state label does not prove receipt or accepted work.</td><td>Relay row 1; full owned data in reader.</td></tr>
+<tr><td>Seat · generation · native id</td><td>Which incarnation the record describes. The whole id is stored; the relay shows a short prefix.</td><td>Relay row 2; full identity in reader.</td></tr>
+<tr><td>working · idle · waiting</td><td>A hook-derived hint. An interrupt may leave working. Only a permission request supplies waiting; other dialogs are not detected.</td><td>Relay row 2; source and time in reader.</td></tr>
+<tr><td>Wake mode</td><td>Maintained manual/reactive declaration. It does not activate a wake.</td><td>Relay row 2.</td></tr>
+<tr><td>Timer kind · deadline</td><td>Budget/wake metadata and a countdown or overrun. No timer is also a valid display.</td><td>Relay row 3.</td></tr>
+<tr><td>Model · effort</td><td>Observed CLI values. Missing effort stays missing; it is not guessed from settings.</td><td>Record and reader; not the present relay rows.</td></tr>
+<tr><td>Context used · full-window figure</td><td>Two percentages: usage relative to the auto-compact window, and reported input tokens relative to the full window. Values can be unavailable early.</td><td>Record and reader.</td></tr>
+<tr><td>Folder · host · socket · pane</td><td>Location and checked process binding. Liveness comes from the process check, not the age of a file.</td><td>Record and reader.</td></tr>
+<tr><td>Caption · assignment · deferral · carrier</td><td>The maintainer’s caption, assignment, deferral and declared carrier with its check time. Still a lookup hint.</td><td>Owned part and reader; job may fit row 1.</td></tr>
+<tr><td>Age · source · last seen</td><td>When and where a field was observed. A fresh hook does not refresh old status-line fields.</td><td>Reader; compact ages on the relay.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:26px">Eight agreed unknown words</h3>
+<p class="section-intro">Unknown is a reason to check, not a readiness decision. <code>cli absent</code> is agreed in amendment 1, but its reader/relay implementation is still X3 work. Until X3 implements the amendment, today’s reader also prints <code>pane absent</code> for a dead, respawned or replaced CLI. The historical captures keep that older wording.</p>
+<div class="table-scroll" tabindex="0"><table class="unknown-table"><thead><tr><th>Word</th><th>Plain meaning</th></tr></thead><tbody>
+<tr><td><code>pane absent</code></td><td>The lookup succeeded, but there is no such pane.</td></tr>
+<tr><td><code>cli absent</code> <span class="pill warn">X3 next</span></td><td>The pane exists, but its bound CLI is gone, dead or replaced. Another seat’s binding is rebound.</td></tr>
+<tr><td><code>tmux call failed</code></td><td>The lookup failed. Show the failed stage and tmux’s own error.</td></tr>
+<tr><td><code>glue silent</code></td><td>A runtime producer or observed field is past its declared refresh. Event-only hooks do not become stale merely by age.</td></tr>
+<tr><td><code>runtime unavailable</code></td><td>This CLI has no runtime producer. Today that means Codex.</td></tr>
+<tr><td><code>identity unconfirmed</code></td><td>The binding or native identity is missing, unchecked or conflicted.</td></tr>
+<tr><td><code>unnamed</code></td><td>No record has this name, or the pane has no seat name.</td></tr>
+<tr><td><code>rebound</code></td><td>The expected generation or binding no longer matches. Read again before acting.</td></tr>
+</tbody></table></div>
+<p class="note warn" style="margin-top:16px"><strong>No readiness, sending or waking.</strong> The helper does not decide “safe to send”, deliver assignments, arm reminders or implement Codex runtime. An idle caption is not permission or availability.</p>
+</section>
+<section id="next" aria-labelledby="next-title">
+<div class="section-head"><span class="section-no">05</span><h2 id="next-title">Today, X3 and the Codex trial.</h2></div>
+<div class="grid-3"><div class="card"><span class="pill">TODAY · built</span><h3>Installed, still inert</h3><p>The glue is deployed on home. At the dated 11 December check, no seat was bound. Sample runs proved much of the behavior; the final deployed revision has not been witnessed live.</p><p class="fine">Chosen cadence: render every 30 seconds; declared status-line refresh 60 seconds. Menus can pause renders.</p></div><div class="card"><span class="pill warn">X3 · next gate</span><h3>One real bound Claude seat</h3><p>A launcher binds before exec. One predeclared run qualifies the final hashes: interrupt, crash, clear/rebind and the young-record check, with an independent witness.</p><p class="fine">Land the new unknown-word distinction. Keep deferred work owned and reachable.</p></div><div class="card"><span class="pill warn">X4 · research</span><h3>Find Codex’s runtime channel</h3><p>A parallel trial compares three channels. It does not yet ship Codex glue or change tracked seat-record code. Its head and witness still need to be named.</p><p class="fine">A later writer change follows X3’s writer revision.</p></div></div>
+<div class="channel-list"><div><b>01 · MCP status-line provider.</b> Can a local provider carry a fresh, attributable snapshot?</div><div><b>02 · Codex hooks.</b> Which identity and state facts arrive, and how reliably?</div><div><b>03 · Terminal title via tmux.</b> What can it carry, and can outside observation satisfy the writer contract?</div></div>
+<p class="fine" style="margin-top:12px">The hooks-on and provider-selected test runs need Majkee’s separate releases. Until those releases, only the terminal-title channel can be tried. This page starts no trial.</p>
+<div class="neighbours"><div class="card"><h3>pane-view</h3><p>A read-only picture of a screen, locally or on another host. Seatrec supplies facts; neither tool sends.</p></div><div class="card"><h3>Roster = the system</h3><p>Use the live tmux listing. A new seat-record listing needs Majkee’s decision; this page does not create one.</p></div><div class="card"><h3>pane-look</h3><p>Owns the look before a send and the future readiness word. The record supplies lookup facts, not permission.</p></div></div>
+<p class="note">For the briefing: point to one row, name its producer, then ask what it cannot prove. “Merged”, “deployed”, “bound” and “witnessed live” describe different milestones.</p>
+</section>
+<footer><strong>Evidence and scope</strong><p>Prepared 11 December 2026. Captures are historical, masked sample evidence, not current seat telemetry. A proposal is not a release.</p><details><summary>Sources for the tutor</summary><ul>
+<li>seatrec README: Storage; Runtime fields; Commands; Claude glue; Relay pane.</li><li>Seat-record contract §§2, 4–6 and 8; amendment 1, “cli absent”.</li><li>GLOSS.session-window: Big picture; X2; Next—X3. READMEFIRST.session-window: §3.</li><li>Witness rows: run 3 C7/C8/C10; run 4 C4/C11/C13′. The C11 timing limitation remains open.</li><li>ia-sync journal.host-cleanup: HOME, 10 December, seat-status glue deployment. X3 BUFFER and the manager’s Codex-trial frame, 11 December.</li></ul></details></footer>
+</main>
+<!-- frozen — audit.seswin -->
