@@ -8,4 +8,6 @@
 4. **Preserve evidence identity.** Runs covered different commits; final `191487f`, the promoted writer and refresh 30 were not thereby witnessed live. Record source/deployed hashes and binding. Read raw rows before the account; verify the gate sentence independently. Context figures are two percentages: X1 `raw/fields.2026-12-07.md · row "context left"`.
 5. **Historical closure is not today's topology.** STATUS retains old cleanup details; ledger says not deployed, e98 says being deployed. Reconcile receipts/current hashes before acting. X2 has no `CACHE.team.md` today; do not reconstruct from old panes or replay the bus.
 
+6. **Deferral can lose the design knowledge, not just the task.** Majkee explicitly warned after this return that separate/later tracks become orphans. Preserve the reason, evidence and next experiment in the line's existing carry entries, with custody and a return condition. Do not rely on a short card, a new detached note, or the operator remembering to ask again. BUFFER now proposes that carry review as part of X3's gate.
+
 Do not repeat whole suites for one timing claim, crash real seats, or promote GLOSS's loose §5 wording to canon. Process evidence: `.dev/observations/session-window-X2-first-version.flight.2026-12-08.md · ## What this sitting taught`.
