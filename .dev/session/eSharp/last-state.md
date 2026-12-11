@@ -1,14 +1,14 @@
 ---
 kind: the manager's last state per working group — one page, rewritten whole when something changes. Not a STATUS, not a gate. A group's own STATUS wins.
 by: eSharp manager (session helloWorld, window eSharp, pane %77)
-as_of: 2026-12-10 06:58 UTC
+as_of: 2026-12-11 15:18 UTC
 checked: every line below was compared with the disk and live tmux at that time, unless it says "as last heard"
 authority: Majkee 2026-12-08 — eSharp.decisions.majkee.2026-11-22.md §24
 copy: each version is appended, dated, to Majkee's scratchpad (append only; the manager does not read that file)
 syntax `[~]` - in process, you may close.
 ---
 
-# Last state per working group — 2026-12-10 06:58 UTC
+# Last state per working group — 2026-12-11 15:18 UTC
 
 ## For Majkee first — what only he can move
 
@@ -23,6 +23,8 @@ syntax `[~]` - in process, you may close.
 > from `majkee` to `eSharp` -> decided already even thing that was within first vesion answered: `(a) protected approval receipts`
 
 - [ ] **A3 · The workflow proposal** — `eSharp/proposal.workflow.manager.2026-12-10.md`, draft 3. Three choices on its top: split this seat into a coordinator and an oraculum · reserve pairs (one or two) · a trial cap of three building teams. New in draft 3, for our walk-through: `## Tools for the seat` — what the window head and the `memory` seat said, and a build order of two small scripts.
+
+- [ ] **A4 · The Codex trial of the seat record** (your word of 2026-12-11: parallel with X3, the manager coordinates). Framed and ready for a head: `eSharp/frame.codex-trial.manager.2026-12-11.md`. **Yours before it can run:** (1) a head — a Codex seat — and a witness who is not the builder; you make the windows. (2) Your word for two releases on the tmux test server: Codex **with hooks on**, and Codex **with the status-line provider selected**. Without them only the terminal-title channel can be tried.
 
 ### B. Your word, when you want — five
 
@@ -43,7 +45,7 @@ syntax `[~]` - in process, you may close.
 
 - **X1 closed:** `session-window-X1-surface` — GO 2026-12-07; closed 2026-12-08 (`18b8e64`). Only the relay pane passed everything, for Claude.
 - **X2 closed:** `session-window-X2-first-version` — closed 2026-12-08 at your "GO, refresh A" (`f80d18f`); its closing is complete (STATUS in snapshot form, off the router, one line in the ledger's `## Carry`). The seat record's first version, `seatrec`, is on `core` in `toolbox/seatrec/` (`33b6c30`); 81 tests. Its glue is in ia-sync, not deployed. Two audits: fail-narrow, then pass on the fix.
-- **Now:** no session is open on this line. **The glue is deployed on home (2026-12-10) and is inert**: no real seat is bound to a record until a binding launcher exists — the first thing of the next session. The manager ruled on the contract's §5 word: add a word, the head picks it.
+- **Now (2026-12-11):** X3 is being prepared by the head — one usable bound Claude seat on home, honest evidence on the final revision (card in the reposoma vault). **Beside it, by your word: a Codex trial**, framed by the manager (`eSharp/frame.codex-trial.manager.2026-12-11.md`), waiting for a head. Rule between the two: the trial edits nothing under `toolbox/seatrec/`; the writer has one editor at a time, X3 first; the contract has one holder, X3's head. The glue is deployed on home and inert until X3 binds a seat.
 - **Next, from the ledger's "Open"** (`session-window-X.ledger.md`): your deploy and its first live look; the Codex side (your "do not forget on codex side"); one live run on the final revision; the interrupt and crash rows; the cost of `/clear` (a cleared seat reads `identity unconfirmed` until its CLI is relaunched); one word of the contract's §5; removal of the worktrees `nablarva.wt/seatrec` and `seatrec-run` (both still exist).
 - **Team cache in use here** (`~/.cache/nablarva/seswin/CACHE.team.md`), the second team to try it; its end question is owed at the next hand-back.
 
