@@ -45,7 +45,9 @@ status-line render and per hook in a tmux pane, and writes nothing. Bound, about
 **Where things are** (read the passage named, not the whole file):
 - the law: `.dev/session/session-window-X2-first-version/raw/contract.seat-record.2026-12-08.md · §1–§8`
 - the tool: `toolbox/seatrec/README.md` (writer and glue, the CLI `seatrec.py`, the relay pane, the test-server kit)
-- the glue in ia-sync: `claude/hooks/seatrec_write.py`, `claude/hooks/seatrec-glue.sh`, `claude/settings.json` hooks
+- the glue in ia-sync: `claude/hooks/seatrec_write.py`, `claude/hooks/seatrec-glue.sh`, `claude/settings.json` hooks —
+  **Claude only.** Codex has no glue yet: a Codex seat's record is the owned part alone (`runtime unavailable`), by the
+  contract's §8, until a Codex producer has passed its own check (ledger `## Open` · row "The Codex side")
 - what is open: `.dev/session/session-window-X.ledger.md · ## Open`, and `## Carry` for what the next head reads first
 
 **Neighbours — so nothing is built twice.**

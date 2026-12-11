@@ -29,7 +29,7 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
   fresh head Majkee starts
 - [ ] **The Codex side** (Majkee 2026-12-08, "do not forget on codex side") — a Codex runtime producer (its terminal
   title or the status-line provider, each after its own check), a relay pane under Codex, a demonstrated Codex carrier.
-  Today a Codex seat's record is the owned part only (X2 runs 3–4). Holder: this line's next head
+  Today a Codex seat's record is the owned part only (X2 runs 3–4). **Majkee 2026-12-11: "parallel, ask the manager to coordinate the Codex trial"** — a Codex trial in parallel with X3, its own head, coordinated by the eSharp manager (X2 `raw/decision.majkee.codex-parallel.2026-12-11.md`; request `_bus/33.manager.note.md`). Holder: the manager, until she names the trial's head
 - [ ] **Open from X2's runs and audit** (next increment, one live run on the final revision): C11 — liveness with a
   young record never reached (the CLI pauses its status line while a menu is open); the interrupt ("working" stays) and
   crash rows; the `/clear` cost (quit and relaunch to rebind); contract §5's word for an existing pane that is not the
