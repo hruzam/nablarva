@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · revised 07:20 UTC (5.3 closed on his word; the leader's own harness set beside the design) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · revised 07:20 UTC (5.3 closed on his word; the leader's own harness set beside the design) · revised 08:15 UTC (5.6 to 5.11 from the voice walk of that morning; the pass over the closed points) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -149,6 +149,12 @@ Locators:
 | [x] | **5.3** What a head owes, and what it is owed | — | Four things each way, in the list "5.3 as agreed" under this section's seat view. Against draft 3: five tagged lines become one; six pointer events become three occasions, by file; the hour is measured by the script; new are his words verbatim and a team that can read what is written about it. | "Sounds fair." (typed, 2026-12-11 08:09) |
 | [ ] | **5.4** Recovery, both ways: a silent team; a silent brain | | at the walk | |
 | [ ] | **5.5** The other small tools and the order of building | | at the walk | |
+| [x] | **5.6 eSharp as the first filter** | He is worn by "bureaucratic loops and specific … questions which are not strategic … can i write this can we do this … can we continue". eSharp is the one "who can say yes of course you can go go ahead"; only a constraint, or what needs his presence, passes to him. Then "I can … make … a team working independently a longer time … that's … the goal." What stops "on … the blind spot" and is not critical, "somebody must manage". | Taken as his. Mine, not vetoed: yes is the default; what always goes to him is one short list of his; every yes gets one logged line; the blind spots are eSharp's to own — it answers, routes or parks. | His own description (voice, 2026-12-11) |
+| [x] | **5.7 Events not yet covered** — four | He asked whether another type of event may happen. On two teams in contradiction: "E sharp should decide, and that's why he … should have … a second brain online which … he can consult with." | *Two heads collide.* For a file: the first claim keeps it, the other parks that piece and goes on. For contradicting decisions: eSharp decides after its second brain has read both positions, in a file with its reason and that seat's view — unless it cannot be undone or touches what he signed; and the losing head may appeal to him with one line. *He changes his mind.* His new word is a dated entry that names the one it replaces; eSharp writes each line that worked on the old word what changed and what to stop; each answers with what it had built on it. *A wrong yes.* A withdrawal file names it; the head stops that piece and reports what stood on it; anyone may call a yes wrong. *A seat dies from outside:* with recovery (5.4). | "Okay, sounds … fair. So we can … continue … to resolve these four points." · the collision: "Yes, that sounds fair." · his changed word: "I think … that sounds fair also." · the wrong yes: no word of its own; it stood (voice, 2026-12-11) |
+| [x] | **5.8 One stream; the history in two short lists** | A team of four he worked in had "only one develop … stream … no branches"; he was the first to branch, for experiments; "not sure if it's not over engineering approach … so what would be your proposal". And a newcomer to the seat who learns all the history "will kill the context before any … proper work will start". | One shared stream stays the default while teams touch different files. A worktree is earned: by an experiment that may be thrown away, or by two teams that collided on the same code twice. The merge needs an owner. Small commits per team let a wrong direction be taken back out. A new eSharp never reads the history; it reads two short lists — what always goes to him, and what stands as answered. | "yes" (voice, 2026-12-11) |
+| [x] | **5.9 The breath as the form of a request** | His most usable prompt: "To stop, meditate, take your breath, and ask yourself, what is it for, and what I should do or … decide." And of GO or STOP: he made it "a conclusive … part of the workflow at the end of the session … when the some very big loop is finished in fact the whole chapter can be closed". | Every request a head files carries two lines: what it is for, and what the head would decide itself. The script refuses a request without them. My reading of his second sentence, his to confirm: his GO or STOP belongs where a chapter closes, and nothing inside the loop waits for him. | "take" — to the two lines (voice, 2026-12-11). The reading of GO or STOP is open: the question under the pass |
+| [~] | **5.10 The partner's line** | "on the places when I require the strict discipline, it's never happened. … a head is … doing everything by … his own and … do not … cooperate with his … colleague from … another one vendor". The head holds the pen and thinks; the second gives the other vendor's opinion, executes, is a small auditor, brings proposals of its own. He wants "few lines of … good navigation", not cages. | By voice I proposed the partner's line as a field on every request and every gate. After the pass, narrower: asked for where a gate closes and where a question goes up, never on a routine step. It may read "no objection", an objection, or "not available", with the reason — so a missing partner shows and does not block. It is the same pair as on top: one pen, one challenger, at every level. | To the wider form: "this point is … changing … the … conclusions … which we made … before". The narrower form waits for his word |
+| [~] | **5.11 Research, then a conclusion** | "I'm … really often asking … the same thing the agents. Make some research, what is … global knowledge and … then … consider"; "I'm not the first consumer. I'm usually … working with the outputs." | Mine, not vetoed: his most common order needs no question to anyone — a head may always run it. And because he works with the outputs, a conclusion on his page says three things: what it says, what it rests on, where the seat is unsure. | None yet: "may I continue?" |
 
 5.1 as agreed — whose is whose:
 
@@ -237,9 +243,54 @@ He asked whether I am still thinking of a system that covers my own needs as a h
 | Approvals and refusals are applied by the harness, not left to my good will. | **Open.** The colours, the guard and the seat's hard lines are prose; his push-gate is the first gate in code. |
 | Old tool output is dropped for me, and what should last is filed after the turn by a pass I do not run. | **Open.** Nobody keeps the seat's context — the hole already named from the seat. |
 
-What must not be copied: command. My helpers are children — one task, one report, working on my delegation. His heads are peers with grants of their own from him, a memory of their own, and his ear. So eSharp answers, routes and parks; it does not order (the first agreement: navigation only).
+What must not be copied: command. My helpers are children — one task, one report, working on my delegation. His heads are peers with grants of their own from him, a memory of their own, and his ear. So eSharp answers, routes and parks; it does not order (the first agreement: navigation only). *Amended by his word of 2026-12-11 (5.7): eSharp decides a contradiction between two teams, after its second brain has read both positions, within two limits and with an appeal to him.*
 
 The three open rows are my needs that this walk has not covered. They go to the tools, as points 20 and 21 of the brief list and the hole from the seat.
+
+### The pass — the closed points reread under four lines (his "Yes, of course.", 2026-12-11 09:07)
+
+The phenomenon, flatly. Several long-lived seats work side by side on parts of one thing. Each knows its own part best. One person owns the whole and cannot watch all of it. What recurs is always the same: who must tell whom, when, and who may decide. A list of situations never ends — in his words, "we are not able to cover everything".
+
+How the fields that study it treat it. He named two: "the swarm theory", and "a company, when you have … a few departments and … one … CEO". Both hold, each for one layer.
+
+- The swarm, for the routine. Its members do not talk to one another: each leaves a mark in the shared ground and the next one reacts to the mark. Its memory is the trail. His files are that trail — a STATUS, a bus file, the status log. I said by voice that a swarm has no memory; that was wrong.
+- The company, for the exception. What the trail cannot settle goes up one level, and only that.
+
+Four lines of navigation follow. None of them is new.
+
+1. **Marks, not messages.** A seat leaves its state in files; scripts and seats react to the marks. Nobody is asked how it goes, and nobody types into another's pane.
+2. **Forms, not rules.** What must hold is asked for by the form of a file, and a script refuses a form that is incomplete. Inside the form a team works as it likes.
+3. **Decide where the knowledge is.** What can be undone and lies in a head's own work, the head decides. What crosses two teams, eSharp decides, with its second brain. What cannot be undone, leaves the house, changes canon or closes a chapter is his.
+4. **Only the exception goes up, and each one shrinks the next.** An answer given three times stands; a wrong one is withdrawn; two short lists are all a newcomer reads.
+
+And one pair at every level: a pen, and a challenger of the other brand — a head and its partner in a team, eSharp and its second brain on top.
+
+Where the lines come from: coordination by a standard output in place of supervision (Mintzberg); the kind of dependence between units decides the kind of coordination (Thompson); lower the need to pass information before adding hierarchy (Galbraith); the exception principle; a decision at the lowest level able to take it, and intent followed by freedom of execution (subsidiarity; mission command); what can be undone is decided fast and low, what cannot, slowly and high (the two kinds of doors); anyone may stop the line (the andon cord); coordination by marks in a shared medium (stigmergy, Grassé). Classics, from training and not searched: nothing in them is volatile.
+
+The reread:
+
+| Closed point | Line | Does it change |
+|---|---|---|
+| The machine is scripts; the status log; the two doors; silence past a stated time (4, 5.2) | 1 | No. |
+| The outside page; the request with its two lines; the verdict that names its snapshot (5.1, 5.9, 4) | 2 | No — these are the forms. |
+| What a head owes and is owed (5.3) | 1, 3 | One addition: a fourth occasion to write — a doubt that survived its own two lines. One clarification he asked for: silence means that eSharp does not poke; a head is never cut off from him. After a talk with him the head files what he decided and which lines it touches. |
+| "eSharp answers, routes and parks; it does not order" (the harness table) | 3 | **Yes, by his word.** It decides a contradiction between two teams, within the two limits and with the appeal. The first agreement of 2026-11-22 said navigation only; this moves it. |
+| "A question that comes three times becomes a standing permission" (said by voice) | 4 | **Yes, my correction.** Only his word is a grant, so eSharp cannot give itself one. Three times makes a standing answer of eSharp's own: shown on his page for his veto, withdrawn like any wrong yes. |
+| The partner's line on every request (said by voice) | 2 | **Yes.** Narrowed, see 5.10: on every step it becomes a ritual, and a missing partner would block. |
+| A team's working files kept apart — my open point 20 | 3 | **Settled by his word:** one stream, a worktree earned (5.8). |
+| Gates close on a verdict unless the class is his (4) | 3 | His own wording now exists (5.9). One question is open, below. |
+| No navigator in the middle, to start (4) | 4 | No — capacity is added on a number, after the need was lowered. |
+
+The two short lists are not new instruments. "What always goes to him" is written three times already: the red of the colours, the waits of the guard card, the lock's intrinsic classes. "What stands as answered" is what the guard card calls a written grant, plus eSharp's own standing answers. Section 6 distils each into one short page and adds no third instrument.
+
+One question, his: his GO or STOP belongs to the end, "when the some very big loop is finished". Is that the gate of every session, as the launchers are written today — or only the last gate of a line of sessions?
+
+Locators:
+- `~/ia-sync/protocole/colors/PROTOCOLE.md · ## The rule in one line`
+- `.dev/session/preference-prediction-X1-guard-pilot/guard.card.md` (question 2: a written grant that covers exactly this)
+- `.dev/session/flag.md · ## Locked (carried from gaveled sources) · row "L16 · Whole-animal architecture coherence"` (clause 6)
+- `docs/team-kit.md · # Team kit — where the team's working property lives · row "decide and do"`
+- `.dev/session/eSharp/eSharp.decisions.majkee.2026-11-22.md · ## 2. My answer — yes, if the manager holds no state`
 
 ### Tools needed
 
@@ -283,13 +334,16 @@ The three open rows are my needs that this walk has not covered. They go to the 
 12. Both directions: the same tool run on a head's own bus rings the head when its answer lands. For a Codex head the native queue is the door; a timer calling it is a candidate until witnessed (the reminder spec).
 13. The seat's own context in the listing, once seat records are bound (the window line's work).
 14. The urgent channel: not defined. His to name.
-15. The page script — an entry's fields: the area, the time (the script's), the text; what it rests on and whether an audit is still out, as flags or as lines of the text.
+15. The page script — an entry's fields: the area, the time (the script's), the text; what it rests on and whether an audit is still out, as flags or as lines of the text. And where the seat is unsure (5.11).
 16. The page script — who may call it: eSharp alone to start. A second caller, such as the auditor writing into its own area, only on his word.
 17. The page script — where the entries and the rendered page live, and whether the page is tracked in Git, so that it travels by a push to where he reads it.
 18. The registry — for each area a name, a title and its boundary: which lines or beds belong to it. A sketch and not a format: an area "window" that holds the line session-window; an area "auditor" that holds no line at all.
 19. The page script — the number of lines at which add asks for a new entry: a number to tune.
-20. Not a tool of this walk, a need: a team's working files kept apart from another team's. It belongs to his Git line — lanes, worktrees, a keeper for the shared checkout. Named here so that it is not lost.
+20. Not a tool of this walk, a need: a team's working files kept apart from another team's. It belongs to his Git line — lanes, worktrees, a keeper for the shared checkout. Named here so that it is not lost. *Settled by his word (5.8): one stream by default; a worktree is earned.*
 21. The seat's hard lines as refusals in code wherever the harness allows it, in place of prose. The vendor's permission rules are applied by the harness and a refusal outranks a permission (its documentation, searched 2026-12-11). Which raw Git routes such rules really close on his hosts is the unanswered gate of the bed muticula-01-qualify, and he has since given muticula the safety policy as its job.
+22. The form of a request: two lines — what it is for, what the head would decide itself — and a request without them is refused (5.9). The partner's line where a gate closes or a question goes up, if he takes 5.10.
+23. The log of eSharp's yes: one line each. A withdrawal names the line it takes back. Three alike make a standing answer, shown on his page for his veto (5.6, 5.7, the pass).
+24. The claim on a file: who claimed first keeps it (5.7) — the same atomic act as the auditor's queue.
 
 ## 6 · Release — the workflow file, his answers as a decision file, a short briefing for the teams
 
@@ -345,3 +399,18 @@ Typed in the chat, 2026-12-11:
 
 - 08:04 — "Yes please" (to going on to what a head owes and what it is owed)
 - 08:09 — "Sounds fair. I assume you still thinking about system which can cover your needs as hypothetical leader. Asking you because you are using naturally groups of subagents so in fact having ruling and code, which is helping you."
+
+Spoken, between 08:09 and 09:07 on 2026-12-11 — as the speech-to-text delivered it; "the sharp" and "E sharp" are eSharp:
+
+- "the team leaders … cannot be … left … silenced … they sometimes … need my presence … on the strategical … decisions." · "the main E sharp … work is … the coordination more than … the task."
+- "I'm challenged by … bureaucratic loops and specific … questions which are not strategic. … like can i write this can we do this … can we continue … and it is … the sharp who can say yes of course you can go go ahead and only in the case there is … some constraint … or something which need my presence that should be the work passed to me" · "when we have an … E sharp … as a the first filter, I can … make … a team working independently a longer time … and that's … the goal." · "we have to maintain … the parts when … the work is stopped on on the blind spot let's say or something which is not … the critical but somebody has to help … somebody must manage it"
+- "Okay, sounds … fair. So we can … continue … to resolve these four points."
+- "if … team A wants something which is … blocking or or can … be in contradiction with team B, then E sharp should decide, and that's why he he should have an, a second brain online which … he can consult with." · "Yes, that sounds fair."
+- "I think … that sounds fair also."
+- "I'm trying to … collect the experience and … make an, some … self-improving system but it is have the limitation because when i collected a lot of data and let somebody who is new on the same … sit like in a sharp to learn all the history i will kill the context before any … proper work will start" · "we have only one develop … stream … no branches … and … the first one who start to make the branches and work tree … was me because I want to try … some experimental … functions not to break … the whole build … not sure if it's not over engineering approach … so what would be your proposal" · "yes"
+- "I'm … really often asking … the same thing the agents. Make some research, what is, … let's say, … global knowledge and … then … consider" · "I'm not the first consumer. I'm usually … working with the outputs."
+- "To stop, meditate, take your breath, and ask yourself, what is it for, and what I should do or, or decide. And this is … for me, is the most usable … prompt"
+- "take and maybe we should look when the when comes the situation go … or or … stop or anything i … made it as an, a conclusive … part of the workflow at the end of the session it, it is working when the some very big loop is finished in fact the whole chapter can be closed"
+- "on the places when I require the strict discipline, it's never happened. Or not happening … as much as I wanted. Like a head is … doing everything by … his own and … do not … cooperate with his … colleague from … another one vendor" · "the head is the who is … holding the pen and making … the thinking work and the second one is sometimes … giving his … second vendor opinion and is a … executional programmer or … let's say small … auditor for the work and can come with … its own … proposals." · "I trying to catch and … merge … to the few lines of … not say strict ruling or cages, but … good navigation, which is again the something which I expecting from the E sharp."
+- "this point is … changing … the points … or … conclusions … which we made … before … there can be … a lot of situations which we should cover, and I understand we are not able to cover everything. … in fact, it is the swarm theory. … but the swarm which is … behaving like in a company, when you have … a few departments and one when one … CEO, in fact."
+- 09:07 — "Yes, of course." (to the pass over the closed points)
