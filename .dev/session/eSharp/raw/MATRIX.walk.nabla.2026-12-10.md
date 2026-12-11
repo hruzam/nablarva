@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · revised 07:20 UTC (5.3 closed on his word; the leader's own harness set beside the design) · revised 08:15 UTC (5.6 to 5.11 from the voice walk of that morning; the pass over the closed points) · revised 08:26 UTC (after the pass: his two checks, the three sizes of work, triangulation apart first, the second challenge to Wave) · revised 08:32 UTC (the partner's line held as a trial; the bell: the checker by default, a direct poke for the fast case; his doubt and the minimum first; his yes: the gates in between close on the audit, and a small audit of what is left) · revised 09:22 UTC (Wave's return to the second challenge: where the two answers met, the gaps kept, what is taken and what is withdrawn) · revised 10:27 UTC (gap 7 on paper: five cases, at his ask) · revised 10:32 UTC (5.16, his own words: eSharp and its second are a team; the Auditor is a separate, tasked seat and what it does) · revised 10:34 UTC (gap 7 chosen by him: the head goes on and leaves a line; the edge of the paper) · revised 10:40 UTC (5.4 recovery: his wake-up buzzer taken, two corrections to what was said by voice, the wall of silence) · revised 10:48 UTC (5.17, his idea of a planned reset of the top pair: half first layer, half on the edge of the paper; the edge gets a part of its own) · revised 10:57 UTC (5.17 on his word: two compactions, then the contract — a script announces, checks the card, clears; 5.18 the ring when he is away: ntfy) · revised 11:04 UTC (5.17: for every seat, with a brake in the seat's hand; 5.5 the order of building put to him) · revised 11:09 UTC (5.5 on his word: the framing and the hard-coded part first, repaired under way; 5.19 eSharp's own tool team of two coders) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · revised 07:20 UTC (5.3 closed on his word; the leader's own harness set beside the design) · revised 08:15 UTC (5.6 to 5.11 from the voice walk of that morning; the pass over the closed points) · revised 08:26 UTC (after the pass: his two checks, the three sizes of work, triangulation apart first, the second challenge to Wave) · revised 08:32 UTC (the partner's line held as a trial; the bell: the checker by default, a direct poke for the fast case; his doubt and the minimum first; his yes: the gates in between close on the audit, and a small audit of what is left) · revised 09:22 UTC (Wave's return to the second challenge: where the two answers met, the gaps kept, what is taken and what is withdrawn) · revised 10:27 UTC (gap 7 on paper: five cases, at his ask) · revised 10:32 UTC (5.16, his own words: eSharp and its second are a team; the Auditor is a separate, tasked seat and what it does) · revised 10:34 UTC (gap 7 chosen by him: the head goes on and leaves a line; the edge of the paper) · revised 10:40 UTC (5.4 recovery: his wake-up buzzer taken, two corrections to what was said by voice, the wall of silence) · revised 10:48 UTC (5.17, his idea of a planned reset of the top pair: half first layer, half on the edge of the paper; the edge gets a part of its own) · revised 10:57 UTC (5.17 on his word: two compactions, then the contract — a script announces, checks the card, clears; 5.18 the ring when he is away: ntfy) · revised 11:04 UTC (5.17: for every seat, with a brake in the seat's hand; 5.5 the order of building put to him) · revised 11:09 UTC (5.5 on his word: the framing and the hard-coded part first, repaired under way; 5.19 eSharp's own tool team of two coders) · revised 11:17 UTC (section 6: the framing released on his word — two cards, his decisions as keys, the briefs for the tool team; the boxes of sections 2 and 3 get their recommendations) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -56,22 +56,24 @@ Locators:
 - C4 · `.dev/session/relay-X3-tests/raw/decision.majkee.routes.2026-11-29.md · ## 25 · 2026-12-02 02:56 UTC (his message to the head) — add Q10–Q13; "my half" is in his notes; his answer to the eSharp manager; audit2's undelivered pointer`
 - C3, C4 · `.dev/session/architecture-X2-goal-plan/raw/draft.flag-lines.nabla.2026-11-28.md` (the four drafts that wait for the same commit)
 
-## 2 · His word (B) — not walked
+## 2 · His word (B) — recommended in the decision file; waits for his word
 
 | ✓ | Box | Kind | Recommended | His word |
 |---|---|---|---|---|
-| [ ] | **B1** stale beds; two ledgers with ten open boxes | echo + hands | at the walk | |
-| [ ] | **B2** retire the custody of reposoma's old history | decision | at the walk | |
-| [ ] | **B3** gavel the provisional last phase of a session | decision | at the walk | |
-| [ ] | **B4** a one-line-per-seat listing | decision, one word | at the walk | |
-| [ ] | **B5** may the shared auditor take work that is not a build | echo of decisions §30 | at the walk | |
+| [~] | **B1** stale beds; two ledgers with ten open boxes | echo + hands | not "ask them": run the cleanup he signed on 2026-11-29 — its worklist of seven steps had no seat, so name one; one "waits on" line for each of the six other beds; the two ledgers wait on his two heads and on an install of his | |
+| [~] | **B2** retire the custody of reposoma's old history | decision | **not now**: park it with a trigger — the clones on all three hosts verified; then a fresh proof and the retirement in one sitting. It cannot be undone and waiting costs nothing | |
+| [~] | **B3** gavel the provisional last phase of a session | decision | **yes**: two real closings have used it; the word "PROVISIONAL" leaves | |
+| [~] | **B4** a one-line-per-seat listing | decision, one word | **yes**, after the binding launcher: one line for each seat from the seat record; the buzzer and the reset read the same record | |
+| [~] | **B5** may the shared auditor take work that is not a build | echo of decisions §30 | **yes, for three kinds**: an operation that cannot be undone or is public; a phase that looped or is stuck; and, by his words of 2026-12-11, the check of coverage and of what was left orphaned (5.15, 5.16) | |
+
+These five were not walked by voice. The reasons, and the place for his answers: part 3 of `.dev/session/eSharp/raw/decision.majkee.eSharp-walk.2026-12-11.md`.
 
 ## 3 · Blocks work (A)
 
 | ✓ | Box | Kind | Recommended | His word |
 |---|---|---|---|---|
 | [x] | **A1** the seat-status glue is deployed on home | — | closed by him, 2026-12-10 | "work like such once confirmed and task is closed \|audited \|working! -> automatic chaain of process." |
-| [ ] | **A2** push-gate: the first installation with sudo; the go for the Claude hook | hands + one go | at the walk | |
+| [~] | **A2** push-gate: the first installation with sudo; the go for the Claude hook | hands + one go | the installation first; then one real approval, a list, a revoke, and the log read from the second login — the part never tried; only then the go for the hook | |
 | [x] | **A3** the workflow proposal — the shape as a whole | decision | section 4 | "I agree. with the shape … and we can close this part." (voice, 23:42) |
 | [x] | **A3 · choice 1** split the seat into a coordinator and an oraculum | decision | **bend**: no model in the middle to start; scripts first; a cheap navigator only if a number asks for it | "the head or brain, let's say, is … the composite of … Challenger and … the first one … who is … on the top of the pyramid. And eventually, Navigator can be the cheaper model. But I'm not still insisting on … it. Maybe we can cover the most of function by hard-coded part so the more expensive token can be … saved by this way." (voice) |
 | [x] | **A3 · choice 2** reserve pairs | decision | one pair of two brands, launched and not briefed; its other-brand half is the challenger | none of its own: it stood without a bend and was closed with the part |
@@ -138,7 +140,7 @@ Locators:
 - `.dev/session/eSharp/audit-queue.md · ## How to release (a head, or the manager)`
 - `~/reposoma/raw.guides/status/GUIDE.md · ## Anatomy — fixed fields`
 
-## 5 · The contract and the tools — being walked by voice
+## 5 · The contract and the tools — walked by voice, 2026-12-10 and 2026-12-11
 
 ### The contract
 
@@ -548,7 +550,7 @@ Mine in addition, said to him:
 2. The brake has a natural limit: the context itself. While a seat postpones, the third compaction can still arrive. Then it has happened, the count says three, and the bell goes to him. Holding a compaction by a hook is not relied on before it is tried. So the script announces early.
 3. One switch that turns the typing off: the script then only announces and rings. For the time of the trial, and for any doubt.
 4. The Codex side, from the vendor's own pages, searched 2026-12-11: its reset is the command for a new chat, typed inside the running program; after it a choice about the working folder may come up, so the look before the next line matters most there. Its pages name a feature for hooks; that there are events around a compaction is said by pages outside the vendor's own, and is to be checked on his version.
-5. Where "only he launches or clears a seat" stands written as a hard line — the manager's card has such lines — it gets a drafted amendment at release, his to gavel. A seat's nearest colleague is its backup: for a head its second, for a member its head, for eSharp its partner.
+5. Where "only he launches or clears a seat" stands written as a hard line, it gets a drafted amendment at release, his to gavel. *Checked at the release: I did not find that sentence in the manager's card, the team kit or the AGENTS page; it was his spoken rule. So no line is drafted for it (the decision file, D4).* A seat's nearest colleague is its backup: for a head its second, for a member its head, for eSharp its partner.
 
 **Where I am unsure.** Whether a typed clear and a card handed over by the harness work cleanly on his installed versions: one short try in a test place says it. And everything on the Codex side.
 
@@ -658,7 +660,21 @@ My own unproven worries stay where they were written — in my answers, under "W
 34. The reset for every seat (5.17), with the brake. The script clears on the seat's own word — ready, with the card's place — and never on its own clock. "Not now" is one line with a reason and a time; twice at most, then the bell to him. One switch turns the typing off, and the script then only announces and rings. On a Codex seat the reset is its command for a new chat, and a choice may follow it: after any dialog the script stops and rings. First on the top pair.
 35. Who builds and repairs: eSharp's tool team of two coders (5.19), in the project's toolbox. Each script has a switch of its own — a file — and the listing shows which are off. A change goes live behind its switch, on the top pair first, at the end of a loop. A tool that serves every seat is audited before it does.
 
-## 6 · Release — the workflow file, his answers as a decision file, a short briefing for the teams
+## 6 · Release — the framing, written on his word (2026-12-11, 12:10)
+
+His word: "Yes, … if, if you can, and point in the metrics … that … file, please." — to writing the framing and pushing it beside this file. Four files, all of them drafts. Nothing in them is canon, and a merge signs nothing: each holds as far as he has signed the keys of the third.
+
+| File | What it is | Its size | What it needs |
+|---|---|---|---|
+| `.dev/session/eSharp/raw/card.eSharp-seat.nabla.2026-12-11.md` | The working card for eSharp and its partner, written for the seat: what reaches it, what it writes, what is his, audits and gates, silence, its own context | eighteen lines — one screen | his signature on the keys it rests on |
+| `.dev/session/eSharp/raw/card.head.nabla.2026-12-11.md` | The working card for a head | ten lines | the same |
+| `.dev/session/eSharp/raw/decision.majkee.eSharp-walk.2026-12-11.md` | His decisions as keys to sign: what he said (S1 to S18) · what waits for his word (W1 to W17) · the manager's open boxes (A2, B1 to B5, C1 to C4) · four grants (G1 to G4) · drafted lines for canon (D1 to D4) | five parts | his answers, between the two marks at its end |
+| `.dev/session/eSharp/raw/brief.tool-team.nabla.2026-12-11.md` | The briefs for the two coders: the watch, the page script, the reset script — each with what stands already, when it is accepted, and its number; and the order | three briefs | his key W17 to build; W12, W13 and G3 before anything runs live |
+
+What stays open after this release: his answers in the decision file · the two names for his guard pilot · the install of ntfy, and its mode · one try of a typed clear in a test place · a name for each script. And the edge of the paper, at the next round.
+
+Not done, and said so: no audit of these four files; nothing was run; no seat has read the cards in a pane.
+
 
 ## His words in this walk (2026-12-10, Prague time; spelling kept)
 
@@ -780,3 +796,4 @@ Spoken, 2026-12-11 — the same way:
 - 12:00 — "but … they can should be able to control the automatic part let's say … accidentally the script is going to … kill the session and restart and agent recognize there is something wrong … in the mid on the process so he should at least to prolong the time … when it would happen"
 - 12:02 — "yes it might be" (to the brake as one line "not now", with a reason and a time, twice at most, then the bell to him)
 - 12:07 — to the order of building: "Okay, let's say I will take it to the E sharp, … the building around, and … the … multi-sessional … part, the hard-coded part, and eventually test. as a, as a, the first thing because … or at least to have … the the framing and then we can start to work under … it and … when we realize … there is not working well or … it comes with … more problems than … advances or the costs are are too high we can reconsider … block the stream for the while i can switch off … part of the scripts or … let them repair and I promised for that case also the E sharp his own team … without … any purpose … two coders one codex one cloud which can … make … during the time the task like … okay this one script is not working well or it is doing mess we need to reconsider or … rewrite it so go do it so this is the like in a private group … which is … creating … the tools for for everybody during … the self improvement part of the multi-sessional process." ("advances" I read as advantages.)
+- 12:10 — "Yes, … if, if you can, and point in the metrics … that … file, please." (to writing the four files of the framing and pushing them beside this file; "the metrics" is the matrix)
