@@ -28,9 +28,9 @@ for an old incarnation is refused: an old generation, a process that is not the 
 subagent's hook. So a reader never mistakes the new seat for the old one.
 
 **Alive comes from the process, not from how fresh the record looks.** A crashed CLI can leave a young record; a busy
-one can leave an old record. When the reader does not know, it says why, in seven words: `pane absent` (the contract:
-a lookup that succeeded but did not resolve to the seat's pane — the reader today also prints it for a pane that exists
-but runs something else, is dead, or was respawned; whether that needs its own word is open, contract §5) ·
+one can leave an old record. When the reader does not know, it says why: `pane absent` (no such pane) · `cli absent`
+(the pane is there but the seat's CLI is not running in it — another command, a dead pane, a respawned one; added
+2026-12-11 by contract amendment 1, in the reader from X3 on — until then the reader prints `pane absent` for it too) ·
 `tmux call failed` · `glue silent` (the producer is past its own refresh) · `runtime
 unavailable` (no producer exists — today every Codex seat) · `identity unconfirmed` (no checked binding, or the id
 changed in place) · `unnamed` · `rebound`.

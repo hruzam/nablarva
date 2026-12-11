@@ -25,15 +25,15 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
   ARCHITECTURE); reconcile office; a binding launcher for assigned seats; one predeclared run on the final hashes with
   refresh 30 / declared 60 — interrupt, crash, `/clear` and restart cost, C11 young-record with the relay; a fix-or-defer
   on the nested-CLI and unchecked native-binding gaps. Not in X3: Codex runtime, a roster listing, the reminder clock,
-  office/monitor rollout. Card: `~/reposoma/_cold-start/card/CS.session-window-X3.flight.2026-12-11.md` · holder: the
+  office/monitor rollout. **Binds X3 (eSharp e100):** `seatrec_write.py` has one editor at a time and X3 is first — X3's head tells the manager whether X3 changes it (the fix-or-defer above) or not, so the Codex writer change can start from the right commit; the Codex trial X4 changes no tracked file under `toolbox/seatrec/`. **§5's new word `cli absent`** (X2 `raw/contract.seat-record.amendment-1.2026-12-11.md`) lands in the reader and the relay in X3. Card: `~/reposoma/_cold-start/card/CS.session-window-X3.flight.2026-12-11.md` · holder: the
   fresh head Majkee starts
 - [ ] **The Codex side** (Majkee 2026-12-08, "do not forget on codex side") — a Codex runtime producer (its terminal
   title or the status-line provider, each after its own check), a relay pane under Codex, a demonstrated Codex carrier.
-  Today a Codex seat's record is the owned part only (X2 runs 3–4). **Majkee 2026-12-11: "parallel, ask the manager to coordinate the Codex trial"** — a Codex trial in parallel with X3, its own head, coordinated by the eSharp manager (X2 `raw/decision.majkee.codex-parallel.2026-12-11.md`; request `_bus/33.manager.note.md`). Holder: the manager, until she names the trial's head
+  Today a Codex seat's record is the owned part only (X2 runs 3–4). **Majkee 2026-12-11: "parallel, ask the manager to coordinate the Codex trial"** — a Codex trial in parallel with X3, its own head, coordinated by the eSharp manager (X2 `raw/decision.majkee.codex-parallel.2026-12-11.md`; request `_bus/33.manager.note.md`). **Framed by the manager** (e100): bed `session-window-X4-codex-runtime`, one research gate, Majkee's — `.dev/session/eSharp/frame.codex-trial.manager.2026-12-11.md`; its head and witness and two test-server releases are on Majkee's page (A4). The trial proposes §8 text and Codex words to the contract's holder by file. Holder: the manager, until the trial's head is named
 - [ ] **Open from X2's runs and audit** (next increment, one live run on the final revision): C11 — liveness with a
   young record never reached (the CLI pauses its status line while a menu is open); the interrupt ("working" stays) and
   crash rows; the `/clear` cost (quit and relaunch to rebind); contract §5's word for an existing pane that is not the
-  seat's (to the manager, §7); `binding.native_id` accepted without `binding.checked_at`; a nested CLI not named
+  seat's — picked: `cli absent` (amendment 1, 2026-12-11; lands in X3); `binding.native_id` accepted without `binding.checked_at`; a nested CLI not named
   `claude` latches its parent; launchers must exec the CLI · X2 `_bus/audit.shared.return.md`, `raw/GATE.2026-12-08.md`
 - [ ] **Merge and clean-up after the audit's second look:** worktrees `nablarva.wt/seatrec` and `nablarva.wt/seatrec-run`
   (supervisor-nabl removes them); the private run folders `~/.cache/nablarva/seswin/run-1 … run-4` (wipe); the kit
