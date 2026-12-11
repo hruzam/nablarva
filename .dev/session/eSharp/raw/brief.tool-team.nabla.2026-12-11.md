@@ -9,6 +9,7 @@
 `revised 2026-12-11 11:42 UTC: the look before a question entered the watch — point 3, accept line 7, one number (5.20; 36)`
 `revised 2026-12-11 12:51 UTC: his word on the build (W17, changed) — from the tools that stand, tried in real sessions, no test area`
 `revised 2026-12-11 13:00 UTC: the watch starts from the seat record, which holds more than this brief had used (his flag of 13:56; 37 to 39)`
+`revised 2026-12-11 13:47 UTC: the reset script — he calls it the reincarnation — gains what the talk of 14:31 to 14:44 gave (40 to 43)`
 
 ## For all three — read this first
 
@@ -105,6 +106,13 @@ Read before the first line of code:
 **Its numbers.** How often he still had to look into a pane for a result · entries written · refusals.
 
 ## 3 · The reset script — a planned end of a context
+
+**ADDED AT HIS WORD (2026-12-11, 14:31 to 14:44).** He calls it the reincarnation; the name is not landed. Read first: the ia-sync bed incarnations-00-mechanism, and the seat record's stated limits on a clear.
+
+- The announcement carries a number. The cold-start card carries it on one line of its front matter, in the one vault. The script checks that line — no name, no age of a file. What it types after the clear is what the card's resume line says. [40]
+- Before any clear the script lists uncommitted files itself. Each gets one answer from the seat: to the committer, with paths and message · left, and why, in the card · history only. No clear while one is unanswered. A seat stages nothing. [41]
+- After the clear the seat is bound again in the seat record, or its readers go blind for it. One of a pair at a time. The record says for how long the seat is away. [42]
+- The card points to the goal line of the RUNBOOK and never restates it; the seat's second reads the card against it. The card lists what he granted in that pane since the last note, in his words. [43]
 
 **GOAL.** A seat's context is reset at a point the seat agreed to, with its cold-start card written, in place of a third compaction — for every seat, and without his hand where he granted it.
 

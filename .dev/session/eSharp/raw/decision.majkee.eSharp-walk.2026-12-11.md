@@ -183,5 +183,17 @@ G2  yes, at the moment and in a narrower form (14:30, below). First his doubt �
     where the RUNBOOK names nobody, the gate stays his.
 
 G4  yes — "So grant four is yes." (14:31)
+
+G3  in talk, 14:31 to 14:44 — no yes to the grant itself yet. His words in it:
+    the name: "the process of … reincarnation, we can call it reincarnation";
+    the cage he saw in "cold start", and his own conclusion: "if I want to have … the deterministic
+    … animal, … in this part, I need to keep the deterministic approach";
+    the check: "put the pattern line in the YAML front matter on the specific place and … the
+    script can just say this number of … the handoff which is expected is existing";
+    uncommitted work, met the day before: "I … do the git status and see. Many files uncommitted."
+    One yes inside it: "Yes, saying yes to this." (14:44) — before any clear the script runs the
+    status itself, each uncommitted file gets an answer, and no clear while one is unanswered.
+    The whole talk, with what was said for Nabla and what Nabla corrected and added, stands in the
+    walk's matrix, part "G3 on paper".
 ```
 > from MAJKEE END
