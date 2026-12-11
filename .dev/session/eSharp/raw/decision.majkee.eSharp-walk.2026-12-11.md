@@ -162,5 +162,8 @@ W12 answered in his own form, not by yes or no (13:56). The state of the seats i
     all functions … to display and besides them there should be some build … or scripts which is
     maintaining and if they have … the same … purpose or output or mechanism that can have one
     name". Read as: one family, and wanted — the pane displays, scripts beside it maintain.
+
+G1  yes — "The one is clear, and I think, … or I … agree with you. that … it's already solved."
+    (14:16; the grants taken point by point)
 ```
 > from MAJKEE END
