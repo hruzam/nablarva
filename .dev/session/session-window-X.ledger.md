@@ -6,7 +6,7 @@ read: stop at "## Solved" unless something strategic seems lost; "## Closed beds
 update: at session open and session close only
 attach: ovitmugen organ (session helper / tmux beds) — majkee 2026-11-19; not yet a named sub-organ
 naming: session-window-X{0,1,…}-<slug of the particular work>
-updated: 2026-12-08 late (X2 closed: GO, refresh A; glue merged into ia-sync, not deployed; follow-ups below) · 2026-12-08 (closed beds in their own division; one-shot rows consumed and erased; X2 steps 0–1 done) · 2026-12-07 (X1 gate met: GO; next is a build session) · 2026-11-25 (X0 closed for the record, X1 opened) · 2026-11-22 (pointer row for the deferred friendly reminder, from relay-X0-carryover) · 2026-11-19 (line opened with X0 bed moved from ia-sync)
+updated: 2026-12-11 (deploy row reconciled from the receipt; X3 row from the partner's BUFFER; matrix seams) · 2026-12-08 late (X2 closed: GO, refresh A; glue merged into ia-sync, not deployed; follow-ups below) · 2026-12-08 (closed beds in their own division; one-shot rows consumed and erased; X2 steps 0–1 done) · 2026-12-07 (X1 gate met: GO; next is a build session) · 2026-11-25 (X0 closed for the record, X1 opened) · 2026-11-22 (pointer row for the deferred friendly reminder, from relay-X0-carryover) · 2026-11-19 (line opened with X0 bed moved from ia-sync)
 by: trajectory (claude, home) · majkee request 2026-11-19
 ---
 # session-window · line X · ledger
@@ -16,12 +16,17 @@ scrollback, per-CLI metadata (model/effort · CWD · context left · session nam
 transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ agent delivery.
 
 ## Open
-- [ ] **Deploy of the seat-status glue** — ia-sync `d9fb725` + `4ef69cd` (the audit's F1/F3 fix): Majkee's release, then
-  the ia-sync machine seat per host (`git pull`, `deploy.sh --dry-run` — full scope, there is no Claude-only scope — the
-  real run, a journal entry); home first. Before it, **F2**: the live `~/.claude/settings.json` has an `autoMode` block
-  ia-sync's lacks — carry it in or accept it is dropped. **Today a same-day backup without `autoMode` already exists (`settings.json.bak-2026-12-08`, 07:33 UTC) and deploy.sh keeps it, so a deploy on this date backs up nothing current: route 1, or copy the live file aside by hand first** (X2 `_bus/audit.shared.return-2.md`). **Majkee 2026-12-08: "autoMode yes"** — carry it into ia-sync (public: a privacy scan first), or hand-copy the local JSON to `office` and `monitor` over tailscale/SSH; his confirmation of the route before either (X2 `raw/decision.majkee.automode.2026-12-08.md`). After it: the live
-  hashes against ia-sync, and one bound pane on the final revision with `refreshInterval: 30` (never run live) ·
-  route: X2 `raw/NOTE.nablarva-promotion.claude-seniorDev.2026-12-08.md`
+- [x] **Deploy of the seat-status glue** — home 2026-12-10 (POINT e95, Cartan / supervisor-sync; full deploy.sh exit 0;
+  live hashes = ia-sync `4ef69cd`; `autoMode` kept; refreshInterval 30; independent `pre-seatrec` backup) · receipt
+  `~/ia-sync/journal.host-cleanup.md · ## HOME — 2026-12-10 · Cartan / supervisor-sync · seat-status glue deployment`;
+  monitor's 2026-12-09 entry lists the four hooks. **Office unverified.** No seat is bound — the glue is inert.
+- [ ] **X3 — one usable bound Claude seat on home, honest evidence on the final revision** (the partner's BUFFER, merged by
+  the X2 head 2026-12-11): frame and index first (seatrec under `ovitmugen` in the kit, the script register,
+  ARCHITECTURE); reconcile office; a binding launcher for assigned seats; one predeclared run on the final hashes with
+  refresh 30 / declared 60 — interrupt, crash, `/clear` and restart cost, C11 young-record with the relay; a fix-or-defer
+  on the nested-CLI and unchecked native-binding gaps. Not in X3: Codex runtime, a roster listing, the reminder clock,
+  office/monitor rollout. Card: `~/reposoma/_cold-start/card/CS.session-window-X3.flight.2026-12-11.md` · holder: the
+  fresh head Majkee starts
 - [ ] **The Codex side** (Majkee 2026-12-08, "do not forget on codex side") — a Codex runtime producer (its terminal
   title or the status-line provider, each after its own check), a relay pane under Codex, a demonstrated Codex carrier.
   Today a Codex seat's record is the owned part only (X2 runs 3–4). Holder: this line's next head
@@ -39,6 +44,7 @@ transcript path), saved launch recipes. User ↔ CLI windows — not agent ↔ a
 - [ ] Organ seam with ovitmugen: which part extends ovitmugen (`~/ia-sync/zsh/session/ovitmugen.*`, bed `ovitmugen-01-basement`) and which stays a separate helper — the X0 substrate names ovitmugen's fixed panes as the "cage" complaint
 - [ ] Other hosts: office/monitor not probed; home tmux comfort profile never loaded on office
 - [ ] Deferred here from the relay line (Majkee 2026-11-21 and 2026-11-22): the friendly reminder — a chess clock the operator can inspect, extend, pause and reset, with the helper window as its surface and workflow state shown apart from terminal output. Not built, not released, no owner until this line's group has its own lead. Definition and his words: `relay-X0-carryover/goals/G10.friendly-reminder.md` · `relay-X0-carryover/raw/decision.majkee.walkthrough.2026-11-21.md` (T6, T11) · `relay-X0-carryover/raw/decision.majkee.walkthrough-2.2026-11-22.md` (S5)
+- [ ] Seams from Team-X's matrix (`.dev/session/team-X4-geo-docs/MATRIX.today.md`): `toolbox/pane-view/` is a read-only screen view (seatrec gives facts, never send authority); roster = the system (kit `## Roster`) — a seat-record listing stays Q4, Majkee's word; Team-X4's reminder spec (`raw/SPEC.reminder.md`, panewake) serves one own-seat deadline — this line's chess-clock row waits for that seam
 - [ ] Parked: zero-pane read mode (transcripts + `capture-pane`) · vendor adapters for Codex metadata. (The second tmux status row is no longer parked: it is one of the three routes X1 tries.)
 - [ ] Seam to the terminal-workspace line, files only: X1 writes the one list of status fields; the shared terminal's "somebody tried while it was closed" notice may be shown on this line's surface (majkee 2026-11-25, `eSharp.decisions.majkee.2026-11-22.md` §8)
 
