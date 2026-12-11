@@ -165,5 +165,11 @@ W12 answered in his own form, not by yes or no (13:56). The state of the seats i
 
 G1  yes — "The one is clear, and I think, … or I … agree with you. that … it's already solved."
     (14:16; the grants taken point by point)
+
+G2  open — "I am not sure … really when … the auditors … should … be the … gate." (14:18) His three
+    cases: a proven hypothesis or a finished job, where preparing the next bed "need not my
+    permission"; a blind alley, "also clear"; and a direction he is "a little bit against" — the
+    relay, where he holds to "vendor neutral … system with the adapters". He broke off here for a
+    phone call. Nabla's answer waits for his return, in the matrix, part "G2".
 ```
 > from MAJKEE END
