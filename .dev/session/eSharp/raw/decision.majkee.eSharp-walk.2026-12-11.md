@@ -98,7 +98,8 @@ typed by Nabla (claude.ai) at Majkee's spoken word · 2026-12-11 · answers give
 pushed on branch nabla-esharp-walk-2026-12-10 — his merge into core is the countersignature
 
 W3  yes — "I think … sounds sounds fine, and I have also the research built. for the CLI, which can be
-    spawned" (12:25). His research builds are the form: epoch on the Claude side, researcher on the
-    Codex side. A conclusion keeps their marks: the source and the confidence.
+    spawned" (12:25) · "It's not the skill; it's the agent or sub-agent." (12:26). The form is his
+    research agent, which a CLI spawns as a sub-agent: epoch on the Claude side, researcher on the
+    Codex side. A conclusion keeps its marks: the source and the confidence.
 ```
 > from MAJKEE END
