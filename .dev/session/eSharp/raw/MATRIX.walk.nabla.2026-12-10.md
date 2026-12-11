@@ -1,6 +1,6 @@
 # eSharp walk — matrix (the page's boxes, then the workflow)
 
-`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · asked by Majkee · goes alongside the walk, one chapter at a time`
+`Nabla (claude.ai, project Nabla.Tmux) · 2026-12-10 21:36 UTC · revised 22:04 UTC (section 4: the challenge returned) · revised 22:45 UTC (section 4 walked by voice and closed on his word; the watch entered in section 5) · revised 22:54 UTC (section 5 opened: the outside page, the queue) · revised 23:08 UTC (5.2 closed on his word; the view from the seat) · revised 23:18 UTC (5.1 closed on his word: a script with two verbs, JSON lines, a registry; a check and a preview added at his word) · revised 2026-12-11 07:10 UTC (5.3 entered; the remote was checked again after the night: core still at 8bd251a, this branch not merged) · revised 07:20 UTC (5.3 closed on his word; the leader's own harness set beside the design) · asked by Majkee · goes alongside the walk, one chapter at a time`
 `scope: the manager's page eSharp/last-state.md (as_of 06:58 UTC) and its workflow proposal, draft 3`
 `authority: none — recommendations with reasons. A row is decided only when "His word" is filled.`
 `branch: nabla-esharp-walk-2026-12-10 — a merge brings this file into core and signs nothing; only a filled "His word" cell is a decision.`
@@ -146,7 +146,7 @@ Locators:
 |---|---|---|---|---|
 | [x] | **5.1 The outside page** — where eSharp's results stand, so that he does not hunt for them in a terminal that scrolls | A routine for "which output, the final output, should go outside and … how often and when"; a later event — an audit, a second team, a subtask returned — can change the last output. Then, in the walk: a script with two flags, one for a completely new entry and one to add to the entry that stands; a registry that says which areas exist; a format less fragile than tags in markdown; a debug mode to see what his registry turns into. | The agreed form stands in the list under this table: a script with two verbs that eSharp only calls; entries kept as one JSON object per line, written by the script alone; the markdown page rendered from them for his reading and never parsed; a registry of areas in TOML, his to edit; a check and a preview. | "Okay, agree." (voice, 2026-12-11 00:17) — to the entries as JSON lines written by the script and the registry in TOML written by him; before it "Yes" to the two verbs. Then, 00:18: "can you add to the script? … some debug mode". |
 | [x] | **5.2 The queue** — a head's poke or relay to the brain "can be done by many voices … in a short time" | His form of it: no direct poke. A head writes "just the E sharp bass file" and waits; "the automatic script will … poke … the E sharp"; what is unanswered "it's waiting in the queue until be answered by E sharp". His question before it: how does the brain tell a team "now I am free, you can continue"? | It does not announce that it is free: each request gets its own answer. A head writes its request as a file into eSharp's bus and types into nobody's pane. The watch rings eSharp; one ring covers many letters. eSharp empties the queue oldest first, a stopped gate or a blocked team ahead of the rest, and writes each answer as a file at the path the head named. A head does not sit idle meanwhile: it parks the blocked piece and goes on with the rest (the guard card). One exception: what is urgent or damaging goes straight to him, not into the queue. | "Yes" — to this as his word on the point, with one condition for the whole: "it should be … CLI first, or … better to say, imagine you are on the E sharp place. If you … are aligned with the idea, then we can write it down." (voice, 2026-12-11 00:06) |
-| [~] | **5.3** What a head owes, and what it is owed | — | Four things each way, in the list "5.3 as proposed" under this section's seat view. Against draft 3: five tagged lines become one; six pointer events become three occasions, by file; the hour is measured by the script; new are his words verbatim and a team that can read what is written about it. | |
+| [x] | **5.3** What a head owes, and what it is owed | — | Four things each way, in the list "5.3 as agreed" under this section's seat view. Against draft 3: five tagged lines become one; six pointer events become three occasions, by file; the hour is measured by the script; new are his words verbatim and a team that can read what is written about it. | "Sounds fair." (typed, 2026-12-11 08:09) |
 | [ ] | **5.4** Recovery, both ways: a silent team; a silent brain | | at the walk | |
 | [ ] | **5.5** The other small tools and the order of building | | at the walk | |
 
@@ -193,7 +193,7 @@ Locators:
 - `.dev/session/relay-X0-carryover/goals/G10.friendly-reminder.md · # G10 — a vendor-neutral "friendly reminder" when a seat is asleep` (the output channel is his to name)
 - `.dev/session/eSharp/BUFFER.manager.2026-12-10.md · ## What I think is missing — asked of myself as eSharp, today` (nobody watches the seats' context)
 
-### 5.3 as proposed — what a head owes, and what it is owed (waits for his word)
+### 5.3 as agreed — what a head owes, and what it is owed (his word: "Sounds fair.", 2026-12-11 08:09)
 
 Kept as short as it can be, by the rule of this walk: what a script can do does not become a rule for a seat, and a habit that is forgotten shows as unknown.
 
@@ -218,6 +218,28 @@ Locators:
 - `.dev/session/eSharp/proposal.workflow.manager.2026-12-10.md · ## What the manager owes a head`
 - `.dev/session/eSharp/README.md · ## How to report to the manager — the bus rule (2026-12-08)` (rule 4: at the gate, at a gate STOP, at a blocker; otherwise the full sequence once)
 - `.dev/session/preference-prediction-X1-guard-pilot/guard.card.md` (what waits and what does not)
+
+### From the leader's own harness — his question of 2026-12-11 08:09
+
+He asked whether I am still thinking of a system that covers my own needs as a hypothetical leader — "because you are using naturally groups of subagents so in fact having ruling and code, which is helping you". Yes. And set side by side, most of what this walk agreed rebuilds in files and small scripts what my harness does for me when I lead helpers. The left column is only what I can see of it in this session: my tools and their rules.
+
+| What the harness does for me when I lead helpers | Here, among peer seats |
+|---|---|
+| A helper's result arrives by itself when it is done. I do not poll, and I am told never to guess a result that has not arrived. | The watch rings; the answer is a file at the named path; a silent team is unknown. |
+| Notices queue up, are read oldest first and are marked delivered when read. The notice that something waits carries no content. | One inbox; a ring without content; one listing; the script keeps the books. |
+| His message sent while I work is held and handed to me at a safe point — four times in this walk. | Delivery never depends on an input row. |
+| A list of tasks with states, owners and what blocks what is kept outside my head. | The one list, derived from files. |
+| A timed message back into my own session waits for a running turn to end and survives a restart. | The stated time and the watch's clock; the owner's pane only. |
+| A message from another agent is information to weigh, not an instruction. | Only his word is a grant; a head's request is a request. |
+| A helper starts cold: everything rests on the brief and on the form of the return. | The frame to start from; a request says what it wants back and where. |
+| For work that matters, a checker that has not seen the work being made. | The auditor; the challenger. |
+| A helper can be given a working tree of its own. | **Open.** One shared checkout, one stager. |
+| Approvals and refusals are applied by the harness, not left to my good will. | **Open.** The colours, the guard and the seat's hard lines are prose; his push-gate is the first gate in code. |
+| Old tool output is dropped for me, and what should last is filed after the turn by a pass I do not run. | **Open.** Nobody keeps the seat's context — the hole already named from the seat. |
+
+What must not be copied: command. My helpers are children — one task, one report, working on my delegation. His heads are peers with grants of their own from him, a memory of their own, and his ear. So eSharp answers, routes and parks; it does not order (the first agreement: navigation only).
+
+The three open rows are my needs that this walk has not covered. They go to the tools, as points 20 and 21 of the brief list and the hole from the seat.
 
 ### Tools needed
 
@@ -266,6 +288,8 @@ Locators:
 17. The page script — where the entries and the rendered page live, and whether the page is tracked in Git, so that it travels by a push to where he reads it.
 18. The registry — for each area a name, a title and its boundary: which lines or beds belong to it. A sketch and not a format: an area "window" that holds the line session-window; an area "auditor" that holds no line at all.
 19. The page script — the number of lines at which add asks for a new entry: a number to tune.
+20. Not a tool of this walk, a need: a team's working files kept apart from another team's. It belongs to his Git line — lanes, worktrees, a keeper for the shared checkout. Named here so that it is not lost.
+21. The seat's hard lines as refusals in code wherever the harness allows it, in place of prose. The vendor's permission rules are applied by the harness and a refusal outranks a permission (its documentation, searched 2026-12-11). Which raw Git routes such rules really close on his hosts is the unanswered gate of the bed muticula-01-qualify, and he has since given muticula the safety policy as its job.
 
 ## 6 · Release — the workflow file, his answers as a decision file, a short briefing for the teams
 
@@ -320,3 +344,4 @@ Spoken, between 00:06 and 00:18 on 2026-12-11 — the same way; "wall field" is 
 Typed in the chat, 2026-12-11:
 
 - 08:04 — "Yes please" (to going on to what a head owes and what it is owed)
+- 08:09 — "Sounds fair. I assume you still thinking about system which can cover your needs as hypothetical leader. Asking you because you are using naturally groups of subagents so in fact having ruling and code, which is helping you."
