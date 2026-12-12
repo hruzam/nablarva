@@ -12,14 +12,17 @@ read: Open and Standing before taking up a row
 
 | Scope | Obligation | Owner | Evidence |
 |---|---|---|---|
-| X1 office · proof disposition | The independently verified one-shot MCP look succeeded and teardown was verified. The direct shell returned `EPERM` under the tested narrow policy. Whether the MCP result satisfies decision 02 remains open. The authorized look is spent. | Cartan carries the decision. Majkee owns disposition. Germline engineer is the office preparation owner. | [Closing STATUS](team-X1-host-install/STATUS.md) · [decision 02](team-X1-host-install/raw/decision.majkee.team-X1.md) · [one-look verdict](team-X1-host-install/_bus/10.head.verdict.md) · [teardown](team-X1-host-install/_bus/11.head.verdict.md) · [direct-shell evidence](team-X1-host-install/_bus/12.head.verdict.md) · [process observation](../observations/team-x1-host-install.cartan.2026-12-08.md) |
-| Team kit · carrier wording | Describe tmux as the surface lookup, verified native binding as the identity check, and the sender's carrier checklist as the delivery check. The Roster section still overstates what pane titles and pane-look establish. | Cartan carries the documentation follow-up. | [Roster findings](team-sitting-X1-brainstorm/_bus/04.hemisphere.return.md) · [Team kit](../../docs/team-kit.md#roster) |
+| X1 office · proof disposition | The independently verified one-shot MCP look succeeded and teardown was verified. The direct shell returned `EPERM` under the tested narrow policy. Whether the MCP result satisfies decision 02 remains open. The authorized look is spent. | Majkee owns disposition. Germline engineer retains office preparation. Hemisphere preserves the continuity pointer pending a named successor to the closed cartan-head carrier; this grants no new office execution. | [Closing STATUS](team-X1-host-install/STATUS.md) · [decision 02](team-X1-host-install/raw/decision.majkee.team-X1.md) · [one-look verdict](team-X1-host-install/_bus/10.head.verdict.md) · [teardown](team-X1-host-install/_bus/11.head.verdict.md) · [direct-shell evidence](team-X1-host-install/_bus/12.head.verdict.md) · [process observation](../observations/team-x1-host-install.cartan.2026-12-08.md) |
 | Pane-look diagnostic · source landing | ing-germline accepted exit 5 with the original tmux diagnostic text and failed stage after replaying all 11 candidate tests. ia-sync source landing, stamping and deployment remain open. | ing-germline owns source landing. eSharp carries the owner route. | [Patch](team-sitting-X1-brainstorm/raw/candidate.pane-look-diagnostic.patch) · [Independent verification](team-sitting-X1-brainstorm/_bus/09.head.verdict.md) · [Owner acceptance](eSharp/_bus/36.germline.return.md) · [Owner queue](eSharp/queue.germline-owner.md) |
 | doc-locate · after landing | **Landed and indexed:** ia-sync `09e1e41` + `7cd6618`, kit row nablarva `11d04e0`; relative-launcher fix landed ia-sync `34d76d6` (assay PASS, home deployed, live relative launch 0 missing). Open: (a) AGENTS Standing-rule clause → kit row (draft for Majkee, K6); (b) optional: make `test_pointers_work_with_a_relative_launcher_path` run inside a git repo from a subfolder, so it fails on the old script (ing-germline's finding; the tool itself is fixed). | Majkee (a) · claude-seniorDev (b) | [fix report](team-X4-geo-docs/raw/doc-locate/LANDED.fix.md) · [landing report](team-X4-geo-docs/raw/doc-locate/LANDED.germline-lead.md) |
 
 ## Standing
 
 - **Ledger pen.** hemisphere-c holds it since 2026-12-10, on Majkee's word, after cartan-head's seat closed.
+- **Bounded closure maintenance, 2026-12-12.** Majkee asked hemisphere to audit completion/orphans and update workflow
+  documentation while hemr rests. Hemisphere makes these reconciliation edits and carries their publication handoff;
+  hemr's standing ledger pen and other lines' execution/acceptance grants are not transferred by his rest.
+  [Reconciliation](team-X2-roster/raw/RECONCILIATION.closure.hemisphere.2026-12-12.md).
 - **Roster tools.** `roster` in any terminal (zsh function on home, office and monitor; Alt-k): the live tree,
   roster-input's checklist and substrate, checked `tmux-plan` blocks, and `roster view` for one window without the
   twin display. Full record: [Roster tools](#roster-tools) below · [Team kit](../../docs/team-kit.md).
@@ -37,7 +40,8 @@ read: Open and Standing before taking up a row
 - **Session preservation.** Closed STATUS files and their beds remain in place.
   Majkee's standing no-pruning ruling preserves bed files and tracking.
   [Closure ruling](eSharp/_bus/20.manager.notice.md).
-- **X2 preservation hold.** Hemisphere retains the X2 pen. The hold also stops
+- **X2 preservation hold.** Hemisphere retains custody of the closed X2 snapshot and its preservation pointers; no
+  active roster gate is implied. The hold also stops
   further Agol calls. [Operator hold](team-X2-roster/raw/OPERATOR-HOLD.no-pruning.md) ·
   [Preservation notice](team-X2-roster/raw/NOTICE.preserved-roster.2026-12-07.md).
 - **Window work** stays with lead.seswin. X2 accepted the caption alignment.
@@ -58,6 +62,17 @@ read: Open and Standing before taking up a row
   Carry it to the next using session while the replacement remains open.
 
 ## Solved
+
+- **X2 closure reconciliation, 2026-12-12.** Fresh Terra and Houston consultations found no unfinished commissioned
+  pair execution. The kit's carrier wording is corrected; later process evidence is promoted and the X2 carry is
+  recorded. Current Git publication and dated host witnesses replace stale local-only/live-inventory claims.
+  [Reconciliation](team-X2-roster/raw/RECONCILIATION.closure.hemisphere.2026-12-12.md) ·
+  [Terra audit](team-X2-roster/raw/AUDIT.session-closure.terra.2026-12-12.md) ·
+  [Houston consultation](team-X2-roster/raw/AUDIT.workflow-docs.houston.2026-12-12.md).
+
+- **Team kit · carrier wording.** Discovery, verified native binding and the sender's carrier checklist are now
+  distinct in the kit's Roster row. Titles and pane-look grant no permission.
+  [Original finding](team-sitting-X1-brainstorm/_bus/04.hemisphere.return.md) · [Team kit](../../docs/team-kit.md#roster).
 
 - **Roster tools built, reviewed, deployed.** roster-input, tmux-plan and `roster`: heml PASS (cycles 44–53),
   assay PASS, nablarva `e83cc4b`, ia-sync `f5b510f`. Stale tmux sessions cleaned on home and office;
@@ -158,7 +173,11 @@ read: Open and Standing before taking up a row
 - **Supervisors on other hosts.** Majkee proposed extending supervisor coverage over tailnet/SSH. Hemr relayed the idea to heml. It remains uncommissioned.
   [Majkee’s idea relayed to heml](team-X2-roster/raw/NOTE.majkee-relay.supervisors-to-hosts.for-heml.2026-12-08.md) ·
   [Pair handoff](team-X2-roster/_bus/41.hemisphere.return.md).
-- **Codex token-consumption report.** The separate review is complete and its disposition is local and unpublished. Revisit only if Majkee commissions token work.
+- **Codex token-consumption report.** Historical analysis, not admitted platform guidance. The 2026-12-10 review
+  preferred local retention, but bulk commit `8bd251a` added it to Git and it is reachable in the public repository.
+  On 2026-12-12 Majkee explained the likely manual group push and preferred convenient cross-host access for harmless
+  working material; hemisphere retains the existing publication under that steering. No history cleanup or new token
+  investigation is commissioned.
   [RETURN 27 §5](team-X2-roster/_bus/27.hemisphere.return.md#5-recommended-next-task) ·
   [Parked agreement](team-X2-roster/_bus/41.hemisphere.return.md) ·
   [Publication disposition](team-X2-roster/raw/REVIEW.token-report-publication.2026-12-10.md).
@@ -186,6 +205,12 @@ Self-contained record. It holds the facts even if a bed's raw notes are gone. Ow
   - nablarva: `1aaf3c1` · `90bd59c` · `2f221ea` · `e83cc4b`;
   - ledger: `054d5a9`;
   - ia-sync deploy: `f5b510f`.
+- **Dated host witnesses.** RETURN55 establishes home activation. The ia-sync host journal separately records the
+  later office and monitor shell deployment/smoke checks at engine `90bd59c`; those do not independently qualify every
+  later engine revision on every host. The subsequent bed note reports office at `e83cc4b`.
+  [Monitor journal](/home/hruzam/ia-sync/journal.host-cleanup.md:127) · ## MONITOR — 2026-12-10 · claude-seniorDev via delta · `roster` + `pane-view` commands deployed;
+  [Office journal](/home/hruzam/ia-sync/journal.host-cleanup.md:135) · ## OFFICE — 2026-12-10 · claude-seniorDev via delta · `roster` + `pane-view` commands deployed;
+  [Home journal](/home/hruzam/ia-sync/journal.host-cleanup.md:143) · ## HOME — 2026-12-10 · claude-seniorDev · `roster` shell command (hemr POINT 55, nablarva `90bd59c`).
 - **Limits.** No transaction against concurrent tmux changes. No rollback. No agent start or readiness. A `view` leaves an
   unattached session behind until it is attached once.
 - **Cleanup done with these rules (2026-12-10).**
@@ -202,7 +227,9 @@ Self-contained record. It holds the facts even if a bed's raw notes are gone. Ow
 - **Deployment alignment.** Historical differences between the install and the route. The machine-seat gap was addressed by the subsequent review. [Alignment differences](team-X2-roster/raw/NOTE.nablarva-deploy-route.alignment.hemisphere-c.2026-12-08.md#differs).
 - **Supervisors on other hosts.** Majkee’s idea relayed to heml, carried under Parked. [Supervisor note](team-X2-roster/raw/NOTE.majkee-relay.supervisors-to-hosts.for-heml.2026-12-08.md).
 - **Audit queue.** Historical proposal. For release and queue rules, use eSharp’s current notice. [Audit-queue note](team-X2-roster/raw/NOTE.majkee-relay.audit-queue.for-eSharp.2026-12-08.md) · [Notice e86](eSharp/_bus/86.manager.notice.md).
-- **Codex token consumption.** `REPORT.codex-token-consumption.hemisphere-c.2026-12-08.md` is local only, outside Git. The completed review keeps it unpublished. [Publication disposition](team-X2-roster/raw/REVIEW.token-report-publication.2026-12-10.md).
+- **Codex token consumption.** Tracked historical report, retained under Majkee's 2026-12-12 steering; no new token
+  work or validated platform advice. [Report](team-X2-roster/raw/REPORT.codex-token-consumption.hemisphere-c.2026-12-08.md) ·
+  [Dated publication disposition](team-X2-roster/raw/REVIEW.token-report-publication.2026-12-10.md#supersession--2026-12-12).
 - **Editor-pin pair retrospective.** Accepted account of repeated steps and the reply-path collision, with evidence limits checked in verdict 35. [Rank 4 reading](team-X2-roster/raw/REVIEW.editor-pin-pair-steps.2026-12-08.md#reading-for-rank-4-authors-view-heml-checks) · [Verdict 35](team-X2-roster/_bus/35.hemisphere.verdict.md).
 - **ia-sync `4bac650`.** Historical machine-seat review after the editor-pin 1.2 recipe commit. [Checks](team-X2-roster/raw/REVIEW.ia-sync-4bac650.claude-seniorDev.2026-12-08.md#checked).
 - **Competence captions.** Caption, profile and grant distinctions for the roster and helper window. [Forwardable conclusion](team-X2-roster/raw/PROPOSAL.competence-captions.2026-12-08.md#forwardable-conclusion).
@@ -214,3 +241,4 @@ Self-contained record. It holds the facts even if a bed's raw notes are gone. Ow
 ## Carry
 
 - 2026-12-10 · team-X4-geo-docs · write pointers as `path · ## H2 · row "label"` and read narrow; arm a watch before asking → [observations](../observations/team-x4-geo-docs.claude-seniorDev.2026-12-10.md)
+- 2026-12-12 · team-X2-roster · check free RETURN paths and correlate replies by scope; roster bindings stay dated hints; distinguish closed gates from later tools and check publication against actual Git → [follow-up observations](../observations/team-x2-roster-followup.hemisphere.2026-12-12.md)

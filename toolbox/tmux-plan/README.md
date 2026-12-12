@@ -92,7 +92,8 @@ Inside tmux, `view` does not attach; it prints the attach command for a plain te
 ## The leftover views it avoids
 
 `tmux new-session -t helloWorld \; select-window -t :X` (HELP, `[mf]`) leaves a `helloWorld-NN` session behind
-every time its terminal closes. About 30 of them are alive on home right now. `view` sets `destroy-unattached` on
+every time its terminal closes. Preparation on 2026-12-10 found about 30 leftover grouped views on home; later cleanup
+is recorded in `.dev/session/team-X.ledger.md` · `## Roster tools`. `view` sets `destroy-unattached` on
 its own view at attach, so it goes when its terminal goes. Old leftovers can be killed by plain
 `tmux kill-session -t helloWorld-NN`, after checking that no terminal is attached to them.
 

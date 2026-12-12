@@ -9,3 +9,15 @@ The report contains detailed account/session usage observations and configuratio
 This is a publication-content review, not independent validation of its measurements or current Codex behavior. Temporary measurement scripts are not preserved as a reproducible package; guardian attribution, plan-meter weights and some configuration behavior were expressly uncertain in the report. No platform recommendations are admitted by this review. A later token investigation needs a fresh scoped task and verified sources; none is released here.
 
 Do not stage the report, host-local cache or cache pointer. Keep the report's local bytes; no deletion, migration or history rewrite is requested. The composer and remaining substrate notes retain their own separate meanings and authority.
+
+## Supersession — 2026-12-12
+
+The review above records the 2026-12-10 disposition. Bulk commit `8bd251a5fbf6ddc0786537477378f3e874f69f99` subsequently
+added the report; on 2026-12-12 hemisphere verified its tracking and the commit's reachability through the public
+repository API. "Local only / outside Git" is no longer an accurate description.
+
+Majkee explained that his manual group push was the likely cause and that he prefers fast access across hosts for
+material he considers harmless. Hemisphere interprets that steering as retaining the existing publication and correcting
+the metadata. No file removal or history rewrite is requested. The report remains a dated analysis with its original
+measurement/configuration uncertainties; it is not newly admitted platform guidance. Host-local caches and credentials
+remain outside this disposition.

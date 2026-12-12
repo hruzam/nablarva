@@ -1,0 +1,20 @@
+--- a/docs/team-kit.md
++++ b/docs/team-kit.md
+@@ -101,12 +101,13 @@
+ 
+ ## Roster
+ 
+-- **live roster: the system itself** — tmux lists every seat on this host: window name, pane id, program, folder
++- **live roster: the system itself** — tmux lists candidate pane surfaces on the selected server: window name, pane id, program, folder
+   and title. Read-only; `sort -u` folds grouped sessions, which repeat every pane:
+   `tmux list-panes -a -F '#{window_name} #{pane_id} #{pane_current_command} #{pane_current_path} #{pane_title}' | sort -u`
+-  · owner: the system, nobody keeps it by hand · `before: sending to a seat`. A Codex seat's thread name is in its
+-  pane title (send with `codex queue --thread <name>`); a Claude seat takes a typed line after pane-look (see How seats
+-  talk). The listing finds the seat; pane-look decides whether you may type.
++  · owner: the system, nobody keeps it by hand · `before: sending to a seat`. Titles are lookup hints. Verify the
++  current native session/thread binding and assignment before using its permitted carrier. pane-look reports the
++  pane's state; the sender owns the full carrier checklist and the decision whether typing is permitted (see How seats
++  talk). Discovery, identity, readiness, delivery and acceptance remain separate checks.
+ - **roster-input**, the live listing as a checklist and a roster substrate — `toolbox/roster-input/` (README first;
+   HELPER to finish) · hemisphere-c; maintainer open · `before: building or refreshing a hand roster`
+ - **roster** (terminal command) and **tmux-plan**: the live tree, roster-input's checklist, and a checked
